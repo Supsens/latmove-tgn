@@ -15,6 +15,7 @@ from latmove_tgn.api.schemas import (
     RunSummary,
 )
 from latmove_tgn.evaluation.run_repository import validate_run
+from latmove_tgn.reporting.validate import validate_results
 
 
 def _json_object(path: Path) -> dict[str, object]:
@@ -42,6 +43,12 @@ class ArtifactRepository:
     def __init__(self, run_root: Path, results_dir: Path) -> None:
         self.run_root = run_root.resolve()
         self.results_dir = results_dir.resolve()
+        self._require_valid_results()
+
+    def _require_valid_results(self) -> None:
+        validation = validate_results(self.results_dir)
+        if not validation.passed:
+            raise ValueError(f"invalid results package: {validation.errors}")
 
     def _run_dir(self, run_id: str) -> Path:
         if not run_id or Path(run_id).name != run_id:
@@ -121,6 +128,8 @@ class ArtifactRepository:
         run_id: str,
         from_seconds: int | None,
         to_seconds: int | None,
+        alerts_only: bool = False,
+        limit: int = 2_000,
     ) -> list[EventRecord]:
         run_dir = self._run_dir(run_id)
         frame = pl.read_parquet(run_dir / "scores.parquet").sort(["timestamp", "event_id"])
@@ -128,6 +137,9 @@ class ArtifactRepository:
             frame = frame.filter(pl.col("timestamp") >= from_seconds)
         if to_seconds is not None:
             frame = frame.filter(pl.col("timestamp") < to_seconds)
+        if alerts_only:
+            frame = frame.filter(pl.col("is_alert"))
+        frame = frame.head(limit)
         return [
             EventRecord(
                 event_id=str(row["event_id"]),
@@ -204,6 +216,7 @@ class ArtifactRepository:
         return records
 
     def comparison(self) -> list[dict[str, str]]:
+        self._require_valid_results()
         path = self.results_dir / "tables" / "comparison.csv"
         if not path.is_file():
             raise FileNotFoundError(path)

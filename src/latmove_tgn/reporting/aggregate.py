@@ -72,6 +72,9 @@ class RunRecord:
     split_event_counts: dict[str, int]
     labelled_event_count: int
     source_hashes: dict[str, str]
+    feature_version: str = "unavailable"
+    git_revision: str = "unavailable"
+    observed_device: str = "unavailable"
 
 
 def aggregate_values(values: tuple[float, ...]) -> SummaryStatistics:
@@ -131,6 +134,7 @@ def _load_records(
         path_metrics = json.loads((run_dir / "path_metrics.json").read_text())
         timing = json.loads((run_dir / "timing.json").read_text())
         memory = json.loads((run_dir / "memory.json").read_text())
+        environment = json.loads((run_dir / "environment.json").read_text())
         record = RunRecord(
             run_dir=run_dir,
             run_id=str(manifest["run_id"]),
@@ -170,6 +174,9 @@ def _load_records(
                     dict[str, object], manifest["source_hashes"]
                 ).items()
             },
+            feature_version=str(manifest["feature_version"]),
+            git_revision=str(manifest["git_revision"]),
+            observed_device=str(environment.get("torch_device", "unavailable")),
         )
         if expected_run_ids is not None and record.run_id != run_dir.name:
             raise ValueError(
@@ -435,6 +442,12 @@ def _path_rows(records: list[RunRecord]) -> list[dict[str, object]]:
                 "model_name": record.model_name,
                 "seed": record.seed,
                 "available": record.path_metrics.get("available", False),
+                "ground_truth_status": (
+                    "unavailable: LANL/fixture runs have no complete path truth"
+                ),
+                "reconstruction_status": (
+                    "exploratory unvalidated alert sequence"
+                ),
                 "scenario_detection_rate": record.path_metrics.get(
                     "scenario_detection_rate"
                 ),
@@ -478,6 +491,144 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _provenance_payload(
+    records: list[RunRecord],
+    config: AppConfig,
+    active_run_set: dict[str, object] | None,
+) -> dict[str, object]:
+    source_run_ids = sorted(record.run_id for record in records)
+    dataset_identity = []
+    seen_datasets: set[tuple[str, str]] = set()
+    for record in records:
+        key = (record.dataset_name, record.dataset_hash)
+        if key in seen_datasets:
+            continue
+        seen_datasets.add(key)
+        dataset_identity.append(
+            {
+                "dataset_name": record.dataset_name,
+                "dataset_hash": record.dataset_hash,
+                "feature_version": record.feature_version,
+                "source_hashes": record.source_hashes,
+            }
+        )
+    run_set: dict[str, object] = {
+        "source_run_ids": source_run_ids,
+        "models": sorted({record.model_name for record in records}),
+        "seeds": sorted({record.seed for record in records}),
+        "configured_alert_budgets_per_million": sorted(
+            {record.alert_budget_per_million for record in records}
+        ),
+    }
+    if active_run_set is not None:
+        run_set["active_run_set_manifest"] = active_run_set
+    config_name = "paper" if config.dataset.name == "lanl" else "dev"
+    return {
+        "config_fingerprint": config_fingerprint(config),
+        "run_set": run_set,
+        "dataset_identity": dataset_identity,
+        "git_revisions": sorted({record.git_revision for record in records}),
+        "configured_devices": [config.experiment.device],
+        "observed_devices": sorted(
+            {record.observed_device for record in records}
+        ),
+        "alert_targets": [
+            {
+                "run_id": record.run_id,
+                "configured_alert_budget_per_million": (
+                    record.alert_budget_per_million
+                ),
+                "validation_event_count": record.validation_event_count,
+                "target_validation_alert_count": (
+                    record.target_validation_alert_count
+                ),
+                "achieved_validation_alert_count": (
+                    record.achieved_validation_alert_count
+                ),
+                "achieved_validation_alerts_per_million": (
+                    record.achieved_validation_alerts_per_million
+                ),
+            }
+            for record in sorted(records, key=lambda item: item.run_id)
+        ],
+        "evaluation_scope": {
+            "sampling": "enriched_case_control",
+            "label_scope": (
+                "published red-team positives plus deterministically sampled "
+                "label-0 authentication context"
+            ),
+            "subset": config.subset.model_dump(mode="json"),
+        },
+        "false_alert_denominator": (
+            "label-0 (unlabelled) test events; these are not confirmed benign"
+        ),
+        "regeneration": {
+            "delete_command": (
+                "Remove-Item -LiteralPath .\\results -Recurse -Force"
+            ),
+            "rebuild_command": (
+                f".\\run_project.ps1 -Config configs\\{config_name}.yaml "
+                "-ReuseArtifacts"
+            ),
+        },
+    }
+
+
+def _results_readme(
+    provenance: dict[str, object],
+    generated_paths: list[str],
+) -> str:
+    run_set = cast(dict[str, object], provenance["run_set"])
+    source_run_ids = cast(list[str], run_set["source_run_ids"])
+    targets = cast(list[dict[str, object]], provenance["alert_targets"])
+    regeneration = cast(dict[str, str], provenance["regeneration"])
+    target_lines = "\n".join(
+        "- "
+        f"`{target['run_id']}`: configured target "
+        f"{target['configured_alert_budget_per_million']} per million "
+        f"({target['target_validation_alert_count']} of "
+        f"{target['validation_event_count']} validation events); achieved "
+        f"validation alerts {target['achieved_validation_alert_count']} "
+        f"({target['achieved_validation_alerts_per_million']} per million)."
+        for target in targets
+    )
+    artifact_lines = "\n".join(
+        f"- `{path}`" for path in sorted({*generated_paths, "README.md", "manifest.json"})
+    )
+    return (
+        "# Reproducible results\n\n"
+        "This directory is generated from validated immutable run artifacts by "
+        "`scripts/build_results.py`. Do not edit metric values manually.\n\n"
+        "## Exact source identity\n\n"
+        f"Configuration fingerprint: `{provenance['config_fingerprint']}`\n\n"
+        "Immutable source runs:\n\n"
+        + "\n".join(f"- `{run_id}`" for run_id in source_run_ids)
+        + "\n\n## Alert-target provenance\n\n"
+        + target_lines
+        + "\n\n## Scope and interpretation\n\n"
+        "The dataset is a deterministic enriched case-control subset, not a "
+        "prevalence-preserving sample. False alerts per million use label-0 "
+        "(unlabelled) test events as the denominator; those events are not "
+        "confirmed benign. LANL has no complete path truth. Reconstructed "
+        "alert sequences are exploratory and unvalidated, and the production "
+        "experiment matrix does not run the optional controlled-scenario "
+        "protocol assets.\n\n"
+        "CPU wall-clock measurements are descriptive for the recorded device "
+        "and software environment. They are not hardware-independent speed "
+        "claims; threshold variants that share scoring also share recorded "
+        "runtime.\n\n"
+        "`tgn_no_memory` removes persistent memory-derived temporal state and "
+        "therefore removes memory-derived temporal-neighbour context as well.\n\n"
+        "## Artifact map\n\n"
+        + artifact_lines
+        + "\n\n## Delete and regenerate from the repository root\n\n"
+        "```powershell\n"
+        f"{regeneration['delete_command']}\n"
+        f"{regeneration['rebuild_command']}\n"
+        "```\n"
+    )
 
 
 def build_results(
@@ -538,20 +689,27 @@ def build_results(
             json.dumps(summary, indent=2),
             encoding="utf-8",
         )
+        provenance = _provenance_payload(records, config, active_run_set)
         (staging / "limitations.md").write_text(
             "# Limitations\n\n"
             "LANL has sparse event-level red-team labels from one simulated intrusion "
-            "and no complete path or attack-family ground truth. Controlled scenario "
-            "results are synthetic and remain separate. The dashboard is offline replay, "
-            "and anomaly scores do not guarantee zero-day detection.\n",
+            "and no attack-family ground truth. LANL has no complete path truth; "
+            "`paths.json` contains unvalidated reconstructed alert sequences for "
+            "exploratory inspection, not measured path recovery. The production "
+            "experiment matrix does not run the controlled scenario; its code and "
+            "fixtures remain optional standalone protocol assets. The enriched "
+            "case-control subset is not prevalence-preserving, label-0 events are not "
+            "confirmed benign, runtime is device-specific, and anomaly scores do not "
+            "guarantee zero-day detection.\n",
             encoding="utf-8",
         )
+        generated_paths = [
+            path.relative_to(staging).as_posix()
+            for path in staging.rglob("*")
+            if path.is_file()
+        ]
         (staging / "README.md").write_text(
-            "# Reproducible results\n\n"
-            "This directory is generated from validated immutable run artifacts by "
-            "scripts/build_results.py. Delete it and run the project command to recreate "
-            "the tables, figures, summaries, and manifest. Do not edit metric values "
-            "manually.\n",
+            _results_readme(provenance, generated_paths),
             encoding="utf-8",
         )
         artifact_hashes = {
@@ -565,6 +723,8 @@ def build_results(
             "bootstrap_samples": bootstrap_samples,
             "source_run_ids": sorted(record.run_id for record in records),
             "dataset_hashes": sorted({record.dataset_hash for record in records}),
+            **provenance,
+            "artifact_map": sorted([*artifact_hashes, "manifest.json"]),
             "artifact_hashes": artifact_hashes,
         }
         (staging / "manifest.json").write_text(

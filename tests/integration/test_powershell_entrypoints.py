@@ -1,11 +1,20 @@
+import json
 import shutil
+import socket
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 from latmove_tgn.reporting.validate import validate_results
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ENTRYPOINTS = ("run_project.ps1", "start_app.ps1", "verify_project.ps1")
+ENTRYPOINTS = (
+    "run_project.ps1",
+    "start_app.ps1",
+    "stop_app.ps1",
+    "verify_project.ps1",
+)
 
 
 def _powershell(*arguments: str, timeout: int = 180) -> subprocess.CompletedProcess[str]:
@@ -54,6 +63,123 @@ def test_experiment_and_results_scripts_expose_active_run_set_options() -> None:
         check=False,
     )
     assert "--config" in result.stdout
+
+
+def _free_port() -> int:
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        return int(listener.getsockname()[1])
+
+
+def test_start_app_refuses_to_borrow_an_occupied_port() -> None:
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        api_port = int(listener.getsockname()[1])
+        result = _powershell(
+            "-File",
+            str(PROJECT_ROOT / "start_app.ps1"),
+            "-ApiPort",
+            str(api_port),
+            "-DashboardPort",
+            str(_free_port()),
+            timeout=30,
+        )
+
+    assert result.returncode != 0
+    assert f"API port {api_port} is already in use" in (
+        result.stdout + result.stderr
+    )
+
+
+def _copied_stop_script(tmp_path: Path) -> Path:
+    script = tmp_path / "stop_app.ps1"
+    shutil.copy2(PROJECT_ROOT / "stop_app.ps1", script)
+    (tmp_path / "artifacts").mkdir()
+    return script
+
+
+def test_stop_app_removes_a_stale_process_record_safely(tmp_path: Path) -> None:
+    script = _copied_stop_script(tmp_path)
+    record = tmp_path / "artifacts" / "app-processes.json"
+    record.write_text(
+        json.dumps({"api_pid": 999_999, "dashboard_pid": 999_998}),
+        encoding="utf-8",
+    )
+
+    result = _powershell("-File", str(script), timeout=30)
+
+    assert result.returncode == 0, result.stderr or result.stdout
+    assert not record.exists()
+    assert "stale" in result.stdout.lower()
+
+
+def test_stop_app_refuses_a_foreign_recorded_process(tmp_path: Path) -> None:
+    script = _copied_stop_script(tmp_path)
+    sleeper = subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(60)"],
+        cwd=PROJECT_ROOT,
+    )
+    try:
+        record = tmp_path / "artifacts" / "app-processes.json"
+        record.write_text(
+            json.dumps({"api_pid": sleeper.pid, "dashboard_pid": 999_998}),
+            encoding="utf-8",
+        )
+
+        result = _powershell("-File", str(script), timeout=30)
+
+        assert result.returncode != 0
+        assert sleeper.poll() is None
+        assert record.exists()
+        assert "does not belong" in (result.stdout + result.stderr)
+    finally:
+        sleeper.terminate()
+        sleeper.wait(timeout=10)
+
+
+def test_stop_app_stops_only_verified_project_services(tmp_path: Path) -> None:
+    script = _copied_stop_script(tmp_path)
+    api = subprocess.Popen(
+        [
+            sys.executable,
+            "-c",
+            "import time; time.sleep(60)",
+            str(tmp_path),
+            "uvicorn",
+            "latmove_tgn.api.app:create_app",
+        ]
+    )
+    dashboard = subprocess.Popen(
+        [
+            sys.executable,
+            "-c",
+            "import time; time.sleep(60)",
+            str(tmp_path / "dashboard"),
+            "next",
+            "--port",
+            "3000",
+        ]
+    )
+    try:
+        time.sleep(0.2)
+        record = tmp_path / "artifacts" / "app-processes.json"
+        record.write_text(
+            json.dumps({"api_pid": api.pid, "dashboard_pid": dashboard.pid}),
+            encoding="utf-8",
+        )
+
+        result = _powershell("-File", str(script), timeout=30)
+
+        assert result.returncode == 0, result.stderr or result.stdout
+        api.wait(timeout=10)
+        dashboard.wait(timeout=10)
+        assert not record.exists()
+    finally:
+        for process in (api, dashboard):
+            if process.poll() is None:
+                process.terminate()
+                process.wait(timeout=10)
 
 
 def test_main_command_rebuilds_deleted_results_from_immutable_runs(

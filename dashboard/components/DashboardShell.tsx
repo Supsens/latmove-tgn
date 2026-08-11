@@ -13,7 +13,8 @@ import { NetworkGraph } from "@/components/NetworkGraph";
 import { ReplayControls } from "@/components/ReplayControls";
 import { ResultCharts } from "@/components/ResultCharts";
 import { RunSelector } from "@/components/RunSelector";
-import { ArtifactContractError, getComparison, getEvents, getPaths, getRuns, getSummary } from "@/lib/api";
+import { ArtifactContractError, getAlertEvents, getComparison, getPaths, getRuns, getSummary } from "@/lib/api";
+import { comparisonRowsForRun, inspectionRunForModel } from "@/lib/selection";
 
 interface DashboardShellProps {
   initialRunId?: string;
@@ -23,7 +24,6 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
   const runsQuery = useQuery({ queryKey: ["runs"], queryFn: getRuns });
   const comparisonQuery = useQuery({ queryKey: ["comparison"], queryFn: getComparison });
   const [runId, setRunId] = useState(initialRunId ?? "");
-  const [selectedModel, setSelectedModel] = useState("");
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const [selectedPathId, setSelectedPathId] = useState<string | null>(null);
   const [hostFilter, setHostFilter] = useState("");
@@ -37,12 +37,9 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
     if (!runId && runsQuery.data?.length) setRunId(runsQuery.data[0].run_id);
   }, [runId, runsQuery.data]);
   const selectedRun = runsQuery.data?.find((run) => run.run_id === runId);
-  useEffect(() => {
-    if (selectedRun) setSelectedModel(selectedRun.model_name);
-  }, [selectedRun]);
 
   const summaryQuery = useQuery({ queryKey: ["summary", runId], queryFn: () => getSummary(runId), enabled: Boolean(runId) });
-  const eventsQuery = useQuery({ queryKey: ["events", runId], queryFn: () => getEvents(runId), enabled: Boolean(runId) });
+  const eventsQuery = useQuery({ queryKey: ["alert-events", runId, 2_000], queryFn: () => getAlertEvents(runId, 2_000), enabled: Boolean(runId) });
   const pathsQuery = useQuery({ queryKey: ["paths", runId], queryFn: () => getPaths(runId), enabled: Boolean(runId) });
 
   const selectedPath = pathsQuery.data?.find((path) => path.path_id === selectedPathId) ?? pathsQuery.data?.[0] ?? null;
@@ -84,8 +81,19 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
     return <StateScreen title="No completed research runs" detail="Run the experiment command to create immutable artifacts and rebuild results." />;
   }
 
-  const comparisonRows = comparisonQuery.data.filter((row) => row.configured_alert_budget_per_million === String(summaryQuery.data.configured_alert_budget_per_million));
-  const visibleRows = comparisonRows.length ? comparisonRows : comparisonQuery.data;
+  const visibleRows = selectedRun
+    ? comparisonRowsForRun(comparisonQuery.data, selectedRun)
+    : [];
+  const inspectModel = (modelName: string) => {
+    if (!selectedRun) return;
+    const target = inspectionRunForModel(runsQuery.data, selectedRun, modelName);
+    if (!target) return;
+    setRunId(target.run_id);
+    setSelectedEventId(null);
+    setSelectedPathId(null);
+    setCursor(0);
+    setPlaying(false);
+  };
   const resetReplay = () => {
     setPlaying(false);
     setCursor(0);
@@ -107,18 +115,18 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
       <section className="results-section">
         <div className="provenance-band">
           <div><Database size={17} /><strong>LANL event detection</strong><span>{summaryQuery.data.dataset_name}</span><span>hash {summaryQuery.data.dataset_hash.slice(0, 10)}</span></div>
-          <div><FlaskConical size={17} /><strong>Controlled scenario paths</strong><span>{summaryQuery.data.path_metrics.available === false ? "Unavailable for this LANL run" : `${summaryQuery.data.path_count} reconstructed`}</span></div>
+          <div><FlaskConical size={17} /><strong>Unvalidated reconstructed alert paths</strong><span>LANL has no complete path truth · {summaryQuery.data.path_count} exploratory sequences</span></div>
           <div className="budget-context">Validation alert target <strong>{summaryQuery.data.configured_alert_budget_per_million.toLocaleString()} / 1M</strong></div>
         </div>
         <MetricCards summary={summaryQuery.data} />
         <div className="section-title"><div><h1>Model comparison</h1><p>Mean ± standard deviation across configured seeds; validation-selected threshold.</p></div><span>{visibleRows.length} model configurations</span></div>
-        <ComparisonTable rows={visibleRows} selectedModel={selectedModel} onSelectModel={setSelectedModel} />
+        <ComparisonTable rows={visibleRows} selectedModel={selectedRun?.model_name ?? ""} onSelectModel={inspectModel} />
         <ResultCharts rows={visibleRows} />
       </section>
 
       <section className="replay-section" ref={replayRef}>
         <div className="section-title replay-heading">
-          <div><h2>Attack-path replay</h2><p>Ordered saved evidence in LANL-relative time; missing hops are never inferred.</p></div>
+          <div><h2>Alert-path replay</h2><p>Bounded alert evidence in LANL-relative time; reconstructed sequences are exploratory, not measured controlled results.</p></div>
           <div className="validation-note"><ShieldCheck size={16} />Immutable run validated</div>
         </div>
         <div className="timeline-toolbar">
@@ -127,9 +135,14 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
           <label className="filter-field"><span>Host filter</span><input aria-label="Host filter" onChange={(event) => setHostFilter(event.target.value)} placeholder="All hosts" value={hostFilter} /></label>
           <label className="filter-field"><span>Minimum risk</span><input aria-label="Minimum risk" max={1} min={0} onChange={(event) => setMinimumRisk(Number(event.target.value))} step={0.05} type="number" value={minimumRisk} /></label>
         </div>
+        {summaryQuery.data.alert_count > (eventsQuery.data?.length ?? 0) ? (
+          <p className="replay-truncation-note" role="note">
+            Showing the first {(eventsQuery.data?.length ?? 0).toLocaleString()} of {summaryQuery.data.alert_count.toLocaleString()} alerts in deterministic time order. Later reconstructed path evidence may be outside this bounded fetch.
+          </p>
+        ) : null}
         <div className="replay-workspace">
           <aside className="scenario-rail">
-            <div><h3>Controlled scenario paths</h3>{pathsQuery.data?.length ? pathsQuery.data.map((path) => <button aria-pressed={path.path_id === selectedPath?.path_id} key={path.path_id} onClick={() => setSelectedPathId(path.path_id)} type="button"><span>{path.path_id}</span><strong>{Math.round(path.score * 100)}%</strong></button>) : <p>Path metrics are not available for LANL because it has no complete path ground truth.</p>}</div>
+            <div><h3>Unvalidated reconstructed alert paths</h3><p>LANL has no complete path truth; these ordered alert sequences are exploratory.</p>{pathsQuery.data?.length ? pathsQuery.data.map((path) => <button aria-pressed={path.path_id === selectedPath?.path_id} key={path.path_id} onClick={() => setSelectedPathId(path.path_id)} type="button"><span>{path.path_id}</span><strong>{Math.round(path.score * 100)}%</strong></button>) : <p>No reconstructed alert sequence meets the configured path rules.</p>}</div>
             <div><h3>LANL event results</h3><p>{summaryQuery.data.alert_count.toLocaleString()} alerts from {summaryQuery.data.event_count.toLocaleString()} evaluated events.</p></div>
           </aside>
           <NetworkGraph events={filteredEvents} selectedPath={selectedPath} selectedEventId={selectedEvent?.event_id ?? null} onSelectEvent={setSelectedEventId} />

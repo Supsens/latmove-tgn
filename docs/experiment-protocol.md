@@ -75,7 +75,7 @@ true directed training edge from its static negative pairs.
 ### Ablations
 
 - `tgn_no_time`: removes explicit time encoding.
-- `tgn_no_memory`: removes persistent node memory.
+- `tgn_no_memory`: removes persistent memory-derived temporal state and, because neighbour context aggregates node memories, memory-derived temporal-neighbour context.
 - `tgn_no_edge_features`: removes authentication edge attributes.
 
 The same seeds and protocol are applied to every ablation.
@@ -100,7 +100,7 @@ Event metrics:
 - true/false positives and negatives;
 - precision, recall, F1;
 - average precision and full precision-recall arrays;
-- false alerts per million benign test events;
+- false alerts per million label-0 (unlabelled) test events; this is the explicit denominator, not a claim that every label-0 event is confirmed benign;
 - detection delay in relative seconds.
 
 Resource metrics:
@@ -109,14 +109,12 @@ Resource metrics:
 - resident-memory change;
 - recorded device and environment.
 
-Path metrics (controlled scenario only where truth exists):
-
-- path precision/recall/F1;
-- exact ordered path match;
-- hop coverage;
-- detection delay.
-
-Unavailable path truth is represented as unavailable, never as numeric zero.
+LANL has no complete path truth. The production runner does not invoke
+`ScenarioAdapter`, so the generated path table marks truth and path metrics
+unavailable rather than reporting numeric zero. Reconstructed LANL alert
+sequences are exploratory and unvalidated; they are not measured controlled
+results. The scenario adapter, fixture, and metric implementation remain
+optional standalone protocol assets for future separately executed work.
 
 ## Multiple seeds and uncertainty
 
@@ -150,9 +148,10 @@ Run IDs incorporate model, seed, budget, and configuration/dataset fingerprints.
 
 Preferred language:
 
-- “TGN achieved higher/lower mean AP than X on this configured LANL subset” when supported by the generated table.
-- “The difference was inconclusive across three seeds” when intervals/spread overlap materially.
-- “Path reconstruction was evaluated on a controlled scenario” rather than implying LANL path ground truth.
+- State that TGN achieved higher or lower mean AP than a named baseline on the configured LANL subset only when the generated table supports it.
+- State that a difference was inconclusive when seed intervals or spread overlap materially.
+- State that reconstructed LANL alert sequences are exploratory because LANL has no complete path truth.
+- State that no controlled-scenario result is part of the production paper matrix.
 
 Invalid language:
 

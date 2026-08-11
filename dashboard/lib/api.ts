@@ -58,6 +58,14 @@ export function getEvents(
   return request(`/api/v1/runs/${encodeURIComponent(runId)}/events${query}`, eventListSchema);
 }
 
+export function getAlertEvents(runId: string, limit = 2_000): Promise<EventRecord[]> {
+  const query = new URLSearchParams({ alerts_only: "true", limit: String(limit) });
+  return request(
+    `/api/v1/runs/${encodeURIComponent(runId)}/events?${query.toString()}`,
+    eventListSchema,
+  );
+}
+
 export function getPaths(runId: string): Promise<PathRecord[]> {
   return request(`/api/v1/runs/${encodeURIComponent(runId)}/paths`, pathListSchema);
 }

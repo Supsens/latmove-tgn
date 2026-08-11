@@ -12,6 +12,7 @@ from latmove_tgn.config import load_config
 from latmove_tgn.data.preprocess import preprocess_lanl
 from latmove_tgn.evaluation.evaluator import run_experiment, run_matrix
 from latmove_tgn.evaluation.run_set import (
+    config_fingerprint,
     load_active_run_set,
     write_active_run_set,
 )
@@ -111,6 +112,114 @@ def test_deleted_results_regenerate_with_identical_logical_manifest(
     assert comparison["target_validation_alert_count"] == "0"
     assert comparison["detection_delay_observed_count"] == "0"
     assert comparison["detection_delay_mean"] == ""
+
+
+def test_results_validation_requires_exact_hash_inventory_and_detects_tampering(
+    tmp_path: Path,
+) -> None:
+    run_root = make_runs(tmp_path)
+    original = tmp_path / "results"
+    build_results(run_root, original)
+
+    untracked = tmp_path / "untracked-results"
+    shutil.copytree(original, untracked)
+    (untracked / "notes.txt").write_text("not generated", encoding="utf-8")
+    assert "unhashed result artifacts: ['notes.txt']" in validate_results(
+        untracked
+    ).errors
+
+    extra_hash = tmp_path / "extra-hash-results"
+    shutil.copytree(original, extra_hash)
+    manifest_path = extra_hash / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["artifact_hashes"]["ghost.txt"] = "0" * 64
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert "hash entries without result artifacts: ['ghost.txt']" in validate_results(
+        extra_hash
+    ).errors
+
+    missing_hash = tmp_path / "missing-hash-results"
+    shutil.copytree(original, missing_hash)
+    manifest_path = missing_hash / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["artifact_hashes"].pop("README.md")
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert "unhashed result artifacts: ['README.md']" in validate_results(
+        missing_hash
+    ).errors
+
+    tampered = tmp_path / "tampered-results"
+    shutil.copytree(original, tampered)
+    (tampered / "README.md").write_text("tampered", encoding="utf-8")
+    assert "result artifact hash mismatch: README.md" in validate_results(
+        tampered
+    ).errors
+
+
+def test_results_manifest_and_readme_capture_reproducibility_scope(
+    tmp_path: Path,
+) -> None:
+    run_root = make_runs(tmp_path)
+    config = load_config(Path("configs/dev.yaml"))
+    dataset = config.dataset.model_copy(
+        update={"processed_dir": tmp_path / "processed"}
+    )
+    config = config.model_copy(update={"dataset": dataset})
+    output = tmp_path / "results"
+
+    manifest = build_results(run_root, output, config=config)
+
+    assert manifest["config_fingerprint"] == config_fingerprint(config)
+    assert manifest["run_set"]["source_run_ids"] == manifest["source_run_ids"]
+    assert manifest["run_set"]["models"] == ["rarity"]
+    assert manifest["run_set"]["seeds"] == [42, 43, 44]
+    assert manifest["dataset_identity"][0]["feature_version"] == (
+        "causal-case-control-v2"
+    )
+    assert manifest["dataset_identity"][0]["dataset_hash"] == (
+        manifest["dataset_hashes"][0]
+    )
+    assert manifest["git_revisions"]
+    assert manifest["observed_devices"]
+    assert len(manifest["alert_targets"]) == 3
+    assert manifest["evaluation_scope"]["sampling"] == "enriched_case_control"
+    assert manifest["false_alert_denominator"] == (
+        "label-0 (unlabelled) test events; these are not confirmed benign"
+    )
+    assert manifest["regeneration"]["delete_command"] == (
+        "Remove-Item -LiteralPath .\\results -Recurse -Force"
+    )
+    assert manifest["regeneration"]["rebuild_command"] == (
+        ".\\run_project.ps1 -Config configs\\dev.yaml -ReuseArtifacts"
+    )
+    assert "README.md" in manifest["artifact_hashes"]
+    assert "manifest.json" in manifest["artifact_map"]
+
+    readme = (output / "README.md").read_text(encoding="utf-8")
+    assert config_fingerprint(config) in readme
+    assert "configured target" in readme
+    assert "achieved validation alerts" in readme
+    assert "enriched case-control" in readme
+    assert "not confirmed benign" in readme
+    assert "CPU wall-clock measurements" in readme
+    assert manifest["source_run_ids"][0] in readme
+    assert manifest["regeneration"]["rebuild_command"] in readme
+
+    limitations = (output / "limitations.md").read_text(encoding="utf-8")
+    assert "LANL has no complete path truth" in limitations
+    assert "unvalidated reconstructed alert sequences" in limitations
+    assert "production experiment matrix does not run the controlled scenario" in limitations
+
+    with (output / "tables" / "path_metrics.csv").open(
+        encoding="utf-8", newline=""
+    ) as handle:
+        path_rows = list(csv.DictReader(handle))
+    assert {row["ground_truth_status"] for row in path_rows} == {
+        "unavailable: LANL/fixture runs have no complete path truth"
+    }
+    assert {row["reconstruction_status"] for row in path_rows} == {
+        "exploratory unvalidated alert sequence"
+    }
 
 
 def test_results_manifest_records_configured_bootstrap_samples(tmp_path: Path) -> None:

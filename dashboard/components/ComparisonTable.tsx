@@ -20,7 +20,7 @@ export function ComparisonTable({ rows, selectedModel, onSelectModel }: Comparis
             <th>Model</th>
             <th>F1 ↑</th>
             <th>Average precision ↑</th>
-            <th>False alerts per million benign test events ↓</th>
+            <th>False alerts per million label-0 test events ↓</th>
             <th>Runtime ↓</th>
             <th>Memory Δ</th>
             <th>Seeds</th>

@@ -40,15 +40,18 @@ For each metric, the table provides mean, standard deviation, and bootstrap inte
 
 Rows: Pair Rarity, Isolation Forest, GRU, GraphSAGE, TGN.
 
-Columns: AP, F1, recall, false alerts per million benign test events, runtime, memory. Include `mean ± SD` and state the configured validation alert target in the caption.
+Columns: AP, F1, recall, false alerts per million label-0 (unlabelled) test events, runtime, memory. Include `mean ± SD`, the configured versus achieved validation alert target, and state that label-0 events are not confirmed benign.
 
 ### TGN ablation table
 
 Rows: full TGN and three ablations. Discuss which component changed AP/F1 and whether the change persists across seeds.
 
-### Controlled path table
+### Path-status table
 
-Keep this separate from LANL. Report ordered/exact path metrics and held-out technique. State that it is a controlled scenario.
+Use `tables/path_metrics.csv` to report that LANL path truth is unavailable and
+reconstructed alert sequences are exploratory and unvalidated. Do not present a
+controlled-scenario path table: the production experiment matrix does not run
+`ScenarioAdapter`. Its code and fixtures are optional future/standalone assets.
 
 ## Recommended figures
 
@@ -69,7 +72,7 @@ Replace “three” if the final configuration changes.
 
 If TGN is better and variability supports the claim:
 
-> On the configured LANL research subset, TGN obtained the highest mean average precision at [value], compared with [baseline] at [value]. Across seeds, TGN varied by [SD/CI]. At a target alert budget of [budget] per million validation events, its test F1 was [value] with [false-alert value] false alerts per million benign test events.
+> On the configured LANL research subset, TGN obtained the highest mean average precision at [value], compared with [baseline] at [value]. Across seeds, TGN varied by [SD/CI]. At a target alert budget of [budget] per million validation events (achieved [count/rate]), its test F1 was [value] with [false-alert value] false alerts per million label-0 (unlabelled) test events; label-0 does not mean confirmed benign.
 
 If tied/inconclusive:
 
@@ -87,9 +90,9 @@ The code intentionally preserves all three outcomes.
 - Dataset hash in the paper matches the table.
 - Seed list and configured validation alert target appear in every relevant caption.
 - AP is not confused with thresholded precision.
-- False alerts are reported per million benign test events.
+- False alerts are reported per million label-0 (unlabelled) test events, and the paper states that this is not confirmed-benign truth.
 - All times are LANL-relative, not calendar dates.
-- LANL event claims and controlled path claims are separated.
+- LANL reconstructed paths are labelled exploratory/unvalidated and no controlled-scenario result is claimed.
 - Subset size and selection rules are disclosed.
 - No claim says all unlabelled events are benign.
 - No claim says the prototype inspects live traffic.

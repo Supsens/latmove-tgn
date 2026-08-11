@@ -7,7 +7,7 @@ The paper configuration uses only two official files from the LANL Comprehensive
 - `auth.txt.gz`: authentication events;
 - `redteam.txt.gz`: published red-team authentication events.
 
-DNS, process, flow, and other sources are outside version-one scope. The controlled scenario in `data/scenarios/controlled_auth.csv` is separately labelled and is never merged into LANL event-level metrics.
+DNS, process, flow, and other sources are outside version-one scope. The controlled scenario in `data/scenarios/controlled_auth.csv` is an optional standalone protocol fixture. The production runner does not load it, and it is never merged into LANL event-level metrics.
 
 ## Acquisition
 
@@ -121,11 +121,18 @@ Features are computed before the event batch is observed. They include:
 
 State from timestamp `t` becomes visible only after all events at `t` have been featurized. Training-only vocabularies/scalers prevent validation or test categories from changing fitted preprocessing.
 
-## Controlled scenario
+## Optional controlled-scenario assets
 
-LANL gives event positives but not full multi-hop path truth or attack-family labels. The controlled dataset supplies ordered, connected, directional paths across distinct remote-access/lateral-movement techniques (for example RDP, SMB, and WinRM). Leave-one-technique-out evaluation can therefore be calculated without inventing LANL path labels.
+LANL gives event positives but not full multi-hop path truth or attack-family
+labels. The tracked scenario fixture supplies ordered, connected, directional
+paths across several techniques so the standalone adapter and metric contracts
+can be tested without inventing LANL labels.
 
-Controlled-scenario metrics and LANL event metrics must remain in separate tables and prose.
+`run_project.ps1` and the production experiment matrix do not invoke
+`ScenarioAdapter`; therefore no controlled-scenario or held-out-technique metric
+is part of generated paper results. The code and fixtures are retained as
+optional future protocol assets and must be executed and validated separately
+before supporting any claim.
 
 ## Audit and failure conditions
 

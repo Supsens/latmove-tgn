@@ -149,14 +149,44 @@ def validate_run(run_dir: Path) -> RunValidationReport:
         errors.append("checkpoint directory is missing or empty")
     validation_path = run_dir / "validation.json"
     if validation_path.exists():
-        raw = json.loads(validation_path.read_text(encoding="utf-8"))
-        expected = cast(dict[str, str], raw.get("artifact_hashes", {}))
-        for relative, digest in expected.items():
-            path = run_dir / relative
-            if not path.exists():
-                errors.append(f"hashed artifact is missing: {relative}")
-            elif _sha256(path) != digest:
-                errors.append(f"artifact hash mismatch: {relative}")
+        try:
+            raw = json.loads(validation_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            errors.append("validation.json is not valid JSON")
+            raw = None
+        raw_hashes = raw.get("artifact_hashes") if isinstance(raw, dict) else None
+        if not isinstance(raw_hashes, dict) or any(
+            not isinstance(relative, str) or not isinstance(digest, str)
+            for relative, digest in raw_hashes.items()
+        ):
+            errors.append("validation artifact_hashes must be a string map")
+        else:
+            expected = cast(dict[str, str], raw_hashes)
+            actual = {
+                path.relative_to(run_dir).as_posix()
+                for path in run_dir.rglob("*")
+                if path.is_file() and path != validation_path
+            }
+            expected_names = set(expected)
+            missing_hashes = sorted(actual - expected_names)
+            extra_hashes = sorted(expected_names - actual)
+            if missing_hashes:
+                errors.append(f"unhashed run artifacts: {missing_hashes}")
+            if extra_hashes:
+                errors.append(
+                    f"hash entries without run artifacts: {extra_hashes}"
+                )
+            for relative in sorted(expected_names & actual):
+                digest = expected[relative]
+                if len(digest) != 64 or any(
+                    character not in "0123456789abcdefABCDEF"
+                    for character in digest
+                ):
+                    errors.append(
+                        f"artifact hash entry is empty or invalid: {relative}"
+                    )
+                elif _sha256(run_dir / relative) != digest.lower():
+                    errors.append(f"artifact hash mismatch: {relative}")
     rule: AlertThresholdRule | None = None
     manifest_path = run_dir / "manifest.json"
     if manifest_path.exists():

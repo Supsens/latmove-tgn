@@ -103,14 +103,16 @@ def write_summary(rows: list[dict[str, object]], output_dir: Path) -> dict[str, 
 - Best mean F1: {summary['best_f1_model']} ({best_f1:.4f}).
 - Best mean average precision: {summary['best_average_precision_model']} \
 ({best_average_precision:.4f}).
-- Lowest false alerts per million benign test events: \
+- Lowest false alerts per million label-0 (unlabelled) test events: \
 {summary['lowest_false_alert_model']} ({lowest_false_alerts:.2f}).
 - Comparison target: {summary['comparison_alert_budget_per_million']} validation alerts per million.
 {comparison}
 - {advantage}
 
 These statements are generated from immutable run artifacts. They are not manually
-edited to favour a model.
+edited to favour a model. Label-0 is the false-alert denominator and does not mean
+confirmed benign. LANL has no complete path truth; reconstructed alert sequences
+are exploratory and unvalidated.
 """
     (output_dir / "summary.md").write_text(markdown, encoding="utf-8")
     return summary

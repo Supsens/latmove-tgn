@@ -12,6 +12,11 @@ $ProjectRoot = $PSScriptRoot
 $PreviousApiBaseUrl = [Environment]::GetEnvironmentVariable(
     "NEXT_PUBLIC_API_BASE_URL", "Process"
 )
+$PreviousDashboardOrigins = [Environment]::GetEnvironmentVariable(
+    "LATMOVE_TGN_DASHBOARD_ORIGINS", "Process"
+)
+$ApiProcess = $null
+$DashboardProcess = $null
 
 function Wait-HttpReady {
     param(
@@ -26,14 +31,48 @@ function Wait-HttpReady {
             }
         }
         catch {
-            Start-Sleep -Seconds 1
         }
+        Start-Sleep -Seconds 1
     }
     return $false
 }
 
+function Assert-PortAvailable {
+    param(
+        [Parameter(Mandatory = $true)][string]$Service,
+        [Parameter(Mandatory = $true)][int]$Port
+    )
+    $Listener = Get-NetTCPConnection -LocalPort $Port -State Listen `
+        -ErrorAction SilentlyContinue
+    if ($Listener) {
+        throw "$Service port $Port is already in use. Stop that listener or choose another port."
+    }
+}
+
+function Stop-SpawnedProcessTree {
+    param([System.Diagnostics.Process]$Process)
+    if ($null -eq $Process) { return }
+    try {
+        if (-not $Process.HasExited) {
+            & taskkill.exe /PID $Process.Id /T /F 2>$null | Out-Null
+            if ($LASTEXITCODE -ne 0) {
+                Stop-Process -Id $Process.Id -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+    catch {
+        Stop-Process -Id $Process.Id -Force -ErrorAction SilentlyContinue
+    }
+}
+
 Push-Location $ProjectRoot
 try {
+    if ($ApiPort -eq $DashboardPort) {
+        throw "API and dashboard ports must be different."
+    }
+    Assert-PortAvailable -Service "API" -Port $ApiPort
+    Assert-PortAvailable -Service "Dashboard" -Port $DashboardPort
+
     $Python = Join-Path $ProjectRoot ".venv\Scripts\python.exe"
     if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) {
         if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
@@ -56,50 +95,57 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $ProjectRoot "results\manifest.json"))) {
         throw "No validated results found. Run .\run_project.ps1 first."
     }
+    & $Python scripts\build_results.py --output results --validate-only
+    if ($LASTEXITCODE -ne 0) {
+        throw "Results validation failed. Rebuild with .\run_project.ps1 -ReuseArtifacts."
+    }
 
     $LogDirectory = Join-Path $ProjectRoot "artifacts\app-logs"
     New-Item -ItemType Directory -Force $LogDirectory | Out-Null
     $ApiUrl = "http://127.0.0.1:$ApiPort"
     $DashboardUrl = "http://127.0.0.1:$DashboardPort"
-    $ApiProcess = $null
-    $DashboardProcess = $null
+    [Environment]::SetEnvironmentVariable(
+        "LATMOVE_TGN_DASHBOARD_ORIGINS",
+        "http://localhost:$DashboardPort,http://127.0.0.1:$DashboardPort",
+        "Process"
+    )
+    $ApiProcess = Start-Process -FilePath $Python `
+        -ArgumentList @("-m", "uvicorn", "--factory", "latmove_tgn.api.app:create_app", "--host", "127.0.0.1", "--port", "$ApiPort") `
+        -WorkingDirectory $ProjectRoot -WindowStyle Hidden `
+        -RedirectStandardOutput (Join-Path $LogDirectory "api.out.log") `
+        -RedirectStandardError (Join-Path $LogDirectory "api.err.log") -PassThru
 
-    $ExistingApi = Get-NetTCPConnection -LocalPort $ApiPort -State Listen -ErrorAction SilentlyContinue
-    if (-not $ExistingApi) {
-        $ApiProcess = Start-Process -FilePath $Python `
-            -ArgumentList @("-m", "uvicorn", "latmove_tgn.api.app:app", "--host", "127.0.0.1", "--port", "$ApiPort") `
-            -WorkingDirectory $ProjectRoot -WindowStyle Hidden `
-            -RedirectStandardOutput (Join-Path $LogDirectory "api.out.log") `
-            -RedirectStandardError (Join-Path $LogDirectory "api.err.log") -PassThru
-    }
-
-    $ExistingDashboard = Get-NetTCPConnection -LocalPort $DashboardPort -State Listen -ErrorAction SilentlyContinue
-    if (-not $ExistingDashboard) {
-        [Environment]::SetEnvironmentVariable(
-            "NEXT_PUBLIC_API_BASE_URL", $ApiUrl, "Process"
-        )
-        $NpmPath = (Get-Command npm.cmd -ErrorAction Stop).Source
-        $DashboardProcess = Start-Process -FilePath $NpmPath `
-            -ArgumentList @("run", "dev", "--", "--port", "$DashboardPort") `
-            -WorkingDirectory $DashboardDirectory -WindowStyle Hidden `
-            -RedirectStandardOutput (Join-Path $LogDirectory "dashboard.out.log") `
-            -RedirectStandardError (Join-Path $LogDirectory "dashboard.err.log") -PassThru
-    }
+    [Environment]::SetEnvironmentVariable(
+        "NEXT_PUBLIC_API_BASE_URL", $ApiUrl, "Process"
+    )
+    $NpmPath = (Get-Command npm.cmd -ErrorAction Stop).Source
+    $DashboardProcess = Start-Process -FilePath $NpmPath `
+        -ArgumentList @("run", "dev", "--", "--port", "$DashboardPort") `
+        -WorkingDirectory $DashboardDirectory -WindowStyle Hidden `
+        -RedirectStandardOutput (Join-Path $LogDirectory "dashboard.out.log") `
+        -RedirectStandardError (Join-Path $LogDirectory "dashboard.err.log") -PassThru
 
     if (-not (Wait-HttpReady -Url "$ApiUrl/health")) {
-        if ($ApiProcess) { Stop-Process -Id $ApiProcess.Id -ErrorAction SilentlyContinue }
         throw "API failed to start. Inspect artifacts/app-logs/api.err.log"
     }
     if (-not (Wait-HttpReady -Url $DashboardUrl -Seconds 90)) {
-        if ($DashboardProcess) { Stop-Process -Id $DashboardProcess.Id -ErrorAction SilentlyContinue }
         throw "Dashboard failed to start. Inspect artifacts/app-logs/dashboard.err.log"
     }
 
-    $ApiOwner = (Get-NetTCPConnection -LocalPort $ApiPort -State Listen).OwningProcess
-    $DashboardOwner = (Get-NetTCPConnection -LocalPort $DashboardPort -State Listen).OwningProcess
+    $ApiOwner = (Get-NetTCPConnection -LocalPort $ApiPort -State Listen |
+        Select-Object -First 1).OwningProcess
+    $DashboardOwner = (Get-NetTCPConnection -LocalPort $DashboardPort -State Listen |
+        Select-Object -First 1).OwningProcess
+    $ApiOwnerInfo = Get-CimInstance Win32_Process -Filter "ProcessId = $ApiOwner"
+    $DashboardOwnerInfo = Get-CimInstance Win32_Process `
+        -Filter "ProcessId = $DashboardOwner"
     $ProcessRecord = [ordered]@{
         api_pid = $ApiOwner
         dashboard_pid = $DashboardOwner
+        api_launcher_pid = $ApiProcess.Id
+        dashboard_launcher_pid = $DashboardProcess.Id
+        api_command_line = $ApiOwnerInfo.CommandLine
+        dashboard_command_line = $DashboardOwnerInfo.CommandLine
         api_url = $ApiUrl
         dashboard_url = $DashboardUrl
         started_at = [DateTimeOffset]::Now.ToString("o")
@@ -114,9 +160,17 @@ try {
         Start-Process $DashboardUrl
     }
 }
+catch {
+    Stop-SpawnedProcessTree -Process $DashboardProcess
+    Stop-SpawnedProcessTree -Process $ApiProcess
+    throw
+}
 finally {
     [Environment]::SetEnvironmentVariable(
         "NEXT_PUBLIC_API_BASE_URL", $PreviousApiBaseUrl, "Process"
+    )
+    [Environment]::SetEnvironmentVariable(
+        "LATMOVE_TGN_DASHBOARD_ORIGINS", $PreviousDashboardOrigins, "Process"
     )
     Pop-Location
 }

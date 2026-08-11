@@ -88,6 +88,62 @@ def test_rarity_run_contains_complete_consistent_artifacts(tmp_path: Path) -> No
     assert not scores["is_alert"].any()
 
 
+def test_run_validation_requires_an_exact_nonempty_recursive_hash_inventory(
+    tmp_path: Path,
+) -> None:
+    config = prepared_config(tmp_path)
+    manifest = run_experiment(
+        config,
+        model_name="rarity",
+        seed=42,
+        alert_budget_per_million=100_000,
+        run_root=tmp_path / "runs",
+    )
+
+    missing_hash = tmp_path / "missing-hash"
+    shutil.copytree(manifest.run_dir, missing_hash)
+    validation_path = missing_hash / "validation.json"
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    validation["artifact_hashes"].pop("manifest.json")
+    validation_path.write_text(json.dumps(validation), encoding="utf-8")
+    assert "unhashed run artifacts: ['manifest.json']" in validate_run(
+        missing_hash
+    ).errors
+
+    extra_hash = tmp_path / "extra-hash"
+    shutil.copytree(manifest.run_dir, extra_hash)
+    validation_path = extra_hash / "validation.json"
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    validation["artifact_hashes"]["ghost.txt"] = "0" * 64
+    validation_path.write_text(json.dumps(validation), encoding="utf-8")
+    assert "hash entries without run artifacts: ['ghost.txt']" in validate_run(
+        extra_hash
+    ).errors
+
+    empty_hash = tmp_path / "empty-hash"
+    shutil.copytree(manifest.run_dir, empty_hash)
+    validation_path = empty_hash / "validation.json"
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    validation["artifact_hashes"]["config.yaml"] = ""
+    validation_path.write_text(json.dumps(validation), encoding="utf-8")
+    assert "artifact hash entry is empty or invalid: config.yaml" in validate_run(
+        empty_hash
+    ).errors
+
+    untracked_file = tmp_path / "untracked-file"
+    shutil.copytree(manifest.run_dir, untracked_file)
+    (untracked_file / "checkpoint" / "untracked.bin").write_bytes(b"untracked")
+    assert (
+        "unhashed run artifacts: ['checkpoint/untracked.bin']"
+        in validate_run(untracked_file).errors
+    )
+
+    tampered = tmp_path / "tampered"
+    shutil.copytree(manifest.run_dir, tampered)
+    (tampered / "manifest.json").write_text("{}", encoding="utf-8")
+    assert "artifact hash mismatch: manifest.json" in validate_run(tampered).errors
+
+
 def test_budget_sweep_reuses_one_fitted_score_ranking(
     tmp_path: Path,
     monkeypatch,

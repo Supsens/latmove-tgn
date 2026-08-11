@@ -81,6 +81,7 @@ th { text-align: left; color: #aebec8; font-size: 11px; font-weight: 650; }
 .replay-section { max-width: 1800px; margin: 12px auto 24px; border-top: 1px solid var(--line); }
 .replay-heading { padding-top: 5px; }
 .validation-note { display: flex; align-items: center; gap: 7px; color: var(--green); font-size: 12px; }
+.replay-truncation-note { margin: 0; padding: 9px 14px; border: 1px solid var(--amber); border-bottom: 0; color: var(--amber); background: rgba(232, 166, 42, 0.06); font-size: 11px; }
 .timeline-toolbar { display: grid; grid-template-columns: minmax(360px, 1fr) auto 190px 140px; align-items: end; gap: 16px; padding: 12px 14px; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; background: var(--surface); }
 .timeline { min-width: 0; padding: 4px 7px 0; }
 .timeline-axis { position: relative; height: 20px; margin: 6px 4px 0; border-top: 1px solid #79909e; }

@@ -26,8 +26,8 @@ export function EvidencePanel({ event, path }: EvidencePanelProps) {
         <dt>Decision</dt><dd className={event.is_alert ? "alert-score" : undefined}>{event.is_alert ? "Alert" : "Below threshold"}</dd>
         <dt>Source</dt><dd>{event.source}</dd>
         <dt>Destination</dt><dd>{event.destination}</dd>
-        <dt>Ground-truth label</dt><dd>{event.label === 1 ? "Published red-team event" : "Benign / unlabelled"}</dd>
-        <dt>Ordered path</dt><dd>{pathIndex >= 0 ? `Hop ${pathIndex + 1} of ${path?.edges.length}` : "Not in selected path"}</dd>
+        <dt>Ground-truth label</dt><dd>{event.label === 1 ? "Published red-team event" : "Label-0 / unlabelled (not confirmed benign)"}</dd>
+        <dt>Reconstructed sequence</dt><dd>{pathIndex >= 0 ? `Hop ${pathIndex + 1} of ${path?.edges.length}` : "Not in selected sequence"}</dd>
       </dl>
     </aside>
   );

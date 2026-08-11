@@ -17,7 +17,7 @@ export function MetricCards({ summary }: MetricCardsProps) {
   const metrics = [
     ["F1", available(f1, formatScore), "higher is better"],
     ["Average precision", available(averagePrecision, formatScore), "ranking quality"],
-    ["False alerts per million benign test events", available(falseAlerts, (value) => value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })), "lower is better"],
+    ["False alerts per million label-0 test events", available(falseAlerts, (value) => value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })), "unlabelled denominator"],
     ["Runtime / run", available(runtime, (value) => value < 1 ? `${value.toFixed(2)}s` : formatDuration(value)), "wall clock"],
   ];
   return (

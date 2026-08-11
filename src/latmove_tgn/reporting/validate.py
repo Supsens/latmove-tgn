@@ -54,12 +54,42 @@ def validate_results(output_dir: Path) -> ResultsValidationReport:
             errors.append(f"missing or empty result artifact: {relative}")
     manifest_path = output_dir / "manifest.json"
     if manifest_path.exists():
-        raw = json.loads(manifest_path.read_text(encoding="utf-8"))
-        hashes = cast(dict[str, str], raw.get("artifact_hashes", {}))
-        for relative, digest in hashes.items():
-            path = output_dir / relative
-            if not path.exists():
-                errors.append(f"manifest artifact is missing: {relative}")
-            elif _sha256(path) != digest:
-                errors.append(f"result artifact hash mismatch: {relative}")
+        try:
+            raw = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            errors.append("results manifest is not valid JSON")
+            raw = None
+        raw_hashes = raw.get("artifact_hashes") if isinstance(raw, dict) else None
+        if not isinstance(raw_hashes, dict) or any(
+            not isinstance(relative, str) or not isinstance(digest, str)
+            for relative, digest in raw_hashes.items()
+        ):
+            errors.append("results artifact_hashes must be a string map")
+        else:
+            hashes = cast(dict[str, str], raw_hashes)
+            actual = {
+                path.relative_to(output_dir).as_posix()
+                for path in output_dir.rglob("*")
+                if path.is_file() and path != manifest_path
+            }
+            expected = set(hashes)
+            missing_hashes = sorted(actual - expected)
+            extra_hashes = sorted(expected - actual)
+            if missing_hashes:
+                errors.append(f"unhashed result artifacts: {missing_hashes}")
+            if extra_hashes:
+                errors.append(
+                    f"hash entries without result artifacts: {extra_hashes}"
+                )
+            for relative in sorted(expected & actual):
+                digest = hashes[relative]
+                if len(digest) != 64 or any(
+                    character not in "0123456789abcdefABCDEF"
+                    for character in digest
+                ):
+                    errors.append(
+                        f"result hash entry is empty or invalid: {relative}"
+                    )
+                elif _sha256(output_dir / relative) != digest.lower():
+                    errors.append(f"result artifact hash mismatch: {relative}")
     return ResultsValidationReport(not errors, tuple(errors))

@@ -5,6 +5,9 @@ from fastapi import APIRouter, HTTPException, Query
 from latmove_tgn.api.repository import ArtifactRepository
 from latmove_tgn.api.schemas import EventRecord, PathRecord, RunInfo, RunSummary
 
+DEFAULT_EVENT_LIMIT = 2_000
+MAX_EVENT_LIMIT = 5_000
+
 
 def create_router(repository: ArtifactRepository) -> APIRouter:
     router = APIRouter()
@@ -25,11 +28,30 @@ def create_router(repository: ArtifactRepository) -> APIRouter:
         run_id: str,
         from_seconds: int | None = Query(default=None, ge=0),
         to_seconds: int | None = Query(default=None, ge=0),
+        alerts_only: bool = Query(
+            default=False,
+            description="Return only thresholded alerts after the time filters.",
+        ),
+        limit: int = Query(
+            default=DEFAULT_EVENT_LIMIT,
+            ge=1,
+            le=MAX_EVENT_LIMIT,
+            description=(
+                "Maximum deterministic rows returned after half-open time and "
+                "alert filters (default 2000, maximum 5000)."
+            ),
+        ),
     ) -> list[EventRecord]:
         if from_seconds is not None and to_seconds is not None and from_seconds >= to_seconds:
             raise HTTPException(status_code=400, detail="from_seconds must be before to_seconds")
         try:
-            return repository.events(run_id, from_seconds, to_seconds)
+            return repository.events(
+                run_id,
+                from_seconds,
+                to_seconds,
+                alerts_only=alerts_only,
+                limit=limit,
+            )
         except FileNotFoundError as error:
             raise HTTPException(status_code=404, detail="run not found") from error
 
@@ -48,4 +70,3 @@ def create_router(repository: ArtifactRepository) -> APIRouter:
             raise HTTPException(status_code=404, detail="results not built") from error
 
     return router
-

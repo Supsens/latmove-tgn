@@ -1,6 +1,6 @@
 # Temporal Graph Neural Network Lateral-Movement Prototype
 
-A completely local, reproducible research prototype for detecting anomalous authentication edges and reconstructing suspicious lateral-movement paths. It compares a temporal graph neural network (TGN/TGNN) against Pair Rarity, Isolation Forest, GRU, and GraphSAGE under the same chronological protocol, then turns immutable run artifacts into paper-ready tables, figures, and an interactive replay dashboard.
+A completely local, reproducible research prototype for detecting anomalous authentication edges and exploratorily reconstructing suspicious alert sequences. It compares a temporal graph neural network (TGN/TGNN) against Pair Rarity, Isolation Forest, GRU, and GraphSAGE under the same chronological protocol, then turns immutable run artifacts into paper-ready tables, figures, and an interactive replay dashboard.
 
 The central research rule is simple: **the code never manufactures a TGNN win**. Every value in `results/` is regenerated from saved predictions. If a baseline wins, ties, or produces an inconclusive comparison, that result remains visible.
 
@@ -14,19 +14,16 @@ The central research rule is simple: **the code never manufactures a TGNN win**.
 - Three TGN ablations: no time encoding, no memory, and no edge features.
 - Event-level metrics, validation-only alert-budget thresholds, runtime/memory measurements, and seed variability.
 - Directional, chronological suspicious-path reconstruction.
-- A separate controlled scenario for path-level and held-out-technique evaluation because LANL does not provide complete attack-path ground truth.
+- Optional controlled-scenario code and fixtures for future standalone protocol work. The production experiment matrix does not run them or generate controlled-scenario metrics.
 - Immutable, hash-validated run directories in `artifacts/runs/`.
 - A deletable and fully regenerable `results/` package with CSV, Markdown, LaTeX, PNG, and PDF artifacts.
 - A read-only FastAPI service and a responsive Next.js comparison/replay dashboard.
 - Automated Python, TypeScript, API, regeneration, and real-browser tests.
 
-## Quick start on this Windows machine
+## Quick start from the repository root
 
-Open PowerShell in:
-
-```powershell
-Set-Location "C:\Users\nitro\OneDrive\Desktop\MajorProject"
-```
+Open PowerShell in the repository root (the directory containing
+`run_project.ps1`). No developer-specific path is required.
 
 Generate or reuse experiments and rebuild all research results:
 
@@ -38,6 +35,13 @@ Start the API and dashboard:
 
 ```powershell
 .\start_app.ps1 -OpenBrowser
+```
+
+If local execution policy blocks a script, use the process-scoped bypass form:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start_app.ps1 -OpenBrowser
 ```
 
 The local services are:
@@ -151,6 +155,18 @@ Optional parameters:
 ```
 
 Background process IDs and URLs are stored in `artifacts/app-processes.json`; service logs are in `artifacts/app-logs/`.
+Startup refuses occupied ports and validates the complete results package before
+serving. Stop only the recorded, command-line-verified project services with:
+
+```powershell
+.\stop_app.ps1
+```
+
+Execution-policy fallback:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\stop_app.ps1
+```
 
 ### Verify everything
 
@@ -208,7 +224,7 @@ See [dataset protocol](docs/dataset-protocol.md) and [experiment protocol](docs/
 | GraphSAGE | Static graph neural network | Whether learned neighbourhood aggregation helps without per-event temporal memory. |
 | TGN/TGNN | Temporal graph neural network | Whether node memory, time encoding, edge messages, and temporal neighbourhood context improve ranking. |
 | TGN no time | Ablation | Contribution of explicit time encoding. |
-| TGN no memory | Ablation | Contribution of persistent node memory. |
+| TGN no memory | Ablation | Contribution of persistent memory-derived temporal state; memory-derived temporal-neighbour context is also removed. |
 | TGN no edge features | Ablation | Contribution of authentication-edge features. |
 
 All methods see the same selected events, feature version, temporal boundaries, seeds, and threshold protocol.
@@ -219,11 +235,15 @@ Primary event metrics:
 
 - Average precision (AP): primary ranking metric for rare red-team events.
 - Precision, recall, and F1 at the validation-selected threshold.
-- False alerts per million benign test events.
+- False alerts per million label-0 (unlabelled) test events. This denominator is not a claim that every label-0 event is confirmed benign.
 - Detection delay in LANL-relative seconds.
 - Wall-clock runtime and resident-memory delta.
 
-Path metrics are reported only when path ground truth exists. LANL supplies red-team events but not complete multi-hop attack paths, so LANL path metrics are marked unavailable rather than incorrectly reported as zero. The controlled scenario is kept in a separate section and is not mixed into LANL event claims.
+LANL supplies red-team events but no complete multi-hop path truth. Production
+path metrics are therefore explicitly unavailable. `paths.json` contains
+unvalidated reconstructed alert sequences for exploratory inspection, not
+measured controlled-scenario results. The optional scenario adapter and fixtures
+are not invoked by `run_project.ps1`.
 
 Seed aggregates report mean, sample standard deviation, min/max, and a deterministic bootstrap 95% confidence interval. A difference should not be described as meaningful merely because one mean is numerically larger; inspect seed spread and confidence intervals.
 
@@ -238,7 +258,7 @@ Seed aggregates report mean, sample standard deviation, min/max, and a determini
 | `tables/paper_comparison.csv` | Compact five-model comparison for spreadsheet analysis. |
 | `tables/paper_comparison.md` | Compact mentor-readable comparison table. |
 | `tables/paper_comparison.tex` | Compact LaTeX table with mean ± SD cells. |
-| `tables/path_metrics.csv` | Separate path-level results or explicit unavailability. |
+| `tables/path_metrics.csv` | Explicit unavailable-truth status plus exploratory reconstruction status for each run. |
 | `figures/model_comparison.*` | Main performance comparison in PNG and PDF. |
 | `figures/precision_recall.*` | Per-seed and mean precision-recall curves for the five primary models. |
 | `figures/runtime_memory.*` | Runtime/memory trade-off. |
@@ -263,7 +283,12 @@ The replay workspace then lets you:
 - filter by host and minimum score;
 - select exact event IDs from the time rail or alert table;
 - inspect source, destination, score, threshold, label, and relative time;
-- highlight exact ordered path edges on a directional Cytoscape graph.
+- highlight exact ordered reconstructed alert-sequence edges on a directional Cytoscape graph.
+
+Replay is bounded alert evidence: the dashboard requests at most 2,000
+thresholded alerts in deterministic time order and displays a truncation note
+when a run contains more. The event API defaults to 2,000 rows and enforces a
+maximum of 5,000 after half-open time and `alerts_only` filters.
 
 The FastAPI service is read-only. API contract tests check that endpoint calls leave run file hashes and modification times unchanged.
 
@@ -278,7 +303,7 @@ MajorProject/
 │   ├── fixtures/            Tiny tracked integration fixture
 │   ├── raw/lanl/            Ignored official compressed archives
 │   ├── processed/           Ignored deterministic Parquet partitions
-│   └── scenarios/           Controlled lateral-movement scenarios
+│   └── scenarios/           Optional standalone controlled-scenario fixtures
 ├── docs/                    Protocols, references, design, and source guides
 ├── scripts/                 Python command-line stages
 ├── src/latmove_tgn/         Data, features, models, paths, evaluation, API, reporting
@@ -287,6 +312,7 @@ MajorProject/
 ├── results/                 Regenerable paper-ready result package
 ├── run_project.ps1          Main end-to-end command
 ├── start_app.ps1            Local API/dashboard launcher
+├── stop_app.ps1             Verified local-service shutdown
 └── verify_project.ps1       Complete verification gate
 ```
 
@@ -301,7 +327,7 @@ Each run stores:
 - Git revision and Python/package/platform snapshot;
 - safe model checkpoint;
 - every test score and threshold decision;
-- alert and ordered path artifacts;
+- alert artifacts and exploratory reconstructed alert sequences;
 - event/path metrics, timing, and memory;
 - SHA-256 validation manifest.
 
@@ -314,7 +340,7 @@ The reporting layer validates every source run before aggregation and writes res
 - Red-team labels are sparse positives, not a claim that every unlabelled authentication is benign.
 - LANL does not identify multiple attack families or complete attack paths.
 - The laptop subset must be described as a subset; do not call it a full-dataset benchmark.
-- A held-out controlled technique demonstrates protocol behaviour, not universal zero-day detection.
+- Optional controlled-scenario assets have no generated production result and support no paper claim unless a separate future protocol is executed and validated.
 - Configured validation alert targets change threshold-dependent metrics. Always report the target with precision/recall/F1.
 - Neural results can vary across hardware and library versions; environment snapshots and per-seed rows are retained.
 
