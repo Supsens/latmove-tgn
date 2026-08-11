@@ -23,6 +23,7 @@ path:
 experiment:
   seeds: [42, 43, 44]
   models: [rarity, isolation_forest, gru, graphsage, tgn]
+  ablations: [tgn_no_time, tgn_no_memory, tgn_no_edge_features]
   alert_budgets_per_million: [10, 100, 1000]
   device: auto
   max_epochs: 20

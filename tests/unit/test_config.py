@@ -39,4 +39,9 @@ def test_paper_config_contains_full_comparison() -> None:
         "tgn",
     )
     assert config.experiment.alert_budgets_per_million == (10, 100, 1000)
+    assert config.experiment.ablations == (
+        "tgn_no_time",
+        "tgn_no_memory",
+        "tgn_no_edge_features",
+    )
     assert config.dataset.name == "lanl"

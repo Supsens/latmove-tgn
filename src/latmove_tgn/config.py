@@ -58,6 +58,7 @@ class PathConfig(FrozenModel):
 class ExperimentConfig(FrozenModel):
     seeds: tuple[int, ...] = (42, 43, 44)
     models: tuple[str, ...] = ("rarity", "tgn")
+    ablations: tuple[str, ...] = ()
     alert_budgets_per_million: tuple[int, ...] = (100,)
     device: Literal["auto", "cpu", "cuda"] = "auto"
     max_epochs: int = Field(default=20, gt=0)
@@ -70,6 +71,8 @@ class ExperimentConfig(FrozenModel):
             raise ValueError("seeds must be non-empty and unique")
         if not self.models or len(set(self.models)) != len(self.models):
             raise ValueError("models must be non-empty and unique")
+        if len(set(self.ablations)) != len(self.ablations):
+            raise ValueError("ablations must be unique")
         if not self.alert_budgets_per_million:
             raise ValueError("alert_budgets_per_million must not be empty")
         if any(budget <= 0 or budget > 1_000_000 for budget in self.alert_budgets_per_million):
