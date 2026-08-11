@@ -118,6 +118,7 @@ class DatasetManifest:
     output_dir: Path
     dataset_hash: str
     source_hashes: dict[str, str]
+    parquet_hashes: dict[str, str]
     event_count: int
     split_counts: dict[str, int]
     labelled_event_count: int

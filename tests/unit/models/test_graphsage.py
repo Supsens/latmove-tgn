@@ -2,6 +2,7 @@ from pathlib import Path
 
 import numpy as np
 
+from latmove_tgn.models import graphsage
 from latmove_tgn.models.graphsage import GraphSAGELinkScorer
 from tests.unit.models.neural_helpers import neural_batches, with_label
 
@@ -35,3 +36,12 @@ def test_graphsage_ignores_labels_and_reloads(tmp_path: Path) -> None:
     scorer.save(checkpoint)
     loaded = GraphSAGELinkScorer.load(checkpoint)
     np.testing.assert_allclose(loaded.score_before_observe(batches[0]), expected)
+
+
+def test_graphsage_static_negatives_exclude_every_true_directed_training_edge() -> None:
+    directed_edges = ((1, 2), (1, 3), (2, 4))
+
+    negatives = graphsage._static_negative_pairs(directed_edges, (1, 2, 3, 4))
+
+    assert negatives == ((1, 4), (1, 4), (2, 1))
+    assert not set(negatives).intersection(directed_edges)

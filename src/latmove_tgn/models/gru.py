@@ -76,7 +76,7 @@ class GRULinkScorer:
         self.node_to_index: dict[str, int] = {}
         self.feature_dim = 0
         self.network: _GRULinkNetwork | None = None
-        self.online_state: dict[int, Tensor] = {}
+        self.online_state: dict[str, Tensor] = {}
         self.training_losses: list[float] = []
 
     @staticmethod
@@ -136,10 +136,10 @@ class GRULinkScorer:
         state = torch.stack(
             [
                 self.online_state.get(
-                    int(source),
+                    event.source_host,
                     torch.zeros(self.hidden_dim, dtype=torch.float32),
                 )
-                for source in sources
+                for event in batch.events.events
             ]
         )
         return features, sources, destination_indices, state
@@ -214,10 +214,9 @@ class GRULinkScorer:
                 epoch_losses.append(float(loss.detach()))
                 pending_losses.append(loss)
                 self._observe_training(batch)
-                sampler.observe_nodes(
-                    host
+                sampler.observe_edges(
+                    (event.source_host, event.destination_host)
                     for event in batch.events.events
-                    for host in (event.source_host, event.destination_host)
                 )
                 window_complete = len(pending_losses) == 32
                 epoch_complete = batch_index == len(batches) - 1
@@ -250,15 +249,15 @@ class GRULinkScorer:
             network.train()
         else:
             network.eval()
-        features, sources, destinations, state = self._tensors(batch)
+        features, _sources, destinations, state = self._tensors(batch)
         if track_gradients:
             updated = network.update_state(features, destinations, state)
         else:
             with torch.no_grad():
                 updated = network.update_state(features, destinations, state)
-        grouped: dict[int, list[Tensor]] = defaultdict(list)
-        for source, value in zip(sources.tolist(), updated, strict=True):
-            grouped[int(source)].append(
+        grouped: dict[str, list[Tensor]] = defaultdict(list)
+        for event, value in zip(batch.events.events, updated, strict=True):
+            grouped[event.source_host].append(
                 value if track_gradients else value.detach().cpu()
             )
         for source, values in grouped.items():
@@ -318,6 +317,6 @@ class GRULinkScorer:
             cast(dict[str, Tensor], payload["model_state"])
         )
         scorer.network.eval()
-        scorer.online_state = cast(dict[int, Tensor], payload["online_state"])
+        scorer.online_state = cast(dict[str, Tensor], payload["online_state"])
         scorer.training_losses = cast(list[float], payload["training_losses"])
         return scorer

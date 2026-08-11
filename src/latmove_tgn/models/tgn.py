@@ -179,7 +179,11 @@ class TGNScorer:
         self.network = _TGNNetwork(self.feature_dim, self.hidden_dim)
 
     def _index(self, node: str) -> int:
-        return self.node_to_index.get(node, 0)
+        index = self.node_to_index.get(node)
+        if index is None:
+            index = len(self.node_to_index) + 1
+            self.node_to_index[node] = index
+        return index
 
     def _zero(self) -> Tensor:
         return torch.zeros(self.hidden_dim, dtype=torch.float32)
@@ -339,10 +343,9 @@ class TGNScorer:
                 losses.append(float(loss.detach()))
                 pending_losses.append(loss)
                 self._observe_training(batch)
-                sampler.observe_nodes(
-                    host
+                sampler.observe_edges(
+                    (event.source_host, event.destination_host)
                     for event in batch.events.events
-                    for host in (event.source_host, event.destination_host)
                 )
                 window_complete = len(pending_losses) == 32
                 epoch_complete = batch_index == len(batches) - 1

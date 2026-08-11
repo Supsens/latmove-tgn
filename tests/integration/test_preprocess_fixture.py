@@ -1,6 +1,8 @@
+import json
 from pathlib import Path
 
 import polars as pl
+import pytest
 
 from latmove_tgn.config import load_config
 from latmove_tgn.data.audit import audit_dataset
@@ -25,7 +27,19 @@ def test_fixture_preprocess_is_deterministic_and_audited(tmp_path: Path) -> None
     assert first.split_counts == {"train": 1, "validation": 1, "test": 4}
     assert first.labelled_event_count == 2
     assert first.event_id_hashes == second.event_id_hashes
+    assert first.parquet_hashes == second.parquet_hashes
+    assert first.dataset_hash == second.dataset_hash
     assert audit_dataset(first.output_dir).passed
+
+    manifest = json.loads(
+        (first.output_dir / "subset_manifest.json").read_text(encoding="utf-8")
+    )
+    assert manifest["selection"] == {
+        "benign_rule": "event_id modulo benign_stride equals zero, subject to split cap",
+        "horizon": "[0, end_time_seconds)",
+        "positive_rule": "retain every matched published red-team event",
+        "scope": "deterministic enriched case-control subset",
+    }
 
     test_frame = pl.read_parquet(first.output_dir / "test.parquet")
     assert test_frame["event_id"].to_list() == [2, 3, 4, 5]
@@ -41,6 +55,22 @@ def test_audit_rejects_duplicate_event_id(tmp_path: Path) -> None:
     report = audit_dataset(manifest.output_dir)
     assert not report.passed
     assert any("duplicate event_id" in error for error in report.errors)
+
+
+def test_audit_rejects_parquet_byte_tampering_without_row_id_changes(
+    tmp_path: Path,
+) -> None:
+    manifest = preprocess_lanl(config_for(tmp_path))
+    test_path = manifest.output_dir / "test.parquet"
+    frame = pl.read_parquet(test_path).with_columns(
+        (pl.col("feature_pair_count") + 1.0).alias("feature_pair_count")
+    )
+    frame.write_parquet(test_path, compression="zstd")
+
+    report = audit_dataset(manifest.output_dir)
+
+    assert not report.passed
+    assert "test Parquet fingerprint mismatch" in report.errors
 
 
 def test_features_use_only_the_deterministically_selected_history(tmp_path: Path) -> None:
@@ -80,3 +110,91 @@ def test_features_use_only_the_deterministically_selected_history(tmp_path: Path
     train = pl.read_parquet(dataset.processed_dir / "train.parquet")
     assert train["event_id"].to_list() == [0, 2]
     assert train["feature_pair_count"].to_list() == [0.0, 1.0]
+
+
+def test_future_red_team_key_cannot_change_earlier_benign_rows_or_features(
+    tmp_path: Path,
+) -> None:
+    auth_path = tmp_path / "auth.txt"
+    auth_path.write_text(
+        "\n".join(
+            (
+                "1,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "6,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "7,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "11,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "12,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "18,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "20,U2@DOM1,U2@DOM1,C2,C3,Kerberos,Network,LogOn,Success",
+                "26,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "28,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "30,U3@DOM1,U3@DOM1,C3,C4,Kerberos,Network,LogOn,Success",
+                "40,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+            )
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    redteam_path = tmp_path / "redteam.txt"
+    base = load_config(Path("configs/dev.yaml"))
+    subset = base.subset.model_copy(
+        update={
+            "end_time_seconds": 41,
+            "benign_stride": 2,
+        }
+    )
+    split = base.split.model_copy(update={"train_end": 5, "validation_end": 10})
+
+    def run(keys: str, output_name: str) -> pl.DataFrame:
+        redteam_path.write_text(keys, encoding="utf-8")
+        dataset = base.dataset.model_copy(
+            update={
+                "auth_path": auth_path,
+                "redteam_path": redteam_path,
+                "processed_dir": tmp_path / output_name,
+            }
+        )
+        preprocess_lanl(
+            base.model_copy(update={"dataset": dataset, "subset": subset, "split": split})
+        )
+        return pl.read_parquet(dataset.processed_dir / "test.parquet").filter(
+            pl.col("timestamp") < 30
+        )
+
+    without_future = run("20,U2@DOM1,C2,C3\n", "without-future")
+    with_future = run(
+        "20,U2@DOM1,C2,C3\n30,U3@DOM1,C3,C4\n",
+        "with-future",
+    )
+
+    assert without_future.to_dicts() == with_future.to_dicts()
+
+
+def test_fixed_horizon_is_half_open_and_reports_unmatched_key(tmp_path: Path) -> None:
+    auth_path = tmp_path / "auth.txt"
+    auth_path.write_text(
+        "\n".join(
+            (
+                "1,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "17,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "20,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "41,U2@DOM1,U2@DOM1,C2,C3,Kerberos,Network,LogOn,Success",
+            )
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    redteam_path = tmp_path / "redteam.txt"
+    redteam_path.write_text("41,U2@DOM1,C2,C3\n", encoding="utf-8")
+    base = load_config(Path("configs/dev.yaml"))
+    dataset = base.dataset.model_copy(
+        update={
+            "auth_path": auth_path,
+            "redteam_path": redteam_path,
+            "processed_dir": tmp_path / "processed",
+        }
+    )
+    subset = base.subset.model_copy(update={"end_time_seconds": 41})
+
+    with pytest.raises(ValueError, match="1 red-team keys did not match"):
+        preprocess_lanl(base.model_copy(update={"dataset": dataset, "subset": subset}))

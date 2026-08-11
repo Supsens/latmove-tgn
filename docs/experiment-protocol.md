@@ -60,7 +60,17 @@ The temporal graph network scores an edge using:
 - recent temporal-neighbour context;
 - a link/anomaly scoring head.
 
-Messages and memories update after an equal-time batch is scored. Temporal negative samples are drawn without using future positive edges.
+Messages and memories update after an equal-time batch is scored. Temporal
+negative destinations are limited to nodes visible in prior batches and exclude
+self-loops, the current true destination, and every historically observed
+directed edge from that source. All edges in the current equal-time batch become
+visible to the sampler only after negatives for the whole batch are drawn.
+
+Destination corruption uses a conditional-negative convention: the retained
+feature row is the fixed observed event context, and only the candidate
+destination supplied to the link decoder changes. The pipeline does not invent
+counterfactual authentication feature values. GraphSAGE likewise excludes every
+true directed training edge from its static negative pairs.
 
 ### Ablations
 

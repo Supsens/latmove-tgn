@@ -33,8 +33,7 @@ class SplitConfig(FrozenModel):
 
 
 class SubsetConfig(FrozenModel):
-    attack_window_before_seconds: int = Field(default=3_600, ge=0)
-    attack_window_after_seconds: int = Field(default=3_600, ge=0)
+    end_time_seconds: int = Field(gt=0)
     benign_stride: int = Field(default=10, gt=0)
     max_train_events: int = Field(default=250_000, gt=0)
     max_validation_events: int = Field(default=100_000, gt=0)
@@ -83,10 +82,10 @@ class ExperimentConfig(FrozenModel):
 class AppConfig(FrozenModel):
     dataset: DatasetConfig = Field(default_factory=DatasetConfig)
     split: SplitConfig = Field(default_factory=SplitConfig)
-    subset: SubsetConfig = Field(default_factory=SubsetConfig)
+    subset: SubsetConfig
     path: PathConfig = Field(default_factory=PathConfig)
     experiment: ExperimentConfig = Field(default_factory=ExperimentConfig)
-    feature_version: str = "causal-v1"
+    feature_version: str = "causal-case-control-v2"
 
 
 def load_config(path: Path) -> AppConfig:

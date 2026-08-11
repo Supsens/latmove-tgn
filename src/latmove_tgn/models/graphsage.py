@@ -19,6 +19,30 @@ from latmove_tgn.training.checkpoint import (
 )
 
 
+def _static_negative_pairs(
+    directed_edges: Sequence[tuple[int, int]],
+    node_indices: Sequence[int],
+) -> tuple[tuple[int, int], ...]:
+    """Deterministically corrupt destinations without selecting a true edge."""
+
+    true_edges = set(directed_edges)
+    negatives: list[tuple[int, int]] = []
+    for source, destination in directed_edges:
+        candidate = next(
+            (
+                node
+                for node in node_indices
+                if node != source
+                and node != destination
+                and (source, node) not in true_edges
+            ),
+            0,
+        )
+        if candidate:
+            negatives.append((source, candidate))
+    return tuple(negatives)
+
+
 class _GraphSAGENetwork(nn.Module):
     def __init__(self, node_count: int, hidden_dim: int) -> None:
         super().__init__()
@@ -112,19 +136,8 @@ class GraphSAGELinkScorer:
             [destination for _, destination in directed_edges],
             dtype=torch.long,
         )
-        negative_pairs = []
         node_indices = tuple(range(1, len(self.node_to_index) + 1))
-        for source, destination in directed_edges:
-            candidate = next(
-                (
-                    node
-                    for node in node_indices
-                    if node != source and node != destination
-                ),
-                0,
-            )
-            if candidate:
-                negative_pairs.append((source, candidate))
+        negative_pairs = _static_negative_pairs(directed_edges, node_indices)
         negative_sources = torch.tensor(
             [source for source, _ in negative_pairs],
             dtype=torch.long,

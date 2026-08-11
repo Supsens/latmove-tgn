@@ -9,6 +9,7 @@ import numpy as np
 import polars as pl
 
 from latmove_tgn.contracts import AuditReport
+from latmove_tgn.data.identity import dataset_identity_hash
 
 REQUIRED_COLUMNS = {
     "event_id",
@@ -28,6 +29,14 @@ def _id_hash(ids: list[int]) -> str:
     return hashlib.sha256(",".join(str(value) for value in ids).encode()).hexdigest()
 
 
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def audit_dataset(output_dir: Path) -> AuditReport:
     """Validate schema, split isolation, fingerprints, labels, and features."""
 
@@ -41,6 +50,7 @@ def audit_dataset(output_dir: Path) -> AuditReport:
     manifest = cast(dict[str, object], raw)
     expected_counts = cast(dict[str, int], manifest["split_counts"])
     expected_hashes = cast(dict[str, str], manifest["event_id_hashes"])
+    expected_parquet_hashes = cast(dict[str, str], manifest["parquet_hashes"])
     feature_columns = tuple(cast(list[str], manifest["feature_columns"]))
     split_bounds = cast(dict[str, int], manifest["split"])
     seen_ids: set[int] = set()
@@ -52,6 +62,8 @@ def audit_dataset(output_dir: Path) -> AuditReport:
         if not path.exists():
             errors.append(f"{path.name} is missing")
             continue
+        if _sha256(path) != expected_parquet_hashes.get(split):
+            errors.append(f"{split} Parquet fingerprint mismatch")
         frame = pl.read_parquet(path)
         split_counts[split] = frame.height
         if frame.height != expected_counts.get(split):
@@ -105,6 +117,8 @@ def audit_dataset(output_dir: Path) -> AuditReport:
         errors.append("manifest event_count does not equal partition total")
     if sum(label_counts.values()) != cast(int, manifest["labelled_event_count"]):
         errors.append("manifest labelled_event_count does not equal partition total")
+    if dataset_identity_hash(manifest) != manifest.get("dataset_hash"):
+        errors.append("manifest dataset identity mismatch")
     return AuditReport(
         passed=not errors,
         errors=tuple(errors),

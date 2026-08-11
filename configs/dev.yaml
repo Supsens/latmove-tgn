@@ -8,8 +8,7 @@ split:
   train_end: 15
   validation_end: 20
 subset:
-  attack_window_before_seconds: 30
-  attack_window_after_seconds: 30
+  end_time_seconds: 41
   benign_stride: 1
   max_train_events: 1000
   max_validation_events: 1000
@@ -29,4 +28,4 @@ experiment:
   max_epochs: 5
   patience: 2
   bootstrap_samples: 200
-feature_version: causal-v1
+feature_version: causal-case-control-v2

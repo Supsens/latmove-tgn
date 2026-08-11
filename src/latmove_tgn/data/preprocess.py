@@ -14,6 +14,7 @@ import polars as pl
 
 from latmove_tgn.config import AppConfig
 from latmove_tgn.contracts import DatasetManifest, EventBatch
+from latmove_tgn.data.identity import dataset_identity_hash
 from latmove_tgn.data.labels import event_key
 from latmove_tgn.data.lanl_parser import iter_auth_events, read_redteam_keys
 from latmove_tgn.data.splits import SplitName, assign_split, group_atomic_batches
@@ -60,19 +61,11 @@ def _fit_training_vocabulary(
     )
 
 
-def _in_attack_window(timestamp: int, attack_times: tuple[int, ...], config: AppConfig) -> bool:
-    before = config.subset.attack_window_before_seconds
-    after = config.subset.attack_window_after_seconds
-    return any(time - before <= timestamp <= time + after for time in attack_times)
-
-
 def _select(
     split: SplitName,
     event_id: int,
-    timestamp: int,
     label: int,
     selected_count: int,
-    attack_times: tuple[int, ...],
     config: AppConfig,
 ) -> bool:
     limits = {
@@ -84,8 +77,6 @@ def _select(
         return True
     if selected_count >= limits[split]:
         return False
-    if split == "test" and _in_attack_window(timestamp, attack_times, config):
-        return True
     return event_id % config.subset.benign_stride == 0
 
 
@@ -96,8 +87,7 @@ def preprocess_lanl(
     """Create deterministic, leakage-safe Parquet partitions."""
 
     redteam_keys = read_redteam_keys(config.dataset.redteam_path)
-    attack_times = tuple(sorted({key[0] for key in redteam_keys}))
-    if not attack_times:
+    if not redteam_keys:
         raise ValueError("red-team file contains no events")
     vocabulary = _fit_training_vocabulary(config, progress)
     feature_state = CausalFeatureState(vocabulary)
@@ -109,10 +99,9 @@ def preprocess_lanl(
     }
     matched_counts = {key: 0 for key in redteam_keys}
 
-    relevant_end = attack_times[-1] + config.subset.attack_window_after_seconds
     next_report = 5_000_000
     for batch in group_atomic_batches(iter_auth_events(config.dataset.auth_path)):
-        if batch.timestamp > relevant_end:
+        if batch.timestamp >= config.subset.end_time_seconds:
             break
         last_event_id = batch.events[-1].event_id
         if progress is not None and last_event_id >= next_report:
@@ -137,10 +126,8 @@ def preprocess_lanl(
             if not _select(
                 split,
                 event.event_id,
-                event.timestamp,
                 label,
                 len(rows[split]) + pending_counts[split],
-                attack_times,
                 config,
             ):
                 continue
@@ -202,22 +189,11 @@ def preprocess_lanl(
         "auth": _sha256(config.dataset.auth_path),
         "redteam": _sha256(config.dataset.redteam_path),
     }
-    dataset_hash = hashlib.sha256(
-        json.dumps(
-            {
-                "source_hashes": source_hashes,
-                "event_id_hashes": event_id_hashes,
-                "feature_version": config.feature_version,
-            },
-            sort_keys=True,
-        ).encode()
-    ).hexdigest()
     labelled_event_count = sum(
         cast(int, row["label"]) for split_rows in rows.values() for row in split_rows
     )
     manifest_data: dict[str, object] = {
         "dataset_name": config.dataset.name,
-        "dataset_hash": dataset_hash,
         "source_hashes": source_hashes,
         "event_count": sum(split_counts.values()),
         "split_counts": split_counts,
@@ -226,6 +202,14 @@ def preprocess_lanl(
         "feature_columns": feature_columns,
         "split": config.split.model_dump(mode="json"),
         "subset": config.subset.model_dump(mode="json"),
+        "selection": {
+            "benign_rule": (
+                "event_id modulo benign_stride equals zero, subject to split cap"
+            ),
+            "horizon": "[0, end_time_seconds)",
+            "positive_rule": "retain every matched published red-team event",
+            "scope": "deterministic enriched case-control subset",
+        },
         "feature_version": config.feature_version,
         "vocabulary": {
             "authentication_types": vocabulary.authentication_types,
@@ -233,6 +217,7 @@ def preprocess_lanl(
         },
     }
 
+    parquet_hashes: dict[str, str] = {}
     try:
         for split, split_rows in rows.items():
             if not split_rows:
@@ -241,7 +226,12 @@ def preprocess_lanl(
             numeric_features = frame.select(feature_columns).to_numpy()
             if not np.isfinite(numeric_features).all():
                 raise ValueError(f"{split} contains non-finite features")
-            frame.write_parquet(temporary / f"{split}.parquet", compression="zstd")
+            parquet_path = temporary / f"{split}.parquet"
+            frame.write_parquet(parquet_path, compression="zstd")
+            parquet_hashes[split] = _sha256(parquet_path)
+        manifest_data["parquet_hashes"] = parquet_hashes
+        dataset_hash = dataset_identity_hash(manifest_data)
+        manifest_data["dataset_hash"] = dataset_hash
         (temporary / "subset_manifest.json").write_text(
             json.dumps(manifest_data, indent=2, sort_keys=True),
             encoding="utf-8",
@@ -264,6 +254,7 @@ def preprocess_lanl(
         output_dir=output_dir,
         dataset_hash=dataset_hash,
         source_hashes=source_hashes,
+        parquet_hashes=parquet_hashes,
         event_count=sum(split_counts.values()),
         split_counts=split_counts,
         labelled_event_count=labelled_event_count,

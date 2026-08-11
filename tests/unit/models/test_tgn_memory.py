@@ -79,3 +79,56 @@ def test_future_batches_cannot_change_prefix_scores() -> None:
         np.testing.assert_allclose(prefix, full[:2], rtol=1e-6, atol=1e-6)
     finally:
         checkpoint.unlink(missing_ok=True)
+
+
+def test_tgn_assigns_distinct_runtime_state_to_unseen_hosts_and_checkpoints_it(
+    tmp_path: Path,
+) -> None:
+    model = fitted_tgn(epochs=2)
+    model.reset_state()
+    template = neural_batches()[0]
+    unseen_events = (
+        replace(
+            template.events.events[0],
+            event_id=100,
+            timestamp=100,
+            source_host="UNSEEN_A",
+            destination_host="UNSEEN_B",
+        ),
+        replace(
+            template.events.events[0],
+            event_id=101,
+            timestamp=100,
+            source_host="UNSEEN_C",
+            destination_host="UNSEEN_D",
+        ),
+    )
+    unseen_batch = ModelBatch(
+        EventBatch(unseen_events),
+        np.repeat(template.features, repeats=2, axis=0),
+    )
+    before = model.memory_snapshot()
+
+    model.score_before_observe(unseen_batch)
+
+    runtime_indices = {model.node_to_index[node] for node in {
+        "UNSEEN_A",
+        "UNSEEN_B",
+        "UNSEEN_C",
+        "UNSEEN_D",
+    }}
+    assert len(runtime_indices) == 4
+    assert 0 not in runtime_indices
+    assert model.memory_snapshot() == before
+
+    model.observe(unseen_batch)
+    assert runtime_indices <= model.memory.keys()
+    assert runtime_indices <= model.last_update.keys()
+    assert runtime_indices <= model.recent_neighbors.keys()
+
+    checkpoint = tmp_path / "tgn-unseen.pt"
+    model.save(checkpoint)
+    loaded = TGNScorer.load(checkpoint)
+
+    assert loaded.node_to_index == model.node_to_index
+    assert loaded.memory_snapshot() == model.memory_snapshot()
