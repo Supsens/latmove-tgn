@@ -109,7 +109,13 @@ def write_paper_comparison_tables(
 ) -> None:
     """Write a compact five-model table with paper-friendly mean ± SD cells."""
 
-    primary_models = {"rarity", "isolation_forest", "gru", "graphsage", "tgn"}
+    model_order = {
+        name: index
+        for index, name in enumerate(
+            ("rarity", "isolation_forest", "gru", "graphsage", "tgn")
+        )
+    }
+    primary_models = set(model_order)
     compact = []
     for row in rows:
         if row["model_name"] not in primary_models:
@@ -131,6 +137,13 @@ def write_paper_comparison_tables(
         )
     if not compact:
         raise ValueError("paper comparison requires at least one primary model")
+    compact.sort(
+        key=lambda row: (
+            str(row["dataset"]),
+            int(_number(row["budget_per_million"])),
+            model_order[str(row["model"])],
+        )
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     columns = list(compact[0])
     with (output_dir / "paper_comparison.csv").open(

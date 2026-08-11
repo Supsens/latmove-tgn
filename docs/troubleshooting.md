@@ -12,25 +12,35 @@ Do not install packages into a global Python interpreter. `uv sync --extra dev` 
 
 ## LANL email or token error
 
+The default institutional mirror does not require an email. This section applies
+only when explicitly using `-DownloadSource official-token`.
+
 Set the email only for the active PowerShell process:
 
 ```powershell
 $env:LANL_DOWNLOAD_EMAIL = "your-address@example.com"
 ```
 
-The official server can invalidate short-lived tokens. Rerun `run_project.ps1`; a valid `.part` file resumes with a fresh token.
+The official server can invalidate short-lived tokens. Rerun the command; a
+compatible partial range set resumes with a fresh token.
 
 ## Download interrupted
 
-Keep `auth.txt.gz.part`. Run the same command again. The downloader checks the returned byte range before appending. Do not rename a partial file manually.
+Keep `auth.txt.gz.parts.json` and every matching
+`auth.txt.gz.segment-*.part` file together, then run the same command again. The
+downloader validates the resume layout and every returned `Content-Range` before
+assembly. Do not rename or mix partial files from different sources manually.
 
 ## Insufficient disk
 
 The main script requires at least 5 GB free before starting and the downloader performs a larger file-specific check. Free space on the drive containing `MajorProject`; do not point a recursive delete at the project root.
 
-## CUDA is unavailable
+## CPU execution
 
-`device: auto` records the selected device and can use CPU. CPU runs are slower but valid. Do not compare runtime across different hardware without stating the device.
+The reproducible environment installed on this machine uses the PyTorch CPU
+build. CPU runs are valid but slower than a separately engineered GPU pipeline.
+The environment artifact records the actual Torch/CUDA availability. Do not
+compare runtime across different hardware without stating the device and build.
 
 ## A run already exists but is invalid
 
