@@ -61,6 +61,8 @@ def test_deleted_results_regenerate_with_identical_logical_manifest(
     assert statistics["validation_event_count"] == "1"
     assert statistics["test_event_count"] == "4"
     assert statistics["labelled_event_count"] == "2"
+    assert len(statistics["auth_sha256"]) == 64
+    assert len(statistics["redteam_sha256"]) == 64
 
 
 def test_invalid_run_cannot_publish_results(tmp_path: Path) -> None:

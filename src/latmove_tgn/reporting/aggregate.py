@@ -48,6 +48,7 @@ class RunRecord:
     alert_count: int
     split_event_counts: dict[str, int]
     labelled_event_count: int
+    source_hashes: dict[str, str]
 
 
 def aggregate_values(values: tuple[float, ...]) -> SummaryStatistics:
@@ -114,6 +115,12 @@ def _load_records(run_root: Path) -> list[RunRecord]:
                     ).items()
                 },
                 labelled_event_count=int(manifest["labelled_event_count"]),
+                source_hashes={
+                    str(name): str(value)
+                    for name, value in cast(
+                        dict[str, object], manifest["source_hashes"]
+                    ).items()
+                },
             )
         )
     if not records:
@@ -249,6 +256,8 @@ def _dataset_statistics(records: list[RunRecord]) -> list[dict[str, object]]:
                 "test_event_count": split_counts["test"],
                 "total_selected_event_count": sum(split_counts.values()),
                 "labelled_event_count": record.labelled_event_count,
+                "auth_sha256": record.source_hashes["auth"],
+                "redteam_sha256": record.source_hashes["redteam"],
                 "note": (
                     "LANL/fixture event-level labels; complete path ground truth "
                     "is reported separately"

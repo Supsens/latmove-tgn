@@ -77,19 +77,31 @@ def download(
             receipts.append(
                 download_resumable(urls[name], output_dir / name, minimums[name])
             )
-    typer.echo(
-        json.dumps(
-            [
-                {
-                    "filename": receipt.filename,
-                    "bytes_written": receipt.bytes_written,
-                    "sha256": receipt.sha256,
-                }
-                for receipt in receipts
-            ],
-            indent=2,
-        )
+    file_receipts = [
+        {
+            "filename": receipt.filename,
+            "bytes_written": receipt.bytes_written,
+            "sha256": receipt.sha256,
+        }
+        for receipt in receipts
+    ]
+    receipt_payload = {
+        "dataset": "LANL Comprehensive, Multi-Source Cyber-Security Events",
+        "doi": "10.17021/1179829",
+        "source": source,
+        "source_page": (
+            "https://lanl.ma.ic.ac.uk/data/cyber1/"
+            if source == "mirror"
+            else "https://csr.lanl.gov/data/cyber1/"
+        ),
+        "files": file_receipts,
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "download_receipt.json").write_text(
+        json.dumps(receipt_payload, indent=2, sort_keys=True),
+        encoding="utf-8",
     )
+    typer.echo(json.dumps(receipt_payload, indent=2))
 
 
 if __name__ == "__main__":

@@ -232,7 +232,7 @@ Seed aggregates report mean, sample standard deviation, min/max, and a determini
 | Path | Intended paper use |
 |---|---|
 | `summary.md` / `summary.json` | Executive result summary and machine-readable values. |
-| `dataset_statistics.csv` | Dataset/split table for the experimental setup section. |
+| `dataset_statistics.csv` | Split/class counts plus raw archive SHA-256 provenance for the experimental setup section. |
 | `per_seed/metrics.csv` | Raw seed-level evidence and variability analysis. |
 | `tables/comparison.csv` | Master model comparison data. |
 | `tables/comparison.md` | Human-readable comparison table. |

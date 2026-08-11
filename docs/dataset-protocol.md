@@ -32,6 +32,10 @@ For each approved file, the downloader:
 6. assembles parts in exact byte order while computing SHA-256;
 7. verifies the final byte count and atomically publishes the archive.
 
+After both archives are complete, `download_receipt.json` records the dataset DOI,
+selected institutional source page, byte counts, and SHA-256 values. It never
+contains the contact email or a short-lived LANL token URL.
+
 The raw `.gz` archives are retained and ignored by Git. They are streamed directly; the pipeline does not require an expanded multi-gigabyte text file.
 
 ## Authentication schema
