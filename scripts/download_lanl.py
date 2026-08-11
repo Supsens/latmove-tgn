@@ -10,7 +10,9 @@ import typer
 from latmove_tgn.data.download import (
     APPROVED_FILES,
     DEFAULT_USAGE,
+    download_parallel_resumable,
     download_resumable,
+    institutional_mirror_urls,
     request_download_urls,
 )
 
@@ -25,20 +27,49 @@ def download(
     ] = None,
     output_dir: Annotated[Path, typer.Option()] = Path("data/raw/lanl"),
     usage: Annotated[str, typer.Option()] = DEFAULT_USAGE,
+    source: Annotated[
+        str,
+        typer.Option(help="Download source: mirror (default) or official-token."),
+    ] = "mirror",
+    connections: Annotated[
+        int,
+        typer.Option(min=2, max=16, help="Validated range connections for auth.txt.gz."),
+    ] = 8,
+    chunk_mib: Annotated[
+        int,
+        typer.Option(min=8, max=512, help="Maximum MiB in each resumable byte range."),
+    ] = 64,
 ) -> None:
     """Download auth.txt.gz and redteam.txt.gz with resume support."""
 
-    contact = email or os.environ.get("LANL_DOWNLOAD_EMAIL")
-    if not contact:
-        raise typer.BadParameter(
-            "provide --email or set LANL_DOWNLOAD_EMAIL for this process"
-        )
-    urls = request_download_urls(contact, usage)
+    if source == "mirror":
+        urls = institutional_mirror_urls()
+    elif source == "official-token":
+        contact = email or os.environ.get("LANL_DOWNLOAD_EMAIL")
+        if not contact:
+            raise typer.BadParameter(
+                "provide --email or set LANL_DOWNLOAD_EMAIL for official-token"
+            )
+        urls = request_download_urls(contact, usage)
+    else:
+        raise typer.BadParameter("source must be mirror or official-token")
     minimums = {"auth.txt.gz": 9_000_000_000, "redteam.txt.gz": 100_000}
-    receipts = [
-        download_resumable(urls[name], output_dir / name, minimums[name])
-        for name in APPROVED_FILES
-    ]
+    receipts = []
+    for name in APPROVED_FILES:
+        if name == "auth.txt.gz":
+            receipts.append(
+                download_parallel_resumable(
+                    urls[name],
+                    output_dir / name,
+                    minimums[name],
+                    connections=connections,
+                    chunk_size_bytes=chunk_mib * 1024 * 1024,
+                )
+            )
+        else:
+            receipts.append(
+                download_resumable(urls[name], output_dir / name, minimums[name])
+            )
     typer.echo(
         json.dumps(
             [

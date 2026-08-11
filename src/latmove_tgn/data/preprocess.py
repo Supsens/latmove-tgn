@@ -12,7 +12,7 @@ import numpy as np
 import polars as pl
 
 from latmove_tgn.config import AppConfig
-from latmove_tgn.contracts import DatasetManifest
+from latmove_tgn.contracts import DatasetManifest, EventBatch
 from latmove_tgn.data.labels import event_key
 from latmove_tgn.data.lanl_parser import iter_auth_events, read_redteam_keys
 from latmove_tgn.data.splits import SplitName, assign_split, group_atomic_batches
@@ -81,6 +81,8 @@ def preprocess_lanl(config: AppConfig) -> DatasetManifest:
 
     redteam_keys = read_redteam_keys(config.dataset.redteam_path)
     attack_times = tuple(sorted({key[0] for key in redteam_keys}))
+    if not attack_times:
+        raise ValueError("red-team file contains no events")
     vocabulary = _fit_training_vocabulary(config)
     feature_state = CausalFeatureState(vocabulary)
     feature_columns = tuple(f"feature_{name}" for name in FEATURE_NAMES)
@@ -91,9 +93,18 @@ def preprocess_lanl(config: AppConfig) -> DatasetManifest:
     }
     matched_counts = {key: 0 for key in redteam_keys}
 
+    relevant_end = attack_times[-1] + config.subset.attack_window_after_seconds
     for batch in group_atomic_batches(iter_auth_events(config.dataset.auth_path)):
-        features = feature_state.transform(batch)
-        for event, feature_row in zip(batch.events, features, strict=True):
+        if batch.timestamp > relevant_end:
+            break
+        selected_events = []
+        selected_splits: list[SplitName] = []
+        pending_counts: dict[SplitName, int] = {
+            "train": 0,
+            "validation": 0,
+            "test": 0,
+        }
+        for event in batch.events:
             key = event_key(event)
             label = int(key in redteam_keys)
             if label:
@@ -104,32 +115,45 @@ def preprocess_lanl(config: AppConfig) -> DatasetManifest:
                 event.event_id,
                 event.timestamp,
                 label,
-                len(rows[split]),
+                len(rows[split]) + pending_counts[split],
                 attack_times,
                 config,
             ):
                 continue
-            labelled = replace(event, label=label)
-            row: dict[str, object] = {
-                "event_id": labelled.event_id,
-                "timestamp": labelled.timestamp,
-                "source_user": labelled.source_user,
-                "source_host": labelled.source_host,
-                "destination_host": labelled.destination_host,
-                "authentication_type": labelled.authentication_type,
-                "logon_type": labelled.logon_type,
-                "success": labelled.success,
-                "label": labelled.label,
-                "split": split,
-            }
-            row.update(
-                {
-                    name: float(value)
-                    for name, value in zip(feature_columns, feature_row, strict=True)
+            selected_events.append(replace(event, label=label))
+            selected_splits.append(split)
+            pending_counts[split] += 1
+
+        if selected_events:
+            selected_batch = EventBatch(tuple(selected_events))
+            features = feature_state.transform(selected_batch)
+            for labelled, split, feature_row in zip(
+                selected_events,
+                selected_splits,
+                features,
+                strict=True,
+            ):
+                row: dict[str, object] = {
+                    "event_id": labelled.event_id,
+                    "timestamp": labelled.timestamp,
+                    "source_user": labelled.source_user,
+                    "source_host": labelled.source_host,
+                    "destination_host": labelled.destination_host,
+                    "authentication_type": labelled.authentication_type,
+                    "logon_type": labelled.logon_type,
+                    "success": labelled.success,
+                    "label": labelled.label,
+                    "split": split,
                 }
-            )
-            rows[split].append(row)
-        feature_state.observe(batch)
+                row.update(
+                    {
+                        name: float(value)
+                        for name, value in zip(feature_columns, feature_row, strict=True)
+                    }
+                )
+                rows[split].append(row)
+            feature_state.observe(selected_batch)
+
 
     unmatched = [key for key, count in matched_counts.items() if count == 0]
     duplicates = [key for key, count in matched_counts.items() if count > 1]

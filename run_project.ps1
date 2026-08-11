@@ -5,6 +5,8 @@ param(
     [switch]$ReuseArtifacts,
     [switch]$SkipDownload,
     [switch]$ForcePreprocess,
+    [ValidateSet("mirror", "official-token")]
+    [string]$DownloadSource = "mirror",
     [string]$RunRoot = "artifacts/runs",
     [string]$ResultsPath = "results"
 )
@@ -90,11 +92,8 @@ try {
         if ($SkipDownload) {
             throw "LANL archives are missing while -SkipDownload was selected."
         }
-        if (-not $env:LANL_DOWNLOAD_EMAIL) {
-            throw "Set LANL_DOWNLOAD_EMAIL for this process; the address is required by LANL and is never saved."
-        }
-        & $Python "scripts/download_lanl.py" --output-dir (Split-Path $AuthPath -Parent)
-        Assert-LastCommand "Official LANL download"
+        & $Python "scripts/download_lanl.py" --source $DownloadSource --output-dir (Split-Path $AuthPath -Parent)
+        Assert-LastCommand "LANL archive download"
     }
 
     Write-Host "[4/7] Preparing deterministic chronological features" -ForegroundColor Cyan

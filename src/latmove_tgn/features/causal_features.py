@@ -33,20 +33,18 @@ class FeatureVocabulary:
 
     @classmethod
     def fit(cls, events: Iterable[AuthEvent]) -> "FeatureVocabulary":
-        materialized = tuple(events)
+        authentication_values: set[str] = set()
+        logon_values: set[str] = set()
+        for event in events:
+            authentication_values.add(event.authentication_type)
+            logon_values.add(event.logon_type)
         authentication_types = {
             value: index
-            for index, value in enumerate(
-                sorted({event.authentication_type for event in materialized}),
-                start=1,
-            )
+            for index, value in enumerate(sorted(authentication_values), start=1)
         }
         logon_types = {
             value: index
-            for index, value in enumerate(
-                sorted({event.logon_type for event in materialized}),
-                start=1,
-            )
+            for index, value in enumerate(sorted(logon_values), start=1)
         }
         return cls(authentication_types, logon_types)
 

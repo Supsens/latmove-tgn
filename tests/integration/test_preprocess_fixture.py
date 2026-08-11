@@ -41,3 +41,42 @@ def test_audit_rejects_duplicate_event_id(tmp_path: Path) -> None:
     report = audit_dataset(manifest.output_dir)
     assert not report.passed
     assert any("duplicate event_id" in error for error in report.errors)
+
+
+def test_features_use_only_the_deterministically_selected_history(tmp_path: Path) -> None:
+    auth_path = tmp_path / "auth.txt"
+    redteam_path = tmp_path / "redteam.txt"
+    auth_path.write_text(
+        "\n".join(
+            (
+                "1,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "2,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "3,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "10,U2@DOM1,U2@DOM1,C2,C3,Kerberos,Network,LogOn,Success",
+                "11,U3@DOM1,U3@DOM1,C3,C4,Kerberos,Network,LogOn,Success",
+                "20,U4@DOM1,U4@DOM1,C4,C5,Kerberos,Network,LogOn,Success",
+            )
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    redteam_path.write_text("20,U4@DOM1,C4,C5\n", encoding="utf-8")
+    base = load_config(Path("configs/dev.yaml"))
+    dataset = base.dataset.model_copy(
+        update={
+            "auth_path": auth_path,
+            "redteam_path": redteam_path,
+            "processed_dir": tmp_path / "processed",
+        }
+    )
+    subset = base.subset.model_copy(update={"benign_stride": 2})
+    split = base.split.model_copy(update={"train_end": 5, "validation_end": 15})
+    config = base.model_copy(
+        update={"dataset": dataset, "subset": subset, "split": split}
+    )
+
+    preprocess_lanl(config)
+
+    train = pl.read_parquet(dataset.processed_dir / "train.parquet")
+    assert train["event_id"].to_list() == [0, 2]
+    assert train["feature_pair_count"].to_list() == [0.0, 1.0]

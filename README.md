@@ -78,15 +78,27 @@ Required software:
 
 `run_project.ps1` creates `.venv/` with `uv sync --extra dev` and installs dashboard packages with `npm ci` when necessary.
 
-For a fresh official LANL download, set the address only in the current PowerShell process:
+The default download uses the institutional Imperial College mirror of the LANL
+release and requires no account:
+
+```powershell
+.\run_project.ps1
+```
+
+To use LANL's token-protected origin instead, set the address only in the current
+PowerShell process:
 
 ```powershell
 $env:LANL_DOWNLOAD_EMAIL = "your-address@example.com"
-.\run_project.ps1
+.\run_project.ps1 -DownloadSource official-token
 Remove-Item Env:LANL_DOWNLOAD_EMAIL
 ```
 
-The address is sent only to LANL's official token endpoint and is not written to a configuration, log, receipt, result, or Git-tracked file. Interrupted downloads resume from a `.part` file.
+The address is sent only to LANL's token endpoint and is not written to a
+configuration, log, receipt, result, or Git-tracked file. The default mirror
+serves the same published archive contents from `lanl.ma.ic.ac.uk`. Large
+downloads use bounded, independently validated byte ranges, persist a resume
+manifest, compute SHA-256, and publish the archive only after atomic assembly.
 
 ## Main commands
 
@@ -111,6 +123,8 @@ Useful switches:
 |---|---|
 | `-ReuseArtifacts` | Skip model execution and rebuild from existing immutable runs. |
 | `-SkipDownload` | Require local input files and make no network download. |
+| `-DownloadSource mirror` | Use the direct institutional mirror (default). |
+| `-DownloadSource official-token` | Use LANL's token endpoint and process-only email. |
 | `-ForcePreprocess` | Rebuild processed Parquet even if all required partitions exist. |
 | `-Config configs\dev.yaml` | Run the tiny tracked fixture for a fast smoke test. |
 | `-RunRoot <path>` | Write/read immutable runs at another path. Used by integration tests. |

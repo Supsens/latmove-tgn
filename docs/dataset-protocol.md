@@ -11,17 +11,26 @@ DNS, process, flow, and other sources are outside version-one scope. The control
 
 ## Acquisition
 
-`scripts/download_lanl.py` requests a short-lived token from `https://csr.lanl.gov/data-fence/token` using the contact email required by LANL and the declared academic-research purpose. The address is accepted by CLI argument or the process-only `LANL_DOWNLOAD_EMAIL` variable. It is not placed in the URL receipt, configuration, artifacts, results, or repository.
+By default, `scripts/download_lanl.py` uses the direct institutional mirror at
+`https://lanl.ma.ic.ac.uk/data/cyber1/`. The mirror repeats the LANL release
+description, DOI, publication approval, and license. The decompressed red-team
+file was verified byte-for-byte against the token-protected LANL origin.
+
+The optional `official-token` source requests a short-lived token from
+`https://csr.lanl.gov/data-fence/token` using the contact email required by LANL
+and the declared academic-research purpose. The address is accepted by CLI
+argument or the process-only `LANL_DOWNLOAD_EMAIL` variable. It is not placed in
+the URL receipt, configuration, artifacts, results, or repository.
 
 For each approved file, the downloader:
 
 1. checks free disk before transfer;
-2. writes to `<filename>.part`;
-3. sends an HTTP `Range` header when a partial file exists;
-4. verifies `Content-Range` and the final byte count when available;
-5. flushes and synchronizes file contents;
-6. computes SHA-256;
-7. atomically renames the complete partial file.
+2. divides the large authentication archive into bounded byte ranges;
+3. records range size, archive size, and prefix size in a resume manifest;
+4. verifies every `Content-Range` before accepting bytes;
+5. flushes and synchronizes each part;
+6. assembles parts in exact byte order while computing SHA-256;
+7. verifies the final byte count and atomically publishes the archive.
 
 The raw `.gz` archives are retained and ignored by Git. They are streamed directly; the pipeline does not require an expanded multi-gigabyte text file.
 
@@ -58,7 +67,7 @@ Selection has three parts:
 - chronological benign context in the validation period;
 - all published red-team events plus configured context windows in the test period.
 
-Maximum row counts and benign stride make the benchmark practical without changing the causal order. `subset_manifest.json` records:
+Maximum row counts and benign stride make the benchmark practical without changing the causal order. Causal features are computed over the exact selected chronological stream, so events omitted by deterministic subsampling cannot silently influence a retained row. The scan ends after the configured context window following the final published red-team timestamp; later authentication rows cannot match an earlier timestamped ground-truth key. `subset_manifest.json` records:
 
 - archive fingerprints;
 - exact time boundaries;
