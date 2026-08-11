@@ -617,5 +617,10 @@ def run_matrix(
                 )
     completed = tuple(manifests)
     if run_set_manifest is not None:
-        write_active_run_set(config, completed, run_set_manifest)
+        write_active_run_set(
+            config,
+            completed,
+            run_set_manifest,
+            run_root=run_root,
+        )
     return completed

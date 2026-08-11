@@ -12,6 +12,7 @@ import yaml
 
 from latmove_tgn.config import AppConfig
 from latmove_tgn.contracts import RunManifest
+from latmove_tgn.evaluation.run_repository import validate_run
 
 RUN_SET_SCHEMA_VERSION = 1
 
@@ -147,14 +148,60 @@ def _atomic_write_json(path: Path, payload: dict[str, object]) -> None:
         raise
 
 
+def _validate_selected_run_artifacts(
+    config: AppConfig,
+    runs: Sequence[RunManifest],
+    run_root: Path,
+) -> None:
+    resolved_root = run_root.resolve()
+    expected_fingerprint = config_fingerprint(config)
+    for run in runs:
+        resolved_run_dir = run.run_dir.resolve()
+        if resolved_run_dir.parent != resolved_root:
+            raise ValueError(
+                "selected run directory is not a direct child of the active "
+                f"run root: {run.run_dir}"
+            )
+        if resolved_run_dir.name != run.run_id:
+            raise ValueError(
+                "selected run directory does not match its run ID: "
+                f"{run.run_id}"
+            )
+        try:
+            raw_config = yaml.safe_load(
+                (resolved_run_dir / "config.yaml").read_text(encoding="utf-8")
+            )
+            run_config = AppConfig.model_validate(raw_config)
+        except (OSError, ValueError, yaml.YAMLError) as error:
+            raise ValueError(
+                f"cannot validate configuration for selected run {run.run_id}"
+            ) from error
+        if config_fingerprint(run_config) != expected_fingerprint:
+            raise ValueError(
+                "selected run configuration fingerprint does not match active "
+                f"configuration: {run.run_id}"
+            )
+        validation = validate_run(resolved_run_dir)
+        if not validation.passed:
+            raise ValueError(
+                f"selected run is not a valid immutable artifact: {run.run_id}: "
+                f"{validation.errors}"
+            )
+
+
 def write_active_run_set(
     config: AppConfig,
     runs: Sequence[RunManifest],
     path: Path,
+    run_root: Path | None = None,
 ) -> dict[str, object]:
     """Atomically publish the complete matrix that is active for ``config``."""
 
+    expected_run_root = (run_root or path.parent).resolve()
+    if path.parent.resolve() != expected_run_root:
+        raise ValueError("active run-set manifest must be located in its run root")
     dataset_hash = _dataset_hash(config)
+    _validate_selected_run_artifacts(config, runs, expected_run_root)
     _assert_complete_matrix(config, dataset_hash, runs)
     run_ids = sorted(run.run_id for run in runs)
     payload: dict[str, object] = {

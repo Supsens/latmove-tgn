@@ -1,7 +1,10 @@
 import csv
 import json
 import shutil
+from dataclasses import replace
 from pathlib import Path
+
+import yaml
 
 from latmove_tgn.config import load_config
 from latmove_tgn.data.preprocess import preprocess_lanl
@@ -144,11 +147,16 @@ def matrix_config(tmp_path: Path):
     return config.model_copy(update={"dataset": dataset, "experiment": experiment})
 
 
-def active_run_set(tmp_path: Path) -> tuple[Path, Path, object]:
+def completed_matrix(tmp_path: Path):
     config = matrix_config(tmp_path)
     preprocess_lanl(config)
     run_root = tmp_path / "runs"
     runs = run_matrix(config, run_root)
+    return run_root, runs, config
+
+
+def active_run_set(tmp_path: Path) -> tuple[Path, Path, object]:
+    run_root, runs, config = completed_matrix(tmp_path)
     path = run_root / "dev-active-run-set.json"
     write_active_run_set(config, runs, path)
     return run_root, path, config
@@ -222,3 +230,43 @@ def test_results_build_rejects_mismatched_active_run_set_config(tmp_path: Path) 
         assert "configuration" in str(error)
     else:
         raise AssertionError("config mismatch unexpectedly produced results")
+
+
+def test_active_run_set_rejects_run_outside_its_root_before_publication(
+    tmp_path: Path,
+) -> None:
+    run_root, runs, config = completed_matrix(tmp_path)
+    moved_run_root = tmp_path / "other-runs"
+    moved_run_root.mkdir()
+    moved_run = moved_run_root / runs[1].run_id
+    shutil.move(str(runs[1].run_dir), moved_run)
+    mixed_root_runs = (*runs[:1], replace(runs[1], run_dir=moved_run))
+    path = run_root / "dev-active-run-set.json"
+
+    try:
+        write_active_run_set(config, mixed_root_runs, path)
+    except ValueError as error:
+        assert "direct child" in str(error)
+    else:
+        raise AssertionError("mixed-root run set unexpectedly published")
+    assert not path.exists()
+
+
+def test_active_run_set_rejects_mismatched_run_config_before_publication(
+    tmp_path: Path,
+) -> None:
+    run_root, runs, config = completed_matrix(tmp_path)
+    config_path = runs[0].run_dir / "config.yaml"
+    serialized_config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    assert isinstance(serialized_config, dict)
+    serialized_config["feature_version"] = "mismatched-config"
+    config_path.write_text(yaml.safe_dump(serialized_config), encoding="utf-8")
+    path = run_root / "dev-active-run-set.json"
+
+    try:
+        write_active_run_set(config, runs, path)
+    except ValueError as error:
+        assert "configuration fingerprint" in str(error)
+    else:
+        raise AssertionError("config-mismatched run set unexpectedly published")
+    assert not path.exists()
