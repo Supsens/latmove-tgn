@@ -28,6 +28,7 @@ from latmove_tgn.evaluation.environment import environment_snapshot, git_revisio
 from latmove_tgn.evaluation.event_metrics import EventMetrics, compute_event_metrics
 from latmove_tgn.evaluation.path_metrics import compute_path_metrics
 from latmove_tgn.evaluation.run_repository import validate_run
+from latmove_tgn.evaluation.run_set import write_active_run_set
 from latmove_tgn.evaluation.thresholds import select_threshold_for_alert_budget
 from latmove_tgn.models.base import EventScorer, ModelBatch, replay_batches
 from latmove_tgn.models.feature_models import IsolationForestScorer
@@ -592,6 +593,7 @@ def run_matrix(
     config: AppConfig,
     run_root: Path = Path("artifacts/runs"),
     progress: Callable[[str], None] | None = None,
+    run_set_manifest: Path | None = None,
 ) -> tuple[RunManifest, ...]:
     """Run every configured model, ablation, seed, and alert budget."""
 
@@ -613,4 +615,7 @@ def run_matrix(
                     f"Completed {name} seed {seed} across "
                     f"{len(budgets)} alert budgets"
                 )
-    return tuple(manifests)
+    completed = tuple(manifests)
+    if run_set_manifest is not None:
+        write_active_run_set(config, completed, run_set_manifest)
+    return completed

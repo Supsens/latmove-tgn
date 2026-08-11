@@ -6,6 +6,7 @@ import json
 import shutil
 import tempfile
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -15,7 +16,12 @@ import numpy as np
 import polars as pl
 from numpy.typing import NDArray
 
+from latmove_tgn.config import AppConfig
 from latmove_tgn.evaluation.run_repository import validate_run
+from latmove_tgn.evaluation.run_set import (
+    load_active_run_set,
+    validate_active_run_set_records,
+)
 from latmove_tgn.reporting.figures import (
     write_figures,
     write_precision_recall_figure,
@@ -90,9 +96,25 @@ def bootstrap_confidence_interval(
     return float(low), float(high)
 
 
-def _load_records(run_root: Path) -> list[RunRecord]:
+def _load_records(
+    run_root: Path,
+    expected_run_ids: Sequence[str] | None = None,
+) -> list[RunRecord]:
+    if expected_run_ids is None:
+        run_dirs = sorted(path for path in run_root.iterdir() if path.is_dir())
+    else:
+        if len(set(expected_run_ids)) != len(expected_run_ids):
+            raise ValueError("duplicate expected run IDs")
+        run_dirs = []
+        for run_id in expected_run_ids:
+            candidate = run_root / run_id
+            if Path(run_id).name != run_id or run_id in {"", ".", ".."}:
+                raise ValueError(f"invalid expected run ID: {run_id}")
+            if not candidate.is_dir():
+                raise ValueError(f"expected run artifact is missing: {run_id}")
+            run_dirs.append(candidate)
     records = []
-    for run_dir in sorted(path for path in run_root.iterdir() if path.is_dir()):
+    for run_dir in run_dirs:
         validation = validate_run(run_dir)
         if not validation.passed:
             raise ValueError(f"invalid run {run_dir.name}: {validation.errors}")
@@ -101,41 +123,60 @@ def _load_records(run_root: Path) -> list[RunRecord]:
         path_metrics = json.loads((run_dir / "path_metrics.json").read_text())
         timing = json.loads((run_dir / "timing.json").read_text())
         memory = json.loads((run_dir / "memory.json").read_text())
-        records.append(
-            RunRecord(
-                run_dir=run_dir,
-                run_id=str(manifest["run_id"]),
-                dataset_name=str(manifest["dataset_name"]),
-                dataset_hash=str(manifest["dataset_hash"]),
-                model_name=str(manifest["model_name"]),
-                seed=int(manifest["seed"]),
-                alert_budget_per_million=int(
-                    manifest["alert_budget_per_million"]
-                ),
-                event_metrics=cast(dict[str, object], event_metrics),
-                path_metrics=cast(dict[str, object], path_metrics),
-                runtime_seconds=float(timing["total_seconds"]),
-                memory_delta_mb=float(memory["rss_delta_bytes"]) / (1024 * 1024),
-                test_event_count=int(manifest["event_count"]),
-                alert_count=int(manifest["alert_count"]),
-                split_event_counts={
-                    str(name): int(value)
-                    for name, value in cast(
-                        dict[str, int], manifest["split_event_counts"]
-                    ).items()
-                },
-                labelled_event_count=int(manifest["labelled_event_count"]),
-                source_hashes={
-                    str(name): str(value)
-                    for name, value in cast(
-                        dict[str, object], manifest["source_hashes"]
-                    ).items()
-                },
-            )
+        record = RunRecord(
+            run_dir=run_dir,
+            run_id=str(manifest["run_id"]),
+            dataset_name=str(manifest["dataset_name"]),
+            dataset_hash=str(manifest["dataset_hash"]),
+            model_name=str(manifest["model_name"]),
+            seed=int(manifest["seed"]),
+            alert_budget_per_million=int(manifest["alert_budget_per_million"]),
+            event_metrics=cast(dict[str, object], event_metrics),
+            path_metrics=cast(dict[str, object], path_metrics),
+            runtime_seconds=float(timing["total_seconds"]),
+            memory_delta_mb=float(memory["rss_delta_bytes"]) / (1024 * 1024),
+            test_event_count=int(manifest["event_count"]),
+            alert_count=int(manifest["alert_count"]),
+            split_event_counts={
+                str(name): int(value)
+                for name, value in cast(
+                    dict[str, int], manifest["split_event_counts"]
+                ).items()
+            },
+            labelled_event_count=int(manifest["labelled_event_count"]),
+            source_hashes={
+                str(name): str(value)
+                for name, value in cast(
+                    dict[str, object], manifest["source_hashes"]
+                ).items()
+            },
         )
+        if expected_run_ids is not None and record.run_id != run_dir.name:
+            raise ValueError(
+                "expected run ID does not match immutable artifact manifest: "
+                f"{run_dir.name}"
+            )
+        records.append(record)
     if not records:
         raise ValueError(f"no run artifacts found in {run_root}")
     return records
+
+
+def _assert_distinct_records(records: Sequence[RunRecord]) -> None:
+    run_ids: set[str] = set()
+    combinations: set[tuple[str, int, int]] = set()
+    for record in records:
+        if record.run_id in run_ids:
+            raise ValueError(f"duplicate run ID: {record.run_id}")
+        run_ids.add(record.run_id)
+        combination = (
+            record.model_name,
+            record.seed,
+            record.alert_budget_per_million,
+        )
+        if combination in combinations:
+            raise ValueError(f"duplicate model/seed/budget tuple: {combination}")
+        combinations.add(combination)
 
 
 def _metric(record: RunRecord, name: str) -> float:
@@ -332,10 +373,33 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def build_results(run_root: Path, output_dir: Path) -> dict[str, object]:
+def build_results(
+    run_root: Path,
+    output_dir: Path,
+    *,
+    expected_run_ids: Sequence[str] | None = None,
+    config: AppConfig | None = None,
+    run_set_manifest: Path | None = None,
+) -> dict[str, object]:
     """Build and atomically publish a complete results package."""
 
-    records = _load_records(run_root)
+    active_run_set: dict[str, object] | None = None
+    if run_set_manifest is not None:
+        if config is None:
+            raise ValueError("config is required when validating an active run set")
+        active_run_set = load_active_run_set(config, run_set_manifest)
+        active_run_ids = active_run_set["expected_run_ids"]
+        if not isinstance(active_run_ids, list) or any(
+            not isinstance(run_id, str) for run_id in active_run_ids
+        ):
+            raise ValueError("active run-set expected_run_ids are invalid")
+        if expected_run_ids is not None and tuple(active_run_ids) != tuple(expected_run_ids):
+            raise ValueError("expected_run_ids do not match active run set")
+        expected_run_ids = active_run_ids
+    records = _load_records(run_root, expected_run_ids)
+    _assert_distinct_records(records)
+    if active_run_set is not None and config is not None:
+        validate_active_run_set_records(config, active_run_set, records)
     rows = _aggregate_records(records)
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(

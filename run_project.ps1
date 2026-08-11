@@ -53,6 +53,8 @@ try {
     if (-not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
         throw "Configuration file not found: $ConfigPath"
     }
+    $ConfigStem = [System.IO.Path]::GetFileNameWithoutExtension($ConfigPath)
+    $ActiveRunSetManifest = Join-Path $ResolvedRunRoot "$ConfigStem-active-run-set.json"
     $DriveName = (Split-Path -Qualifier $ProjectRoot).TrimEnd(":")
     $FreeBytes = (Get-PSDrive -Name $DriveName).Free
     if ($FreeBytes -lt 5GB) {
@@ -117,19 +119,18 @@ try {
 
     Write-Host "[5/7] Creating or validating immutable experiment runs" -ForegroundColor Cyan
     if ($ReuseArtifacts) {
-        $ExistingRuns = @(Get-ChildItem -LiteralPath $ResolvedRunRoot -Directory -ErrorAction SilentlyContinue)
-        if ($ExistingRuns.Count -eq 0) {
-            throw "-ReuseArtifacts requires completed runs in $ResolvedRunRoot"
+        if (-not (Test-Path -LiteralPath $ActiveRunSetManifest -PathType Leaf)) {
+            throw "-ReuseArtifacts requires active run-set manifest: $ActiveRunSetManifest"
         }
-        Write-Host "Reusing $($ExistingRuns.Count) completed runs."
+        Write-Host "Reusing the active run set: $ActiveRunSetManifest"
     }
     else {
-        & $Python "scripts/run_experiments.py" --config $ConfigPath --run-root $ResolvedRunRoot
+        & $Python "scripts/run_experiments.py" --config $ConfigPath --run-root $ResolvedRunRoot --run-set-manifest $ActiveRunSetManifest
         Assert-LastCommand "Experiment matrix"
     }
 
     Write-Host "[6/7] Rebuilding the complete paper-results directory" -ForegroundColor Cyan
-    & $Python "scripts/build_results.py" --run-root $ResolvedRunRoot --output $ResolvedResultsPath
+    & $Python "scripts/build_results.py" --config $ConfigPath --run-root $ResolvedRunRoot --run-set-manifest $ActiveRunSetManifest --output $ResolvedResultsPath
     Assert-LastCommand "Results generation"
 
     Write-Host "[7/7] Validating result completeness and hashes" -ForegroundColor Cyan

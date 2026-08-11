@@ -5,7 +5,11 @@ from pathlib import Path
 
 from latmove_tgn.config import load_config
 from latmove_tgn.data.preprocess import preprocess_lanl
-from latmove_tgn.evaluation.evaluator import run_experiment
+from latmove_tgn.evaluation.evaluator import run_experiment, run_matrix
+from latmove_tgn.evaluation.run_set import (
+    load_active_run_set,
+    write_active_run_set,
+)
 from latmove_tgn.reporting.aggregate import build_results
 from latmove_tgn.reporting.validate import validate_results
 
@@ -83,3 +87,138 @@ def test_invalid_run_cannot_publish_results(tmp_path: Path) -> None:
     else:
         raise AssertionError("corrupt run unexpectedly produced results")
     assert not output.exists()
+
+
+def test_results_build_uses_only_the_explicit_run_set(tmp_path: Path) -> None:
+    run_root = make_runs(tmp_path)
+    expected = sorted(path.name for path in run_root.iterdir() if path.is_dir())
+    config = load_config(Path("configs/dev.yaml"))
+    dataset = config.dataset.model_copy(
+        update={"processed_dir": tmp_path / "processed"}
+    )
+    config = config.model_copy(update={"dataset": dataset})
+    stale = run_experiment(config, "rarity", 99, 100_000, run_root)
+
+    output = tmp_path / "selected-results"
+    manifest = build_results(
+        run_root,
+        output,
+        expected_run_ids=tuple(expected),
+    )
+
+    assert stale.run_id not in manifest["source_run_ids"]
+    assert manifest["source_run_ids"] == expected
+
+
+def test_results_build_rejects_a_missing_explicit_run(tmp_path: Path) -> None:
+    run_root = make_runs(tmp_path)
+    expected = tuple(path.name for path in run_root.iterdir() if path.is_dir())
+    output = tmp_path / "missing-results"
+
+    try:
+        build_results(
+            run_root,
+            output,
+            expected_run_ids=(*expected, "missing-run"),
+        )
+    except ValueError as error:
+        assert "missing-run" in str(error)
+    else:
+        raise AssertionError("missing explicit run unexpectedly produced results")
+    assert not output.exists()
+
+
+def matrix_config(tmp_path: Path):
+    config = load_config(Path("configs/dev.yaml"))
+    dataset = config.dataset.model_copy(
+        update={"processed_dir": tmp_path / "processed"}
+    )
+    experiment = config.experiment.model_copy(
+        update={
+            "models": ("rarity",),
+            "ablations": (),
+            "seeds": (42,),
+            "alert_budgets_per_million": (100_000, 500_000),
+        }
+    )
+    return config.model_copy(update={"dataset": dataset, "experiment": experiment})
+
+
+def active_run_set(tmp_path: Path) -> tuple[Path, Path, object]:
+    config = matrix_config(tmp_path)
+    preprocess_lanl(config)
+    run_root = tmp_path / "runs"
+    runs = run_matrix(config, run_root)
+    path = run_root / "dev-active-run-set.json"
+    write_active_run_set(config, runs, path)
+    return run_root, path, config
+
+
+def test_active_run_set_binds_a_complete_matrix_to_config_and_dataset(
+    tmp_path: Path,
+) -> None:
+    _, path, config = active_run_set(tmp_path)
+
+    payload = load_active_run_set(config, path)
+
+    assert payload["schema_version"] == 1
+    assert payload["expected_models"] == ["rarity"]
+    assert payload["expected_seeds"] == [42]
+    assert payload["expected_alert_budgets_per_million"] == [100_000, 500_000]
+    assert len(payload["expected_run_ids"]) == 2
+    assert len(payload["config_fingerprint"]) == 64
+    assert len(payload["dataset_hash"]) == 64
+
+
+def test_results_build_rejects_duplicate_or_partial_active_matrix(
+    tmp_path: Path,
+) -> None:
+    run_root, path, config = active_run_set(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["expected_run_ids"].append(payload["expected_run_ids"][0])
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    try:
+        build_results(
+            run_root,
+            tmp_path / "duplicate-results",
+            config=config,
+            run_set_manifest=path,
+        )
+    except ValueError as error:
+        assert "duplicate" in str(error)
+    else:
+        raise AssertionError("duplicate run id unexpectedly produced results")
+
+    payload["expected_run_ids"] = payload["expected_run_ids"][:1]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    try:
+        build_results(
+            run_root,
+            tmp_path / "partial-results",
+            config=config,
+            run_set_manifest=path,
+        )
+    except ValueError as error:
+        assert "incomplete" in str(error)
+    else:
+        raise AssertionError("partial matrix unexpectedly produced results")
+
+
+def test_results_build_rejects_mismatched_active_run_set_config(tmp_path: Path) -> None:
+    run_root, path, config = active_run_set(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["config_fingerprint"] = "0" * 64
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    try:
+        build_results(
+            run_root,
+            tmp_path / "mismatched-results",
+            config=config,
+            run_set_manifest=path,
+        )
+    except ValueError as error:
+        assert "configuration" in str(error)
+    else:
+        raise AssertionError("config mismatch unexpectedly produced results")

@@ -5,6 +5,7 @@ from typing import Annotated
 
 import typer
 
+from latmove_tgn.config import load_config
 from latmove_tgn.reporting.aggregate import build_results
 from latmove_tgn.reporting.validate import validate_results
 
@@ -15,6 +16,8 @@ app = typer.Typer()
 def build(
     run_root: Annotated[Path, typer.Option()] = Path("artifacts/runs"),
     output: Annotated[Path, typer.Option()] = Path("results"),
+    config: Annotated[Path, typer.Option()] = Path("configs/dev.yaml"),
+    run_set_manifest: Annotated[Path | None, typer.Option()] = None,
     validate_only: Annotated[bool, typer.Option()] = False,
 ) -> None:
     """Aggregate runs or validate an existing results package."""
@@ -27,7 +30,15 @@ def build(
             raise typer.Exit(1)
         typer.echo("results validation passed")
         return
-    manifest = build_results(run_root, output)
+    active_manifest = run_set_manifest or run_root / (
+        f"{config.stem}-active-run-set.json"
+    )
+    manifest = build_results(
+        run_root,
+        output,
+        config=load_config(config),
+        run_set_manifest=active_manifest,
+    )
     source_run_ids = manifest["source_run_ids"]
     if not isinstance(source_run_ids, list):
         raise typer.Exit(1)
