@@ -92,6 +92,23 @@ class SuspiciousPath:
 
 
 @dataclass(frozen=True, slots=True)
+class GroundTruthPath:
+    path_id: str
+    scenario_id: str
+    technique: str
+    event_ids: tuple[str, ...]
+    start_time: int
+
+    def __post_init__(self) -> None:
+        if not self.path_id or not self.scenario_id or not self.technique:
+            raise ValueError("ground-truth path identifiers must not be empty")
+        if not self.event_ids:
+            raise ValueError("ground-truth path must contain event IDs")
+        if self.start_time < 0:
+            raise ValueError("ground-truth start_time must be non-negative")
+
+
+@dataclass(frozen=True, slots=True)
 class DatasetManifest:
     dataset_name: str
     output_dir: Path
