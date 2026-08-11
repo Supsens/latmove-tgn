@@ -12,10 +12,14 @@ from pathlib import Path
 from typing import cast
 
 import numpy as np
+import polars as pl
 from numpy.typing import NDArray
 
 from latmove_tgn.evaluation.run_repository import validate_run
-from latmove_tgn.reporting.figures import write_figures
+from latmove_tgn.reporting.figures import (
+    write_figures,
+    write_precision_recall_figure,
+)
 from latmove_tgn.reporting.summary import write_summary
 from latmove_tgn.reporting.tables import write_comparison_tables, write_csv
 from latmove_tgn.reporting.validate import validate_results
@@ -34,6 +38,7 @@ class SummaryStatistics:
 
 @dataclass(frozen=True, slots=True)
 class RunRecord:
+    run_dir: Path
     run_id: str
     dataset_name: str
     dataset_hash: str
@@ -94,6 +99,7 @@ def _load_records(run_root: Path) -> list[RunRecord]:
         memory = json.loads((run_dir / "memory.json").read_text())
         records.append(
             RunRecord(
+                run_dir=run_dir,
                 run_id=str(manifest["run_id"]),
                 dataset_name=str(manifest["dataset_name"]),
                 dataset_hash=str(manifest["dataset_hash"]),
@@ -294,6 +300,26 @@ def _path_rows(records: list[RunRecord]) -> list[dict[str, object]]:
     return rows
 
 
+def _precision_recall_series(
+    records: list[RunRecord],
+) -> list[tuple[str, int, NDArray[np.int64], NDArray[np.float64]]]:
+    minimum_budget = min(record.alert_budget_per_million for record in records)
+    series = []
+    for record in records:
+        if record.alert_budget_per_million != minimum_budget:
+            continue
+        scores = pl.read_parquet(record.run_dir / "scores.parquet")
+        series.append(
+            (
+                record.model_name,
+                record.seed,
+                scores["label"].to_numpy().astype(np.int64),
+                scores["anomaly_score"].to_numpy().astype(np.float64),
+            )
+        )
+    return series
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -320,6 +346,10 @@ def build_results(run_root: Path, output_dir: Path) -> dict[str, object]:
         )
         _write_per_seed(_per_seed_rows(records), staging / "per_seed" / "metrics.csv")
         write_figures(rows, staging / "figures")
+        write_precision_recall_figure(
+            _precision_recall_series(records),
+            staging / "figures",
+        )
         summary = write_summary(rows, staging)
         (staging / "summary.json").write_text(
             json.dumps(summary, indent=2),

@@ -239,6 +239,7 @@ Seed aggregates report mean, sample standard deviation, min/max, and a determini
 | `tables/comparison.tex` | LaTeX table for the paper. |
 | `tables/path_metrics.csv` | Separate path-level results or explicit unavailability. |
 | `figures/model_comparison.*` | Main performance comparison in PNG and PDF. |
+| `figures/precision_recall.*` | Per-seed and mean precision-recall curves for the five primary models. |
 | `figures/runtime_memory.*` | Runtime/memory trade-off. |
 | `figures/tgn_ablation.*` | TGN component ablation. |
 | `limitations.md` | Claim boundaries to carry into the paper. |

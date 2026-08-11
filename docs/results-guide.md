@@ -52,6 +52,7 @@ Keep this separate from LANL. Report ordered/exact path metrics and held-out tec
 ## Recommended figures
 
 - `model_comparison.pdf`: primary metric comparison.
+- `precision_recall.pdf`: seed curves and seed-mean ranking comparison.
 - `runtime_memory.pdf`: accuracy/resource trade-off.
 - `tgn_ablation.pdf`: component contribution.
 

@@ -53,6 +53,8 @@ def test_deleted_results_regenerate_with_identical_logical_manifest(
     assert (output / "tables" / "comparison.tex").exists()
     assert (output / "figures" / "model_comparison.png").exists()
     assert (output / "figures" / "model_comparison.pdf").exists()
+    assert (output / "figures" / "precision_recall.png").exists()
+    assert (output / "figures" / "precision_recall.pdf").exists()
     with (output / "dataset_statistics.csv").open(
         encoding="utf-8", newline=""
     ) as handle:

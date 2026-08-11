@@ -20,6 +20,8 @@ REQUIRED = {
     "tables/path_metrics.csv",
     "figures/model_comparison.png",
     "figures/model_comparison.pdf",
+    "figures/precision_recall.png",
+    "figures/precision_recall.pdf",
     "figures/runtime_memory.png",
     "figures/runtime_memory.pdf",
     "figures/tgn_ablation.png",
