@@ -297,8 +297,10 @@ class TGNScorer:
         for epoch in range(self.epochs):
             self.reset_state()
             sampler = TemporalNegativeSampler(self.seed + epoch)
-            losses = []
-            for batch in batches:
+            losses: list[float] = []
+            pending_losses: list[Tensor] = []
+            optimizer.zero_grad()
+            for batch_index, batch in enumerate(batches):
                 network.train()
                 positive_logits = self._normal_logits(batch)
                 loss = F.binary_cross_entropy_with_logits(
@@ -334,16 +336,23 @@ class TGNScorer:
                         negative_logits,
                         torch.zeros_like(negative_logits),
                     )
-                optimizer.zero_grad()
-                loss.backward()  # type: ignore[no-untyped-call]
-                optimizer.step()
                 losses.append(float(loss.detach()))
-                self.observe(batch)
+                pending_losses.append(loss)
+                self._observe_training(batch)
                 sampler.observe_nodes(
                     host
                     for event in batch.events.events
                     for host in (event.source_host, event.destination_host)
                 )
+                window_complete = len(pending_losses) == 32
+                epoch_complete = batch_index == len(batches) - 1
+                if window_complete or epoch_complete:
+                    torch.stack(pending_losses).mean().backward()  # type: ignore[no-untyped-call]
+                    optimizer.step()
+                    pending_losses.clear()
+                    self._detach_memory()
+                    if not epoch_complete:
+                        optimizer.zero_grad()
             self.training_losses.append(float(np.mean(losses)))
         self.reset_state()
         network.eval()
@@ -361,14 +370,21 @@ class TGNScorer:
             dtype=np.float64,
         )
 
-    def observe(self, batch: ModelBatch) -> None:
+    def _update_temporal_state(
+        self,
+        batch: ModelBatch,
+        track_gradients: bool,
+    ) -> None:
         self._validate_order(batch.timestamp)
         network = self._require_network()
-        network.eval()
+        if track_gradients:
+            network.train()
+        else:
+            network.eval()
         sources, destinations = self._indices(batch)
         source_memory = self._memory_matrix(sources)
         destination_memory = self._memory_matrix(destinations)
-        with torch.no_grad():
+        if track_gradients:
             messages = network.messages(
                 self._edge_matrix(batch),
                 source_memory,
@@ -380,6 +396,19 @@ class TGNScorer:
                 messages,
                 destination_memory,
             )
+        else:
+            with torch.no_grad():
+                messages = network.messages(
+                    self._edge_matrix(batch),
+                    source_memory,
+                    destination_memory,
+                    self._time_matrix(sources, destinations, batch.timestamp),
+                )
+                source_updates = network.memory_updater(messages, source_memory)
+                destination_updates = network.memory_updater(
+                    messages,
+                    destination_memory,
+                )
         grouped: dict[int, list[Tensor]] = defaultdict(list)
         for source, destination, source_value, destination_value in zip(
             sources.tolist(),
@@ -388,8 +417,14 @@ class TGNScorer:
             destination_updates,
             strict=True,
         ):
-            grouped[int(source)].append(source_value.detach().cpu())
-            grouped[int(destination)].append(destination_value.detach().cpu())
+            grouped[int(source)].append(
+                source_value if track_gradients else source_value.detach().cpu()
+            )
+            grouped[int(destination)].append(
+                destination_value
+                if track_gradients
+                else destination_value.detach().cpu()
+            )
         if self.use_memory:
             for node, values in grouped.items():
                 self.memory[node] = torch.stack(values).mean(dim=0)
@@ -412,6 +447,17 @@ class TGNScorer:
             ][-self.neighbor_limit :]
         self.observed_event_ids.extend(batch.events.event_ids)
         self.last_timestamp = batch.timestamp
+
+    def _observe_training(self, batch: ModelBatch) -> None:
+        self._update_temporal_state(batch, track_gradients=True)
+
+    def _detach_memory(self) -> None:
+        self.memory = {
+            node: memory.detach().cpu() for node, memory in self.memory.items()
+        }
+
+    def observe(self, batch: ModelBatch) -> None:
+        self._update_temporal_state(batch, track_gradients=False)
 
     def reset_state(self) -> None:
         self.memory.clear()

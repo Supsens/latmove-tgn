@@ -169,7 +169,9 @@ class GRULinkScorer:
             self.reset_state()
             sampler = TemporalNegativeSampler(self.seed + epoch)
             epoch_losses: list[float] = []
-            for batch in batches:
+            pending_losses: list[Tensor] = []
+            optimizer.zero_grad()
+            for batch_index, batch in enumerate(batches):
                 network.train()
                 positive_logits = self._normal_logits(batch)
                 positive_loss = F.binary_cross_entropy_with_logits(
@@ -209,16 +211,23 @@ class GRULinkScorer:
                         negative_logits,
                         torch.zeros_like(negative_logits),
                     )
-                optimizer.zero_grad()
-                loss.backward()  # type: ignore[no-untyped-call]
-                optimizer.step()
                 epoch_losses.append(float(loss.detach()))
-                self.observe(batch)
+                pending_losses.append(loss)
+                self._observe_training(batch)
                 sampler.observe_nodes(
                     host
                     for event in batch.events.events
                     for host in (event.source_host, event.destination_host)
                 )
+                window_complete = len(pending_losses) == 32
+                epoch_complete = batch_index == len(batches) - 1
+                if window_complete or epoch_complete:
+                    torch.stack(pending_losses).mean().backward()  # type: ignore[no-untyped-call]
+                    optimizer.step()
+                    pending_losses.clear()
+                    self._detach_online_state()
+                    if not epoch_complete:
+                        optimizer.zero_grad()
             self.training_losses.append(float(np.mean(epoch_losses)))
         self.reset_state()
         network.eval()
@@ -235,17 +244,36 @@ class GRULinkScorer:
             dtype=np.float64,
         )
 
-    def observe(self, batch: ModelBatch) -> None:
+    def _update_online_state(self, batch: ModelBatch, track_gradients: bool) -> None:
         network = self._require_network()
-        network.eval()
+        if track_gradients:
+            network.train()
+        else:
+            network.eval()
         features, sources, destinations, state = self._tensors(batch)
-        with torch.no_grad():
+        if track_gradients:
             updated = network.update_state(features, destinations, state)
+        else:
+            with torch.no_grad():
+                updated = network.update_state(features, destinations, state)
         grouped: dict[int, list[Tensor]] = defaultdict(list)
         for source, value in zip(sources.tolist(), updated, strict=True):
-            grouped[int(source)].append(value.detach().cpu())
+            grouped[int(source)].append(
+                value if track_gradients else value.detach().cpu()
+            )
         for source, values in grouped.items():
             self.online_state[source] = torch.stack(values).mean(dim=0)
+
+    def _observe_training(self, batch: ModelBatch) -> None:
+        self._update_online_state(batch, track_gradients=True)
+
+    def _detach_online_state(self) -> None:
+        self.online_state = {
+            node: state.detach().cpu() for node, state in self.online_state.items()
+        }
+
+    def observe(self, batch: ModelBatch) -> None:
+        self._update_online_state(batch, track_gradients=False)
 
     def reset_state(self) -> None:
         self.online_state.clear()

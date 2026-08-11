@@ -29,3 +29,21 @@ def test_tgn_tiny_training_loss_decreases() -> None:
     )
     model.fit(neural_batches())
     assert model.training_losses[-1] < model.training_losses[0]
+
+
+def test_tgn_recurrent_message_and_memory_modules_receive_temporal_loss_gradients() -> None:
+    model = TGNScorer(
+        seed=42,
+        hidden_dim=8,
+        epochs=1,
+        learning_rate=0.03,
+    )
+    model.fit(neural_batches())
+
+    assert model.network is not None
+    message_gradient = model.network.message_projection[0].weight.grad
+    memory_gradient = model.network.memory_updater.weight_ih.grad
+    assert message_gradient is not None
+    assert memory_gradient is not None
+    assert float(message_gradient.norm()) > 0.0
+    assert float(memory_gradient.norm()) > 0.0
