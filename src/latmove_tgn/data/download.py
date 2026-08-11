@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
@@ -218,6 +219,7 @@ def download_parallel_resumable(
     minimum_free_bytes: int,
     connections: int = 8,
     chunk_size_bytes: int | None = None,
+    progress: Callable[[int, int], None] | None = None,
 ) -> DownloadReceipt:
     """Resume a large official file through independently validated ranges."""
 
@@ -279,9 +281,14 @@ def download_parallel_resumable(
         temporary_manifest.replace(parts_manifest)
 
     with ThreadPoolExecutor(max_workers=min(connections, len(parts))) as executor:
-        futures = [executor.submit(_download_range, url, part, total) for part in parts]
-        for future in as_completed(futures):
+        futures = {
+            executor.submit(_download_range, url, part, total): part
+            for part in parts
+        }
+        for completed, future in enumerate(as_completed(futures), start=1):
             future.result()
+            if progress is not None:
+                progress(completed, len(parts))
 
     assembling = destination.with_suffix(destination.suffix + ".assembling")
     digest_state = hashlib.sha256()

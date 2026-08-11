@@ -46,6 +46,8 @@ class RunRecord:
     memory_delta_mb: float
     test_event_count: int
     alert_count: int
+    split_event_counts: dict[str, int]
+    labelled_event_count: int
 
 
 def aggregate_values(values: tuple[float, ...]) -> SummaryStatistics:
@@ -105,6 +107,13 @@ def _load_records(run_root: Path) -> list[RunRecord]:
                 memory_delta_mb=float(memory["rss_delta_bytes"]) / (1024 * 1024),
                 test_event_count=int(manifest["event_count"]),
                 alert_count=int(manifest["alert_count"]),
+                split_event_counts={
+                    str(name): int(value)
+                    for name, value in cast(
+                        dict[str, int], manifest["split_event_counts"]
+                    ).items()
+                },
+                labelled_event_count=int(manifest["labelled_event_count"]),
             )
         )
     if not records:
@@ -230,19 +239,22 @@ def _dataset_statistics(records: list[RunRecord]) -> list[dict[str, object]]:
         if key in seen:
             continue
         seen.add(key)
-        run_dir = None
+        split_counts = record.split_event_counts
         rows.append(
             {
                 "dataset_name": record.dataset_name,
                 "dataset_hash": record.dataset_hash,
-                "test_event_count": record.test_event_count,
+                "train_event_count": split_counts["train"],
+                "validation_event_count": split_counts["validation"],
+                "test_event_count": split_counts["test"],
+                "total_selected_event_count": sum(split_counts.values()),
+                "labelled_event_count": record.labelled_event_count,
                 "note": (
                     "LANL/fixture event-level labels; complete path ground truth "
                     "is reported separately"
                 ),
             }
         )
-        del run_dir
     return rows
 
 

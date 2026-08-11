@@ -57,6 +57,12 @@ def download(
     receipts = []
     for name in APPROVED_FILES:
         if name == "auth.txt.gz":
+            def show_progress(completed: int, total: int) -> None:
+                typer.echo(
+                    f"auth.txt.gz ranges: {completed}/{total} "
+                    f"({100 * completed / total:.1f}%)"
+                )
+
             receipts.append(
                 download_parallel_resumable(
                     urls[name],
@@ -64,6 +70,7 @@ def download(
                     minimums[name],
                     connections=connections,
                     chunk_size_bytes=chunk_mib * 1024 * 1024,
+                    progress=show_progress,
                 )
             )
         else:

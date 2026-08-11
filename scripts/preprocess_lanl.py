@@ -17,7 +17,7 @@ def preprocess(
 ) -> None:
     """Build deterministic chronological Parquet partitions."""
 
-    manifest = preprocess_lanl(load_config(config))
+    manifest = preprocess_lanl(load_config(config), progress=typer.echo)
     typer.echo(
         f"processed {manifest.event_count} events to {manifest.output_dir} "
         f"(dataset {manifest.dataset_hash[:12]})"

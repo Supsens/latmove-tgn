@@ -372,6 +372,8 @@ def run_experiment(
             "dataset_name": config.dataset.name,
             "dataset_hash": dataset_hash,
             "split_event_id_hashes": dataset_manifest["event_id_hashes"],
+            "split_event_counts": dataset_manifest["split_counts"],
+            "labelled_event_count": dataset_manifest["labelled_event_count"],
             "feature_version": config.feature_version,
             "threshold": protocol.threshold,
             "alert_budget_per_million": alert_budget_per_million,
@@ -535,6 +537,8 @@ def _derive_budget_run(
             "dataset_name": config.dataset.name,
             "dataset_hash": dataset_hash,
             "split_event_id_hashes": dataset_manifest["event_id_hashes"],
+            "split_event_counts": dataset_manifest["split_counts"],
+            "labelled_event_count": dataset_manifest["labelled_event_count"],
             "feature_version": config.feature_version,
             "threshold": threshold,
             "alert_budget_per_million": alert_budget_per_million,
@@ -585,6 +589,7 @@ def _derive_budget_run(
 def run_matrix(
     config: AppConfig,
     run_root: Path = Path("artifacts/runs"),
+    progress: Callable[[str], None] | None = None,
 ) -> tuple[RunManifest, ...]:
     """Run every configured model, ablation, seed, and alert budget."""
 
@@ -593,10 +598,17 @@ def run_matrix(
     manifests = []
     for name in names:
         for seed in config.experiment.seeds:
+            if progress is not None:
+                progress(f"Scoring {name} with seed {seed}")
             source = run_experiment(config, name, seed, budgets[0], run_root)
             manifests.append(source)
             manifests.extend(
                 _derive_budget_run(config, source, budget, run_root)
                 for budget in budgets[1:]
             )
+            if progress is not None:
+                progress(
+                    f"Completed {name} seed {seed} across "
+                    f"{len(budgets)} alert budgets"
+                )
     return tuple(manifests)

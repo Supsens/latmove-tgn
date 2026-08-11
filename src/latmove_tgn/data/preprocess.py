@@ -4,6 +4,7 @@ import hashlib
 import json
 import shutil
 import tempfile
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 from typing import cast
@@ -36,15 +37,27 @@ def _id_hash(ids: list[int]) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def _fit_training_vocabulary(config: AppConfig) -> FeatureVocabulary:
-    training_events = []
+def _fit_training_vocabulary(
+    config: AppConfig,
+    progress: Callable[[str], None] | None,
+) -> FeatureVocabulary:
+    authentication_types: set[str] = set()
+    logon_types: set[str] = set()
+    next_report = 5_000_000
     for event in iter_auth_events(config.dataset.auth_path):
         if event.timestamp >= config.split.train_end:
             break
-        training_events.append(event)
-    if not training_events:
+        authentication_types.add(event.authentication_type)
+        logon_types.add(event.logon_type)
+        if progress is not None and event.event_id >= next_report:
+            progress(f"Vocabulary scan: {event.event_id:,} logon events")
+            next_report += 5_000_000
+    if not authentication_types or not logon_types:
         raise ValueError("training split contains no authentication events")
-    return FeatureVocabulary.fit(training_events)
+    return FeatureVocabulary(
+        {value: index for index, value in enumerate(sorted(authentication_types), 1)},
+        {value: index for index, value in enumerate(sorted(logon_types), 1)},
+    )
 
 
 def _in_attack_window(timestamp: int, attack_times: tuple[int, ...], config: AppConfig) -> bool:
@@ -76,14 +89,17 @@ def _select(
     return event_id % config.subset.benign_stride == 0
 
 
-def preprocess_lanl(config: AppConfig) -> DatasetManifest:
+def preprocess_lanl(
+    config: AppConfig,
+    progress: Callable[[str], None] | None = None,
+) -> DatasetManifest:
     """Create deterministic, leakage-safe Parquet partitions."""
 
     redteam_keys = read_redteam_keys(config.dataset.redteam_path)
     attack_times = tuple(sorted({key[0] for key in redteam_keys}))
     if not attack_times:
         raise ValueError("red-team file contains no events")
-    vocabulary = _fit_training_vocabulary(config)
+    vocabulary = _fit_training_vocabulary(config, progress)
     feature_state = CausalFeatureState(vocabulary)
     feature_columns = tuple(f"feature_{name}" for name in FEATURE_NAMES)
     rows: dict[SplitName, list[dict[str, object]]] = {
@@ -94,9 +110,17 @@ def preprocess_lanl(config: AppConfig) -> DatasetManifest:
     matched_counts = {key: 0 for key in redteam_keys}
 
     relevant_end = attack_times[-1] + config.subset.attack_window_after_seconds
+    next_report = 5_000_000
     for batch in group_atomic_batches(iter_auth_events(config.dataset.auth_path)):
         if batch.timestamp > relevant_end:
             break
+        last_event_id = batch.events[-1].event_id
+        if progress is not None and last_event_id >= next_report:
+            progress(
+                f"Subset scan: {last_event_id:,} logons; "
+                f"selected {sum(len(value) for value in rows.values()):,}"
+            )
+            next_report += 5_000_000
         selected_events = []
         selected_splits: list[SplitName] = []
         pending_counts: dict[SplitName, int] = {

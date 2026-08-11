@@ -1,3 +1,4 @@
+import csv
 import json
 import shutil
 from pathlib import Path
@@ -52,6 +53,14 @@ def test_deleted_results_regenerate_with_identical_logical_manifest(
     assert (output / "tables" / "comparison.tex").exists()
     assert (output / "figures" / "model_comparison.png").exists()
     assert (output / "figures" / "model_comparison.pdf").exists()
+    with (output / "dataset_statistics.csv").open(
+        encoding="utf-8", newline=""
+    ) as handle:
+        statistics = next(csv.DictReader(handle))
+    assert statistics["train_event_count"] == "1"
+    assert statistics["validation_event_count"] == "1"
+    assert statistics["test_event_count"] == "4"
+    assert statistics["labelled_event_count"] == "2"
 
 
 def test_invalid_run_cannot_publish_results(tmp_path: Path) -> None:

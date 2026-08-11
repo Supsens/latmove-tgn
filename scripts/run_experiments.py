@@ -18,7 +18,7 @@ def run(
 ) -> None:
     """Run all models, seeds, budgets, and ablations."""
 
-    manifests = run_matrix(load_config(config), run_root)
+    manifests = run_matrix(load_config(config), run_root, progress=typer.echo)
     for manifest in manifests:
         typer.echo(manifest.run_id)
 
