@@ -12,8 +12,9 @@ Then record the `results/manifest.json` hash, generation time, reporting seed, d
 
 ## Which file to use
 
-- Use `tables/comparison.csv` for analysis, plotting, and spreadsheet work.
-- Use `tables/comparison.tex` for the initial LaTeX table, then adjust only presentation—not values.
+- Use `tables/comparison.csv` for complete analysis, plotting, and confidence intervals.
+- Use `tables/paper_comparison.csv` for a compact spreadsheet view.
+- Use `tables/paper_comparison.tex` for the initial LaTeX table, then adjust only presentation—not values.
 - Use `per_seed/metrics.csv` for significance/variability discussion.
 - Use `dataset_statistics.csv` for the dataset section.
 - Use vector PDFs for the paper and PNGs for slides/mentor previews.

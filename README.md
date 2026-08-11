@@ -234,9 +234,10 @@ Seed aggregates report mean, sample standard deviation, min/max, and a determini
 | `summary.md` / `summary.json` | Executive result summary and machine-readable values. |
 | `dataset_statistics.csv` | Split/class counts plus raw archive SHA-256 provenance for the experimental setup section. |
 | `per_seed/metrics.csv` | Raw seed-level evidence and variability analysis. |
-| `tables/comparison.csv` | Master model comparison data. |
-| `tables/comparison.md` | Human-readable comparison table. |
-| `tables/comparison.tex` | LaTeX table for the paper. |
+| `tables/comparison.*` | Comprehensive machine/audit table with means, SDs, and confidence intervals. |
+| `tables/paper_comparison.csv` | Compact five-model comparison for spreadsheet analysis. |
+| `tables/paper_comparison.md` | Compact mentor-readable comparison table. |
+| `tables/paper_comparison.tex` | Compact LaTeX table with mean ± SD cells. |
 | `tables/path_metrics.csv` | Separate path-level results or explicit unavailability. |
 | `figures/model_comparison.*` | Main performance comparison in PNG and PDF. |
 | `figures/precision_recall.*` | Per-seed and mean precision-recall curves for the five primary models. |

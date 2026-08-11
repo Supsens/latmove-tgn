@@ -21,7 +21,11 @@ from latmove_tgn.reporting.figures import (
     write_precision_recall_figure,
 )
 from latmove_tgn.reporting.summary import write_summary
-from latmove_tgn.reporting.tables import write_comparison_tables, write_csv
+from latmove_tgn.reporting.tables import (
+    write_comparison_tables,
+    write_csv,
+    write_paper_comparison_tables,
+)
 from latmove_tgn.reporting.validate import validate_results
 
 REPORTING_SEED = 2026
@@ -339,6 +343,7 @@ def build_results(run_root: Path, output_dir: Path) -> dict[str, object]:
     )
     try:
         write_comparison_tables(rows, staging / "tables")
+        write_paper_comparison_tables(rows, staging / "tables")
         write_csv(_path_rows(records), staging / "tables" / "path_metrics.csv")
         write_csv(
             _dataset_statistics(records),
