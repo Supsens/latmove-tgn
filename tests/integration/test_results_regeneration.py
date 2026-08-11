@@ -1,9 +1,11 @@
 import csv
+import hashlib
 import json
 import shutil
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
 import yaml
 
 from latmove_tgn.config import load_config
@@ -17,12 +19,27 @@ from latmove_tgn.reporting.aggregate import build_results
 from latmove_tgn.reporting.validate import validate_results
 
 
-def make_runs(tmp_path: Path) -> Path:
+def rehash_run_artifact(run_dir: Path, artifact: Path) -> None:
+    validation_path = run_dir / "validation.json"
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    relative = artifact.relative_to(run_dir).as_posix()
+    validation["artifact_hashes"][relative] = hashlib.sha256(
+        artifact.read_bytes()
+    ).hexdigest()
+    validation_path.write_text(json.dumps(validation), encoding="utf-8")
+
+
+def make_runs(tmp_path: Path, bootstrap_samples: int | None = None) -> Path:
     config = load_config(Path("configs/dev.yaml"))
     dataset = config.dataset.model_copy(
         update={"processed_dir": tmp_path / "processed"}
     )
-    config = config.model_copy(update={"dataset": dataset})
+    experiment = config.experiment
+    if bootstrap_samples is not None:
+        experiment = experiment.model_copy(
+            update={"bootstrap_samples": bootstrap_samples}
+        )
+    config = config.model_copy(update={"dataset": dataset, "experiment": experiment})
     preprocess_lanl(config)
     run_root = tmp_path / "runs"
     for seed in (42, 43, 44):
@@ -97,14 +114,58 @@ def test_deleted_results_regenerate_with_identical_logical_manifest(
 
 
 def test_results_manifest_records_configured_bootstrap_samples(tmp_path: Path) -> None:
-    run_root = make_runs(tmp_path)
+    run_root = make_runs(tmp_path, bootstrap_samples=17)
     config = load_config(Path("configs/dev.yaml"))
+    dataset = config.dataset.model_copy(
+        update={"processed_dir": tmp_path / "processed"}
+    )
     experiment = config.experiment.model_copy(update={"bootstrap_samples": 17})
-    config = config.model_copy(update={"experiment": experiment})
+    config = config.model_copy(update={"dataset": dataset, "experiment": experiment})
 
     manifest = build_results(run_root, tmp_path / "results", config=config)
 
     assert manifest["bootstrap_samples"] == 17
+
+
+def test_results_build_infers_and_uses_persisted_bootstrap_samples(
+    tmp_path: Path,
+) -> None:
+    run_root = make_runs(tmp_path, bootstrap_samples=1)
+    for f1, run_dir in zip(
+        (0.0, 0.5, 1.0),
+        sorted(path for path in run_root.iterdir() if path.is_dir()),
+        strict=True,
+    ):
+        metrics_path = run_dir / "event_metrics.json"
+        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+        metrics["f1"] = f1
+        metrics_path.write_text(json.dumps(metrics), encoding="utf-8")
+        rehash_run_artifact(run_dir, metrics_path)
+
+    manifest = build_results(run_root, tmp_path / "results")
+    with (tmp_path / "results" / "tables" / "comparison.csv").open(
+        encoding="utf-8", newline=""
+    ) as handle:
+        comparison = next(csv.DictReader(handle))
+
+    assert manifest["bootstrap_samples"] == 1
+    assert comparison["f1_ci_low"] == comparison["f1_ci_high"]
+
+
+def test_results_build_rejects_disagreeing_persisted_run_configs(
+    tmp_path: Path,
+) -> None:
+    run_root = make_runs(tmp_path)
+    run_dir = next(path for path in run_root.iterdir() if path.is_dir())
+    config_path = run_dir / "config.yaml"
+    serialized = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    assert isinstance(serialized, dict)
+    serialized["experiment"]["bootstrap_samples"] = 201
+    config_path.write_text(yaml.safe_dump(serialized), encoding="utf-8")
+    rehash_run_artifact(run_dir, config_path)
+
+    with pytest.raises(ValueError, match="configuration"):
+        build_results(run_root, tmp_path / "results")
 
 
 def test_invalid_run_cannot_publish_results(tmp_path: Path) -> None:

@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 import polars as pl
@@ -9,6 +10,26 @@ from latmove_tgn.data.preprocess import preprocess_lanl
 from latmove_tgn.evaluation import evaluator
 from latmove_tgn.evaluation.evaluator import run_experiment
 from latmove_tgn.evaluation.run_repository import validate_run
+
+RULE_COLUMNS = (
+    "threshold",
+    "threshold_semantics",
+    "configured_alert_budget_per_million",
+    "validation_event_count",
+    "target_validation_alert_count",
+    "achieved_validation_alert_count",
+    "achieved_validation_alerts_per_million",
+)
+
+
+def rehash_artifact(run_dir: Path, artifact: Path) -> None:
+    validation_path = run_dir / "validation.json"
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    relative = artifact.relative_to(run_dir).as_posix()
+    validation["artifact_hashes"][relative] = hashlib.sha256(
+        artifact.read_bytes()
+    ).hexdigest()
+    validation_path.write_text(json.dumps(validation), encoding="utf-8")
 
 
 def prepared_config(tmp_path: Path):
@@ -149,3 +170,93 @@ def test_run_validation_recomputes_strict_alert_decisions(tmp_path: Path) -> Non
     report = validate_run(manifest.run_dir)
 
     assert "score alert decisions do not match recorded threshold rule" in report.errors
+
+
+def test_run_validation_rejects_rule_column_tampering_in_scores_and_alerts(
+    tmp_path: Path,
+) -> None:
+    config = prepared_config(tmp_path)
+    manifest = run_experiment(
+        config,
+        model_name="rarity",
+        seed=42,
+        alert_budget_per_million=1_000_000,
+        run_root=tmp_path / "runs",
+    )
+    for artifact_name in ("scores.parquet", "alerts.parquet"):
+        for field in RULE_COLUMNS:
+            tampered_run = tmp_path / f"tampered-{artifact_name}-{field}"
+            shutil.copytree(manifest.run_dir, tampered_run)
+            artifact = tampered_run / artifact_name
+            frame = pl.read_parquet(artifact)
+            assert frame.height > 0
+            original = frame[field][0]
+            if field == "threshold_semantics":
+                changed = "strict" if original == "inclusive" else "inclusive"
+            elif isinstance(original, int):
+                changed = original + 1
+            else:
+                changed = float(original) + 0.01
+            frame.with_columns(
+                pl.lit(changed).cast(frame.schema[field]).alias(field)
+            ).write_parquet(artifact)
+            rehash_artifact(tampered_run, artifact)
+
+            report = validate_run(tampered_run)
+
+            assert (
+                f"{artifact_name} threshold rule column differs from manifest: {field}"
+                in report.errors
+            )
+
+
+def test_run_validation_requires_alerts_to_copy_all_filtered_score_fields(
+    tmp_path: Path,
+) -> None:
+    config = prepared_config(tmp_path)
+    manifest = run_experiment(
+        config,
+        model_name="rarity",
+        seed=42,
+        alert_budget_per_million=1_000_000,
+        run_root=tmp_path / "runs",
+    )
+    alerts_path = manifest.run_dir / "alerts.parquet"
+    alerts = pl.read_parquet(alerts_path)
+    assert alerts.height > 0
+    alerts.with_columns(pl.lit("tampered-host").alias("source")).write_parquet(
+        alerts_path
+    )
+    rehash_artifact(manifest.run_dir, alerts_path)
+
+    report = validate_run(manifest.run_dir)
+
+    assert "alerts are not an exact filtered copy of scores" in report.errors
+
+
+def test_run_validation_rejects_missing_rule_columns_without_crashing(
+    tmp_path: Path,
+) -> None:
+    config = prepared_config(tmp_path)
+    manifest = run_experiment(
+        config,
+        model_name="rarity",
+        seed=42,
+        alert_budget_per_million=1_000_000,
+        run_root=tmp_path / "runs",
+    )
+    for artifact_name in ("scores.parquet", "alerts.parquet"):
+        tampered_run = tmp_path / f"missing-rule-{artifact_name}"
+        shutil.copytree(manifest.run_dir, tampered_run)
+        artifact = tampered_run / artifact_name
+        pl.read_parquet(artifact).drop("validation_event_count").write_parquet(
+            artifact
+        )
+        rehash_artifact(tampered_run, artifact)
+
+        report = validate_run(tampered_run)
+
+        assert (
+            f"{artifact_name} threshold rule column is missing: validation_event_count"
+            in report.errors
+        )

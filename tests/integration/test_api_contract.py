@@ -1,6 +1,9 @@
 import hashlib
+import json
 from pathlib import Path
 
+import polars as pl
+import pytest
 from fastapi.testclient import TestClient
 
 from latmove_tgn.api.app import create_app
@@ -91,6 +94,28 @@ def test_event_window_is_half_open_and_scores_are_consistent(
         params={"from_seconds": 30, "to_seconds": 20},
     )
     assert invalid.status_code == 400
+
+
+def test_api_rejects_runs_with_divergent_manifest_and_event_rules(
+    tmp_path: Path,
+) -> None:
+    client, manifest = client_with_run(tmp_path)
+    scores_path = manifest.run_dir / "scores.parquet"
+    scores = pl.read_parquet(scores_path).with_columns(
+        (pl.col("target_validation_alert_count") + 1).alias(
+            "target_validation_alert_count"
+        )
+    )
+    scores.write_parquet(scores_path)
+    validation_path = manifest.run_dir / "validation.json"
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    validation["artifact_hashes"]["scores.parquet"] = sha256(scores_path)
+    validation_path.write_text(json.dumps(validation), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="invalid run artifact"):
+        client.get(f"/api/v1/runs/{manifest.run_id}/summary")
+    with pytest.raises(ValueError, match="invalid run artifact"):
+        client.get(f"/api/v1/runs/{manifest.run_id}/events")
 
 
 def test_paths_and_results_comparison_follow_contract(tmp_path: Path) -> None:

@@ -63,3 +63,57 @@ Task 3 is committed in the commit containing this report with subject
   semantics.
 - The full pytest run reports one existing Starlette/httpx deprecation warning; it does not
   affect test outcomes.
+
+## Round 1 review fixes
+
+### Status and design
+
+- Completed both Important review findings with new red/green integration regressions.
+- `build_results(config=None)` now loads and validates `config.yaml` from every selected
+  immutable run, requires one canonical configuration fingerprint, and uses that persisted
+  configuration's `experiment.bootstrap_samples`. A supplied configuration must also match
+  the selected runs; no silent numeric fallback remains.
+- Run validation now checks every serialized threshold-rule column in both `scores.parquet`
+  and `alerts.parquet` against the manifest rule: threshold, semantics, configured target,
+  validation count, target/achieved counts, and achieved validation rate.
+- Alert artifacts must have the exact expected projection and equal the ordered filtered
+  score rows across every field. Alert decisions continue to be recomputed through the
+  shared `apply_alert_threshold` function.
+- Because all API run access passes through `validate_run`, a manifest/event rule divergence
+  is rejected before either summary or event contracts can be returned.
+
+### Covering tests and exact results
+
+- Added persisted-config inference/behavior coverage using `bootstrap_samples=1`, plus mixed
+  selected-run configuration rejection.
+- Added value-tampering coverage for all seven rule fields in both Parquet artifacts,
+  missing-column coverage, full alert payload-copy tampering, and API rejection of divergent
+  manifest/event rule provenance.
+- Focused command over results regeneration, run artifacts, and API: **23 passed**, 1
+  existing deprecation warning, in 41.83s.
+- `.venv\\Scripts\\python.exe -m pytest -q`: **126 passed**, 1 existing deprecation
+  warning, in 89.35s.
+- `.venv\\Scripts\\ruff.exe check src tests`: **all checks passed**.
+- `.venv\\Scripts\\mypy.exe src`: **success**, 52 source files.
+- `npm test -- --run lib/__tests__/contracts.test.ts`: **3 passed**.
+- `npm run typecheck`: **passed**.
+
+### Self-review
+
+- Mutating any one duplicated rule field now fails validation independently in scores and
+  alerts, even when artifact hashes are recomputed.
+- Missing rule columns return validation errors rather than raising from projection logic.
+- Same-ID alert payload tampering is caught, so ID/order equality is not the only copy check.
+- Config inference considers only the explicitly selected runs and validates every persisted
+  config as `AppConfig`; a mismatch is rejected before result publication.
+- The preserved archival source document was not edited, and the unrelated untracked plan
+  remains excluded.
+
+### Commit
+
+Round 1 fixes are committed in the commit containing this appendix with subject
+`Fix Task 3 review findings`.
+
+### Concerns
+
+- The existing Starlette/httpx deprecation warning remains unchanged and non-failing.

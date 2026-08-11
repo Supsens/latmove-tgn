@@ -30,6 +30,36 @@ REQUIRED_FILES = {
     "validation.json",
 }
 
+RULE_COLUMNS = {
+    "threshold": "threshold",
+    "threshold_semantics": "threshold_semantics",
+    "configured_alert_budget_per_million": "configured_budget_per_million",
+    "validation_event_count": "validation_event_count",
+    "target_validation_alert_count": "target_alert_count",
+    "achieved_validation_alert_count": "achieved_alert_count",
+    "achieved_validation_alerts_per_million": (
+        "achieved_validation_alerts_per_million"
+    ),
+}
+
+ALERT_COLUMNS = [
+    "event_id",
+    "timestamp",
+    "source",
+    "destination",
+    "anomaly_score",
+    "configured_alert_budget_per_million",
+    "validation_event_count",
+    "target_validation_alert_count",
+    "achieved_validation_alert_count",
+    "achieved_validation_alerts_per_million",
+    "threshold",
+    "threshold_semantics",
+    "model_name",
+    "model_version",
+    "run_id",
+]
+
 
 @dataclass(frozen=True, slots=True)
 class RunValidationReport:
@@ -86,6 +116,27 @@ def _threshold_rule(manifest: dict[str, object]) -> AlertThresholdRule:
     )
 
 
+def _validate_rule_columns(
+    frame: pl.DataFrame,
+    artifact_name: str,
+    rule: AlertThresholdRule,
+) -> list[str]:
+    errors = []
+    for column, attribute in RULE_COLUMNS.items():
+        if column not in frame.columns:
+            errors.append(
+                f"{artifact_name} threshold rule column is missing: {column}"
+            )
+            continue
+        expected = getattr(rule, attribute)
+        if any(value != expected for value in frame[column].to_list()):
+            errors.append(
+                f"{artifact_name} threshold rule column differs from manifest: "
+                f"{column}"
+            )
+    return errors
+
+
 def validate_run(run_dir: Path) -> RunValidationReport:
     """Validate completeness, hashes, alerts, and path references."""
 
@@ -136,6 +187,8 @@ def validate_run(run_dir: Path) -> RunValidationReport:
         scores = pl.read_parquet(run_dir / "scores.parquet")
         alerts = pl.read_parquet(run_dir / "alerts.parquet")
         if rule is not None:
+            errors.extend(_validate_rule_columns(scores, "scores.parquet", rule))
+            errors.extend(_validate_rule_columns(alerts, "alerts.parquet", rule))
             expected_decisions = apply_alert_threshold(
                 scores["anomaly_score"].to_numpy().astype(np.float64),
                 rule,
@@ -151,6 +204,14 @@ def validate_run(run_dir: Path) -> RunValidationReport:
         actual_alert_ids = alerts["event_id"].cast(pl.String).to_list()
         if actual_alert_ids != expected_alert_ids:
             errors.append("alerts do not match thresholded scores")
+        if alerts.columns != ALERT_COLUMNS:
+            errors.append("alerts do not have the expected filtered score columns")
+        elif all(column in scores.columns for column in ALERT_COLUMNS):
+            expected_alerts = scores.filter(pl.col("is_alert")).select(ALERT_COLUMNS)
+            if not alerts.equals(expected_alerts):
+                errors.append("alerts are not an exact filtered copy of scores")
+        else:
+            errors.append("scores do not have the expected alert projection columns")
         if not scores["anomaly_score"].is_between(0.0, 1.0, closed="both").all():
             errors.append("scores are outside [0, 1]")
     if (run_dir / "paths.json").exists() and (run_dir / "alerts.parquet").exists():

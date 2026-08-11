@@ -14,11 +14,13 @@ from typing import cast
 
 import numpy as np
 import polars as pl
+import yaml
 from numpy.typing import NDArray
 
 from latmove_tgn.config import AppConfig
 from latmove_tgn.evaluation.run_repository import validate_run
 from latmove_tgn.evaluation.run_set import (
+    config_fingerprint,
     load_active_run_set,
     validate_active_run_set_records,
 )
@@ -195,6 +197,26 @@ def _assert_distinct_records(records: Sequence[RunRecord]) -> None:
         if combination in combinations:
             raise ValueError(f"duplicate model/seed/budget tuple: {combination}")
         combinations.add(combination)
+
+
+def _selected_run_config(records: Sequence[RunRecord]) -> AppConfig:
+    configs = []
+    fingerprints = set()
+    for record in records:
+        try:
+            raw = yaml.safe_load(
+                (record.run_dir / "config.yaml").read_text(encoding="utf-8")
+            )
+            run_config = AppConfig.model_validate(raw)
+        except (OSError, ValueError, yaml.YAMLError) as error:
+            raise ValueError(
+                f"selected run has an invalid configuration: {record.run_id}"
+            ) from error
+        configs.append(run_config)
+        fingerprints.add(config_fingerprint(run_config))
+    if len(fingerprints) != 1:
+        raise ValueError("selected runs have inconsistent configuration fingerprints")
+    return configs[0]
 
 
 def _metric(record: RunRecord, name: str) -> float:
@@ -483,11 +505,15 @@ def build_results(
         expected_run_ids = active_run_ids
     records = _load_records(run_root, expected_run_ids)
     _assert_distinct_records(records)
+    selected_config = _selected_run_config(records)
+    if config is not None and config_fingerprint(config) != config_fingerprint(
+        selected_config
+    ):
+        raise ValueError("provided configuration does not match selected run configuration")
+    config = selected_config
     if active_run_set is not None and config is not None:
         validate_active_run_set_records(config, active_run_set, records)
-    bootstrap_samples = (
-        config.experiment.bootstrap_samples if config is not None else 2_000
-    )
+    bootstrap_samples = config.experiment.bootstrap_samples
     rows = _aggregate_records(records, bootstrap_samples=bootstrap_samples)
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(
