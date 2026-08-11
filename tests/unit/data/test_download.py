@@ -165,6 +165,49 @@ def test_parallel_download_can_bound_range_chunk_size(tmp_path: Path, respx_mock
     assert destination.read_bytes() == b"abcdefgh"
 
 
+def test_parallel_range_retries_transient_transport_failure(
+    tmp_path: Path,
+    respx_mock,
+) -> None:
+    destination = tmp_path / "auth.txt.gz"
+    url = "https://example.test/auth"
+    respx_mock.get(url, headers={"Range": "bytes=0-0"}).mock(
+        return_value=httpx.Response(
+            206,
+            headers={"Content-Range": "bytes 0-0/6"},
+            content=b"a",
+        )
+    )
+    retrying = respx_mock.get(url, headers={"Range": "bytes=0-2"}).mock(
+        side_effect=[
+            httpx.ConnectTimeout("temporary TLS handshake timeout"),
+            httpx.Response(
+                206,
+                headers={"Content-Range": "bytes 0-2/6"},
+                content=b"abc",
+            ),
+        ]
+    )
+    respx_mock.get(url, headers={"Range": "bytes=3-5"}).mock(
+        return_value=httpx.Response(
+            206,
+            headers={"Content-Range": "bytes 3-5/6"},
+            content=b"def",
+        )
+    )
+
+    download_parallel_resumable(
+        url,
+        destination,
+        1,
+        connections=2,
+        chunk_size_bytes=3,
+    )
+
+    assert retrying.call_count == 2
+    assert destination.read_bytes() == b"abcdef"
+
+
 def test_insufficient_space_fails_before_http(tmp_path: Path, respx_mock) -> None:
     route = respx_mock.get("https://example.test/auth").mock(
         return_value=httpx.Response(200, content=b"data")

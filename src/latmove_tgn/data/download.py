@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -165,7 +166,7 @@ def _remote_size(url: str) -> int:
     return total
 
 
-def _download_range(url: str, part: RangePart, total: int) -> None:
+def _download_range_once(url: str, part: RangePart, total: int) -> None:
     expected_size = part.end - part.start + 1
     existing = part.path.stat().st_size if part.path.exists() else 0
     if existing > expected_size:
@@ -192,13 +193,27 @@ def _download_range(url: str, part: RangePart, total: int) -> None:
             raise ValueError(f"range part {part.index} response does not match request")
         mode = "ab" if existing else "wb"
         with part.path.open(mode) as handle:
-            for chunk in response.iter_bytes(chunk_size=1024 * 1024):
-                if chunk:
-                    handle.write(chunk)
-            handle.flush()
-            os.fsync(handle.fileno())
+            try:
+                for chunk in response.iter_bytes(chunk_size=1024 * 1024):
+                    if chunk:
+                        handle.write(chunk)
+            finally:
+                handle.flush()
+                os.fsync(handle.fileno())
     if part.path.stat().st_size != expected_size:
         raise ValueError(f"range part {part.index} is incomplete")
+
+
+def _download_range(url: str, part: RangePart, total: int) -> None:
+    attempts = 5
+    for attempt in range(attempts):
+        try:
+            _download_range_once(url, part, total)
+            return
+        except httpx.TransportError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(min(2**attempt, 8))
 
 
 def _copy_with_digest(
