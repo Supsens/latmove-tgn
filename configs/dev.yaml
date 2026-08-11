@@ -1,0 +1,31 @@
+dataset:
+  name: fixture
+  auth_path: data/fixtures/auth_small.txt
+  redteam_path: data/fixtures/redteam_small.txt
+  processed_dir: data/processed/fixture
+  scenario_path: data/scenarios/controlled_auth.csv
+split:
+  train_end: 15
+  validation_end: 20
+subset:
+  attack_window_before_seconds: 30
+  attack_window_after_seconds: 30
+  benign_stride: 1
+  max_train_events: 1000
+  max_validation_events: 1000
+  max_test_events: 1000
+path:
+  edge_threshold: 0.6
+  max_gap_seconds: 30
+  min_hops: 2
+  max_hops: 5
+  beam_width: 10
+experiment:
+  seeds: [42, 43, 44]
+  models: [rarity, tgn]
+  alert_budgets_per_million: [100000]
+  device: cpu
+  max_epochs: 5
+  patience: 2
+  bootstrap_samples: 200
+feature_version: causal-v1

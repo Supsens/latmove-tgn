@@ -1,0 +1,31 @@
+dataset:
+  name: lanl
+  auth_path: data/raw/lanl/auth.txt.gz
+  redteam_path: data/raw/lanl/redteam.txt.gz
+  processed_dir: data/processed/lanl
+  scenario_path: data/scenarios/controlled_auth.csv
+split:
+  train_end: 115200
+  validation_end: 147600
+subset:
+  attack_window_before_seconds: 3600
+  attack_window_after_seconds: 3600
+  benign_stride: 10
+  max_train_events: 250000
+  max_validation_events: 100000
+  max_test_events: 250000
+path:
+  edge_threshold: 0.8
+  max_gap_seconds: 1800
+  min_hops: 2
+  max_hops: 5
+  beam_width: 20
+experiment:
+  seeds: [42, 43, 44]
+  models: [rarity, isolation_forest, gru, graphsage, tgn]
+  alert_budgets_per_million: [10, 100, 1000]
+  device: auto
+  max_epochs: 20
+  patience: 5
+  bootstrap_samples: 2000
+feature_version: causal-v1
