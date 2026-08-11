@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from math import isfinite
 from pathlib import Path
+from typing import Literal
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,6 +57,7 @@ class AlertEdge:
     destination: str
     score: float
     threshold: float
+    threshold_semantics: Literal["inclusive", "strict"] = "inclusive"
 
     def __post_init__(self) -> None:
         if not isfinite(self.score):
@@ -64,6 +66,8 @@ class AlertEdge:
             raise ValueError("score must be in [0, 1]")
         if not 0.0 <= self.threshold <= 1.0:
             raise ValueError("threshold must be in [0, 1]")
+        if self.threshold_semantics not in {"inclusive", "strict"}:
+            raise ValueError("threshold_semantics must be inclusive or strict")
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,6 +126,19 @@ class DatasetManifest:
 
 
 @dataclass(frozen=True, slots=True)
+class AlertThresholdRule:
+    """Immutable validation-selected alert decision rule."""
+
+    configured_budget_per_million: int
+    validation_event_count: int
+    target_alert_count: int
+    achieved_alert_count: int
+    achieved_validation_alerts_per_million: float
+    threshold: float
+    threshold_semantics: Literal["inclusive", "strict"]
+
+
+@dataclass(frozen=True, slots=True)
 class RunManifest:
     run_id: str
     run_dir: Path
@@ -129,16 +146,23 @@ class RunManifest:
     dataset_name: str
     dataset_hash: str
     seed: int
-    threshold: float
-    alert_budget_per_million: int
+    alert_threshold_rule: AlertThresholdRule
 
     def __post_init__(self) -> None:
         if not self.run_id or not self.model_name or not self.dataset_hash:
             raise ValueError("run identifiers must not be empty")
-        if not 0.0 <= self.threshold <= 1.0:
+        if not 0.0 <= self.alert_threshold_rule.threshold <= 1.0:
             raise ValueError("threshold must be in [0, 1]")
         if self.alert_budget_per_million <= 0:
             raise ValueError("alert_budget_per_million must be positive")
+
+    @property
+    def threshold(self) -> float:
+        return self.alert_threshold_rule.threshold
+
+    @property
+    def alert_budget_per_million(self) -> int:
+        return self.alert_threshold_rule.configured_budget_per_million
 
 
 @dataclass(frozen=True, slots=True)

@@ -13,7 +13,7 @@ export function RunSelector({ runs, value, onChange }: RunSelectorProps) {
       <select aria-label="Research run" value={value} onChange={(event) => onChange(event.target.value)}>
         {runs.map((run) => (
           <option key={run.run_id} value={run.run_id}>
-            {run.model_name} · seed {run.seed} · budget {run.alert_budget_per_million}
+            {run.model_name} · seed {run.seed} · target {run.configured_alert_budget_per_million}
           </option>
         ))}
       </select>

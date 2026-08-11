@@ -124,7 +124,9 @@ def write_paper_comparison_tables(
         compact.append(
             {
                 "dataset": row["dataset_name"],
-                "budget_per_million": row["alert_budget_per_million"],
+                "configured_validation_alert_target_per_million": row[
+                    "configured_alert_budget_per_million"
+                ],
                 "model": row["model_name"],
                 "average_precision": _mean_sd(row, "average_precision"),
                 "precision": _mean_sd(row, "precision"),
@@ -140,7 +142,7 @@ def write_paper_comparison_tables(
     compact.sort(
         key=lambda row: (
             str(row["dataset"]),
-            int(_number(row["budget_per_million"])),
+            int(_number(row["configured_validation_alert_target_per_million"])),
             model_order[str(row["model"])],
         )
     )

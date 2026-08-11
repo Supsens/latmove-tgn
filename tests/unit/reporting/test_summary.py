@@ -36,3 +36,20 @@ def test_summary_quantifies_tgn_against_strongest_primary_baseline() -> None:
     assert summary["tgn_average_precision_minus_best_baseline"] == pytest.approx(0.1)
     assert summary["tgn_average_precision_leader"] is True
     assert summary["tgn_average_precision_ci_separated"] is True
+
+
+def test_all_summary_leaders_are_selected_from_primary_budget_only() -> None:
+    low_budget_outlier = row("rarity", 0.99, 0.98, 1.0)
+    low_budget_outlier["alert_budget_per_million"] = 10
+    low_budget_outlier["false_alerts_mean"] = 0.0
+    primary_rarity = row("rarity", 0.60, 0.55, 0.65)
+    primary_rarity["false_alerts_mean"] = 50.0
+    primary_tgn = row("tgn", 0.80, 0.75, 0.85)
+    primary_tgn["false_alerts_mean"] = 100.0
+
+    summary = build_summary([low_budget_outlier, primary_rarity, primary_tgn])
+
+    assert summary["comparison_alert_budget_per_million"] == 1000
+    assert summary["best_f1_model"] == "tgn"
+    assert summary["best_average_precision_model"] == "tgn"
+    assert summary["lowest_false_alert_model"] == "rarity"

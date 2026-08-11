@@ -3,7 +3,7 @@
 import csv
 import json
 from pathlib import Path
-from typing import cast
+from typing import Literal, cast
 
 import polars as pl
 
@@ -65,6 +65,29 @@ class ArtifactRepository:
             alert_budget_per_million=_int(
                 manifest["alert_budget_per_million"], "alert_budget_per_million"
             ),
+            configured_alert_budget_per_million=_int(
+                manifest["configured_alert_budget_per_million"],
+                "configured_alert_budget_per_million",
+            ),
+            validation_event_count=_int(
+                manifest["validation_event_count"], "validation_event_count"
+            ),
+            target_validation_alert_count=_int(
+                manifest["target_validation_alert_count"],
+                "target_validation_alert_count",
+            ),
+            achieved_validation_alert_count=_int(
+                manifest["achieved_validation_alert_count"],
+                "achieved_validation_alert_count",
+            ),
+            achieved_validation_alerts_per_million=_float(
+                manifest["achieved_validation_alerts_per_million"],
+                "achieved_validation_alerts_per_million",
+            ),
+            threshold_semantics=cast(
+                Literal["inclusive", "strict"],
+                str(manifest["threshold_semantics"]),
+            ),
             event_count=_int(manifest["event_count"], "event_count"),
             alert_count=_int(manifest["alert_count"], "alert_count"),
             path_count=_int(manifest["path_count"], "path_count"),
@@ -113,7 +136,24 @@ class ArtifactRepository:
                 destination=str(row["destination"]),
                 label=int(row["label"]),
                 anomaly_score=float(row["anomaly_score"]),
+                configured_alert_budget_per_million=int(
+                    row["configured_alert_budget_per_million"]
+                ),
+                validation_event_count=int(row["validation_event_count"]),
+                target_validation_alert_count=int(
+                    row["target_validation_alert_count"]
+                ),
+                achieved_validation_alert_count=int(
+                    row["achieved_validation_alert_count"]
+                ),
+                achieved_validation_alerts_per_million=float(
+                    row["achieved_validation_alerts_per_million"]
+                ),
                 threshold=float(row["threshold"]),
+                threshold_semantics=cast(
+                    Literal["inclusive", "strict"],
+                    str(row["threshold_semantics"]),
+                ),
                 is_alert=bool(row["is_alert"]),
             )
             for row in frame.iter_rows(named=True)
@@ -143,6 +183,10 @@ class ArtifactRepository:
                     anomaly_score=_float(cast(dict[str, object], edge)["score"], "score"),
                     threshold=_float(
                         cast(dict[str, object], edge)["threshold"], "threshold"
+                    ),
+                    threshold_semantics=cast(
+                        Literal["inclusive", "strict"],
+                        str(cast(dict[str, object], edge)["threshold_semantics"]),
                     ),
                 )
                 for edge in raw_edges

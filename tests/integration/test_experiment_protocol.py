@@ -77,5 +77,9 @@ def test_protocol_isolates_train_validation_and_test_labels(tmp_path: Path) -> N
     assert scorer.score_ids == [2, 3]
     assert set(scorer.labels_seen) == {0}
     assert result.test_scores.tolist() == [0.9]
-    assert result.event_metrics.tp == 1
-    assert result.threshold == 0.9
+    assert result.event_metrics.tp == 0
+    assert result.alert_threshold_rule.target_alert_count == 0
+    assert result.alert_threshold_rule.achieved_alert_count == 0
+    assert result.alert_threshold_rule.achieved_validation_alerts_per_million == 0.0
+    assert result.alert_threshold_rule.threshold == 1.0
+    assert result.alert_threshold_rule.threshold_semantics == "strict"

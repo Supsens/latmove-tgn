@@ -75,6 +75,36 @@ def test_deleted_results_regenerate_with_identical_logical_manifest(
     assert statistics["labelled_event_count"] == "2"
     assert len(statistics["auth_sha256"]) == 64
     assert len(statistics["redteam_sha256"]) == 64
+    with (output / "per_seed" / "metrics.csv").open(
+        encoding="utf-8", newline=""
+    ) as handle:
+        per_seed = list(csv.DictReader(handle))
+    assert {row["configured_alert_budget_per_million"] for row in per_seed} == {
+        "100000"
+    }
+    assert {row["target_validation_alert_count"] for row in per_seed} == {"0"}
+    assert {row["achieved_validation_alert_count"] for row in per_seed} == {"0"}
+    assert {row["threshold_semantics"] for row in per_seed} == {"strict"}
+    assert {row["detection_delay_seconds"] for row in per_seed} == {""}
+    with (output / "tables" / "comparison.csv").open(
+        encoding="utf-8", newline=""
+    ) as handle:
+        comparison = next(csv.DictReader(handle))
+    assert comparison["configured_alert_budget_per_million"] == "100000"
+    assert comparison["target_validation_alert_count"] == "0"
+    assert comparison["detection_delay_observed_count"] == "0"
+    assert comparison["detection_delay_mean"] == ""
+
+
+def test_results_manifest_records_configured_bootstrap_samples(tmp_path: Path) -> None:
+    run_root = make_runs(tmp_path)
+    config = load_config(Path("configs/dev.yaml"))
+    experiment = config.experiment.model_copy(update={"bootstrap_samples": 17})
+    config = config.model_copy(update={"experiment": experiment})
+
+    manifest = build_results(run_root, tmp_path / "results", config=config)
+
+    assert manifest["bootstrap_samples"] == 17
 
 
 def test_invalid_run_cannot_publish_results(tmp_path: Path) -> None:

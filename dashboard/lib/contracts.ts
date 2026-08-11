@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const scoreSchema = z.number().finite().min(0).max(1);
 const nonEmpty = z.string().trim().min(1);
+const thresholdSemanticsSchema = z.enum(["inclusive", "strict"]);
 
 export const runInfoSchema = z.object({
   run_id: nonEmpty,
@@ -10,6 +11,12 @@ export const runInfoSchema = z.object({
   model_name: nonEmpty,
   seed: z.number().int(),
   alert_budget_per_million: z.number().int().nonnegative(),
+  configured_alert_budget_per_million: z.number().int().nonnegative(),
+  validation_event_count: z.number().int().positive(),
+  target_validation_alert_count: z.number().int().nonnegative(),
+  achieved_validation_alert_count: z.number().int().nonnegative(),
+  achieved_validation_alerts_per_million: z.number().finite().nonnegative(),
+  threshold_semantics: thresholdSemanticsSchema,
   event_count: z.number().int().nonnegative(),
   alert_count: z.number().int().nonnegative(),
   path_count: z.number().int().nonnegative(),
@@ -30,10 +37,19 @@ export const eventRecordSchema = z.object({
   destination: nonEmpty,
   label: z.number().int().min(0).max(1),
   anomaly_score: scoreSchema,
+  configured_alert_budget_per_million: z.number().int().nonnegative(),
+  validation_event_count: z.number().int().positive(),
+  target_validation_alert_count: z.number().int().nonnegative(),
+  achieved_validation_alert_count: z.number().int().nonnegative(),
+  achieved_validation_alerts_per_million: z.number().finite().nonnegative(),
   threshold: scoreSchema,
+  threshold_semantics: thresholdSemanticsSchema,
   is_alert: z.boolean(),
 }).superRefine((event, context) => {
-  if (event.is_alert !== (event.anomaly_score >= event.threshold)) {
+  const expected = event.threshold_semantics === "inclusive"
+    ? event.anomaly_score >= event.threshold
+    : event.anomaly_score > event.threshold;
+  if (event.is_alert !== expected) {
     context.addIssue({ code: "custom", message: "alert flag must match score threshold" });
   }
 });
@@ -45,6 +61,7 @@ export const pathEdgeSchema = z.object({
   destination: nonEmpty,
   anomaly_score: scoreSchema,
   threshold: scoreSchema,
+  threshold_semantics: thresholdSemanticsSchema,
 });
 
 export const pathRecordSchema = z.object({
@@ -88,6 +105,9 @@ export const comparisonRowSchema = z.object({
   dataset_hash: nonEmpty,
   model_name: nonEmpty,
   alert_budget_per_million: numericText,
+  configured_alert_budget_per_million: numericText,
+  validation_event_count: numericText,
+  target_validation_alert_count: numericText,
   seed_count: numericText,
   seeds: seedsText,
   f1_mean: numericText,

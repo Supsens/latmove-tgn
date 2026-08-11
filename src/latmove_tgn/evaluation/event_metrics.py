@@ -6,6 +6,9 @@ import numpy as np
 from numpy.typing import NDArray
 from sklearn.metrics import average_precision_score, precision_recall_curve
 
+from latmove_tgn.contracts import AlertThresholdRule
+from latmove_tgn.evaluation.thresholds import apply_alert_threshold
+
 
 @dataclass(frozen=True, slots=True)
 class EventMetrics:
@@ -27,7 +30,7 @@ class EventMetrics:
 def compute_event_metrics(
     labels: NDArray[np.int_],
     scores: NDArray[np.float64],
-    threshold: float,
+    threshold_rule: AlertThresholdRule,
     timestamps: NDArray[np.int_] | None = None,
 ) -> EventMetrics:
     """Compute hand-checkable imbalanced classification metrics."""
@@ -44,10 +47,7 @@ def compute_event_metrics(
         raise ValueError("labels must contain only 0 and 1")
     if not np.isfinite(scores_array).all():
         raise ValueError("scores must be finite")
-    if not 0.0 <= threshold <= 1.0:
-        raise ValueError("threshold must be in [0, 1]")
-
-    predicted = scores_array >= threshold
+    predicted = apply_alert_threshold(scores_array, threshold_rule)
     positive = labels_array == 1
     negative = ~positive
     tp = int(np.sum(predicted & positive))

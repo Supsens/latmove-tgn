@@ -10,15 +10,15 @@ def _number(value: object) -> float:
 
 
 def build_summary(rows: list[dict[str, object]]) -> dict[str, object]:
-    best_f1 = max(rows, key=lambda row: _number(row["f1_mean"]))
-    best_ap = max(rows, key=lambda row: _number(row["average_precision_mean"]))
-    best_false = min(rows, key=lambda row: _number(row["false_alerts_mean"]))
     primary_budget = max(_number(row["alert_budget_per_million"]) for row in rows)
     primary_rows = [
         row
         for row in rows
         if _number(row["alert_budget_per_million"]) == primary_budget
     ]
+    best_f1 = max(primary_rows, key=lambda row: _number(row["f1_mean"]))
+    best_ap = max(primary_rows, key=lambda row: _number(row["average_precision_mean"]))
+    best_false = min(primary_rows, key=lambda row: _number(row["false_alerts_mean"]))
     tgn_rows = [row for row in primary_rows if row["model_name"] == "tgn"]
     baseline_rows = [
         row
@@ -103,9 +103,9 @@ def write_summary(rows: list[dict[str, object]], output_dir: Path) -> dict[str, 
 - Best mean F1: {summary['best_f1_model']} ({best_f1:.4f}).
 - Best mean average precision: {summary['best_average_precision_model']} \
 ({best_average_precision:.4f}).
-- Lowest false alerts per million benign events: \
+- Lowest false alerts per million benign test events: \
 {summary['lowest_false_alert_model']} ({lowest_false_alerts:.2f}).
-- Comparison budget: {summary['comparison_alert_budget_per_million']} alerts per million.
+- Comparison target: {summary['comparison_alert_budget_per_million']} validation alerts per million.
 {comparison}
 - {advantage}
 

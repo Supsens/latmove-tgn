@@ -1,6 +1,6 @@
 """Validated public response contracts for the dashboard API."""
 
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -16,6 +16,12 @@ class RunInfo(ApiModel):
     model_name: str
     seed: int
     alert_budget_per_million: int
+    configured_alert_budget_per_million: int
+    validation_event_count: int
+    target_validation_alert_count: int
+    achieved_validation_alert_count: int
+    achieved_validation_alerts_per_million: float
+    threshold_semantics: Literal["inclusive", "strict"]
     event_count: int
     alert_count: int
     path_count: int
@@ -36,7 +42,13 @@ class EventRecord(ApiModel):
     destination: str
     label: int = Field(ge=0, le=1)
     anomaly_score: float = Field(ge=0.0, le=1.0)
+    configured_alert_budget_per_million: int
+    validation_event_count: int
+    target_validation_alert_count: int
+    achieved_validation_alert_count: int
+    achieved_validation_alerts_per_million: float
     threshold: float = Field(ge=0.0, le=1.0)
+    threshold_semantics: Literal["inclusive", "strict"]
     is_alert: bool
 
 
@@ -47,6 +59,7 @@ class PathEdgeRecord(ApiModel):
     destination: str
     anomaly_score: float = Field(ge=0.0, le=1.0)
     threshold: float = Field(ge=0.0, le=1.0)
+    threshold_semantics: Literal["inclusive", "strict"]
 
 
 class PathRecord(ApiModel):

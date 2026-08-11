@@ -50,6 +50,11 @@ def test_api_lists_runs_and_preserves_artifacts(tmp_path: Path) -> None:
     summary = client.get(f"/api/v1/runs/{manifest.run_id}/summary")
     assert summary.status_code == 200
     assert summary.json()["model_name"] == "rarity"
+    assert summary.json()["configured_alert_budget_per_million"] == 100_000
+    assert summary.json()["target_validation_alert_count"] == 0
+    assert summary.json()["achieved_validation_alert_count"] == 0
+    assert summary.json()["achieved_validation_alerts_per_million"] == 0.0
+    assert summary.json()["threshold_semantics"] == "strict"
     after = {path: (path.stat().st_mtime_ns, sha256(path)) for path in tracked}
     assert before == after
 
@@ -66,8 +71,14 @@ def test_event_window_is_half_open_and_scores_are_consistent(
     events = response.json()
     assert [event["timestamp_seconds"] for event in events] == [20, 20]
     assert all(0.0 <= event["anomaly_score"] <= 1.0 for event in events)
+    assert all(event["threshold_semantics"] == "strict" for event in events)
     assert all(
-        event["is_alert"] == (event["anomaly_score"] >= event["threshold"])
+        event["is_alert"]
+        == (
+            event["anomaly_score"] >= event["threshold"]
+            if event["threshold_semantics"] == "inclusive"
+            else event["anomaly_score"] > event["threshold"]
+        )
         for event in events
     )
     empty = client.get(

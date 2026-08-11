@@ -1,24 +1,24 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const runs = [
-  { run_id: "tgn-s42", dataset_name: "lanl", dataset_hash: "abc123456789", model_name: "tgn", seed: 42, alert_budget_per_million: 1000, event_count: 3, alert_count: 2, path_count: 1 },
-  { run_id: "graphsage-s42", dataset_name: "lanl", dataset_hash: "abc123456789", model_name: "graphsage", seed: 42, alert_budget_per_million: 1000, event_count: 3, alert_count: 2, path_count: 1 },
+  { run_id: "tgn-s42", dataset_name: "lanl", dataset_hash: "abc123456789", model_name: "tgn", seed: 42, alert_budget_per_million: 1000, configured_alert_budget_per_million: 1000, validation_event_count: 100000, target_validation_alert_count: 100, achieved_validation_alert_count: 100, achieved_validation_alerts_per_million: 1000, threshold_semantics: "inclusive", event_count: 3, alert_count: 2, path_count: 1 },
+  { run_id: "graphsage-s42", dataset_name: "lanl", dataset_hash: "abc123456789", model_name: "graphsage", seed: 42, alert_budget_per_million: 1000, configured_alert_budget_per_million: 1000, validation_event_count: 100000, target_validation_alert_count: 100, achieved_validation_alert_count: 100, achieved_validation_alerts_per_million: 1000, threshold_semantics: "inclusive", event_count: 3, alert_count: 2, path_count: 1 },
 ];
 
 const comparison = [
-  { dataset_name: "lanl", dataset_hash: "abc123456789", model_name: "tgn", alert_budget_per_million: "1000", seed_count: "3", seeds: "[42, 43, 44]", f1_mean: "0.8", f1_std: "0.04", average_precision_mean: "0.9", average_precision_std: "0.03", false_alerts_mean: "10", false_alerts_std: "2", runtime_seconds_mean: "12", runtime_seconds_std: "1", memory_delta_mb_mean: "256", memory_delta_mb_std: "8" },
-  { dataset_name: "lanl", dataset_hash: "abc123456789", model_name: "graphsage", alert_budget_per_million: "1000", seed_count: "3", seeds: "[42, 43, 44]", f1_mean: "0.7", f1_std: "0.05", average_precision_mean: "0.75", average_precision_std: "0.04", false_alerts_mean: "20", false_alerts_std: "3", runtime_seconds_mean: "9", runtime_seconds_std: "1", memory_delta_mb_mean: "180", memory_delta_mb_std: "7" },
+  { dataset_name: "lanl", dataset_hash: "abc123456789", model_name: "tgn", alert_budget_per_million: "1000", configured_alert_budget_per_million: "1000", validation_event_count: "100000", target_validation_alert_count: "100", seed_count: "3", seeds: "[42, 43, 44]", f1_mean: "0.8", f1_std: "0.04", average_precision_mean: "0.9", average_precision_std: "0.03", false_alerts_mean: "10", false_alerts_std: "2", runtime_seconds_mean: "12", runtime_seconds_std: "1", memory_delta_mb_mean: "256", memory_delta_mb_std: "8" },
+  { dataset_name: "lanl", dataset_hash: "abc123456789", model_name: "graphsage", alert_budget_per_million: "1000", configured_alert_budget_per_million: "1000", validation_event_count: "100000", target_validation_alert_count: "100", seed_count: "3", seeds: "[42, 43, 44]", f1_mean: "0.7", f1_std: "0.05", average_precision_mean: "0.75", average_precision_std: "0.04", false_alerts_mean: "20", false_alerts_std: "3", runtime_seconds_mean: "9", runtime_seconds_std: "1", memory_delta_mb_mean: "180", memory_delta_mb_std: "7" },
 ];
 
 const events = [
-  { event_id: "e1", timestamp_seconds: 151648, source: "CLIENT-1", destination: "SERVER-1", label: 0, anomaly_score: 0.4, threshold: 0.7, is_alert: false },
-  { event_id: "e2", timestamp_seconds: 151708, source: "SERVER-1", destination: "DC-1", label: 1, anomaly_score: 0.9, threshold: 0.7, is_alert: true },
-  { event_id: "e3", timestamp_seconds: 151768, source: "DC-1", destination: "FILE-1", label: 1, anomaly_score: 0.85, threshold: 0.7, is_alert: true },
+  { event_id: "e1", timestamp_seconds: 151648, source: "CLIENT-1", destination: "SERVER-1", label: 0, anomaly_score: 0.4, threshold: 0.7, threshold_semantics: "inclusive", configured_alert_budget_per_million: 1000, validation_event_count: 100000, target_validation_alert_count: 100, achieved_validation_alert_count: 100, achieved_validation_alerts_per_million: 1000, is_alert: false },
+  { event_id: "e2", timestamp_seconds: 151708, source: "SERVER-1", destination: "DC-1", label: 1, anomaly_score: 0.9, threshold: 0.7, threshold_semantics: "inclusive", configured_alert_budget_per_million: 1000, validation_event_count: 100000, target_validation_alert_count: 100, achieved_validation_alert_count: 100, achieved_validation_alerts_per_million: 1000, is_alert: true },
+  { event_id: "e3", timestamp_seconds: 151768, source: "DC-1", destination: "FILE-1", label: 1, anomaly_score: 0.85, threshold: 0.7, threshold_semantics: "inclusive", configured_alert_budget_per_million: 1000, validation_event_count: 100000, target_validation_alert_count: 100, achieved_validation_alert_count: 100, achieved_validation_alerts_per_million: 1000, is_alert: true },
 ];
 
 const paths = [{ path_id: "path-ordered", event_ids: ["e2", "e3"], nodes: ["SERVER-1", "DC-1", "FILE-1"], score: 0.87, aggregation: "geometric_mean", edges: [
-  { event_id: "e2", timestamp_seconds: 151708, source: "SERVER-1", destination: "DC-1", anomaly_score: 0.9, threshold: 0.7 },
-  { event_id: "e3", timestamp_seconds: 151768, source: "DC-1", destination: "FILE-1", anomaly_score: 0.85, threshold: 0.7 },
+  { event_id: "e2", timestamp_seconds: 151708, source: "SERVER-1", destination: "DC-1", anomaly_score: 0.9, threshold: 0.7, threshold_semantics: "inclusive" },
+  { event_id: "e3", timestamp_seconds: 151768, source: "DC-1", destination: "FILE-1", anomaly_score: 0.85, threshold: 0.7, threshold_semantics: "inclusive" },
 ] }];
 
 async function mockApi(page: Page) {

@@ -84,7 +84,7 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
     return <StateScreen title="No completed research runs" detail="Run the experiment command to create immutable artifacts and rebuild results." />;
   }
 
-  const comparisonRows = comparisonQuery.data.filter((row) => row.alert_budget_per_million === String(summaryQuery.data.alert_budget_per_million));
+  const comparisonRows = comparisonQuery.data.filter((row) => row.configured_alert_budget_per_million === String(summaryQuery.data.configured_alert_budget_per_million));
   const visibleRows = comparisonRows.length ? comparisonRows : comparisonQuery.data;
   const resetReplay = () => {
     setPlaying(false);
@@ -108,7 +108,7 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
         <div className="provenance-band">
           <div><Database size={17} /><strong>LANL event detection</strong><span>{summaryQuery.data.dataset_name}</span><span>hash {summaryQuery.data.dataset_hash.slice(0, 10)}</span></div>
           <div><FlaskConical size={17} /><strong>Controlled scenario paths</strong><span>{summaryQuery.data.path_metrics.available === false ? "Unavailable for this LANL run" : `${summaryQuery.data.path_count} reconstructed`}</span></div>
-          <div className="budget-context">Alert budget <strong>{summaryQuery.data.alert_budget_per_million.toLocaleString()} / 1M</strong></div>
+          <div className="budget-context">Validation alert target <strong>{summaryQuery.data.configured_alert_budget_per_million.toLocaleString()} / 1M</strong></div>
         </div>
         <MetricCards summary={summaryQuery.data} />
         <div className="section-title"><div><h1>Model comparison</h1><p>Mean ± standard deviation across configured seeds; validation-selected threshold.</p></div><span>{visibleRows.length} model configurations</span></div>

@@ -219,7 +219,7 @@ Primary event metrics:
 
 - Average precision (AP): primary ranking metric for rare red-team events.
 - Precision, recall, and F1 at the validation-selected threshold.
-- False alerts per million evaluated events.
+- False alerts per million benign test events.
 - Detection delay in LANL-relative seconds.
 - Wall-clock runtime and resident-memory delta.
 
@@ -253,7 +253,7 @@ Read [results guide](docs/results-guide.md) before copying values into a paper.
 The top half is comparison-first:
 
 - select an immutable run;
-- inspect dataset hash and alert budget;
+- inspect dataset hash and configured validation alert target;
 - compare metrics and seed variability;
 - review runtime and memory trade-offs.
 
@@ -297,7 +297,7 @@ Each run stores:
 - exact resolved YAML configuration;
 - dataset and split-event fingerprints;
 - feature version;
-- seed, model, alert budget, and threshold;
+- seed, model, configured validation alert target, and threshold rule;
 - Git revision and Python/package/platform snapshot;
 - safe model checkpoint;
 - every test score and threshold decision;
@@ -315,7 +315,7 @@ The reporting layer validates every source run before aggregation and writes res
 - LANL does not identify multiple attack families or complete attack paths.
 - The laptop subset must be described as a subset; do not call it a full-dataset benchmark.
 - A held-out controlled technique demonstrates protocol behaviour, not universal zero-day detection.
-- Alert budgets change threshold-dependent metrics. Always report the budget with precision/recall/F1.
+- Configured validation alert targets change threshold-dependent metrics. Always report the target with precision/recall/F1.
 - Neural results can vary across hardware and library versions; environment snapshots and per-seed rows are retained.
 
 ## Documentation

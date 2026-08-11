@@ -40,7 +40,7 @@ For each metric, the table provides mean, standard deviation, and bootstrap inte
 
 Rows: Pair Rarity, Isolation Forest, GRU, GraphSAGE, TGN.
 
-Columns: AP, F1, recall, false alerts per million, runtime, memory. Include `mean ± SD` and state the budget in the caption.
+Columns: AP, F1, recall, false alerts per million benign test events, runtime, memory. Include `mean ± SD` and state the configured validation alert target in the caption.
 
 ### TGN ablation table
 
@@ -69,7 +69,7 @@ Replace “three” if the final configuration changes.
 
 If TGN is better and variability supports the claim:
 
-> On the configured LANL research subset, TGN obtained the highest mean average precision at [value], compared with [baseline] at [value]. Across seeds, TGN varied by [SD/CI]. At an alert budget of [budget] per million validation events, its test F1 was [value] with [false-alert value] false alerts per million.
+> On the configured LANL research subset, TGN obtained the highest mean average precision at [value], compared with [baseline] at [value]. Across seeds, TGN varied by [SD/CI]. At a target alert budget of [budget] per million validation events, its test F1 was [value] with [false-alert value] false alerts per million benign test events.
 
 If tied/inconclusive:
 
@@ -85,9 +85,9 @@ The code intentionally preserves all three outcomes.
 
 - Results manifest validation passes.
 - Dataset hash in the paper matches the table.
-- Seed list and alert budget appear in every relevant caption.
+- Seed list and configured validation alert target appear in every relevant caption.
 - AP is not confused with thresholded precision.
-- False alerts are reported per million evaluated events.
+- False alerts are reported per million benign test events.
 - All times are LANL-relative, not calendar dates.
 - LANL event claims and controlled path claims are separated.
 - Subset size and selection rules are disclosed.

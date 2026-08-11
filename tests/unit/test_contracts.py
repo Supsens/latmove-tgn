@@ -4,6 +4,7 @@ import pytest
 
 from latmove_tgn.contracts import (
     AlertEdge,
+    AlertThresholdRule,
     AuthEvent,
     EventBatch,
     RunManifest,
@@ -55,8 +56,15 @@ def test_run_manifest_rejects_invalid_threshold(tmp_path: Path) -> None:
             dataset_name="fixture",
             dataset_hash="abc",
             seed=42,
-            threshold=1.1,
-            alert_budget_per_million=100,
+            alert_threshold_rule=AlertThresholdRule(
+                configured_budget_per_million=100,
+                validation_event_count=1,
+                target_alert_count=0,
+                achieved_alert_count=0,
+                achieved_validation_alerts_per_million=0.0,
+                threshold=1.1,
+                threshold_semantics="strict",
+            ),
         )
 
 

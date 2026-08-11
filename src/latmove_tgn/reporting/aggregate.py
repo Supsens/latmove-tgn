@@ -55,6 +55,12 @@ class RunRecord:
     model_name: str
     seed: int
     alert_budget_per_million: int
+    validation_event_count: int
+    target_validation_alert_count: int
+    achieved_validation_alert_count: int
+    achieved_validation_alerts_per_million: float
+    threshold: float
+    threshold_semantics: str
     event_metrics: dict[str, object]
     path_metrics: dict[str, object]
     runtime_seconds: float
@@ -131,6 +137,18 @@ def _load_records(
             model_name=str(manifest["model_name"]),
             seed=int(manifest["seed"]),
             alert_budget_per_million=int(manifest["alert_budget_per_million"]),
+            validation_event_count=int(manifest["validation_event_count"]),
+            target_validation_alert_count=int(
+                manifest["target_validation_alert_count"]
+            ),
+            achieved_validation_alert_count=int(
+                manifest["achieved_validation_alert_count"]
+            ),
+            achieved_validation_alerts_per_million=float(
+                manifest["achieved_validation_alerts_per_million"]
+            ),
+            threshold=float(manifest["threshold"]),
+            threshold_semantics=str(manifest["threshold_semantics"]),
             event_metrics=cast(dict[str, object], event_metrics),
             path_metrics=cast(dict[str, object], path_metrics),
             runtime_seconds=float(timing["total_seconds"]),
@@ -182,13 +200,25 @@ def _assert_distinct_records(records: Sequence[RunRecord]) -> None:
 def _metric(record: RunRecord, name: str) -> float:
     value = record.event_metrics.get(name)
     if value is None:
-        return 0.0
+        raise ValueError(f"{record.run_id} metric {name} is unavailable")
     if not isinstance(value, (int, float)):
         raise ValueError(f"{record.run_id} metric {name} is not numeric")
     return float(value)
 
 
-def _aggregate_records(records: list[RunRecord]) -> list[dict[str, object]]:
+def _optional_metric(record: RunRecord, name: str) -> float | None:
+    value = record.event_metrics.get(name)
+    if value is None:
+        return None
+    if not isinstance(value, (int, float)):
+        raise ValueError(f"{record.run_id} metric {name} is not numeric")
+    return float(value)
+
+
+def _aggregate_records(
+    records: list[RunRecord],
+    bootstrap_samples: int = 2_000,
+) -> list[dict[str, object]]:
     groups: dict[tuple[str, str, str, int], list[RunRecord]] = defaultdict(list)
     for record in records:
         groups[
@@ -212,9 +242,34 @@ def _aggregate_records(records: list[RunRecord]) -> list[dict[str, object]]:
             "dataset_hash": dataset_hash,
             "model_name": model_name,
             "alert_budget_per_million": budget,
+            "configured_alert_budget_per_million": budget,
             "seed_count": len(seeds),
             "seeds": seeds,
+            "validation_event_count": group[0].validation_event_count,
+            "target_validation_alert_count": group[0].target_validation_alert_count,
+            "achieved_validation_alert_counts": [
+                record.achieved_validation_alert_count
+                for record in sorted(group, key=lambda item: item.seed)
+            ],
+            "achieved_validation_alerts_per_million": [
+                record.achieved_validation_alerts_per_million
+                for record in sorted(group, key=lambda item: item.seed)
+            ],
+            "thresholds": [
+                record.threshold for record in sorted(group, key=lambda item: item.seed)
+            ],
+            "threshold_semantics": [
+                record.threshold_semantics
+                for record in sorted(group, key=lambda item: item.seed)
+            ],
         }
+        if any(
+            record.validation_event_count != group[0].validation_event_count
+            or record.target_validation_alert_count
+            != group[0].target_validation_alert_count
+            for record in group
+        ):
+            raise ValueError("comparison group has inconsistent validation target provenance")
         metrics = {
             "precision": tuple(_metric(record, "precision") for record in group),
             "recall": tuple(_metric(record, "recall") for record in group),
@@ -225,9 +280,6 @@ def _aggregate_records(records: list[RunRecord]) -> list[dict[str, object]]:
             "false_alerts": tuple(
                 _metric(record, "false_alerts_per_million") for record in group
             ),
-            "detection_delay": tuple(
-                _metric(record, "detection_delay_seconds") for record in group
-            ),
             "runtime_seconds": tuple(record.runtime_seconds for record in group),
             "memory_delta_mb": tuple(record.memory_delta_mb for record in group),
         }
@@ -236,11 +288,35 @@ def _aggregate_records(records: list[RunRecord]) -> list[dict[str, object]]:
             low, high = bootstrap_confidence_interval(
                 np.asarray(values),
                 seed=REPORTING_SEED,
+                samples=bootstrap_samples,
             )
             row[f"{metric_name}_mean"] = summary.mean
             row[f"{metric_name}_std"] = summary.standard_deviation
             row[f"{metric_name}_ci_low"] = low
             row[f"{metric_name}_ci_high"] = high
+        observed_delays = tuple(
+            delay
+            for record in group
+            if (delay := _optional_metric(record, "detection_delay_seconds"))
+            is not None
+        )
+        row["detection_delay_observed_count"] = len(observed_delays)
+        if observed_delays:
+            summary = aggregate_values(observed_delays)
+            low, high = bootstrap_confidence_interval(
+                np.asarray(observed_delays),
+                seed=REPORTING_SEED,
+                samples=bootstrap_samples,
+            )
+            row["detection_delay_mean"] = summary.mean
+            row["detection_delay_std"] = summary.standard_deviation
+            row["detection_delay_ci_low"] = low
+            row["detection_delay_ci_high"] = high
+        else:
+            row["detection_delay_mean"] = None
+            row["detection_delay_std"] = None
+            row["detection_delay_ci_low"] = None
+            row["detection_delay_ci_high"] = None
         rows.append(row)
     return rows
 
@@ -254,6 +330,15 @@ def _per_seed_rows(records: list[RunRecord]) -> list[dict[str, object]]:
             "model_name": record.model_name,
             "seed": record.seed,
             "alert_budget_per_million": record.alert_budget_per_million,
+            "configured_alert_budget_per_million": record.alert_budget_per_million,
+            "validation_event_count": record.validation_event_count,
+            "target_validation_alert_count": record.target_validation_alert_count,
+            "achieved_validation_alert_count": record.achieved_validation_alert_count,
+            "achieved_validation_alerts_per_million": (
+                record.achieved_validation_alerts_per_million
+            ),
+            "threshold": record.threshold,
+            "threshold_semantics": record.threshold_semantics,
             "precision": _metric(record, "precision"),
             "recall": _metric(record, "recall"),
             "f1": _metric(record, "f1"),
@@ -262,7 +347,7 @@ def _per_seed_rows(records: list[RunRecord]) -> list[dict[str, object]]:
                 record,
                 "false_alerts_per_million",
             ),
-            "detection_delay_seconds": _metric(
+            "detection_delay_seconds": _optional_metric(
                 record,
                 "detection_delay_seconds",
             ),
@@ -400,7 +485,10 @@ def build_results(
     _assert_distinct_records(records)
     if active_run_set is not None and config is not None:
         validate_active_run_set_records(config, active_run_set, records)
-    rows = _aggregate_records(records)
+    bootstrap_samples = (
+        config.experiment.bootstrap_samples if config is not None else 2_000
+    )
+    rows = _aggregate_records(records, bootstrap_samples=bootstrap_samples)
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(
         tempfile.mkdtemp(prefix=f"{output_dir.name}.staging-", dir=output_dir.parent)
@@ -448,6 +536,7 @@ def build_results(
         manifest = {
             "generated_at_utc": datetime.now(UTC).isoformat(),
             "reporting_seed": REPORTING_SEED,
+            "bootstrap_samples": bootstrap_samples,
             "source_run_ids": sorted(record.run_id for record in records),
             "dataset_hashes": sorted({record.dataset_hash for record in records}),
             "artifact_hashes": artifact_hashes,

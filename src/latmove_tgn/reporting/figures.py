@@ -109,7 +109,7 @@ def write_figures(
     axis.set_ylim(0.0, 1.0)
     axis.set_ylabel("Score")
     axis.set_title(
-        f"Event detection comparison ({primary_budget:,} alerts per million)"
+        f"Event detection comparison ({primary_budget:,} target validation alerts per million)"
     )
     axis.set_xticks(x_values, names, rotation=25, ha="right")
     axis.legend()

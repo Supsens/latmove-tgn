@@ -8,7 +8,7 @@ import time
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
-from typing import cast
+from typing import Literal, cast
 
 import numpy as np
 import polars as pl
@@ -19,6 +19,7 @@ from numpy.typing import NDArray
 from latmove_tgn.config import AppConfig
 from latmove_tgn.contracts import (
     AlertEdge,
+    AlertThresholdRule,
     AuthEvent,
     EventBatch,
     RunManifest,
@@ -29,7 +30,10 @@ from latmove_tgn.evaluation.event_metrics import EventMetrics, compute_event_met
 from latmove_tgn.evaluation.path_metrics import compute_path_metrics
 from latmove_tgn.evaluation.run_repository import validate_run
 from latmove_tgn.evaluation.run_set import write_active_run_set
-from latmove_tgn.evaluation.thresholds import select_threshold_for_alert_budget
+from latmove_tgn.evaluation.thresholds import (
+    apply_alert_threshold,
+    select_threshold_for_alert_budget,
+)
 from latmove_tgn.models.base import EventScorer, ModelBatch, replay_batches
 from latmove_tgn.models.feature_models import IsolationForestScorer
 from latmove_tgn.models.registry import create_model
@@ -40,8 +44,63 @@ from latmove_tgn.paths.builder import build_paths
 class ProtocolResult:
     validation_scores: NDArray[np.float64]
     test_scores: NDArray[np.float64]
-    threshold: float
+    alert_threshold_rule: AlertThresholdRule
     event_metrics: EventMetrics
+
+
+def _threshold_rule_payload(rule: AlertThresholdRule) -> dict[str, object]:
+    return {
+        "configured_alert_budget_per_million": rule.configured_budget_per_million,
+        "validation_event_count": rule.validation_event_count,
+        "target_validation_alert_count": rule.target_alert_count,
+        "achieved_validation_alert_count": rule.achieved_alert_count,
+        "achieved_validation_alerts_per_million": (
+            rule.achieved_validation_alerts_per_million
+        ),
+        "threshold": rule.threshold,
+        "threshold_semantics": rule.threshold_semantics,
+    }
+
+
+def _manifest_int(value: object, name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, (int, str)):
+        raise ValueError(f"{name} must be an integer")
+    return int(value)
+
+
+def _manifest_float(value: object, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        raise ValueError(f"{name} must be numeric")
+    return float(value)
+
+
+def _threshold_rule_from_manifest(manifest: dict[str, object]) -> AlertThresholdRule:
+    semantics = str(manifest["threshold_semantics"])
+    if semantics not in {"inclusive", "strict"}:
+        raise ValueError(f"invalid threshold semantics: {semantics}")
+    return AlertThresholdRule(
+        configured_budget_per_million=_manifest_int(
+            manifest["configured_alert_budget_per_million"],
+            "configured_alert_budget_per_million",
+        ),
+        validation_event_count=_manifest_int(
+            manifest["validation_event_count"], "validation_event_count"
+        ),
+        target_alert_count=_manifest_int(
+            manifest["target_validation_alert_count"],
+            "target_validation_alert_count",
+        ),
+        achieved_alert_count=_manifest_int(
+            manifest["achieved_validation_alert_count"],
+            "achieved_validation_alert_count",
+        ),
+        achieved_validation_alerts_per_million=_manifest_float(
+            manifest["achieved_validation_alerts_per_million"],
+            "achieved_validation_alerts_per_million",
+        ),
+        threshold=_manifest_float(manifest["threshold"], "threshold"),
+        threshold_semantics=cast(Literal["inclusive", "strict"], semantics),
+    )
 
 
 def _without_labels(batches: Sequence[ModelBatch]) -> tuple[ModelBatch, ...]:
@@ -79,7 +138,7 @@ def execute_protocol(
     for batch in clean_train:
         scorer.observe(batch)
     validation_scores = replay_batches(scorer, clean_validation)
-    threshold = select_threshold_for_alert_budget(
+    threshold_rule = select_threshold_for_alert_budget(
         validation_scores,
         alert_budget_per_million,
     )
@@ -101,11 +160,11 @@ def execute_protocol(
     return ProtocolResult(
         validation_scores=validation_scores,
         test_scores=test_scores,
-        threshold=threshold,
+        alert_threshold_rule=threshold_rule,
         event_metrics=compute_event_metrics(
             labels,
             test_scores,
-            threshold,
+            threshold_rule,
             timestamps,
         ),
     )
@@ -185,6 +244,7 @@ def _path_payload(path: SuspiciousPath) -> dict[str, object]:
                 "destination": edge.destination,
                 "score": edge.score,
                 "threshold": edge.threshold,
+                "threshold_semantics": edge.threshold_semantics,
             }
             for edge in path.edges
         ],
@@ -224,8 +284,7 @@ def run_experiment(
             config.dataset.name,
             dataset_hash,
             seed,
-            float(manifest_data["threshold"]),
-            alert_budget_per_million,
+            _threshold_rule_from_manifest(manifest_data),
         )
 
     run_root.mkdir(parents=True, exist_ok=True)
@@ -279,6 +338,9 @@ def run_experiment(
             event for batch in test_batches for event in batch.events.events
         ]
         revision = git_revision(Path.cwd())
+        threshold_rule = protocol.alert_threshold_rule
+        threshold_payload = _threshold_rule_payload(threshold_rule)
+        alert_decisions = apply_alert_threshold(protocol.test_scores, threshold_rule)
         score_rows = [
             {
                 "event_id": event.event_id,
@@ -287,13 +349,18 @@ def run_experiment(
                 "destination": event.destination_host,
                 "label": event.label,
                 "anomaly_score": float(score),
-                "threshold": protocol.threshold,
-                "is_alert": bool(score >= protocol.threshold),
+                **threshold_payload,
+                "is_alert": bool(is_alert),
                 "model_name": model_name,
                 "model_version": revision,
                 "run_id": run_id,
             }
-            for event, score in zip(test_events, protocol.test_scores, strict=True)
+            for event, score, is_alert in zip(
+                test_events,
+                protocol.test_scores,
+                alert_decisions,
+                strict=True,
+            )
         ]
         scores_frame = pl.DataFrame(score_rows)
         scores_frame.write_parquet(staging / "scores.parquet", compression="zstd")
@@ -303,7 +370,13 @@ def run_experiment(
             "source",
             "destination",
             "anomaly_score",
+            "configured_alert_budget_per_million",
+            "validation_event_count",
+            "target_validation_alert_count",
+            "achieved_validation_alert_count",
+            "achieved_validation_alerts_per_million",
             "threshold",
+            "threshold_semantics",
             "model_name",
             "model_version",
             "run_id",
@@ -317,6 +390,10 @@ def run_experiment(
                 destination=str(row["destination"]),
                 score=float(row["anomaly_score"]),
                 threshold=float(row["threshold"]),
+                threshold_semantics=cast(
+                    Literal["inclusive", "strict"],
+                    str(row["threshold_semantics"]),
+                ),
             )
             for row in alerts_frame.iter_rows(named=True)
         )
@@ -377,7 +454,7 @@ def run_experiment(
             "split_event_counts": dataset_manifest["split_counts"],
             "labelled_event_count": dataset_manifest["labelled_event_count"],
             "feature_version": config.feature_version,
-            "threshold": protocol.threshold,
+            **threshold_payload,
             "alert_budget_per_million": alert_budget_per_million,
             "seed": seed,
             "git_revision": revision,
@@ -417,8 +494,7 @@ def run_experiment(
         dataset_name=config.dataset.name,
         dataset_hash=dataset_hash,
         seed=seed,
-        threshold=protocol.threshold,
-        alert_budget_per_million=alert_budget_per_million,
+        alert_threshold_rule=protocol.alert_threshold_rule,
     )
 
 
@@ -455,20 +531,21 @@ def _derive_budget_run(
             config.dataset.name,
             dataset_hash,
             source.seed,
-            float(json.loads((run_dir / "manifest.json").read_text())["threshold"]),
-            alert_budget_per_million,
+            _threshold_rule_from_manifest(
+                json.loads((run_dir / "manifest.json").read_text())
+            ),
         )
 
     validation_frame = pl.read_parquet(source.run_dir / "validation_scores.parquet")
     source_scores = pl.read_parquet(source.run_dir / "scores.parquet")
-    threshold = select_threshold_for_alert_budget(
+    threshold_rule = select_threshold_for_alert_budget(
         validation_frame["anomaly_score"].to_numpy(),
         alert_budget_per_million,
     )
     labels = source_scores["label"].to_numpy().astype(np.int64)
     scores = source_scores["anomaly_score"].to_numpy().astype(np.float64)
     timestamps = source_scores["timestamp"].to_numpy().astype(np.int64)
-    event_metrics = compute_event_metrics(labels, scores, threshold, timestamps)
+    event_metrics = compute_event_metrics(labels, scores, threshold_rule, timestamps)
 
     run_root.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=f"{run_id}.staging-", dir=run_root))
@@ -478,9 +555,13 @@ def _derive_budget_run(
             source.run_dir / "validation_scores.parquet",
             staging / "validation_scores.parquet",
         )
+        threshold_payload = _threshold_rule_payload(threshold_rule)
         derived_scores = source_scores.with_columns(
-            pl.lit(threshold).alias("threshold"),
-            (pl.col("anomaly_score") >= threshold).alias("is_alert"),
+            *(
+                pl.lit(value).alias(name)
+                for name, value in threshold_payload.items()
+            ),
+            pl.Series("is_alert", apply_alert_threshold(scores, threshold_rule)),
             pl.lit(run_id).alias("run_id"),
         )
         derived_scores.write_parquet(staging / "scores.parquet", compression="zstd")
@@ -490,7 +571,13 @@ def _derive_budget_run(
             "source",
             "destination",
             "anomaly_score",
+            "configured_alert_budget_per_million",
+            "validation_event_count",
+            "target_validation_alert_count",
+            "achieved_validation_alert_count",
+            "achieved_validation_alerts_per_million",
             "threshold",
+            "threshold_semantics",
             "model_name",
             "model_version",
             "run_id",
@@ -504,6 +591,10 @@ def _derive_budget_run(
                 destination=str(row["destination"]),
                 score=float(row["anomaly_score"]),
                 threshold=float(row["threshold"]),
+                threshold_semantics=cast(
+                    Literal["inclusive", "strict"],
+                    str(row["threshold_semantics"]),
+                ),
             )
             for row in alerts_frame.iter_rows(named=True)
         )
@@ -543,7 +634,7 @@ def _derive_budget_run(
             "split_event_counts": dataset_manifest["split_counts"],
             "labelled_event_count": dataset_manifest["labelled_event_count"],
             "feature_version": config.feature_version,
-            "threshold": threshold,
+            **threshold_payload,
             "alert_budget_per_million": alert_budget_per_million,
             "seed": source.seed,
             "git_revision": source_manifest["git_revision"],
@@ -584,8 +675,7 @@ def _derive_budget_run(
         dataset_name=config.dataset.name,
         dataset_hash=dataset_hash,
         seed=source.seed,
-        threshold=threshold,
-        alert_budget_per_million=alert_budget_per_million,
+        alert_threshold_rule=threshold_rule,
     )
 
 

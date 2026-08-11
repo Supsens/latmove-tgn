@@ -63,7 +63,7 @@ def build_paths(
     scorer = SCORERS[aggregation]
     ordered = tuple(
         sorted(
-            (edge for edge in alerts if edge.score >= edge.threshold),
+            alerts,
             key=lambda edge: (edge.timestamp, edge.event_id),
         )
     )

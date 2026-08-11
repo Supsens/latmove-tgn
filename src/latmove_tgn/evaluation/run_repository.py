@@ -4,9 +4,16 @@ import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import cast
+from typing import Literal, cast
 
+import numpy as np
 import polars as pl
+
+from latmove_tgn.contracts import AlertThresholdRule
+from latmove_tgn.evaluation.thresholds import (
+    apply_alert_threshold,
+    select_threshold_for_alert_budget,
+)
 
 REQUIRED_FILES = {
     "config.yaml",
@@ -38,6 +45,47 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _int(value: object, name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, (int, str)):
+        raise ValueError(f"{name} must be an integer")
+    return int(value)
+
+
+def _float(value: object, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        raise ValueError(f"{name} must be numeric")
+    return float(value)
+
+
+def _threshold_rule(manifest: dict[str, object]) -> AlertThresholdRule:
+    semantics = str(manifest["threshold_semantics"])
+    if semantics not in {"inclusive", "strict"}:
+        raise ValueError("threshold semantics are invalid")
+    return AlertThresholdRule(
+        configured_budget_per_million=_int(
+            manifest["configured_alert_budget_per_million"],
+            "configured_alert_budget_per_million",
+        ),
+        validation_event_count=_int(
+            manifest["validation_event_count"], "validation_event_count"
+        ),
+        target_alert_count=_int(
+            manifest["target_validation_alert_count"],
+            "target_validation_alert_count",
+        ),
+        achieved_alert_count=_int(
+            manifest["achieved_validation_alert_count"],
+            "achieved_validation_alert_count",
+        ),
+        achieved_validation_alerts_per_million=_float(
+            manifest["achieved_validation_alerts_per_million"],
+            "achieved_validation_alerts_per_million",
+        ),
+        threshold=_float(manifest["threshold"], "threshold"),
+        threshold_semantics=cast(Literal["inclusive", "strict"], semantics),
+    )
+
+
 def validate_run(run_dir: Path) -> RunValidationReport:
     """Validate completeness, hashes, alerts, and path references."""
 
@@ -58,9 +106,45 @@ def validate_run(run_dir: Path) -> RunValidationReport:
                 errors.append(f"hashed artifact is missing: {relative}")
             elif _sha256(path) != digest:
                 errors.append(f"artifact hash mismatch: {relative}")
+    rule: AlertThresholdRule | None = None
+    manifest_path = run_dir / "manifest.json"
+    if manifest_path.exists():
+        try:
+            manifest = cast(
+                dict[str, object],
+                json.loads(manifest_path.read_text(encoding="utf-8")),
+            )
+            rule = _threshold_rule(manifest)
+            if _int(manifest["alert_budget_per_million"], "alert_budget_per_million") != (
+                rule.configured_budget_per_million
+            ):
+                errors.append("configured alert budget aliases disagree")
+        except (KeyError, TypeError, ValueError):
+            errors.append("manifest threshold rule is missing or invalid")
+    validation_scores_path = run_dir / "validation_scores.parquet"
+    if rule is not None and validation_scores_path.exists():
+        validation_scores = pl.read_parquet(validation_scores_path)[
+            "anomaly_score"
+        ].to_numpy().astype(np.float64)
+        selected_rule = select_threshold_for_alert_budget(
+            validation_scores,
+            rule.configured_budget_per_million,
+        )
+        if selected_rule != rule:
+            errors.append("manifest threshold rule does not match validation scores")
     if (run_dir / "scores.parquet").exists() and (run_dir / "alerts.parquet").exists():
         scores = pl.read_parquet(run_dir / "scores.parquet")
         alerts = pl.read_parquet(run_dir / "alerts.parquet")
+        if rule is not None:
+            expected_decisions = apply_alert_threshold(
+                scores["anomaly_score"].to_numpy().astype(np.float64),
+                rule,
+            )
+            actual_decisions = scores["is_alert"].to_numpy().astype(np.bool_)
+            if not np.array_equal(expected_decisions, actual_decisions):
+                errors.append(
+                    "score alert decisions do not match recorded threshold rule"
+                )
         expected_alert_ids = scores.filter(pl.col("is_alert"))["event_id"].cast(
             pl.String
         ).to_list()

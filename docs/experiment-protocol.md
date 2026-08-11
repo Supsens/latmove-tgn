@@ -17,7 +17,7 @@ This contract makes the comparison about the representation/model rather than a 
 
 ## Leakage-safe execution
 
-For one model, seed, and alert budget:
+For one model, seed, and configured validation alert target:
 
 1. Remove labels from model-facing training, validation, and test batches.
 2. Fit weights and encoders on training batches only.
@@ -70,11 +70,11 @@ Messages and memories update after an equal-time batch is scored. Temporal negat
 
 The same seeds and protocol are applied to every ablation.
 
-## Alert budgets
+## Validation alert targets
 
-Alert budgets are operational constraints expressed per one million validation events. Higher budgets generally improve recall while increasing false alerts. Threshold-dependent values must always be reported with the budget.
+Configured validation alert targets are operational constraints expressed per one million validation events. Higher targets generally improve recall while increasing false alerts. Threshold-dependent values must always be reported with the configured target.
 
-The paper matrix uses the configured budgets in `configs/paper.yaml`; the score ranking and average precision do not depend on a chosen threshold.
+The paper matrix uses the configured validation alert targets in `configs/paper.yaml`; the score ranking and average precision do not depend on a chosen threshold.
 
 Accordingly, a model/seed combination is fitted and replayed once. Its frozen
 validation and test scores are persisted, then each configured budget is
@@ -90,7 +90,7 @@ Event metrics:
 - true/false positives and negatives;
 - precision, recall, F1;
 - average precision and full precision-recall arrays;
-- false alerts per million test events;
+- false alerts per million benign test events;
 - detection delay in relative seconds.
 
 Resource metrics:

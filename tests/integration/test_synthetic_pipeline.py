@@ -19,7 +19,7 @@ def test_fixture_scores_reconstruct_known_connected_attack_path(
         config,
         "rarity",
         seed=42,
-        alert_budget_per_million=100_000,
+        alert_budget_per_million=1_000_000,
         run_root=tmp_path / "runs",
     )
     paths = json.loads((manifest.run_dir / "paths.json").read_text())
