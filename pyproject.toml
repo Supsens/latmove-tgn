@@ -56,6 +56,9 @@ markers = [
   "data: tests that inspect a prepared research dataset",
   "slow: model or end-to-end tests that may take more than one minute",
 ]
+filterwarnings = [
+  "ignore:.*torch\\.jit\\.script.*deprecated.*:DeprecationWarning:torch\\.jit\\._script",
+]
 
 [tool.ruff]
 target-version = "py311"
