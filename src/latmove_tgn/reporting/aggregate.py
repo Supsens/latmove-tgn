@@ -1,0 +1,354 @@
+"""Aggregate immutable runs and atomically build the results package."""
+
+import csv
+import hashlib
+import json
+import shutil
+import tempfile
+from collections import defaultdict
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import cast
+
+import numpy as np
+from numpy.typing import NDArray
+
+from latmove_tgn.evaluation.run_repository import validate_run
+from latmove_tgn.reporting.figures import write_figures
+from latmove_tgn.reporting.summary import write_summary
+from latmove_tgn.reporting.tables import write_comparison_tables, write_csv
+from latmove_tgn.reporting.validate import validate_results
+
+REPORTING_SEED = 2026
+
+
+@dataclass(frozen=True, slots=True)
+class SummaryStatistics:
+    count: int
+    mean: float
+    standard_deviation: float
+    minimum: float
+    maximum: float
+
+
+@dataclass(frozen=True, slots=True)
+class RunRecord:
+    run_id: str
+    dataset_name: str
+    dataset_hash: str
+    model_name: str
+    seed: int
+    alert_budget_per_million: int
+    event_metrics: dict[str, object]
+    path_metrics: dict[str, object]
+    runtime_seconds: float
+    memory_delta_mb: float
+    test_event_count: int
+    alert_count: int
+
+
+def aggregate_values(values: tuple[float, ...]) -> SummaryStatistics:
+    if not values:
+        raise ValueError("cannot aggregate an empty value sequence")
+    array = np.asarray(values, dtype=np.float64)
+    return SummaryStatistics(
+        count=len(values),
+        mean=float(np.mean(array)),
+        standard_deviation=float(np.std(array, ddof=1)) if len(values) > 1 else 0.0,
+        minimum=float(np.min(array)),
+        maximum=float(np.max(array)),
+    )
+
+
+def bootstrap_confidence_interval(
+    values: NDArray[np.float64],
+    seed: int,
+    samples: int = 2_000,
+) -> tuple[float, float]:
+    array = np.asarray(values, dtype=np.float64)
+    if array.ndim != 1 or array.size == 0:
+        raise ValueError("bootstrap values must be a non-empty vector")
+    if array.size == 1:
+        return float(array[0]), float(array[0])
+    generator = np.random.default_rng(seed)
+    resampled = generator.choice(array, size=(samples, array.size), replace=True)
+    means = np.mean(resampled, axis=1)
+    low, high = np.quantile(means, (0.025, 0.975))
+    return float(low), float(high)
+
+
+def _load_records(run_root: Path) -> list[RunRecord]:
+    records = []
+    for run_dir in sorted(path for path in run_root.iterdir() if path.is_dir()):
+        validation = validate_run(run_dir)
+        if not validation.passed:
+            raise ValueError(f"invalid run {run_dir.name}: {validation.errors}")
+        manifest = json.loads((run_dir / "manifest.json").read_text())
+        event_metrics = json.loads((run_dir / "event_metrics.json").read_text())
+        path_metrics = json.loads((run_dir / "path_metrics.json").read_text())
+        timing = json.loads((run_dir / "timing.json").read_text())
+        memory = json.loads((run_dir / "memory.json").read_text())
+        records.append(
+            RunRecord(
+                run_id=str(manifest["run_id"]),
+                dataset_name=str(manifest["dataset_name"]),
+                dataset_hash=str(manifest["dataset_hash"]),
+                model_name=str(manifest["model_name"]),
+                seed=int(manifest["seed"]),
+                alert_budget_per_million=int(
+                    manifest["alert_budget_per_million"]
+                ),
+                event_metrics=cast(dict[str, object], event_metrics),
+                path_metrics=cast(dict[str, object], path_metrics),
+                runtime_seconds=float(timing["total_seconds"]),
+                memory_delta_mb=float(memory["rss_delta_bytes"]) / (1024 * 1024),
+                test_event_count=int(manifest["event_count"]),
+                alert_count=int(manifest["alert_count"]),
+            )
+        )
+    if not records:
+        raise ValueError(f"no run artifacts found in {run_root}")
+    return records
+
+
+def _metric(record: RunRecord, name: str) -> float:
+    value = record.event_metrics.get(name)
+    if value is None:
+        return 0.0
+    if not isinstance(value, (int, float)):
+        raise ValueError(f"{record.run_id} metric {name} is not numeric")
+    return float(value)
+
+
+def _aggregate_records(records: list[RunRecord]) -> list[dict[str, object]]:
+    groups: dict[tuple[str, str, str, int], list[RunRecord]] = defaultdict(list)
+    for record in records:
+        groups[
+            (
+                record.dataset_name,
+                record.dataset_hash,
+                record.model_name,
+                record.alert_budget_per_million,
+            )
+        ].append(record)
+    rows = []
+    for (
+        dataset_name,
+        dataset_hash,
+        model_name,
+        budget,
+    ), group in sorted(groups.items()):
+        seeds = sorted(record.seed for record in group)
+        row: dict[str, object] = {
+            "dataset_name": dataset_name,
+            "dataset_hash": dataset_hash,
+            "model_name": model_name,
+            "alert_budget_per_million": budget,
+            "seed_count": len(seeds),
+            "seeds": seeds,
+        }
+        metrics = {
+            "precision": tuple(_metric(record, "precision") for record in group),
+            "recall": tuple(_metric(record, "recall") for record in group),
+            "f1": tuple(_metric(record, "f1") for record in group),
+            "average_precision": tuple(
+                _metric(record, "average_precision") for record in group
+            ),
+            "false_alerts": tuple(
+                _metric(record, "false_alerts_per_million") for record in group
+            ),
+            "detection_delay": tuple(
+                _metric(record, "detection_delay_seconds") for record in group
+            ),
+            "runtime_seconds": tuple(record.runtime_seconds for record in group),
+            "memory_delta_mb": tuple(record.memory_delta_mb for record in group),
+        }
+        for metric_name, values in metrics.items():
+            summary = aggregate_values(values)
+            low, high = bootstrap_confidence_interval(
+                np.asarray(values),
+                seed=REPORTING_SEED,
+            )
+            row[f"{metric_name}_mean"] = summary.mean
+            row[f"{metric_name}_std"] = summary.standard_deviation
+            row[f"{metric_name}_ci_low"] = low
+            row[f"{metric_name}_ci_high"] = high
+        rows.append(row)
+    return rows
+
+
+def _per_seed_rows(records: list[RunRecord]) -> list[dict[str, object]]:
+    return [
+        {
+            "run_id": record.run_id,
+            "dataset_name": record.dataset_name,
+            "dataset_hash": record.dataset_hash,
+            "model_name": record.model_name,
+            "seed": record.seed,
+            "alert_budget_per_million": record.alert_budget_per_million,
+            "precision": _metric(record, "precision"),
+            "recall": _metric(record, "recall"),
+            "f1": _metric(record, "f1"),
+            "average_precision": _metric(record, "average_precision"),
+            "false_alerts_per_million": _metric(
+                record,
+                "false_alerts_per_million",
+            ),
+            "detection_delay_seconds": _metric(
+                record,
+                "detection_delay_seconds",
+            ),
+            "runtime_seconds": record.runtime_seconds,
+            "memory_delta_mb": record.memory_delta_mb,
+        }
+        for record in sorted(
+            records,
+            key=lambda item: (
+                item.dataset_name,
+                item.model_name,
+                item.alert_budget_per_million,
+                item.seed,
+            ),
+        )
+    ]
+
+
+def _write_per_seed(rows: list[dict[str, object]], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _dataset_statistics(records: list[RunRecord]) -> list[dict[str, object]]:
+    rows = []
+    seen = set()
+    for record in records:
+        key = (record.dataset_name, record.dataset_hash)
+        if key in seen:
+            continue
+        seen.add(key)
+        run_dir = None
+        rows.append(
+            {
+                "dataset_name": record.dataset_name,
+                "dataset_hash": record.dataset_hash,
+                "test_event_count": record.test_event_count,
+                "note": (
+                    "LANL/fixture event-level labels; complete path ground truth "
+                    "is reported separately"
+                ),
+            }
+        )
+        del run_dir
+    return rows
+
+
+def _path_rows(records: list[RunRecord]) -> list[dict[str, object]]:
+    rows = []
+    for record in records:
+        rows.append(
+            {
+                "run_id": record.run_id,
+                "dataset_name": record.dataset_name,
+                "model_name": record.model_name,
+                "seed": record.seed,
+                "available": record.path_metrics.get("available", False),
+                "scenario_detection_rate": record.path_metrics.get(
+                    "scenario_detection_rate"
+                ),
+                "true_edge_coverage": record.path_metrics.get(
+                    "true_edge_coverage"
+                ),
+                "exact_path_recovery": record.path_metrics.get(
+                    "exact_path_recovery"
+                ),
+                "unseen_technique_recall": record.path_metrics.get(
+                    "unseen_technique_recall"
+                ),
+            }
+        )
+    return rows
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def build_results(run_root: Path, output_dir: Path) -> dict[str, object]:
+    """Build and atomically publish a complete results package."""
+
+    records = _load_records(run_root)
+    rows = _aggregate_records(records)
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(
+        tempfile.mkdtemp(prefix=f"{output_dir.name}.staging-", dir=output_dir.parent)
+    )
+    try:
+        write_comparison_tables(rows, staging / "tables")
+        write_csv(_path_rows(records), staging / "tables" / "path_metrics.csv")
+        write_csv(
+            _dataset_statistics(records),
+            staging / "dataset_statistics.csv",
+        )
+        _write_per_seed(_per_seed_rows(records), staging / "per_seed" / "metrics.csv")
+        write_figures(rows, staging / "figures")
+        summary = write_summary(rows, staging)
+        (staging / "summary.json").write_text(
+            json.dumps(summary, indent=2),
+            encoding="utf-8",
+        )
+        (staging / "limitations.md").write_text(
+            "# Limitations\n\n"
+            "LANL has sparse event-level red-team labels from one simulated intrusion "
+            "and no complete path or attack-family ground truth. Controlled scenario "
+            "results are synthetic and remain separate. The dashboard is offline replay, "
+            "and anomaly scores do not guarantee zero-day detection.\n",
+            encoding="utf-8",
+        )
+        (staging / "README.md").write_text(
+            "# Reproducible results\n\n"
+            "This directory is generated from validated immutable run artifacts by "
+            "scripts/build_results.py. Delete it and run the project command to recreate "
+            "the tables, figures, summaries, and manifest. Do not edit metric values "
+            "manually.\n",
+            encoding="utf-8",
+        )
+        artifact_hashes = {
+            str(path.relative_to(staging)).replace("\\", "/"): _sha256(path)
+            for path in sorted(staging.rglob("*"))
+            if path.is_file()
+        }
+        manifest = {
+            "generated_at_utc": datetime.now(UTC).isoformat(),
+            "reporting_seed": REPORTING_SEED,
+            "source_run_ids": sorted(record.run_id for record in records),
+            "dataset_hashes": sorted({record.dataset_hash for record in records}),
+            "artifact_hashes": artifact_hashes,
+        }
+        (staging / "manifest.json").write_text(
+            json.dumps(manifest, indent=2),
+            encoding="utf-8",
+        )
+        validation = validate_results(staging)
+        if not validation.passed:
+            raise ValueError(f"generated results are invalid: {validation.errors}")
+        backup = output_dir.with_name(f"{output_dir.name}.previous")
+        if backup.exists():
+            shutil.rmtree(backup)
+        if output_dir.exists():
+            output_dir.replace(backup)
+        staging.replace(output_dir)
+        if backup.exists():
+            shutil.rmtree(backup)
+        return manifest
+    except Exception:
+        if staging.exists():
+            shutil.rmtree(staging)
+        raise
