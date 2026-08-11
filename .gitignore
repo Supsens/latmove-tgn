@@ -13,6 +13,7 @@ artifacts/runs/
 artifacts/verification/
 dashboard/node_modules/
 dashboard/.next/
+dashboard/*.tsbuildinfo
 dashboard/playwright-report/
 dashboard/test-results/
 *.part
