@@ -11,7 +11,7 @@ subset:
   attack_window_before_seconds: 3600
   attack_window_after_seconds: 3600
   benign_stride: 50
-  max_train_events: 20000
+  max_train_events: 5000
   max_validation_events: 20000
   max_test_events: 50000
 path:

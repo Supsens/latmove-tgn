@@ -257,6 +257,23 @@ def run_experiment(
             alert_budget_per_million,
             staging / "checkpoint" / f"{model_name}.bin",
         )
+        validation_events = [
+            event for batch in validation_batches for event in batch.events.events
+        ]
+        pl.DataFrame(
+            [
+                {
+                    "event_id": event.event_id,
+                    "timestamp": event.timestamp,
+                    "anomaly_score": float(score),
+                }
+                for event, score in zip(
+                    validation_events,
+                    protocol.validation_scores,
+                    strict=True,
+                )
+            ]
+        ).write_parquet(staging / "validation_scores.parquet", compression="zstd")
         test_events = [
             event for batch in test_batches for event in batch.events.events
         ]
@@ -401,6 +418,170 @@ def run_experiment(
     )
 
 
+def _derive_budget_run(
+    config: AppConfig,
+    source: RunManifest,
+    alert_budget_per_million: int,
+    run_root: Path,
+) -> RunManifest:
+    """Materialize a threshold variant from one fitted model's frozen scores."""
+
+    dataset_manifest = json.loads(
+        (config.dataset.processed_dir / "subset_manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    dataset_hash = str(dataset_manifest["dataset_hash"])
+    run_id = _run_id(
+        config,
+        dataset_hash,
+        source.model_name,
+        source.seed,
+        alert_budget_per_million,
+    )
+    run_dir = run_root / run_id
+    if run_dir.exists():
+        validation = validate_run(run_dir)
+        if not validation.passed:
+            raise ValueError(f"existing run is invalid: {validation.errors}")
+        return RunManifest(
+            run_id,
+            run_dir,
+            source.model_name,
+            config.dataset.name,
+            dataset_hash,
+            source.seed,
+            float(json.loads((run_dir / "manifest.json").read_text())["threshold"]),
+            alert_budget_per_million,
+        )
+
+    validation_frame = pl.read_parquet(source.run_dir / "validation_scores.parquet")
+    source_scores = pl.read_parquet(source.run_dir / "scores.parquet")
+    threshold = select_threshold_for_alert_budget(
+        validation_frame["anomaly_score"].to_numpy(),
+        alert_budget_per_million,
+    )
+    labels = source_scores["label"].to_numpy().astype(np.int64)
+    scores = source_scores["anomaly_score"].to_numpy().astype(np.float64)
+    timestamps = source_scores["timestamp"].to_numpy().astype(np.int64)
+    event_metrics = compute_event_metrics(labels, scores, threshold, timestamps)
+
+    run_root.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=f"{run_id}.staging-", dir=run_root))
+    try:
+        shutil.copytree(source.run_dir / "checkpoint", staging / "checkpoint")
+        shutil.copy2(
+            source.run_dir / "validation_scores.parquet",
+            staging / "validation_scores.parquet",
+        )
+        derived_scores = source_scores.with_columns(
+            pl.lit(threshold).alias("threshold"),
+            (pl.col("anomaly_score") >= threshold).alias("is_alert"),
+            pl.lit(run_id).alias("run_id"),
+        )
+        derived_scores.write_parquet(staging / "scores.parquet", compression="zstd")
+        alerts_frame = derived_scores.filter(pl.col("is_alert")).select(
+            "event_id",
+            "timestamp",
+            "source",
+            "destination",
+            "anomaly_score",
+            "threshold",
+            "model_name",
+            "model_version",
+            "run_id",
+        )
+        alerts_frame.write_parquet(staging / "alerts.parquet", compression="zstd")
+        alert_edges = tuple(
+            AlertEdge(
+                event_id=str(row["event_id"]),
+                timestamp=int(row["timestamp"]),
+                source=str(row["source"]),
+                destination=str(row["destination"]),
+                score=float(row["anomaly_score"]),
+                threshold=float(row["threshold"]),
+            )
+            for row in alerts_frame.iter_rows(named=True)
+        )
+        paths = build_paths(alert_edges, config.path)
+        (staging / "paths.json").write_text(
+            json.dumps([_path_payload(path) for path in paths], indent=2),
+            encoding="utf-8",
+        )
+        (staging / "event_metrics.json").write_text(
+            json.dumps(asdict(event_metrics), indent=2),
+            encoding="utf-8",
+        )
+        (staging / "path_metrics.json").write_text(
+            json.dumps(asdict(compute_path_metrics(tuple(paths), ())), indent=2),
+            encoding="utf-8",
+        )
+        for name in ("environment.json", "memory.json"):
+            shutil.copy2(source.run_dir / name, staging / name)
+        timing = json.loads((source.run_dir / "timing.json").read_text())
+        timing["shared_scoring_run_id"] = source.run_id
+        (staging / "timing.json").write_text(
+            json.dumps(timing, indent=2),
+            encoding="utf-8",
+        )
+        (staging / "config.yaml").write_text(
+            yaml.safe_dump(config.model_dump(mode="json"), sort_keys=True),
+            encoding="utf-8",
+        )
+        source_manifest = json.loads((source.run_dir / "manifest.json").read_text())
+        manifest_data = {
+            "run_id": run_id,
+            "model_name": source.model_name,
+            "dataset_name": config.dataset.name,
+            "dataset_hash": dataset_hash,
+            "split_event_id_hashes": dataset_manifest["event_id_hashes"],
+            "feature_version": config.feature_version,
+            "threshold": threshold,
+            "alert_budget_per_million": alert_budget_per_million,
+            "seed": source.seed,
+            "git_revision": source_manifest["git_revision"],
+            "event_count": derived_scores.height,
+            "alert_count": alerts_frame.height,
+            "path_count": len(paths),
+            "derived_from_run_id": source.run_id,
+        }
+        (staging / "manifest.json").write_text(
+            json.dumps(manifest_data, indent=2),
+            encoding="utf-8",
+        )
+        artifact_hashes = {
+            str(path.relative_to(staging)).replace("\\", "/"): _sha256(path)
+            for path in sorted(staging.rglob("*"))
+            if path.is_file()
+        }
+        (staging / "validation.json").write_text(
+            json.dumps(
+                {"passed": True, "artifact_hashes": artifact_hashes},
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        staging.replace(run_dir)
+    except Exception:
+        if staging.exists():
+            shutil.rmtree(staging)
+        raise
+
+    validation = validate_run(run_dir)
+    if not validation.passed:
+        raise RuntimeError(f"created derived run failed validation: {validation.errors}")
+    return RunManifest(
+        run_id=run_id,
+        run_dir=run_dir,
+        model_name=source.model_name,
+        dataset_name=config.dataset.name,
+        dataset_hash=dataset_hash,
+        seed=source.seed,
+        threshold=threshold,
+        alert_budget_per_million=alert_budget_per_million,
+    )
+
+
 def run_matrix(
     config: AppConfig,
     run_root: Path = Path("artifacts/runs"),
@@ -408,9 +589,14 @@ def run_matrix(
     """Run every configured model, ablation, seed, and alert budget."""
 
     names = (*config.experiment.models, *config.experiment.ablations)
-    return tuple(
-        run_experiment(config, name, seed, budget, run_root)
-        for name in names
-        for seed in config.experiment.seeds
-        for budget in config.experiment.alert_budgets_per_million
-    )
+    budgets = config.experiment.alert_budgets_per_million
+    manifests = []
+    for name in names:
+        for seed in config.experiment.seeds:
+            source = run_experiment(config, name, seed, budgets[0], run_root)
+            manifests.append(source)
+            manifests.extend(
+                _derive_budget_run(config, source, budget, run_root)
+                for budget in budgets[1:]
+            )
+    return tuple(manifests)

@@ -188,6 +188,14 @@ test:       [validation_end, end)
 - Feature vocabularies and neural weights cannot change during test replay.
 - Scores, thresholds, alerts, path edges, configuration, environment, timing, and hashes are saved per run.
 
+The paper configuration retains up to 5,000 training events, 20,000 validation
+events, and 50,000 test-context events, while always retaining every matched
+published red-team event. These are explicit laptop-benchmark limits, not a claim
+of evaluating every LANL authentication. For a fixed model and seed, the model is
+fitted and replayed once; the 10/100/1000 alerts-per-million variants reuse that
+frozen score ranking and differ only in the validation-selected threshold. Each
+threshold variant still receives its own immutable, hash-validated run directory.
+
 See [dataset protocol](docs/dataset-protocol.md) and [experiment protocol](docs/experiment-protocol.md) for the exact rules.
 
 ## Compared methods

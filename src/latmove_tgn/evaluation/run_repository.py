@@ -12,6 +12,7 @@ REQUIRED_FILES = {
     "config.yaml",
     "manifest.json",
     "environment.json",
+    "validation_scores.parquet",
     "scores.parquet",
     "alerts.parquet",
     "paths.json",

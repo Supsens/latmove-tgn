@@ -76,6 +76,13 @@ Alert budgets are operational constraints expressed per one million validation e
 
 The paper matrix uses the configured budgets in `configs/paper.yaml`; the score ranking and average precision do not depend on a chosen threshold.
 
+Accordingly, a model/seed combination is fitted and replayed once. Its frozen
+validation and test scores are persisted, then each configured budget is
+materialized as a separate immutable run with a validation-only threshold,
+alerts, paths, and threshold-dependent metrics. This avoids falsely counting
+identical retraining work three times and guarantees that budget comparisons use
+the same ranking.
+
 ## Metrics
 
 Event metrics:
