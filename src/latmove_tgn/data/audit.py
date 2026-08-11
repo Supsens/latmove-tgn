@@ -49,6 +49,8 @@ def audit_dataset(output_dir: Path) -> AuditReport:
         return AuditReport(False, ("manifest root must be an object",), {}, {})
     manifest = cast(dict[str, object], raw)
     expected_counts = cast(dict[str, int], manifest["split_counts"])
+    expected_benign_counts = cast(dict[str, int], manifest["split_benign_counts"])
+    expected_positive_counts = cast(dict[str, int], manifest["split_positive_counts"])
     expected_hashes = cast(dict[str, str], manifest["event_id_hashes"])
     expected_parquet_hashes = cast(dict[str, str], manifest["parquet_hashes"])
     feature_columns = tuple(cast(list[str], manifest["feature_columns"]))
@@ -105,6 +107,10 @@ def audit_dataset(output_dir: Path) -> AuditReport:
         if any(value not in (0, 1) for value in labels):
             errors.append(f"{split} contains labels outside {{0,1}}")
         label_counts[split] = sum(labels)
+        if label_counts[split] != expected_positive_counts.get(split):
+            errors.append(f"{split} positive count mismatch")
+        if len(labels) - label_counts[split] != expected_benign_counts.get(split):
+            errors.append(f"{split} benign count mismatch")
         if split in {"train", "validation"} and label_counts[split]:
             errors.append(f"{split} contains published malicious labels")
         features = frame.select(feature_columns).to_numpy()

@@ -25,6 +25,8 @@ def test_fixture_preprocess_is_deterministic_and_audited(tmp_path: Path) -> None
 
     assert first.event_count == 6
     assert first.split_counts == {"train": 1, "validation": 1, "test": 4}
+    assert first.split_benign_counts == {"train": 1, "validation": 1, "test": 2}
+    assert first.split_positive_counts == {"train": 0, "validation": 0, "test": 2}
     assert first.labelled_event_count == 2
     assert first.event_id_hashes == second.event_id_hashes
     assert first.parquet_hashes == second.parquet_hashes
@@ -35,10 +37,25 @@ def test_fixture_preprocess_is_deterministic_and_audited(tmp_path: Path) -> None
         (first.output_dir / "subset_manifest.json").read_text(encoding="utf-8")
     )
     assert manifest["selection"] == {
-        "benign_rule": "event_id modulo benign_stride equals zero, subject to split cap",
+        "benign_cap_rule": "max_*_events limit benign rows only",
+        "benign_rule": (
+            "event_id modulo benign_stride equals zero, subject to per-split benign cap"
+        ),
         "horizon": "[0, end_time_seconds)",
-        "positive_rule": "retain every matched published red-team event",
+        "positive_rule": (
+            "retain every matched published red-team event without consuming benign capacity"
+        ),
         "scope": "deterministic enriched case-control subset",
+    }
+    assert manifest["split_benign_counts"] == {
+        "train": 1,
+        "validation": 1,
+        "test": 2,
+    }
+    assert manifest["split_positive_counts"] == {
+        "train": 0,
+        "validation": 0,
+        "test": 2,
     }
 
     test_frame = pl.read_parquet(first.output_dir / "test.parquet")
@@ -198,3 +215,75 @@ def test_fixed_horizon_is_half_open_and_reports_unmatched_key(tmp_path: Path) ->
 
     with pytest.raises(ValueError, match="1 red-team keys did not match"):
         preprocess_lanl(base.model_copy(update={"dataset": dataset, "subset": subset}))
+
+
+def test_positive_rows_do_not_consume_the_per_split_benign_cap(tmp_path: Path) -> None:
+    auth_path = tmp_path / "auth.txt"
+    auth_path.write_text(
+        "\n".join(
+            (
+                "1,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "6,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "7,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "11,U2@DOM1,U2@DOM1,C2,C3,Kerberos,Network,LogOn,Success",
+                "12,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "14,U3@DOM1,U3@DOM1,C3,C4,Kerberos,Network,LogOn,Success",
+                "16,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+            )
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    redteam_path = tmp_path / "redteam.txt"
+    base = load_config(Path("configs/dev.yaml"))
+    subset = base.subset.model_copy(
+        update={
+            "benign_stride": 2,
+            "max_test_events": 1,
+        }
+    )
+    split = base.split.model_copy(update={"train_end": 5, "validation_end": 10})
+
+    def run(keys: str, output_name: str) -> tuple[list[int], dict[str, object]]:
+        redteam_path.write_text(keys, encoding="utf-8")
+        dataset = base.dataset.model_copy(
+            update={
+                "auth_path": auth_path,
+                "redteam_path": redteam_path,
+                "processed_dir": tmp_path / output_name,
+            }
+        )
+        preprocess_lanl(
+            base.model_copy(update={"dataset": dataset, "subset": subset, "split": split})
+        )
+        frame = pl.read_parquet(dataset.processed_dir / "test.parquet")
+        benign_ids = (
+            frame.filter(pl.col("label") == 0)["event_id"].cast(pl.Int64).to_list()
+        )
+        manifest = json.loads(
+            (dataset.processed_dir / "subset_manifest.json").read_text(encoding="utf-8")
+        )
+        return benign_ids, manifest
+
+    without_earlier, _ = run("14,U3@DOM1,C3,C4\n", "without-earlier-positive")
+    with_earlier, manifest = run(
+        "11,U2@DOM1,C2,C3\n14,U3@DOM1,C3,C4\n",
+        "with-earlier-positive",
+    )
+
+    assert without_earlier == [4]
+    assert with_earlier == without_earlier
+    assert manifest["split_counts"] == {"train": 1, "validation": 1, "test": 3}
+    assert manifest["split_benign_counts"] == {
+        "train": 1,
+        "validation": 1,
+        "test": 1,
+    }
+    assert manifest["split_positive_counts"] == {
+        "train": 0,
+        "validation": 0,
+        "test": 2,
+    }
+    assert manifest["selection"]["benign_cap_rule"] == (
+        "max_*_events limit benign rows only"
+    )

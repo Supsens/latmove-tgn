@@ -121,6 +121,8 @@ class DatasetManifest:
     parquet_hashes: dict[str, str]
     event_count: int
     split_counts: dict[str, int]
+    split_benign_counts: dict[str, int]
+    split_positive_counts: dict[str, int]
     labelled_event_count: int
     event_id_hashes: dict[str, str]
     feature_columns: tuple[str, ...]

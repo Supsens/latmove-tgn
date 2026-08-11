@@ -65,7 +65,7 @@ def _select(
     split: SplitName,
     event_id: int,
     label: int,
-    selected_count: int,
+    selected_benign_count: int,
     config: AppConfig,
 ) -> bool:
     limits = {
@@ -75,7 +75,7 @@ def _select(
     }
     if label:
         return True
-    if selected_count >= limits[split]:
+    if selected_benign_count >= limits[split]:
         return False
     return event_id % config.subset.benign_stride == 0
 
@@ -97,6 +97,11 @@ def preprocess_lanl(
         "validation": [],
         "test": [],
     }
+    benign_counts: dict[SplitName, int] = {
+        "train": 0,
+        "validation": 0,
+        "test": 0,
+    }
     matched_counts = {key: 0 for key in redteam_keys}
 
     next_report = 5_000_000
@@ -112,7 +117,7 @@ def preprocess_lanl(
             next_report += 5_000_000
         selected_events = []
         selected_splits: list[SplitName] = []
-        pending_counts: dict[SplitName, int] = {
+        pending_benign_counts: dict[SplitName, int] = {
             "train": 0,
             "validation": 0,
             "test": 0,
@@ -127,13 +132,17 @@ def preprocess_lanl(
                 split,
                 event.event_id,
                 label,
-                len(rows[split]) + pending_counts[split],
+                benign_counts[split] + pending_benign_counts[split],
                 config,
             ):
                 continue
             selected_events.append(replace(event, label=label))
             selected_splits.append(split)
-            pending_counts[split] += 1
+            if not label:
+                pending_benign_counts[split] += 1
+
+        for split, count in pending_benign_counts.items():
+            benign_counts[split] += count
 
         if selected_events:
             selected_batch = EventBatch(tuple(selected_events))
@@ -181,6 +190,13 @@ def preprocess_lanl(
     split_counts: dict[str, int] = {
         split: len(split_rows) for split, split_rows in rows.items()
     }
+    split_benign_counts: dict[str, int] = {
+        str(split): count for split, count in benign_counts.items()
+    }
+    split_positive_counts: dict[str, int] = {
+        split: sum(cast(int, row["label"]) for row in split_rows)
+        for split, split_rows in rows.items()
+    }
     event_id_hashes: dict[str, str] = {
         split: _id_hash([cast(int, row["event_id"]) for row in split_rows])
         for split, split_rows in rows.items()
@@ -189,25 +205,29 @@ def preprocess_lanl(
         "auth": _sha256(config.dataset.auth_path),
         "redteam": _sha256(config.dataset.redteam_path),
     }
-    labelled_event_count = sum(
-        cast(int, row["label"]) for split_rows in rows.values() for row in split_rows
-    )
+    labelled_event_count = sum(split_positive_counts.values())
     manifest_data: dict[str, object] = {
         "dataset_name": config.dataset.name,
         "source_hashes": source_hashes,
         "event_count": sum(split_counts.values()),
         "split_counts": split_counts,
+        "split_benign_counts": split_benign_counts,
+        "split_positive_counts": split_positive_counts,
         "labelled_event_count": labelled_event_count,
         "event_id_hashes": event_id_hashes,
         "feature_columns": feature_columns,
         "split": config.split.model_dump(mode="json"),
         "subset": config.subset.model_dump(mode="json"),
         "selection": {
+            "benign_cap_rule": "max_*_events limit benign rows only",
             "benign_rule": (
-                "event_id modulo benign_stride equals zero, subject to split cap"
+                "event_id modulo benign_stride equals zero, subject to per-split benign cap"
             ),
             "horizon": "[0, end_time_seconds)",
-            "positive_rule": "retain every matched published red-team event",
+            "positive_rule": (
+                "retain every matched published red-team event without consuming "
+                "benign capacity"
+            ),
             "scope": "deterministic enriched case-control subset",
         },
         "feature_version": config.feature_version,
@@ -257,6 +277,8 @@ def preprocess_lanl(
         parquet_hashes=parquet_hashes,
         event_count=sum(split_counts.values()),
         split_counts=split_counts,
+        split_benign_counts=split_benign_counts,
+        split_positive_counts=split_positive_counts,
         labelled_event_count=labelled_event_count,
         event_id_hashes=event_id_hashes,
         feature_columns=feature_columns,
