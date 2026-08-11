@@ -1,3 +1,317 @@
-# TGNN Lateral-Movement Research Prototype
+# Temporal Graph Neural Network Lateral-Movement Prototype
 
-Implementation in progress. The final README is produced in Task 13.
+A completely local, reproducible research prototype for detecting anomalous authentication edges and reconstructing suspicious lateral-movement paths. It compares a temporal graph neural network (TGN/TGNN) against Pair Rarity, Isolation Forest, GRU, and GraphSAGE under the same chronological protocol, then turns immutable run artifacts into paper-ready tables, figures, and an interactive replay dashboard.
+
+The central research rule is simple: **the code never manufactures a TGNN win**. Every value in `results/` is regenerated from saved predictions. If a baseline wins, ties, or produces an inconclusive comparison, that result remains visible.
+
+## What is included
+
+- Official LANL `auth.txt.gz` and `redteam.txt.gz` acquisition with resumable downloads, disk checks, SHA-256 receipts, and no stored email address.
+- Streaming parsing and exact red-team label joins without expanding the multi-gigabyte archive in place.
+- Strict chronological train/validation/test partitions and equal-timestamp atomic scoring.
+- Past-only authentication features with leakage audits.
+- Five comparison methods: Pair Rarity, Isolation Forest, GRU, GraphSAGE, and TGN.
+- Three TGN ablations: no time encoding, no memory, and no edge features.
+- Event-level metrics, validation-only alert-budget thresholds, runtime/memory measurements, and seed variability.
+- Directional, chronological suspicious-path reconstruction.
+- A separate controlled scenario for path-level and held-out-technique evaluation because LANL does not provide complete attack-path ground truth.
+- Immutable, hash-validated run directories in `artifacts/runs/`.
+- A deletable and fully regenerable `results/` package with CSV, Markdown, LaTeX, PNG, and PDF artifacts.
+- A read-only FastAPI service and a responsive Next.js comparison/replay dashboard.
+- Automated Python, TypeScript, API, regeneration, and real-browser tests.
+
+## Quick start on this Windows machine
+
+Open PowerShell in:
+
+```powershell
+Set-Location "C:\Users\nitro\OneDrive\Desktop\MajorProject"
+```
+
+Generate or reuse experiments and rebuild all research results:
+
+```powershell
+.\run_project.ps1
+```
+
+Start the API and dashboard:
+
+```powershell
+.\start_app.ps1 -OpenBrowser
+```
+
+The local services are:
+
+- Dashboard: `http://127.0.0.1:3000`
+- Research API: `http://127.0.0.1:8000`
+- API documentation: `http://127.0.0.1:8000/docs`
+
+The dashboard reads saved artifacts. It does not inspect live network traffic and does not retrain models.
+
+## The result-regeneration guarantee
+
+`results/` is derived output. It can be deleted safely while the immutable runs remain in `artifacts/runs/`.
+
+```powershell
+Remove-Item -LiteralPath ".\results" -Recurse -Force
+.\run_project.ps1 -ReuseArtifacts
+```
+
+The second command atomically rebuilds every required table, figure, summary, limitation note, and provenance hash. Running `./run_project.ps1` without `-ReuseArtifacts` also works: existing valid run IDs are checked and reused, while missing runs are computed.
+
+Verify the rebuilt package:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\build_results.py --output results --validate-only
+```
+
+## First-time setup or a fresh clone
+
+Required software:
+
+- Windows PowerShell 5.1 or PowerShell 7
+- Git
+- [`uv`](https://docs.astral.sh/uv/) for the project-local Python 3.11 environment
+- Node.js 20 or newer and npm
+- Google Chrome for the automated dashboard flow
+- Approximately 20 GB of free disk for dependencies, archives, processed data, runs, and results
+
+`run_project.ps1` creates `.venv/` with `uv sync --extra dev` and installs dashboard packages with `npm ci` when necessary.
+
+For a fresh official LANL download, set the address only in the current PowerShell process:
+
+```powershell
+$env:LANL_DOWNLOAD_EMAIL = "your-address@example.com"
+.\run_project.ps1
+Remove-Item Env:LANL_DOWNLOAD_EMAIL
+```
+
+The address is sent only to LANL's official token endpoint and is not written to a configuration, log, receipt, result, or Git-tracked file. Interrupted downloads resume from a `.part` file.
+
+## Main commands
+
+### Full paper pipeline
+
+```powershell
+.\run_project.ps1 -Config configs\paper.yaml
+```
+
+Stages:
+
+1. Check `uv`, Node, npm, free disk, configuration, and local dependencies.
+2. Download official LANL archives only if required and absent.
+3. Create or reuse deterministic processed Parquet partitions.
+4. Create or validate each immutable model/seed/alert-budget run.
+5. Atomically rebuild `results/`.
+6. Validate required files and SHA-256 hashes.
+
+Useful switches:
+
+| Switch | Meaning |
+|---|---|
+| `-ReuseArtifacts` | Skip model execution and rebuild from existing immutable runs. |
+| `-SkipDownload` | Require local input files and make no network download. |
+| `-ForcePreprocess` | Rebuild processed Parquet even if all required partitions exist. |
+| `-Config configs\dev.yaml` | Run the tiny tracked fixture for a fast smoke test. |
+| `-RunRoot <path>` | Write/read immutable runs at another path. Used by integration tests. |
+| `-ResultsPath <path>` | Build results at another path. Used by integration tests. |
+
+### Fast development run
+
+```powershell
+.\run_project.ps1 -Config configs\dev.yaml -SkipDownload
+```
+
+The development configuration proves the complete mechanics on a tiny fixture. Its numbers are **not research-paper evidence**.
+
+### Start the local application
+
+```powershell
+.\start_app.ps1
+```
+
+Optional parameters:
+
+```powershell
+.\start_app.ps1 -ApiPort 8100 -DashboardPort 3100 -OpenBrowser
+```
+
+Background process IDs and URLs are stored in `artifacts/app-processes.json`; service logs are in `artifacts/app-logs/`.
+
+### Verify everything
+
+```powershell
+.\verify_project.ps1
+```
+
+This runs Python tests, Ruff, mypy, result validation, TypeScript checks, Vitest, a production Next.js build, npm's high-severity audit gate, and a Chrome end-to-end replay test.
+
+## Research protocol in one page
+
+Authentication events are directed temporal edges:
+
+```text
+(source host) --[authentication at relative second t]--> (destination host)
+```
+
+For every equal-timestamp batch, all models must:
+
+1. compute scores using only state from timestamps strictly earlier than `t`;
+2. return one finite anomaly score in `[0, 1]` per edge;
+3. update temporal state only after the whole batch has been scored.
+
+The split is half-open and chronological:
+
+```text
+train:      [0, train_end)
+validation: [train_end, validation_end)
+test:       [validation_end, end)
+```
+
+- Training labels are stripped before model fitting.
+- Validation labels are used only to select an alert threshold for the configured operational budget.
+- Test labels are used only after replay to calculate metrics.
+- Feature vocabularies and neural weights cannot change during test replay.
+- Scores, thresholds, alerts, path edges, configuration, environment, timing, and hashes are saved per run.
+
+See [dataset protocol](docs/dataset-protocol.md) and [experiment protocol](docs/experiment-protocol.md) for the exact rules.
+
+## Compared methods
+
+| Method | Category | What it tests |
+|---|---|---|
+| Pair Rarity | Transparent historical baseline | Whether an infrequent directed host pair is enough. |
+| Isolation Forest | Traditional unsupervised ML | Whether causal tabular features separate unusual events. |
+| GRU | Sequential neural baseline | Whether an event sequence model captures enough temporal state without graph aggregation. |
+| GraphSAGE | Static graph neural network | Whether learned neighbourhood aggregation helps without per-event temporal memory. |
+| TGN/TGNN | Temporal graph neural network | Whether node memory, time encoding, edge messages, and temporal neighbourhood context improve ranking. |
+| TGN no time | Ablation | Contribution of explicit time encoding. |
+| TGN no memory | Ablation | Contribution of persistent node memory. |
+| TGN no edge features | Ablation | Contribution of authentication-edge features. |
+
+All methods see the same selected events, feature version, temporal boundaries, seeds, and threshold protocol.
+
+## Metrics and interpretation
+
+Primary event metrics:
+
+- Average precision (AP): primary ranking metric for rare red-team events.
+- Precision, recall, and F1 at the validation-selected threshold.
+- False alerts per million evaluated events.
+- Detection delay in LANL-relative seconds.
+- Wall-clock runtime and resident-memory delta.
+
+Path metrics are reported only when path ground truth exists. LANL supplies red-team events but not complete multi-hop attack paths, so LANL path metrics are marked unavailable rather than incorrectly reported as zero. The controlled scenario is kept in a separate section and is not mixed into LANL event claims.
+
+Seed aggregates report mean, sample standard deviation, min/max, and a deterministic bootstrap 95% confidence interval. A difference should not be described as meaningful merely because one mean is numerically larger; inspect seed spread and confidence intervals.
+
+## `results/` contents
+
+| Path | Intended paper use |
+|---|---|
+| `summary.md` / `summary.json` | Executive result summary and machine-readable values. |
+| `dataset_statistics.csv` | Dataset/split table for the experimental setup section. |
+| `per_seed/metrics.csv` | Raw seed-level evidence and variability analysis. |
+| `tables/comparison.csv` | Master model comparison data. |
+| `tables/comparison.md` | Human-readable comparison table. |
+| `tables/comparison.tex` | LaTeX table for the paper. |
+| `tables/path_metrics.csv` | Separate path-level results or explicit unavailability. |
+| `figures/model_comparison.*` | Main performance comparison in PNG and PDF. |
+| `figures/runtime_memory.*` | Runtime/memory trade-off. |
+| `figures/tgn_ablation.*` | TGN component ablation. |
+| `limitations.md` | Claim boundaries to carry into the paper. |
+| `manifest.json` | Source run IDs, reporting seed, generation time, and artifact hashes. |
+
+Read [results guide](docs/results-guide.md) before copying values into a paper.
+
+## Dashboard workflow
+
+The top half is comparison-first:
+
+- select an immutable run;
+- inspect dataset hash and alert budget;
+- compare metrics and seed variability;
+- review runtime and memory trade-offs.
+
+The replay workspace then lets you:
+
+- play, pause, reset, and change replay speed;
+- filter by host and minimum score;
+- select exact event IDs from the time rail or alert table;
+- inspect source, destination, score, threshold, label, and relative time;
+- highlight exact ordered path edges on a directional Cytoscape graph.
+
+The FastAPI service is read-only. API contract tests check that endpoint calls leave run file hashes and modification times unchanged.
+
+## Repository map
+
+```text
+MajorProject/
+├── configs/                 Research and development configurations
+├── contracts/examples/      Validated API contract examples
+├── dashboard/               Next.js comparison and replay interface
+├── data/
+│   ├── fixtures/            Tiny tracked integration fixture
+│   ├── raw/lanl/            Ignored official compressed archives
+│   ├── processed/           Ignored deterministic Parquet partitions
+│   └── scenarios/           Controlled lateral-movement scenarios
+├── docs/                    Protocols, references, design, and source guides
+├── scripts/                 Python command-line stages
+├── src/latmove_tgn/         Data, features, models, paths, evaluation, API, reporting
+├── tests/                   Unit and integration tests
+├── artifacts/runs/          Ignored immutable experiment runs
+├── results/                 Regenerable paper-ready result package
+├── run_project.ps1          Main end-to-end command
+├── start_app.ps1            Local API/dashboard launcher
+└── verify_project.ps1       Complete verification gate
+```
+
+## Reproducibility records
+
+Each run stores:
+
+- exact resolved YAML configuration;
+- dataset and split-event fingerprints;
+- feature version;
+- seed, model, alert budget, and threshold;
+- Git revision and Python/package/platform snapshot;
+- safe model checkpoint;
+- every test score and threshold decision;
+- alert and ordered path artifacts;
+- event/path metrics, timing, and memory;
+- SHA-256 validation manifest.
+
+The reporting layer validates every source run before aggregation and writes results through a staging directory followed by an atomic rename. A partial report is never published as a complete `results/` folder.
+
+## Important limitations
+
+- This is offline research software, not a production intrusion-detection system.
+- LANL is de-identified, historical, and not guaranteed to represent a modern enterprise.
+- Red-team labels are sparse positives, not a claim that every unlabelled authentication is benign.
+- LANL does not identify multiple attack families or complete attack paths.
+- The laptop subset must be described as a subset; do not call it a full-dataset benchmark.
+- A held-out controlled technique demonstrates protocol behaviour, not universal zero-day detection.
+- Alert budgets change threshold-dependent metrics. Always report the budget with precision/recall/F1.
+- Neural results can vary across hardware and library versions; environment snapshots and per-seed rows are retained.
+
+## Documentation
+
+- [Dataset protocol](docs/dataset-protocol.md)
+- [Experiment protocol](docs/experiment-protocol.md)
+- [Results and paper-writing guide](docs/results-guide.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [BibTeX references](docs/references.bib)
+- [Original supplied planning documents](docs/source/)
+
+## Core references
+
+- A. D. Kent, *Comprehensive, Multi-Source Cyber-Security Events*, Los Alamos National Laboratory, 2015.
+- E. Rossi et al., *Temporal Graph Networks for Deep Learning on Dynamic Graphs*, ICML Workshop / arXiv:2006.10637, 2020.
+- W. L. Hamilton, R. Ying, and J. Leskovec, *Inductive Representation Learning on Large Graphs*, NeurIPS 2017.
+- F. T. Liu, K. M. Ting, and Z.-H. Zhou, *Isolation Forest*, ICDM 2008.
+
+The official LANL page is <https://csr.lanl.gov/data/cyber1/>. Use `docs/references.bib` for the paper bibliography.
+
+## Ethical use
+
+This project uses public, de-identified research data. It is intended for defensive anomaly-detection research, mentor demonstrations, and reproducible academic evaluation. Do not present its output as attribution, proof of compromise, or a guarantee of attack detection.

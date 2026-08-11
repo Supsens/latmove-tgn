@@ -11,6 +11,8 @@ data/raw/
 data/processed/
 artifacts/runs/
 artifacts/verification/
+artifacts/app-logs/
+artifacts/app-processes.json
 dashboard/node_modules/
 dashboard/.next/
 dashboard/*.tsbuildinfo

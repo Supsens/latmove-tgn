@@ -1,0 +1,94 @@
+# Results and Paper-Writing Guide
+
+## Start from validated output
+
+Before copying any number:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\build_results.py --output results --validate-only
+```
+
+Then record the `results/manifest.json` hash, generation time, reporting seed, dataset hash, source run IDs, and Git revision from the underlying run manifests.
+
+## Which file to use
+
+- Use `tables/comparison.csv` for analysis, plotting, and spreadsheet work.
+- Use `tables/comparison.tex` for the initial LaTeX table, then adjust only presentation—not values.
+- Use `per_seed/metrics.csv` for significance/variability discussion.
+- Use `dataset_statistics.csv` for the dataset section.
+- Use vector PDFs for the paper and PNGs for slides/mentor previews.
+- Use `limitations.md` as the minimum limitation checklist.
+- Use `summary.json` when values must be consumed by code.
+
+## Comparison-table columns
+
+Key identifiers:
+
+- `dataset_name`, `dataset_hash`;
+- `model_name`;
+- `alert_budget_per_million`;
+- `seed_count`, `seeds`.
+
+For each metric, the table provides mean, standard deviation, and bootstrap interval fields. Runtime and memory are descriptive resource measurements, not hardware-independent benchmarks.
+
+`best_f1` and `best_false_alerts` are reporting aids. They are not statistical tests.
+
+## Recommended paper tables
+
+### Main LANL event table
+
+Rows: Pair Rarity, Isolation Forest, GRU, GraphSAGE, TGN.
+
+Columns: AP, F1, recall, false alerts per million, runtime, memory. Include `mean ± SD` and state the budget in the caption.
+
+### TGN ablation table
+
+Rows: full TGN and three ablations. Discuss which component changed AP/F1 and whether the change persists across seeds.
+
+### Controlled path table
+
+Keep this separate from LANL. Report ordered/exact path metrics and held-out technique. State that it is a controlled scenario.
+
+## Recommended figures
+
+- `model_comparison.pdf`: primary metric comparison.
+- `runtime_memory.pdf`: accuracy/resource trade-off.
+- `tgn_ablation.pdf`: component contribution.
+
+Do not redraw a figure from manually copied values. Regenerate it from the CSV or modify the tracked reporting code and rebuild all results.
+
+## Suggested experimental-setup paragraph
+
+> We evaluated directed authentication events in chronological order using half-open train, validation, and test intervals. All equal-timestamp events were scored atomically from state available strictly before the timestamp. Models were fitted on training data only. Alert thresholds were chosen on validation scores for a stated alerts-per-million budget and then frozen for test replay. We report three configured seeds and retain all seed-level outcomes.
+
+Replace “three” if the final configuration changes.
+
+## Suggested result language
+
+If TGN is better and variability supports the claim:
+
+> On the configured LANL research subset, TGN obtained the highest mean average precision at [value], compared with [baseline] at [value]. Across seeds, TGN varied by [SD/CI]. At an alert budget of [budget] per million validation events, its test F1 was [value] with [false-alert value] false alerts per million.
+
+If tied/inconclusive:
+
+> Mean performance differed numerically, but the seed variability did not support a strong superiority claim under this configuration.
+
+If a baseline wins:
+
+> The [baseline] outperformed TGN on [metric] in this subset, indicating that [careful interpretation grounded in the data].
+
+The code intentionally preserves all three outcomes.
+
+## Checks before submission
+
+- Results manifest validation passes.
+- Dataset hash in the paper matches the table.
+- Seed list and alert budget appear in every relevant caption.
+- AP is not confused with thresholded precision.
+- False alerts are reported per million evaluated events.
+- All times are LANL-relative, not calendar dates.
+- LANL event claims and controlled path claims are separated.
+- Subset size and selection rules are disclosed.
+- No claim says all unlabelled events are benign.
+- No claim says the prototype inspects live traffic.
+- Environment/Git revision are archived.

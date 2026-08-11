@@ -1,0 +1,117 @@
+# Dataset Protocol
+
+## Scope
+
+The paper configuration uses only two official files from the LANL Comprehensive, Multi-Source Cyber-Security Events collection:
+
+- `auth.txt.gz`: authentication events;
+- `redteam.txt.gz`: published red-team authentication events.
+
+DNS, process, flow, and other sources are outside version-one scope. The controlled scenario in `data/scenarios/controlled_auth.csv` is separately labelled and is never merged into LANL event-level metrics.
+
+## Acquisition
+
+`scripts/download_lanl.py` requests a short-lived token from `https://csr.lanl.gov/data-fence/token` using the contact email required by LANL and the declared academic-research purpose. The address is accepted by CLI argument or the process-only `LANL_DOWNLOAD_EMAIL` variable. It is not placed in the URL receipt, configuration, artifacts, results, or repository.
+
+For each approved file, the downloader:
+
+1. checks free disk before transfer;
+2. writes to `<filename>.part`;
+3. sends an HTTP `Range` header when a partial file exists;
+4. verifies `Content-Range` and the final byte count when available;
+5. flushes and synchronizes file contents;
+6. computes SHA-256;
+7. atomically renames the complete partial file.
+
+The raw `.gz` archives are retained and ignored by Git. They are streamed directly; the pipeline does not require an expanded multi-gigabyte text file.
+
+## Authentication schema
+
+Each LANL authentication row has nine comma-separated fields:
+
+```text
+time,source_user,destination_user,source_computer,destination_computer,
+authentication_type,logon_type,authentication_orientation,success_failure
+```
+
+The parser normalizes the documented categorical values and emits a directed authentication edge from source computer to destination computer. Relative seconds remain integers; they are not converted to Unix dates.
+
+Malformed row counts are written to the preprocessing audit. Structural schema failures stop the pipeline rather than silently shifting columns.
+
+## Exact red-team labelling
+
+The red-team file provides exact event keys. Labels are joined one-to-one using the documented identifying fields rather than fuzzy time windows. The preprocessor fails if a published red-team key:
+
+- matches no authentication event;
+- matches more than one event;
+- appears more than once in a way that makes the join ambiguous.
+
+Labels may select attack-centred test context, but they may not change feature values, fitted preprocessing, learned weights, hyperparameters, or the alert threshold.
+
+## Chronological subset
+
+The research machine retains the official archive but runs a deterministic laptop-sized subset. The configured rules are stored in `configs/paper.yaml` and copied into each run.
+
+Selection has three parts:
+
+- chronological benign context in the training period;
+- chronological benign context in the validation period;
+- all published red-team events plus configured context windows in the test period.
+
+Maximum row counts and benign stride make the benchmark practical without changing the causal order. `subset_manifest.json` records:
+
+- archive fingerprints;
+- exact time boundaries;
+- selection rules and limits;
+- feature column/version;
+- split event-ID hashes;
+- row and class counts;
+- output dataset hash.
+
+The subset is a documented research subset. It must not be described as evaluation over every event in all 58 days.
+
+## Split rules
+
+All windows are half-open:
+
+```text
+train      = [0, train_end)
+validation = [train_end, validation_end)
+test       = [validation_end, end)
+```
+
+Every event with the same timestamp stays in the same split and score batch. A boundary never cuts an equal-time batch. Integration tests assert non-overlap, sorted time, and stable event hashes.
+
+## Past-only causal features
+
+Features are computed before the event batch is observed. They include:
+
+- directed pair count and rarity;
+- source/destination recency;
+- recent source fan-out and destination fan-in;
+- authentication and logon categories;
+- success/failure history;
+- self-loop indicator;
+- time gaps and causal history sizes.
+
+State from timestamp `t` becomes visible only after all events at `t` have been featurized. Training-only vocabularies/scalers prevent validation or test categories from changing fitted preprocessing.
+
+## Controlled scenario
+
+LANL gives event positives but not full multi-hop path truth or attack-family labels. The controlled dataset supplies ordered, connected, directional paths across distinct remote-access/lateral-movement techniques (for example RDP, SMB, and WinRM). Leave-one-technique-out evaluation can therefore be calculated without inventing LANL path labels.
+
+Controlled-scenario metrics and LANL event metrics must remain in separate tables and prose.
+
+## Audit and failure conditions
+
+Preprocessing stops on:
+
+- a missing archive or label file;
+- a malformed required schema;
+- duplicate/unmatched red-team keys;
+- split overlap;
+- out-of-order timestamps;
+- a labelled event excluded by selection;
+- non-deterministic output fingerprints.
+
+The generated audit and subset manifest are research evidence and should be archived with the paper run.

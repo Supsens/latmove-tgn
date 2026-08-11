@@ -1,0 +1,145 @@
+# Experiment Protocol
+
+## Objective
+
+Estimate whether temporal graph state improves ranking of rare red-team authentication events relative to transparent, traditional-ML, sequential, and static-graph baselines, under identical causal data and threshold rules.
+
+## Shared model contract
+
+Every scorer implements:
+
+1. `score_before_observe(batch)`: one finite score in `[0, 1]` per event;
+2. `observe(batch)`: update state only after all scores at that timestamp exist;
+3. `reset_state()`: clear replay state;
+4. `save(checkpoint)`: persist a safe, model-specific checkpoint.
+
+This contract makes the comparison about the representation/model rather than a different evaluation order.
+
+## Leakage-safe execution
+
+For one model, seed, and alert budget:
+
+1. Remove labels from model-facing training, validation, and test batches.
+2. Fit weights and encoders on training batches only.
+3. Reset online state and replay training context.
+4. Score validation events chronologically.
+5. Select the operational threshold from validation scores for the configured alerts-per-million budget.
+6. Save the checkpoint and parameter fingerprint.
+7. Score test events chronologically without fitting or threshold changes.
+8. Assert the learned parameter fingerprint did not change during test replay.
+9. Attach test labels only for metrics.
+10. Save scores, alerts, paths, metrics, timing, memory, environment, and hashes.
+
+Test labels are never available to the scorer. Tests also randomize test labels and assert identical scores to detect accidental dependence.
+
+## Baselines and TGNN
+
+### Pair Rarity
+
+A transparent inverse-frequency score for a directed source-destination pair based on earlier events. It establishes whether uncommon pairs alone solve the task.
+
+### Isolation Forest
+
+An unsupervised forest fitted on causal training features. Its raw anomaly output is calibrated without test labels.
+
+### GRU
+
+A gated recurrent event scorer trained with temporal negative samples. It represents sequential state without graph neighbourhood aggregation.
+
+### GraphSAGE
+
+A two-layer PyTorch Geometric GraphSAGE scorer over the accumulated training graph. It tests learned graph neighbourhood information without a TGN-style per-event memory/time module.
+
+### TGN/TGNN
+
+The temporal graph network scores an edge using:
+
+- persistent source and destination memories;
+- learnable time encoding;
+- authentication edge features;
+- recent temporal-neighbour context;
+- a link/anomaly scoring head.
+
+Messages and memories update after an equal-time batch is scored. Temporal negative samples are drawn without using future positive edges.
+
+### Ablations
+
+- `tgn_no_time`: removes explicit time encoding.
+- `tgn_no_memory`: removes persistent node memory.
+- `tgn_no_edge_features`: removes authentication edge attributes.
+
+The same seeds and protocol are applied to every ablation.
+
+## Alert budgets
+
+Alert budgets are operational constraints expressed per one million validation events. Higher budgets generally improve recall while increasing false alerts. Threshold-dependent values must always be reported with the budget.
+
+The paper matrix uses the configured budgets in `configs/paper.yaml`; the score ranking and average precision do not depend on a chosen threshold.
+
+## Metrics
+
+Event metrics:
+
+- true/false positives and negatives;
+- precision, recall, F1;
+- average precision and full precision-recall arrays;
+- false alerts per million test events;
+- detection delay in relative seconds.
+
+Resource metrics:
+
+- wall-clock runtime;
+- resident-memory change;
+- recorded device and environment.
+
+Path metrics (controlled scenario only where truth exists):
+
+- path precision/recall/F1;
+- exact ordered path match;
+- hop coverage;
+- detection delay.
+
+Unavailable path truth is represented as unavailable, never as numeric zero.
+
+## Multiple seeds and uncertainty
+
+The default research seeds are `42`, `43`, and `44`. Reporting keeps each seed row and calculates:
+
+- arithmetic mean;
+- sample standard deviation (`ddof=1` when more than one seed);
+- minimum and maximum;
+- deterministic bootstrap 95% confidence interval using reporting seed `2026`.
+
+No seed may be discarded because it weakens the desired conclusion.
+
+## Suspicious-path construction
+
+Only thresholded alert edges are candidates. A valid path must be:
+
+- directed (`current.destination == next.source`);
+- strictly increasing in time;
+- within the configured maximum inter-hop gap;
+- cycle-safe;
+- between configured minimum and maximum hop counts;
+- maximal under the builder's deterministic beam policy.
+
+The UI displays exact ordered event IDs and never draws an inferred hop that is absent from `paths.json`.
+
+## Immutable run identity
+
+Run IDs incorporate model, seed, budget, and configuration/dataset fingerprints. If the same complete run already exists, it is hash-validated and reused. An incomplete or modified existing run fails rather than being silently overwritten.
+
+## Valid claims
+
+Preferred language:
+
+- “TGN achieved higher/lower mean AP than X on this configured LANL subset” when supported by the generated table.
+- “The difference was inconclusive across three seeds” when intervals/spread overlap materially.
+- “Path reconstruction was evaluated on a controlled scenario” rather than implying LANL path ground truth.
+
+Invalid language:
+
+- “TGN always beats traditional ML.”
+- “The system detects zero-day attacks.”
+- “LANL contains complete lateral-movement paths or multiple attack families.”
+- “Unlabelled events are confirmed benign.”
