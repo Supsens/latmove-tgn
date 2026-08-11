@@ -95,11 +95,13 @@ class SuspiciousPath:
 class DatasetManifest:
     dataset_name: str
     output_dir: Path
+    dataset_hash: str
     source_hashes: dict[str, str]
     event_count: int
     split_counts: dict[str, int]
     labelled_event_count: int
     event_id_hashes: dict[str, str]
+    feature_columns: tuple[str, ...]
 
 
 @dataclass(frozen=True, slots=True)
