@@ -4,6 +4,7 @@ import { formatScore } from "@/lib/time";
 interface ComparisonTableProps {
   rows: ComparisonRow[];
   selectedModel: string;
+  inspectableModels: ReadonlySet<string>;
   onSelectModel: (modelName: string) => void;
 }
 
@@ -11,7 +12,7 @@ function percent(mean: string, deviation: string): string {
   return `${formatScore(Number(mean))} ± ${formatScore(Number(deviation))}`;
 }
 
-export function ComparisonTable({ rows, selectedModel, onSelectModel }: ComparisonTableProps) {
+export function ComparisonTable({ rows, selectedModel, inspectableModels, onSelectModel }: ComparisonTableProps) {
   return (
     <div className="table-scroll" tabIndex={0} aria-label="Scrollable model comparison">
       <table className="comparison-table">
@@ -29,15 +30,18 @@ export function ComparisonTable({ rows, selectedModel, onSelectModel }: Comparis
         <tbody>
           {rows.map((row) => {
             const selected = row.model_name === selectedModel;
+            const inspectable = inspectableModels.has(row.model_name);
             const seeds = (JSON.parse(row.seeds) as number[]).join(", ");
             return (
               <tr className={selected ? "selected-row" : undefined} key={`${row.model_name}-${row.alert_budget_per_million}`}>
                 <td>
                   <button
                     className="model-button"
-                    aria-label={`Inspect ${row.model_name}`}
+                    aria-label={inspectable ? `Inspect ${row.model_name}` : `No ${row.model_name} run for selected seed`}
                     aria-pressed={selected}
+                    disabled={!inspectable}
                     onClick={() => onSelectModel(row.model_name)}
+                    title={inspectable ? undefined : "No immutable run exists for this model at the selected seed, dataset, and budget."}
                     type="button"
                   >
                     <span className="selection-dot" />

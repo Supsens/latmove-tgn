@@ -99,6 +99,21 @@ def _copied_stop_script(tmp_path: Path) -> Path:
     return script
 
 
+def _process_identity(process_id: int) -> dict[str, str]:
+    command = (
+        f"$ProcessInfo=Get-CimInstance Win32_Process -Filter 'ProcessId = {process_id}';"
+        "[ordered]@{"
+        "command_line=([string]$ProcessInfo.CommandLine).Trim();"
+        "creation_date=([DateTime]$ProcessInfo.CreationDate).ToUniversalTime().ToString('o')"
+        "}|ConvertTo-Json -Compress"
+    )
+    result = _powershell("-Command", command, timeout=30)
+    assert result.returncode == 0, result.stderr or result.stdout
+    value = json.loads(result.stdout)
+    assert isinstance(value, dict)
+    return {str(key): str(item) for key, item in value.items()}
+
+
 def test_stop_app_removes_a_stale_process_record_safely(tmp_path: Path) -> None:
     script = _copied_stop_script(tmp_path)
     record = tmp_path / "artifacts" / "app-processes.json"
@@ -163,9 +178,20 @@ def test_stop_app_stops_only_verified_project_services(tmp_path: Path) -> None:
     )
     try:
         time.sleep(0.2)
+        api_identity = _process_identity(api.pid)
+        dashboard_identity = _process_identity(dashboard.pid)
         record = tmp_path / "artifacts" / "app-processes.json"
         record.write_text(
-            json.dumps({"api_pid": api.pid, "dashboard_pid": dashboard.pid}),
+            json.dumps(
+                {
+                    "api_pid": api.pid,
+                    "api_command_line": api_identity["command_line"],
+                    "api_creation_date": api_identity["creation_date"],
+                    "dashboard_pid": dashboard.pid,
+                    "dashboard_command_line": dashboard_identity["command_line"],
+                    "dashboard_creation_date": dashboard_identity["creation_date"],
+                }
+            ),
             encoding="utf-8",
         )
 
@@ -180,6 +206,81 @@ def test_stop_app_stops_only_verified_project_services(tmp_path: Path) -> None:
             if process.poll() is None:
                 process.terminate()
                 process.wait(timeout=10)
+
+
+def _same_looking_api_process(tmp_path: Path) -> subprocess.Popen[bytes]:
+    return subprocess.Popen(
+        [
+            sys.executable,
+            "-c",
+            "import time; time.sleep(60)",
+            str(tmp_path),
+            "uvicorn",
+            "latmove_tgn.api.app:create_app",
+        ]
+    )
+
+
+def test_stop_app_refuses_reused_pid_with_different_creation_identity(
+    tmp_path: Path,
+) -> None:
+    script = _copied_stop_script(tmp_path)
+    api = _same_looking_api_process(tmp_path)
+    try:
+        time.sleep(0.2)
+        identity = _process_identity(api.pid)
+        record = tmp_path / "artifacts" / "app-processes.json"
+        record.write_text(
+            json.dumps(
+                {
+                    "api_pid": api.pid,
+                    "api_command_line": identity["command_line"],
+                    "api_creation_date": "1900-01-01T00:00:00.0000000Z",
+                    "dashboard_pid": 999_998,
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        result = _powershell("-File", str(script), timeout=30)
+
+        assert result.returncode != 0
+        assert api.poll() is None
+        assert record.exists()
+        assert "identity does not match" in (result.stdout + result.stderr)
+    finally:
+        api.terminate()
+        api.wait(timeout=10)
+
+
+def test_stop_app_refuses_mismatched_recorded_command_line(tmp_path: Path) -> None:
+    script = _copied_stop_script(tmp_path)
+    api = _same_looking_api_process(tmp_path)
+    try:
+        time.sleep(0.2)
+        identity = _process_identity(api.pid)
+        record = tmp_path / "artifacts" / "app-processes.json"
+        record.write_text(
+            json.dumps(
+                {
+                    "api_pid": api.pid,
+                    "api_command_line": identity["command_line"] + " --different",
+                    "api_creation_date": identity["creation_date"],
+                    "dashboard_pid": 999_998,
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        result = _powershell("-File", str(script), timeout=30)
+
+        assert result.returncode != 0
+        assert api.poll() is None
+        assert record.exists()
+        assert "identity does not match" in (result.stdout + result.stderr)
+    finally:
+        api.terminate()
+        api.wait(timeout=10)
 
 
 def test_main_command_rebuilds_deleted_results_from_immutable_runs(

@@ -29,10 +29,20 @@ const row = comparisonRowSchema.parse({
 describe("ComparisonTable", () => {
   it("renders measured values, seed variability, and selection", () => {
     const onSelect = vi.fn();
-    render(<ComparisonTable rows={[row]} selectedModel="tgn" onSelectModel={onSelect} />);
+    render(<ComparisonTable rows={[row]} selectedModel="tgn" inspectableModels={new Set(["tgn"])} onSelectModel={onSelect} />);
     expect(screen.getByText("80.0% ± 4.0%")).toBeInTheDocument();
     expect(screen.getByText("42, 43, 44")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /inspect tgn/i }));
     expect(onSelect).toHaveBeenCalledWith("tgn");
+  });
+
+  it("disables inspection when no immutable run exists for the selected seed", () => {
+    const onSelect = vi.fn();
+    render(<ComparisonTable rows={[row]} selectedModel="" inspectableModels={new Set()} onSelectModel={onSelect} />);
+
+    const button = screen.getByRole("button", { name: /no tgn run for selected seed/i });
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(onSelect).not.toHaveBeenCalled();
   });
 });

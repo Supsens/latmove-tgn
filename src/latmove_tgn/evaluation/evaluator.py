@@ -437,7 +437,10 @@ def run_experiment(
             encoding="utf-8",
         )
         (staging / "environment.json").write_text(
-            json.dumps(environment_snapshot(Path.cwd()), indent=2),
+            json.dumps(
+                environment_snapshot(Path.cwd(), execution_device="cpu"),
+                indent=2,
+            ),
             encoding="utf-8",
         )
         (staging / "config.yaml").write_text(

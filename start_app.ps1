@@ -18,6 +18,17 @@ $PreviousDashboardOrigins = [Environment]::GetEnvironmentVariable(
 $ApiProcess = $null
 $DashboardProcess = $null
 
+function ConvertTo-NormalizedCommandLine {
+    param([AllowNull()][string]$CommandLine)
+    if ($null -eq $CommandLine) { return "" }
+    return $CommandLine.Trim()
+}
+
+function ConvertTo-CreationIdentity {
+    param([Parameter(Mandatory = $true)]$CreationDate)
+    return ([DateTime]$CreationDate).ToUniversalTime().ToString("o")
+}
+
 function Wait-HttpReady {
     param(
         [Parameter(Mandatory = $true)][string]$Url,
@@ -144,8 +155,10 @@ try {
         dashboard_pid = $DashboardOwner
         api_launcher_pid = $ApiProcess.Id
         dashboard_launcher_pid = $DashboardProcess.Id
-        api_command_line = $ApiOwnerInfo.CommandLine
-        dashboard_command_line = $DashboardOwnerInfo.CommandLine
+        api_command_line = ConvertTo-NormalizedCommandLine $ApiOwnerInfo.CommandLine
+        api_creation_date = ConvertTo-CreationIdentity $ApiOwnerInfo.CreationDate
+        dashboard_command_line = ConvertTo-NormalizedCommandLine $DashboardOwnerInfo.CommandLine
+        dashboard_creation_date = ConvertTo-CreationIdentity $DashboardOwnerInfo.CreationDate
         api_url = $ApiUrl
         dashboard_url = $DashboardUrl
         started_at = [DateTimeOffset]::Now.ToString("o")

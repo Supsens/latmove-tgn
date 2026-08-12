@@ -20,12 +20,9 @@ export function inspectionRunForModel(
     .filter((run) => (
       run.model_name === modelName
       && run.dataset_hash === current.dataset_hash
+      && run.seed === current.seed
       && run.configured_alert_budget_per_million
         === current.configured_alert_budget_per_million
     ))
-    .toSorted((left, right) => (
-      Number(left.seed !== current.seed) - Number(right.seed !== current.seed)
-      || left.seed - right.seed
-      || left.run_id.localeCompare(right.run_id)
-    ))[0];
+    .toSorted((left, right) => left.run_id.localeCompare(right.run_id))[0];
 }

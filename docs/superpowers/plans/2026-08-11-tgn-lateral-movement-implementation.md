@@ -1,5 +1,7 @@
 # TGNN Lateral-Movement Research Prototype Implementation Plan
 
+> **Historical plan notice (2026-08-12):** This file records the original implementation intent, not the delivered experimental scope. The production matrix does **not** implement or execute the proposed controlled-scenario adapter, path-ground-truth evaluation, or unseen-technique evaluation. Current LANL path sequences are exploratory and unvalidated. Only generated artifacts and the root README describe claimable results.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox ([ ]) syntax for tracking.
 
 **Goal:** Build a local, reproducible LANL authentication-event research prototype that compares TGN with traditional, sequence, and static-graph baselines, reconstructs suspicious paths, serves saved runs, and completely regenerates a deleted results directory.
@@ -1006,7 +1008,7 @@ Do not start training unless exact label matches, split isolation, temporal orde
 
     powershell -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -Config configs/paper.yaml -SkipDownload
 
-This runs rarity, Isolation Forest, GRU, GraphSAGE, TGN, TGN ablations, seeds 42/43/44, configured alert budgets, LANL event evaluation, and controlled-scenario path/unseen-technique evaluation. Record actual duration, peak memory, device, failures, and retries.
+This runs rarity, Isolation Forest, GRU, GraphSAGE, TGN, TGN ablations, seeds 42/43/44, configured alert budgets, and LANL event evaluation. The originally planned controlled-scenario path/unseen-technique evaluation was not implemented or executed. Record actual duration, peak memory, device, failures, and retries.
 
 - [ ] **Step 5: Inspect research claims against generated numbers**
 

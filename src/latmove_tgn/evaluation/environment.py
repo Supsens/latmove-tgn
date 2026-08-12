@@ -21,7 +21,11 @@ def git_revision(project_root: Path | None = None) -> str:
     return result.stdout.strip() if result.returncode == 0 else "unavailable"
 
 
-def environment_snapshot(project_root: Path | None = None) -> dict[str, object]:
+def environment_snapshot(
+    project_root: Path | None = None,
+    *,
+    execution_device: str = "cpu",
+) -> dict[str, object]:
     packages = (
         "duckdb",
         "fastapi",
@@ -44,7 +48,10 @@ def environment_snapshot(project_root: Path | None = None) -> dict[str, object]:
         "platform": platform.platform(),
         "processor": platform.processor(),
         "cpu_count": os.cpu_count(),
-        "torch_device": "cuda" if torch.cuda.is_available() else "cpu",
+        # The current scorers execute on CPU. CUDA availability is host
+        # capability, not evidence that a run actually used CUDA.
+        "execution_device": execution_device,
+        "cuda_available": torch.cuda.is_available(),
         "cuda_version": torch.version.cuda,
         "git_revision": git_revision(project_root),
         "packages": versions,

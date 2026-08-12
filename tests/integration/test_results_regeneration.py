@@ -189,9 +189,11 @@ def test_results_manifest_and_readme_capture_reproducibility_scope(
     assert manifest["regeneration"]["delete_command"] == (
         "Remove-Item -LiteralPath .\\results -Recurse -Force"
     )
-    assert manifest["regeneration"]["rebuild_command"] == (
-        ".\\run_project.ps1 -Config configs\\dev.yaml -ReuseArtifacts"
-    )
+    assert manifest["config_source"] == {
+        "status": "unavailable",
+        "reason": "no durable configuration source was recorded",
+    }
+    assert manifest["regeneration"]["rebuild_command"] is None
     assert "README.md" in manifest["artifact_hashes"]
     assert "manifest.json" in manifest["artifact_map"]
 
@@ -203,7 +205,8 @@ def test_results_manifest_and_readme_capture_reproducibility_scope(
     assert "not confirmed benign" in readme
     assert "CPU wall-clock measurements" in readme
     assert manifest["source_run_ids"][0] in readme
-    assert manifest["regeneration"]["rebuild_command"] in readme
+    assert "Exact rebuild command unavailable" in readme
+    assert "no durable configuration source was recorded" in readme
 
     limitations = (output / "limitations.md").read_text(encoding="utf-8")
     assert "LANL has no complete path truth" in limitations
@@ -220,6 +223,52 @@ def test_results_manifest_and_readme_capture_reproducibility_scope(
     assert {row["reconstruction_status"] for row in path_rows} == {
         "exploratory unvalidated alert sequence"
     }
+
+
+@pytest.mark.parametrize("dataset_name", ["fixture", "lanl"])
+def test_results_rebuild_uses_exact_custom_config_source(
+    tmp_path: Path,
+    dataset_name: str,
+) -> None:
+    config = load_config(Path("configs/dev.yaml"))
+    dataset = config.dataset.model_copy(
+        update={
+            "name": dataset_name,
+            "processed_dir": tmp_path / f"processed-{dataset_name}",
+        }
+    )
+    config = config.model_copy(update={"dataset": dataset})
+    config_source = tmp_path / f"custom {dataset_name}'s evaluation.yaml"
+    config_source.write_text(
+        yaml.safe_dump(config.model_dump(mode="json")),
+        encoding="utf-8",
+    )
+    preprocess_lanl(config)
+    run_root = tmp_path / f"runs-{dataset_name}"
+    run_experiment(config, "rarity", 42, 100_000, run_root)
+
+    output = tmp_path / f"results-{dataset_name}"
+    manifest = build_results(
+        run_root,
+        output,
+        config=config,
+        config_source=config_source,
+    )
+
+    resolved_source = str(config_source.resolve())
+    quoted_source = "'" + resolved_source.replace("'", "''") + "'"
+    expected_command = (
+        f".\\run_project.ps1 -Config {quoted_source} -ReuseArtifacts"
+    )
+    assert manifest["config_source"] == {
+        "status": "available",
+        "kind": "absolute",
+        "path": resolved_source,
+    }
+    assert manifest["regeneration"]["rebuild_command"] == expected_command
+    assert expected_command in (output / "README.md").read_text(encoding="utf-8")
+    inferred_name = "paper.yaml" if dataset_name == "lanl" else "dev.yaml"
+    assert inferred_name not in expected_command
 
 
 def test_results_manifest_records_configured_bootstrap_samples(tmp_path: Path) -> None:

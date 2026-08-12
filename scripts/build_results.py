@@ -37,6 +37,7 @@ def build(
         run_root,
         output,
         config=load_config(config),
+        config_source=config,
         run_set_manifest=active_manifest,
     )
     source_run_ids = manifest["source_run_ids"]

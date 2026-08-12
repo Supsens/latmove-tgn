@@ -17,7 +17,7 @@ import polars as pl
 import yaml
 from numpy.typing import NDArray
 
-from latmove_tgn.config import AppConfig
+from latmove_tgn.config import AppConfig, load_config
 from latmove_tgn.evaluation.run_repository import validate_run
 from latmove_tgn.evaluation.run_set import (
     config_fingerprint,
@@ -37,6 +37,7 @@ from latmove_tgn.reporting.tables import (
 from latmove_tgn.reporting.validate import validate_results
 
 REPORTING_SEED = 2026
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
 @dataclass(frozen=True, slots=True)
@@ -176,7 +177,12 @@ def _load_records(
             },
             feature_version=str(manifest["feature_version"]),
             git_revision=str(manifest["git_revision"]),
-            observed_device=str(environment.get("torch_device", "unavailable")),
+            observed_device=str(
+                environment.get(
+                    "execution_device",
+                    environment.get("torch_device", "unavailable"),
+                )
+            ),
         )
         if expected_run_ids is not None and record.run_id != run_dir.name:
             raise ValueError(
@@ -493,10 +499,51 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _quote_powershell_argument(value: str) -> str:
+    return "'" + value.replace("'", "''") + "'"
+
+
+def _config_source_provenance(
+    config_source: Path | None,
+) -> tuple[dict[str, str], str | None]:
+    if config_source is None:
+        return (
+            {
+                "status": "unavailable",
+                "reason": "no durable configuration source was recorded",
+            },
+            None,
+        )
+    resolved_source = config_source.expanduser().resolve()
+    try:
+        relative_source = resolved_source.relative_to(PROJECT_ROOT)
+    except ValueError:
+        source_kind = "absolute"
+        stored_source = str(resolved_source)
+        command_source = stored_source
+    else:
+        source_kind = "repository-relative"
+        stored_source = relative_source.as_posix()
+        command_source = str(relative_source)
+    rebuild_command = (
+        ".\\run_project.ps1 -Config "
+        f"{_quote_powershell_argument(command_source)} -ReuseArtifacts"
+    )
+    return (
+        {
+            "status": "available",
+            "kind": source_kind,
+            "path": stored_source,
+        },
+        rebuild_command,
+    )
+
+
 def _provenance_payload(
     records: list[RunRecord],
     config: AppConfig,
     active_run_set: dict[str, object] | None,
+    config_source: Path | None,
 ) -> dict[str, object]:
     source_run_ids = sorted(record.run_id for record in records)
     dataset_identity = []
@@ -524,9 +571,12 @@ def _provenance_payload(
     }
     if active_run_set is not None:
         run_set["active_run_set_manifest"] = active_run_set
-    config_name = "paper" if config.dataset.name == "lanl" else "dev"
+    config_source_provenance, rebuild_command = _config_source_provenance(
+        config_source
+    )
     return {
         "config_fingerprint": config_fingerprint(config),
+        "config_source": config_source_provenance,
         "run_set": run_set,
         "dataset_identity": dataset_identity,
         "git_revisions": sorted({record.git_revision for record in records}),
@@ -569,8 +619,7 @@ def _provenance_payload(
                 "Remove-Item -LiteralPath .\\results -Recurse -Force"
             ),
             "rebuild_command": (
-                f".\\run_project.ps1 -Config configs\\{config_name}.yaml "
-                "-ReuseArtifacts"
+                rebuild_command
             ),
         },
     }
@@ -583,7 +632,26 @@ def _results_readme(
     run_set = cast(dict[str, object], provenance["run_set"])
     source_run_ids = cast(list[str], run_set["source_run_ids"])
     targets = cast(list[dict[str, object]], provenance["alert_targets"])
-    regeneration = cast(dict[str, str], provenance["regeneration"])
+    regeneration = cast(dict[str, object], provenance["regeneration"])
+    config_source = cast(dict[str, str], provenance["config_source"])
+    rebuild_command = regeneration["rebuild_command"]
+    if isinstance(rebuild_command, str):
+        config_source_line = f"Configuration source: `{config_source['path']}`\n\n"
+        regeneration_text = (
+            "```powershell\n"
+            f"{regeneration['delete_command']}\n"
+            f"{rebuild_command}\n"
+            "```\n"
+        )
+    else:
+        reason = config_source["reason"]
+        config_source_line = f"Configuration source: unavailable ({reason}).\n\n"
+        regeneration_text = (
+            "```powershell\n"
+            f"{regeneration['delete_command']}\n"
+            "```\n\n"
+            f"Exact rebuild command unavailable: {reason}.\n"
+        )
     target_lines = "\n".join(
         "- "
         f"`{target['run_id']}`: configured target "
@@ -603,7 +671,8 @@ def _results_readme(
         "`scripts/build_results.py`. Do not edit metric values manually.\n\n"
         "## Exact source identity\n\n"
         f"Configuration fingerprint: `{provenance['config_fingerprint']}`\n\n"
-        "Immutable source runs:\n\n"
+        + config_source_line
+        + "Immutable source runs:\n\n"
         + "\n".join(f"- `{run_id}`" for run_id in source_run_ids)
         + "\n\n## Alert-target provenance\n\n"
         + target_lines
@@ -624,10 +693,7 @@ def _results_readme(
         "## Artifact map\n\n"
         + artifact_lines
         + "\n\n## Delete and regenerate from the repository root\n\n"
-        "```powershell\n"
-        f"{regeneration['delete_command']}\n"
-        f"{regeneration['rebuild_command']}\n"
-        "```\n"
+        + regeneration_text
     )
 
 
@@ -637,6 +703,7 @@ def build_results(
     *,
     expected_run_ids: Sequence[str] | None = None,
     config: AppConfig | None = None,
+    config_source: Path | None = None,
     run_set_manifest: Path | None = None,
 ) -> dict[str, object]:
     """Build and atomically publish a complete results package."""
@@ -662,6 +729,18 @@ def build_results(
     ):
         raise ValueError("provided configuration does not match selected run configuration")
     config = selected_config
+    resolved_config_source: Path | None = None
+    if config_source is not None:
+        resolved_config_source = config_source.expanduser().resolve()
+        if not resolved_config_source.is_file():
+            raise ValueError(
+                f"configuration source does not exist: {resolved_config_source}"
+            )
+        persisted_config = load_config(resolved_config_source)
+        if config_fingerprint(persisted_config) != config_fingerprint(config):
+            raise ValueError(
+                "configuration source does not match selected run configuration"
+            )
     if active_run_set is not None and config is not None:
         validate_active_run_set_records(config, active_run_set, records)
     bootstrap_samples = config.experiment.bootstrap_samples
@@ -689,7 +768,12 @@ def build_results(
             json.dumps(summary, indent=2),
             encoding="utf-8",
         )
-        provenance = _provenance_payload(records, config, active_run_set)
+        provenance = _provenance_payload(
+            records,
+            config,
+            active_run_set,
+            resolved_config_source,
+        )
         (staging / "limitations.md").write_text(
             "# Limitations\n\n"
             "LANL has sparse event-level red-team labels from one simulated intrusion "

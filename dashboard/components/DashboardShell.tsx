@@ -84,6 +84,15 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
   const visibleRows = selectedRun
     ? comparisonRowsForRun(comparisonQuery.data, selectedRun)
     : [];
+  const inspectableModels = new Set(
+    visibleRows
+      .filter((row) => selectedRun && inspectionRunForModel(
+        runsQuery.data,
+        selectedRun,
+        row.model_name,
+      ))
+      .map((row) => row.model_name),
+  );
   const inspectModel = (modelName: string) => {
     if (!selectedRun) return;
     const target = inspectionRunForModel(runsQuery.data, selectedRun, modelName);
@@ -120,7 +129,7 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
         </div>
         <MetricCards summary={summaryQuery.data} />
         <div className="section-title"><div><h1>Model comparison</h1><p>Mean ± standard deviation across configured seeds; validation-selected threshold.</p></div><span>{visibleRows.length} model configurations</span></div>
-        <ComparisonTable rows={visibleRows} selectedModel={selectedRun?.model_name ?? ""} onSelectModel={inspectModel} />
+        <ComparisonTable rows={visibleRows} selectedModel={selectedRun?.model_name ?? ""} inspectableModels={inspectableModels} onSelectModel={inspectModel} />
         <ResultCharts rows={visibleRows} />
       </section>
 

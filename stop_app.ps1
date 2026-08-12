@@ -19,12 +19,25 @@ catch {
     throw "Cannot read artifacts/app-processes.json safely; no process was stopped."
 }
 
+function ConvertTo-NormalizedCommandLine {
+    param([AllowNull()][string]$CommandLine)
+    if ($null -eq $CommandLine) { return "" }
+    return $CommandLine.Trim()
+}
+
+function ConvertTo-CreationIdentity {
+    param([Parameter(Mandatory = $true)]$CreationDate)
+    return ([DateTime]$CreationDate).ToUniversalTime().ToString("o")
+}
+
 function Get-RecordedProcessState {
     param(
         [Parameter(Mandatory = $true)][string]$Service,
-        [Parameter(Mandatory = $true)][string]$PropertyName
+        [Parameter(Mandatory = $true)][string]$PidPropertyName,
+        [Parameter(Mandatory = $true)][string]$CommandLinePropertyName,
+        [Parameter(Mandatory = $true)][string]$CreationDatePropertyName
     )
-    if ($Record.PSObject.Properties.Name -notcontains $PropertyName) {
+    if ($Record.PSObject.Properties.Name -notcontains $PidPropertyName) {
         return [pscustomobject]@{
             Service = $Service
             Status = "Stale"
@@ -32,7 +45,7 @@ function Get-RecordedProcessState {
             Process = $null
         }
     }
-    $RecordedId = $Record.$PropertyName
+    $RecordedId = $Record.$PidPropertyName
     if ($RecordedId -isnot [int] -and $RecordedId -isnot [long]) {
         return [pscustomobject]@{
             Service = $Service
@@ -51,7 +64,45 @@ function Get-RecordedProcessState {
             Process = $null
         }
     }
-    $CommandLine = [string]$ProcessInfo.CommandLine
+    $IdentityPropertiesPresent = (
+        $Record.PSObject.Properties.Name -contains $CommandLinePropertyName -and
+        $Record.PSObject.Properties.Name -contains $CreationDatePropertyName
+    )
+    if (-not $IdentityPropertiesPresent) {
+        return [pscustomobject]@{
+            Service = $Service
+            Status = "Foreign"
+            ProcessId = $RecordedId
+            Process = $ProcessInfo
+        }
+    }
+    $RecordedCommandLine = $Record.$CommandLinePropertyName
+    $RecordedCreationDate = $Record.$CreationDatePropertyName
+    if (
+        $RecordedCommandLine -isnot [string] -or
+        $RecordedCreationDate -isnot [string]
+    ) {
+        return [pscustomobject]@{
+            Service = $Service
+            Status = "Foreign"
+            ProcessId = $RecordedId
+            Process = $ProcessInfo
+        }
+    }
+    $CommandLine = ConvertTo-NormalizedCommandLine $ProcessInfo.CommandLine
+    $CreationDate = ConvertTo-CreationIdentity $ProcessInfo.CreationDate
+    $IdentityMatches = (
+        [string]::Equals(
+            $CommandLine,
+            (ConvertTo-NormalizedCommandLine $RecordedCommandLine),
+            [StringComparison]::Ordinal
+        ) -and
+        [string]::Equals(
+            $CreationDate,
+            $RecordedCreationDate,
+            [StringComparison]::Ordinal
+        )
+    )
     $BelongsToProject = $CommandLine.IndexOf(
         $ProjectRoot,
         [StringComparison]::OrdinalIgnoreCase
@@ -70,15 +121,23 @@ function Get-RecordedProcessState {
     }
     return [pscustomobject]@{
         Service = $Service
-        Status = if ($BelongsToProject -and $MatchesService) { "Owned" } else { "Foreign" }
+        Status = if (
+            $IdentityMatches -and $BelongsToProject -and $MatchesService
+        ) { "Owned" } else { "Foreign" }
         ProcessId = $RecordedId
         Process = $ProcessInfo
     }
 }
 
 $States = @(
-    Get-RecordedProcessState -Service "API" -PropertyName "api_pid"
-    Get-RecordedProcessState -Service "Dashboard" -PropertyName "dashboard_pid"
+    Get-RecordedProcessState -Service "API" `
+        -PidPropertyName "api_pid" `
+        -CommandLinePropertyName "api_command_line" `
+        -CreationDatePropertyName "api_creation_date"
+    Get-RecordedProcessState -Service "Dashboard" `
+        -PidPropertyName "dashboard_pid" `
+        -CommandLinePropertyName "dashboard_command_line" `
+        -CreationDatePropertyName "dashboard_creation_date"
 )
 $Foreign = @($States | Where-Object { $_.Status -eq "Foreign" })
 if ($Foreign.Count -gt 0) {
@@ -86,7 +145,8 @@ if ($Foreign.Count -gt 0) {
         "$($_.Service) PID $($_.ProcessId)"
     }
     throw (
-        "Recorded process does not belong to this project/service: " +
+        "Recorded process identity does not match; recorded process does not belong " +
+        "to this project/service: " +
         ($Descriptions -join ", ") + ". No process was stopped."
     )
 }

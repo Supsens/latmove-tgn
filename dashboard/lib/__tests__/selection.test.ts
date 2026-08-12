@@ -78,4 +78,13 @@ describe("dashboard selection", () => {
 
     expect(selected?.run_id).toBe("graph-a-s43");
   });
+
+  it("does not fall back to another seed when the selected seed is absent", () => {
+    const selected = inspectionRunForModel([
+      run("graph-a-s42", "dataset-a", 42, 100),
+      run("graph-a-s44", "dataset-a", 44, 100),
+    ], current, "graphsage");
+
+    expect(selected).toBeUndefined();
+  });
 });

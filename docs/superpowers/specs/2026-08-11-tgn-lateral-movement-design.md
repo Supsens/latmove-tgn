@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-11
 **Project directory:** `C:\Users\nitro\OneDrive\Desktop\MajorProject`
-**Status:** Approved design, awaiting written-spec review
+**Status:** Historical design record. The implemented production matrix evaluates LANL event detection only. The proposed controlled-scenario adapter and its path/unseen-technique metrics were not implemented or executed and must not be cited as results.
 
 ## Objective
 
@@ -14,7 +14,7 @@ The project must regenerate its complete `results\` directory when that director
 
 Version one uses the official LANL Comprehensive Multi-Source Cyber-Security Events authentication data and red-team labels. The download consists of `auth.txt.gz` and `redteam.txt.gz`; flow, DNS, process, and live-capture data are excluded. The full archives are retained locally, but experiments use a deterministic, documented chronological subset suitable for a laptop with 16 GB RAM and a 4 GB GPU.
 
-LANL supports real event-level red-team evaluation but does not provide attack-family labels or complete attack-path ground truth. A separate, clearly labelled controlled scenario dataset supplies multi-hop paths and held-out techniques for path reconstruction and unseen-technique experiments. LANL and controlled-scenario results remain separate in all tables and claims.
+LANL supports real event-level red-team evaluation but does not provide attack-family labels or complete attack-path ground truth. This historical design proposed a separate controlled scenario, but the production pipeline does not implement or run that adapter. Generated path sequences are exploratory and unvalidated; no controlled-scenario or unseen-technique result is claimed.
 
 ## Repository and Runtime
 
@@ -61,7 +61,7 @@ Edge-score aggregation compares maximum, arithmetic mean, and geometric mean. Ex
 
 Experiments run with seeds 42, 43, and 44. Preprocessing and model fitting receive training events only. Hyperparameter and alert-threshold selection receive validation predictions only. Test labels enter metric functions only after chronological inference has finished. Learned weights remain frozen during test replay.
 
-The standard comparison reports precision, recall, F1, PR-AUC, false alerts per million benign events, detection delay, training time, inference throughput, and peak memory. Controlled scenarios additionally report scenario detection rate, true-path edge coverage, predicted-path precision, exact complete-path recovery, unseen-technique recall, and delay from scenario start. Accuracy is secondary and is never the lead metric.
+The implemented comparison reports precision, recall, F1, PR-AUC, false alerts per million label-0 test events, detection delay, training time, inference throughput, and peak memory. The controlled-scenario metrics listed in the original design were not produced. Accuracy is secondary and is never the lead metric.
 
 TGN ablations disable time encoding, node memory, edge/message features, and path aggregation one at a time without changing dataset partitions or test events. Each result contains per-seed values, mean, sample standard deviation, and confidence intervals where the sample size supports them. Comparisons highlight statistically supported advantages and preserve unfavourable or inconclusive results.
 
@@ -107,4 +107,4 @@ Completion requires fresh evidence that:
 
 ## Ethical and Research Claims
 
-Only public, de-identified LANL data and controlled scenarios are used. The project detects suspicious temporal behaviour; it does not guarantee zero-day detection. It does not claim that LANL supplies complete paths or multiple attack families. A TGNN advantage is reported only where generated evidence supports it, while negative and inconclusive comparisons remain visible.
+Only public, de-identified LANL data is used by the production experiment matrix. The project detects suspicious temporal behaviour; it does not guarantee zero-day detection. It does not claim that LANL supplies complete paths or multiple attack families. A TGNN advantage is reported only where generated evidence supports it, while negative and inconclusive comparisons remain visible.
