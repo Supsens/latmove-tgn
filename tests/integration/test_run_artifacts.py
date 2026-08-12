@@ -84,7 +84,7 @@ def test_rarity_run_contains_complete_consistent_artifacts(tmp_path: Path) -> No
         "labelled_auth_rows": 2,
         "policy": (
             "evaluate only published unique keys with exactly one authentication "
-            "match; exclude absent and ambiguous keys"
+            "match; exclude unmatched in the eligible LogOn horizon and ambiguous keys"
         ),
     }
     assert payload["seed"] == 42
@@ -176,6 +176,34 @@ def test_run_validation_requires_semantic_redteam_reconciliation(
         manifest.run_dir
     ).errors
 
+    false_but_internally_consistent = json.loads(
+        manifest_path.read_text(encoding="utf-8")
+    )
+    false_but_internally_consistent["labelled_event_count"] = 1
+    false_but_internally_consistent["redteam_label_rows"] = {
+        "raw": 1,
+        "unique_keys": 1,
+        "duplicate_rows": 0,
+    }
+    false_but_internally_consistent["redteam_join"] = {
+        "matched_unique_keys": 1,
+        "unmatched_unique_keys": 0,
+        "ambiguous_unique_keys": 0,
+        "ambiguous_auth_rows": 0,
+        "labelled_auth_rows": 1,
+        "policy": (
+            "evaluate only published unique keys with exactly one authentication "
+            "match; exclude unmatched in the eligible LogOn horizon and ambiguous keys"
+        ),
+    }
+    manifest_path.write_text(
+        json.dumps(false_but_internally_consistent), encoding="utf-8"
+    )
+    rehash_artifact(manifest.run_dir, manifest_path)
+    assert "red-team labelled event count differs from scores.parquet" in validate_run(
+        manifest.run_dir
+    ).errors
+
     inconsistent = missing
     inconsistent["redteam_join"] = {
         "matched_unique_keys": 2,
@@ -185,7 +213,7 @@ def test_run_validation_requires_semantic_redteam_reconciliation(
         "labelled_auth_rows": 2,
         "policy": (
             "evaluate only published unique keys with exactly one authentication "
-            "match; exclude absent and ambiguous keys"
+            "match; exclude unmatched in the eligible LogOn horizon and ambiguous keys"
         ),
     }
     manifest_path.write_text(json.dumps(inconsistent), encoding="utf-8")

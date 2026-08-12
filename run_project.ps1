@@ -109,9 +109,18 @@ try {
         -not (Test-Path -LiteralPath $_ -PathType Leaf)
     })
     $ProcessedReady = $MissingProcessedArtifacts.Count -eq 0
+    if ($ProcessedReady -and -not $ForcePreprocess) {
+        & $Python "scripts/audit_dataset.py" --config $ConfigPath
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Existing processed dataset failed audit; rebuilding it." -ForegroundColor Yellow
+            $ProcessedReady = $false
+        }
+    }
     if ($ForcePreprocess -or -not $ProcessedReady) {
         & $Python "scripts/preprocess_lanl.py" --config $ConfigPath
         Assert-LastCommand "Dataset preprocessing"
+        & $Python "scripts/audit_dataset.py" --config $ConfigPath
+        Assert-LastCommand "Dataset audit"
     }
     else {
         Write-Host "Using existing deterministic processed dataset: $ProcessedPath"

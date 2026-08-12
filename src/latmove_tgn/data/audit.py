@@ -138,7 +138,13 @@ def audit_dataset(output_dir: Path) -> AuditReport:
         and reconciliation.labelled_auth_rows != sum(label_counts.values())
     ):
         errors.append("red-team labelled authentication row count mismatch")
-    if dataset_identity_hash(manifest) != manifest.get("dataset_hash"):
+    try:
+        identity_matches = dataset_identity_hash(manifest) == manifest.get(
+            "dataset_hash"
+        )
+    except (KeyError, TypeError, ValueError):
+        identity_matches = False
+    if not identity_matches:
         errors.append("manifest dataset identity mismatch")
     return AuditReport(
         passed=not errors,

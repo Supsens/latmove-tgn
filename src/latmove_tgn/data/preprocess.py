@@ -254,7 +254,7 @@ def preprocess_lanl(
             "positive_rule": (
                 "retain every unique published red-team key with exactly one "
                 "authentication match without consuming benign capacity; exclude "
-                "absent and ambiguous keys"
+                "unmatched keys in the eligible LogOn horizon and ambiguous keys"
             ),
             "scope": "deterministic enriched case-control subset",
         },

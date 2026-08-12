@@ -44,7 +44,7 @@ def test_fixture_preprocess_is_deterministic_and_audited(tmp_path: Path) -> None
             "positive_rule": (
                 "retain every unique published red-team key with exactly one "
                 "authentication match without consuming benign capacity; exclude "
-                "absent and ambiguous keys"
+                "unmatched keys in the eligible LogOn horizon and ambiguous keys"
             ),
         "scope": "deterministic enriched case-control subset",
     }
@@ -355,7 +355,7 @@ def test_positive_rows_do_not_consume_the_per_split_benign_cap(tmp_path: Path) -
         "labelled_auth_rows": 2,
         "policy": (
             "evaluate only published unique keys with exactly one authentication "
-            "match; exclude absent and ambiguous keys"
+            "match; exclude unmatched in the eligible LogOn horizon and ambiguous keys"
         ),
     }
     assert manifest["selection"]["benign_cap_rule"] == (

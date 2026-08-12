@@ -730,8 +730,9 @@ def _results_readme(
         "alert sequences are exploratory and unvalidated, and the production "
         "experiment matrix does not run the optional controlled-scenario "
         "protocol assets. Published red-team labels are evaluated only when a "
-        "unique four-field key has exactly one authentication match; absent and "
-        "ambiguous keys are excluded and counted in `dataset_statistics.csv`.\n\n"
+        "unique four-field key has exactly one authentication match; keys "
+        "unmatched in the eligible `LogOn` horizon and ambiguous keys are "
+        "excluded and counted in `dataset_statistics.csv`.\n\n"
         "CPU wall-clock measurements are descriptive for the recorded device "
         "and software environment. They are not hardware-independent speed "
         "claims; threshold variants that share scoring also share recorded "
@@ -831,8 +832,9 @@ def build_results(
             "experiment matrix does not run the controlled scenario; its code and "
             "fixtures remain optional standalone protocol assets. The enriched "
             "case-control subset is not prevalence-preserving, label-0 events are not "
-            "confirmed benign, and published label keys absent from authentication "
-            "data or matching multiple rows are excluded with reconciliation counts "
+            "confirmed benign, and published label keys unmatched among eligible "
+            "`LogOn` rows in the fixed horizon or matching multiple rows are excluded "
+            "with reconciliation counts "
             "in `dataset_statistics.csv`. Runtime is device-specific, and anomaly scores do not "
             "guarantee zero-day detection.\n",
             encoding="utf-8",

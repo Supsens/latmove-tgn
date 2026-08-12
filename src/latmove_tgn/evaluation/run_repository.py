@@ -190,6 +190,7 @@ def validate_run(run_dir: Path) -> RunValidationReport:
                     errors.append(f"artifact hash mismatch: {relative}")
     rule: AlertThresholdRule | None = None
     manifest: dict[str, object] | None = None
+    reconciliation: RedTeamReconciliation | None = None
     manifest_path = run_dir / "manifest.json"
     if manifest_path.exists():
         try:
@@ -208,7 +209,7 @@ def validate_run(run_dir: Path) -> RunValidationReport:
             errors.append("red-team reconciliation is invalid")
         else:
             try:
-                RedTeamReconciliation.from_payloads(
+                reconciliation = RedTeamReconciliation.from_payloads(
                     manifest.get("redteam_label_rows"),
                     manifest.get("redteam_join"),
                     manifest.get("labelled_event_count"),
@@ -229,6 +230,14 @@ def validate_run(run_dir: Path) -> RunValidationReport:
     if (run_dir / "scores.parquet").exists() and (run_dir / "alerts.parquet").exists():
         scores = pl.read_parquet(run_dir / "scores.parquet")
         alerts = pl.read_parquet(run_dir / "alerts.parquet")
+        if "label" not in scores.columns:
+            errors.append("scores.parquet label column is missing")
+        elif reconciliation is not None and int(scores["label"].sum()) != (
+            reconciliation.labelled_auth_rows
+        ):
+            errors.append(
+                "red-team labelled event count differs from scores.parquet"
+            )
         if rule is not None:
             errors.extend(_validate_rule_columns(scores, "scores.parquet", rule))
             errors.extend(_validate_rule_columns(alerts, "alerts.parquet", rule))

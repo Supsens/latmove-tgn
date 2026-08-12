@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 RECONCILIATION_POLICY = (
     "evaluate only published unique keys with exactly one authentication "
-    "match; exclude absent and ambiguous keys"
+    "match; exclude unmatched in the eligible LogOn horizon and ambiguous keys"
 )
 
 LABEL_ROW_FIELDS = frozenset({"raw", "unique_keys", "duplicate_rows"})

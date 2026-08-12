@@ -374,7 +374,7 @@ def test_results_build_rejects_disagreeing_run_reconciliation(
         "labelled_auth_rows": 2,
         "policy": (
             "evaluate only published unique keys with exactly one authentication "
-            "match; exclude absent and ambiguous keys"
+            "match; exclude unmatched in the eligible LogOn horizon and ambiguous keys"
         ),
     }
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
