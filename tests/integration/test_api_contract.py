@@ -237,7 +237,7 @@ def test_event_api_bounds_a_50000_event_replay_after_filters(
             "destination": [
                 f"HOST-{index + 1}" for index in range(event_count)
             ],
-            "label": [0] * event_count,
+            "label": [1, 1] + [0] * (event_count - 2),
             "anomaly_score": [score] * event_count,
             "configured_alert_budget_per_million": [1_000_000] * event_count,
             "validation_event_count": [
