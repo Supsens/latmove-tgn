@@ -1,5 +1,11 @@
 # Paper Audit Remediation Plan
 
+> **Delivered-scope notice (2026-08-12):** The production matrix does not
+> implement or execute the proposed controlled-scenario adapter,
+> path-ground-truth metrics, or unseen-technique metrics. LANL reconstructed
+> alert sequences are exploratory and unvalidated; no controlled-scenario result
+> is claimable from this prototype.
+
 **Goal:** Remove all known validity and regeneration blockers before the real LANL paper matrix, while preserving the score-before-observe temporal protocol and honest claims.
 
 ## Global constraints

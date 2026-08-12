@@ -225,6 +225,23 @@ def test_results_manifest_and_readme_capture_reproducibility_scope(
     }
 
 
+def test_legacy_cuda_capability_is_not_reported_as_observed_execution(
+    tmp_path: Path,
+) -> None:
+    run_root = make_runs(tmp_path)
+    for run_dir in (path for path in run_root.iterdir() if path.is_dir()):
+        environment_path = run_dir / "environment.json"
+        environment = json.loads(environment_path.read_text(encoding="utf-8"))
+        environment.pop("execution_device")
+        environment["torch_device"] = "cuda"
+        environment_path.write_text(json.dumps(environment), encoding="utf-8")
+        rehash_run_artifact(run_dir, environment_path)
+
+    manifest = build_results(run_root, tmp_path / "results")
+
+    assert manifest["observed_devices"] == ["unavailable"]
+
+
 @pytest.mark.parametrize("dataset_name", ["fixture", "lanl"])
 def test_results_rebuild_uses_exact_custom_config_source(
     tmp_path: Path,

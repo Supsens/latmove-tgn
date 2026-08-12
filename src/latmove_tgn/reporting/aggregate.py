@@ -177,12 +177,7 @@ def _load_records(
             },
             feature_version=str(manifest["feature_version"]),
             git_revision=str(manifest["git_revision"]),
-            observed_device=str(
-                environment.get(
-                    "execution_device",
-                    environment.get("torch_device", "unavailable"),
-                )
-            ),
+            observed_device=str(environment.get("execution_device", "unavailable")),
         )
         if expected_run_ids is not None and record.run_id != run_dir.name:
             raise ValueError(
