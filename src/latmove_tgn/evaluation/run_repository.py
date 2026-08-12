@@ -10,6 +10,7 @@ import numpy as np
 import polars as pl
 
 from latmove_tgn.contracts import AlertThresholdRule
+from latmove_tgn.data.reconciliation import RedTeamReconciliation
 from latmove_tgn.evaluation.thresholds import (
     apply_alert_threshold,
     select_threshold_for_alert_budget,
@@ -188,13 +189,14 @@ def validate_run(run_dir: Path) -> RunValidationReport:
                 elif _sha256(run_dir / relative) != digest.lower():
                     errors.append(f"artifact hash mismatch: {relative}")
     rule: AlertThresholdRule | None = None
+    manifest: dict[str, object] | None = None
     manifest_path = run_dir / "manifest.json"
     if manifest_path.exists():
         try:
-            manifest = cast(
-                dict[str, object],
-                json.loads(manifest_path.read_text(encoding="utf-8")),
-            )
+            raw_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if not isinstance(raw_manifest, dict):
+                raise TypeError("manifest root must be an object")
+            manifest = cast(dict[str, object], raw_manifest)
             rule = _threshold_rule(manifest)
             if _int(manifest["alert_budget_per_million"], "alert_budget_per_million") != (
                 rule.configured_budget_per_million
@@ -202,6 +204,17 @@ def validate_run(run_dir: Path) -> RunValidationReport:
                 errors.append("configured alert budget aliases disagree")
         except (KeyError, TypeError, ValueError):
             errors.append("manifest threshold rule is missing or invalid")
+        if manifest is None:
+            errors.append("red-team reconciliation is invalid")
+        else:
+            try:
+                RedTeamReconciliation.from_payloads(
+                    manifest.get("redteam_label_rows"),
+                    manifest.get("redteam_join"),
+                    manifest.get("labelled_event_count"),
+                )
+            except (KeyError, TypeError, ValueError):
+                errors.append("red-team reconciliation is invalid")
     validation_scores_path = run_dir / "validation_scores.parquet"
     if rule is not None and validation_scores_path.exists():
         validation_scores = pl.read_parquet(validation_scores_path)[

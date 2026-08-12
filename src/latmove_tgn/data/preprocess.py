@@ -18,6 +18,7 @@ from latmove_tgn.contracts import DatasetManifest, EventBatch
 from latmove_tgn.data.identity import dataset_identity_hash
 from latmove_tgn.data.labels import event_key
 from latmove_tgn.data.lanl_parser import iter_auth_events, read_redteam_key_report
+from latmove_tgn.data.reconciliation import RECONCILIATION_POLICY
 from latmove_tgn.data.splits import SplitName, assign_split, group_atomic_batches
 from latmove_tgn.features.causal_features import (
     FEATURE_NAMES,
@@ -198,8 +199,7 @@ def preprocess_lanl(
         "ambiguous_auth_rows": sum(matched_counts[key] for key in ambiguous),
         "labelled_auth_rows": sum(count == 1 for count in matched_counts.values()),
         "policy": (
-            "evaluate only published unique keys with exactly one authentication "
-            "match; exclude absent and ambiguous keys"
+            RECONCILIATION_POLICY
         ),
     }
 

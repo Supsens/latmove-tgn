@@ -22,7 +22,11 @@ def audit(
         for error in report.errors:
             typer.echo(f"ERROR: {error}", err=True)
         raise typer.Exit(code=1)
-    typer.echo(f"audit passed: {report.split_counts}")
+    typer.echo(
+        f"audit passed: splits={report.split_counts}; "
+        f"redteam_label_rows={report.redteam_label_rows}; "
+        f"redteam_join={report.redteam_join}"
+    )
 
 
 if __name__ == "__main__":

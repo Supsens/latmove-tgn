@@ -10,6 +10,7 @@ import polars as pl
 
 from latmove_tgn.contracts import AuditReport
 from latmove_tgn.data.identity import dataset_identity_hash
+from latmove_tgn.data.reconciliation import RedTeamReconciliation
 
 REQUIRED_COLUMNS = {
     "event_id",
@@ -43,18 +44,25 @@ def audit_dataset(output_dir: Path) -> AuditReport:
     errors: list[str] = []
     manifest_path = output_dir / "subset_manifest.json"
     if not manifest_path.exists():
-        return AuditReport(False, ("subset_manifest.json is missing",), {}, {})
+        return AuditReport(False, ("subset_manifest.json is missing",), {}, {}, {}, {})
     raw = json.loads(manifest_path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
-        return AuditReport(False, ("manifest root must be an object",), {}, {})
+        return AuditReport(False, ("manifest root must be an object",), {}, {}, {}, {})
     manifest = cast(dict[str, object], raw)
     expected_counts = cast(dict[str, int], manifest["split_counts"])
     expected_benign_counts = cast(dict[str, int], manifest["split_benign_counts"])
     expected_positive_counts = cast(dict[str, int], manifest["split_positive_counts"])
     expected_hashes = cast(dict[str, str], manifest["event_id_hashes"])
     expected_parquet_hashes = cast(dict[str, str], manifest["parquet_hashes"])
-    redteam_label_rows = cast(dict[str, int], manifest["redteam_label_rows"])
-    redteam_join = cast(dict[str, object], manifest["redteam_join"])
+    reconciliation: RedTeamReconciliation | None = None
+    try:
+        reconciliation = RedTeamReconciliation.from_payloads(
+            manifest.get("redteam_label_rows"),
+            manifest.get("redteam_join"),
+            manifest.get("labelled_event_count"),
+        )
+    except (KeyError, TypeError, ValueError):
+        errors.append("red-team reconciliation is invalid")
     feature_columns = tuple(cast(list[str], manifest["feature_columns"]))
     split_bounds = cast(dict[str, int], manifest["split"])
     seen_ids: set[int] = set()
@@ -125,33 +133,11 @@ def audit_dataset(output_dir: Path) -> AuditReport:
         errors.append("manifest event_count does not equal partition total")
     if sum(label_counts.values()) != cast(int, manifest["labelled_event_count"]):
         errors.append("manifest labelled_event_count does not equal partition total")
-    raw_label_rows = int(redteam_label_rows["raw"])
-    unique_label_keys = int(redteam_label_rows["unique_keys"])
-    duplicate_label_rows = int(redteam_label_rows["duplicate_rows"])
-    if raw_label_rows != unique_label_keys + duplicate_label_rows:
-        errors.append("red-team raw/unique/duplicate label counts are inconsistent")
-    matched_unique_keys = int(cast(int | str, redteam_join["matched_unique_keys"]))
-    unmatched_unique_keys = int(
-        cast(int | str, redteam_join["unmatched_unique_keys"])
-    )
-    ambiguous_unique_keys = int(
-        cast(int | str, redteam_join["ambiguous_unique_keys"])
-    )
     if (
-        matched_unique_keys + unmatched_unique_keys + ambiguous_unique_keys
-        != unique_label_keys
-    ):
-        errors.append("red-team unique-key reconciliation counts are inconsistent")
-    labelled_auth_rows = int(cast(int | str, redteam_join["labelled_auth_rows"]))
-    if (
-        labelled_auth_rows != matched_unique_keys
-        or labelled_auth_rows != sum(label_counts.values())
+        reconciliation is not None
+        and reconciliation.labelled_auth_rows != sum(label_counts.values())
     ):
         errors.append("red-team labelled authentication row count mismatch")
-    if int(cast(int | str, redteam_join["ambiguous_auth_rows"])) < (
-        2 * ambiguous_unique_keys
-    ):
-        errors.append("red-team ambiguous authentication row count is inconsistent")
     if dataset_identity_hash(manifest) != manifest.get("dataset_hash"):
         errors.append("manifest dataset identity mismatch")
     return AuditReport(
@@ -159,4 +145,10 @@ def audit_dataset(output_dir: Path) -> AuditReport:
         errors=tuple(errors),
         split_counts=split_counts,
         label_counts=label_counts,
+        redteam_label_rows=(
+            reconciliation.label_rows_payload() if reconciliation is not None else {}
+        ),
+        redteam_join=(
+            reconciliation.join_payload() if reconciliation is not None else {}
+        ),
     )

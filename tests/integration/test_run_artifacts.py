@@ -155,6 +155,46 @@ def test_run_validation_requires_an_exact_nonempty_recursive_hash_inventory(
     assert "artifact hash mismatch: manifest.json" in validate_run(tampered).errors
 
 
+def test_run_validation_requires_semantic_redteam_reconciliation(
+    tmp_path: Path,
+) -> None:
+    config = prepared_config(tmp_path)
+    manifest = run_experiment(
+        config,
+        model_name="rarity",
+        seed=42,
+        alert_budget_per_million=100_000,
+        run_root=tmp_path / "runs",
+    )
+    manifest_path = manifest.run_dir / "manifest.json"
+
+    missing = json.loads(manifest_path.read_text(encoding="utf-8"))
+    missing.pop("redteam_join")
+    manifest_path.write_text(json.dumps(missing), encoding="utf-8")
+    rehash_artifact(manifest.run_dir, manifest_path)
+    assert "red-team reconciliation is invalid" in validate_run(
+        manifest.run_dir
+    ).errors
+
+    inconsistent = missing
+    inconsistent["redteam_join"] = {
+        "matched_unique_keys": 2,
+        "unmatched_unique_keys": 0,
+        "ambiguous_unique_keys": 0,
+        "ambiguous_auth_rows": 1,
+        "labelled_auth_rows": 2,
+        "policy": (
+            "evaluate only published unique keys with exactly one authentication "
+            "match; exclude absent and ambiguous keys"
+        ),
+    }
+    manifest_path.write_text(json.dumps(inconsistent), encoding="utf-8")
+    rehash_artifact(manifest.run_dir, manifest_path)
+    assert "red-team reconciliation is invalid" in validate_run(
+        manifest.run_dir
+    ).errors
+
+
 def test_budget_sweep_reuses_one_fitted_score_ranking(
     tmp_path: Path,
     monkeypatch,

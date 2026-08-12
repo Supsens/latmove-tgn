@@ -174,3 +174,5 @@ class AuditReport:
     errors: tuple[str, ...]
     split_counts: dict[str, int]
     label_counts: dict[str, int]
+    redteam_label_rows: dict[str, int]
+    redteam_join: dict[str, int | str]

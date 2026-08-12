@@ -119,6 +119,10 @@ def test_deleted_results_regenerate_with_identical_logical_manifest(
     assert comparison["target_validation_alert_count"] == "0"
     assert comparison["detection_delay_observed_count"] == "0"
     assert comparison["detection_delay_mean"] == ""
+    generated_readme = (output / "README.md").read_text(encoding="utf-8")
+    assert "## Red-team reconciliation" in generated_readme
+    assert "'raw': 2" in generated_readme
+    assert "'matched_unique_keys': 2" in generated_readme
 
 
 def test_results_validation_requires_exact_hash_inventory_and_detects_tampering(
@@ -347,6 +351,36 @@ def test_results_build_rejects_disagreeing_persisted_run_configs(
     rehash_run_artifact(run_dir, config_path)
 
     with pytest.raises(ValueError, match="configuration"):
+        build_results(run_root, tmp_path / "results")
+
+
+def test_results_build_rejects_disagreeing_run_reconciliation(
+    tmp_path: Path,
+) -> None:
+    run_root = make_runs(tmp_path)
+    run_dir = next(path for path in run_root.iterdir() if path.is_dir())
+    manifest_path = run_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["redteam_label_rows"] = {
+        "raw": 3,
+        "unique_keys": 3,
+        "duplicate_rows": 0,
+    }
+    manifest["redteam_join"] = {
+        "matched_unique_keys": 2,
+        "unmatched_unique_keys": 1,
+        "ambiguous_unique_keys": 0,
+        "ambiguous_auth_rows": 0,
+        "labelled_auth_rows": 2,
+        "policy": (
+            "evaluate only published unique keys with exactly one authentication "
+            "match; exclude absent and ambiguous keys"
+        ),
+    }
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    rehash_run_artifact(run_dir, manifest_path)
+
+    with pytest.raises(ValueError, match="reconciliation"):
         build_results(run_root, tmp_path / "results")
 
 

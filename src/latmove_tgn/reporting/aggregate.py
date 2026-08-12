@@ -18,6 +18,7 @@ import yaml
 from numpy.typing import NDArray
 
 from latmove_tgn.config import AppConfig, load_config
+from latmove_tgn.data.reconciliation import RedTeamReconciliation
 from latmove_tgn.evaluation.run_repository import validate_run
 from latmove_tgn.evaluation.run_set import (
     config_fingerprint,
@@ -74,7 +75,7 @@ class RunRecord:
     labelled_event_count: int
     source_hashes: dict[str, str]
     redteam_label_rows: dict[str, int] = field(default_factory=dict)
-    redteam_join: dict[str, object] = field(default_factory=dict)
+    redteam_join: dict[str, int | str] = field(default_factory=dict)
     feature_version: str = "unavailable"
     git_revision: str = "unavailable"
     observed_device: str = "unavailable"
@@ -138,6 +139,11 @@ def _load_records(
         timing = json.loads((run_dir / "timing.json").read_text())
         memory = json.loads((run_dir / "memory.json").read_text())
         environment = json.loads((run_dir / "environment.json").read_text())
+        reconciliation = RedTeamReconciliation.from_payloads(
+            manifest.get("redteam_label_rows"),
+            manifest.get("redteam_join"),
+            manifest.get("labelled_event_count"),
+        )
         record = RunRecord(
             run_dir=run_dir,
             run_id=str(manifest["run_id"]),
@@ -177,15 +183,8 @@ def _load_records(
                     dict[str, object], manifest["source_hashes"]
                 ).items()
             },
-            redteam_label_rows={
-                str(name): int(cast(int | str, value))
-                for name, value in cast(
-                    dict[str, object], manifest.get("redteam_label_rows", {})
-                ).items()
-            },
-            redteam_join=cast(
-                dict[str, object], manifest.get("redteam_join", {})
-            ),
+            redteam_label_rows=reconciliation.label_rows_payload(),
+            redteam_join=reconciliation.join_payload(),
             feature_version=str(manifest["feature_version"]),
             git_revision=str(manifest["git_revision"]),
             observed_device=str(environment.get("execution_device", "unavailable")),
@@ -204,6 +203,9 @@ def _load_records(
 def _assert_distinct_records(records: Sequence[RunRecord]) -> None:
     run_ids: set[str] = set()
     combinations: set[tuple[str, int, int]] = set()
+    reconciliation_by_dataset: dict[
+        tuple[str, str], tuple[dict[str, int], dict[str, int | str]]
+    ] = {}
     for record in records:
         if record.run_id in run_ids:
             raise ValueError(f"duplicate run ID: {record.run_id}")
@@ -216,6 +218,13 @@ def _assert_distinct_records(records: Sequence[RunRecord]) -> None:
         if combination in combinations:
             raise ValueError(f"duplicate model/seed/budget tuple: {combination}")
         combinations.add(combination)
+        dataset = (record.dataset_name, record.dataset_hash)
+        reconciliation = (record.redteam_label_rows, record.redteam_join)
+        expected = reconciliation_by_dataset.setdefault(dataset, reconciliation)
+        if reconciliation != expected:
+            raise ValueError(
+                "selected runs have inconsistent red-team reconciliation"
+            )
 
 
 def _selected_run_config(records: Sequence[RunRecord]) -> AppConfig:
@@ -661,6 +670,7 @@ def _results_readme(
     targets = cast(list[dict[str, object]], provenance["alert_targets"])
     regeneration = cast(dict[str, object], provenance["regeneration"])
     config_source = cast(dict[str, str], provenance["config_source"])
+    dataset_identity = cast(list[dict[str, object]], provenance["dataset_identity"])
     rebuild_command = regeneration["rebuild_command"]
     if isinstance(rebuild_command, str):
         config_source_line = f"Configuration source: `{config_source['path']}`\n\n"
@@ -692,6 +702,13 @@ def _results_readme(
     artifact_lines = "\n".join(
         f"- `{path}`" for path in sorted({*generated_paths, "README.md", "manifest.json"})
     )
+    reconciliation_lines = "\n".join(
+        "- "
+        f"`{identity['dataset_name']}` / `{identity['dataset_hash']}`: "
+        f"label rows {cast(dict[str, int], identity['redteam_label_rows'])}; "
+        f"join {cast(dict[str, int | str], identity['redteam_join'])}."
+        for identity in dataset_identity
+    )
     return (
         "# Reproducible results\n\n"
         "This directory is generated from validated immutable run artifacts by "
@@ -703,6 +720,8 @@ def _results_readme(
         + "\n".join(f"- `{run_id}`" for run_id in source_run_ids)
         + "\n\n## Alert-target provenance\n\n"
         + target_lines
+        + "\n\n## Red-team reconciliation\n\n"
+        + reconciliation_lines
         + "\n\n## Scope and interpretation\n\n"
         "The dataset is a deterministic enriched case-control subset, not a "
         "prevalence-preserving sample. False alerts per million use label-0 "

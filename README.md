@@ -249,9 +249,18 @@ The published `redteam.txt.gz` contains repeated identical four-field rows. The
 preprocessor normalizes these to unique event keys before the exact join and
 records raw, unique, and duplicate label-row counts in
 `subset_manifest.json`. A unique key must still match exactly one authentication
-event to enter evaluation. Keys absent from `auth.txt.gz` and keys matching
-multiple indistinguishable rows are excluded from ground truth, with exact
-reconciliation counts carried into `results/dataset_statistics.csv`.
+event to enter evaluation. Keys unmatched among eligible `LogOn` rows inside
+the configured half-open horizon, and keys matching multiple indistinguishable
+rows, are excluded from ground truth. Exact reconciliation counts are carried
+into the dataset audit and `results/dataset_statistics.csv`.
+
+For the downloaded official archives, the reconciliation is: 749 raw label
+rows, 715 unique keys, 34 duplicate label rows, 700 exact-one matches, 14
+unmatched keys, and one ambiguous key covering two authentication rows. A
+separate exhaustive raw-archive diagnostic found no authentication row in
+either orientation for those same 14 unmatched keys; the enforced production
+invariant nevertheless remains scoped to eligible `LogOn` rows in the fixed
+experiment horizon.
 
 Seed aggregates report mean, sample standard deviation, min/max, and a deterministic bootstrap 95% confidence interval. A difference should not be described as meaningful merely because one mean is numerically larger; inspect seed spread and confidence intervals.
 

@@ -55,19 +55,28 @@ Malformed row counts are written to the preprocessing audit. Structural schema f
 
 The red-team file provides exact event keys. Labels are joined one-to-one using
 the documented identifying fields rather than fuzzy time windows. A unique key
-enters evaluation only when it matches exactly one authentication row. A key
-that is absent from `auth.txt.gz`, or one that matches multiple indistinguishable
-rows, is excluded rather than assigned arbitrary ground truth.
+enters evaluation only when it matches exactly one eligible `LogOn` row inside
+the configured half-open horizon. A key that is unmatched in that evaluation
+domain, or one that matches multiple indistinguishable rows, is excluded rather
+than assigned arbitrary ground truth.
 
 The published label file contains repeated identical four-field rows. These are
 normalized to one event key rather than multiplying an authentication event.
 The manifest records raw label rows, unique keys, and duplicate rows so the
 normalization remains explicit and auditable.
 
+The downloaded official files reconcile to 749 raw label rows, 715 unique
+keys, 34 duplicate rows, 700 exact-one matches, 14 unmatched keys, and one
+ambiguous key covering two authentication rows. An additional exhaustive scan
+of all raw authentication rows in both orientations found no match anywhere
+for those same 14 keys. The pipeline still enforces the narrower, reproducible
+eligible-`LogOn`-within-horizon rule described above.
+
 Every unambiguous matched positive is retained. Red-team timestamps do not select surrounding
-benign events and do not set the scan horizon. Labels may not change benign
-selection, feature values, fitted preprocessing, learned weights,
-hyperparameters, or the alert threshold.
+benign events and do not set the scan horizon. Apart from excluding ambiguous
+candidate rows before they can enter causal feature state, labels may not change
+benign selection, fitted preprocessing, learned weights, hyperparameters, or
+the alert threshold.
 
 ## Chronological subset
 
@@ -85,8 +94,8 @@ sample. Maximum row counts and benign stride make the benchmark practical
 without changing causal order. Causal features are computed over the exact
 selected chronological stream, so omitted events cannot influence a retained
 row. The scan stops at the fixed configured horizon, independent of red-team
-timestamps; any published key not matched before that boundary fails
-preprocessing. `subset_manifest.json` records:
+timestamps; any published key not matched before that boundary is counted and
+excluded. `subset_manifest.json` records:
 
 - archive fingerprints;
 - exact time boundaries;

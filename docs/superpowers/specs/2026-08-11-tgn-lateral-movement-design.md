@@ -90,7 +90,7 @@ The dashboard provides run and model selection, metric cards, a comparison table
 
 ## Failure Handling
 
-The download layer handles network interruption through resumable partial files and clear retry instructions. Configuration errors, insufficient disk, malformed schemas, duplicate events, unmatched labels, split overlap, out-of-order batches, non-finite scores, changed test weights, disconnected paths, and incomplete result packages fail with actionable messages. Optional GPU acceleration may fall back to CPU; the selected device and runtime are recorded.
+The download layer handles network interruption through resumable partial files and clear retry instructions. Configuration errors, insufficient disk, malformed schemas, inconsistent label reconciliation, split overlap, out-of-order batches, non-finite scores, changed test weights, disconnected paths, and incomplete result packages fail with actionable messages. Unmatched and ambiguous published label keys are excluded and reported under the fixed reconciliation policy. Optional GPU acceleration may fall back to CPU; the selected device and runtime are recorded.
 
 ## Testing and Completion Criteria
 
