@@ -76,6 +76,17 @@ def test_rarity_run_contains_complete_consistent_artifacts(tmp_path: Path) -> No
     )["event_id"].to_list()
     payload = json.loads((manifest.run_dir / "manifest.json").read_text())
     assert payload["dataset_hash"] == manifest.dataset_hash
+    assert payload["redteam_join"] == {
+        "matched_unique_keys": 2,
+        "unmatched_unique_keys": 0,
+        "ambiguous_unique_keys": 0,
+        "ambiguous_auth_rows": 0,
+        "labelled_auth_rows": 2,
+        "policy": (
+            "evaluate only published unique keys with exactly one authentication "
+            "match; exclude absent and ambiguous keys"
+        ),
+    }
     assert payload["seed"] == 42
     assert payload["configured_alert_budget_per_million"] == 100_000
     assert payload["target_validation_alert_count"] == 0

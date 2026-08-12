@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 
 import polars as pl
-import pytest
 
 from latmove_tgn.config import load_config
 from latmove_tgn.data.audit import audit_dataset
@@ -42,9 +41,11 @@ def test_fixture_preprocess_is_deterministic_and_audited(tmp_path: Path) -> None
             "event_id modulo benign_stride equals zero, subject to per-split benign cap"
         ),
         "horizon": "[0, end_time_seconds)",
-        "positive_rule": (
-            "retain every matched published red-team event without consuming benign capacity"
-        ),
+            "positive_rule": (
+                "retain every unique published red-team key with exactly one "
+                "authentication match without consuming benign capacity; exclude "
+                "absent and ambiguous keys"
+            ),
         "scope": "deterministic enriched case-control subset",
     }
     assert manifest["split_benign_counts"] == {
@@ -187,7 +188,9 @@ def test_future_red_team_key_cannot_change_earlier_benign_rows_or_features(
     assert without_future.to_dicts() == with_future.to_dicts()
 
 
-def test_fixed_horizon_is_half_open_and_reports_unmatched_key(tmp_path: Path) -> None:
+def test_fixed_horizon_is_half_open_and_reports_unavailable_label(
+    tmp_path: Path,
+) -> None:
     auth_path = tmp_path / "auth.txt"
     auth_path.write_text(
         "\n".join(
@@ -213,8 +216,63 @@ def test_fixed_horizon_is_half_open_and_reports_unmatched_key(tmp_path: Path) ->
     )
     subset = base.subset.model_copy(update={"end_time_seconds": 41})
 
-    with pytest.raises(ValueError, match="1 red-team keys did not match"):
-        preprocess_lanl(base.model_copy(update={"dataset": dataset, "subset": subset}))
+    manifest = preprocess_lanl(
+        base.model_copy(update={"dataset": dataset, "subset": subset})
+    )
+    payload = json.loads(
+        (manifest.output_dir / "subset_manifest.json").read_text(encoding="utf-8")
+    )
+
+    assert pl.read_parquet(manifest.output_dir / "test.parquet")[
+        "timestamp"
+    ].max() < 41
+    assert payload["redteam_join"]["unmatched_unique_keys"] == 1
+    assert payload["redteam_join"]["labelled_auth_rows"] == 0
+
+
+def test_ambiguous_authentication_match_is_excluded_and_reported(
+    tmp_path: Path,
+) -> None:
+    auth_path = tmp_path / "auth.txt"
+    auth_path.write_text(
+        "\n".join(
+            (
+                "1,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "17,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success",
+                "20,U2@DOM1,U2@DOM1,C2,C3,NTLM,Network,LogOn,Fail",
+                "20,U2@DOM1,U2@DOM1,C2,C3,NTLM,Network,LogOn,Fail",
+                "25,U3@DOM1,U3@DOM1,C3,C4,Kerberos,Network,LogOn,Success",
+            )
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    redteam_path = tmp_path / "redteam.txt"
+    redteam_path.write_text("20,U2@DOM1,C2,C3\n", encoding="utf-8")
+    base = load_config(Path("configs/dev.yaml"))
+    dataset = base.dataset.model_copy(
+        update={
+            "auth_path": auth_path,
+            "redteam_path": redteam_path,
+            "processed_dir": tmp_path / "processed",
+        }
+    )
+
+    manifest = preprocess_lanl(base.model_copy(update={"dataset": dataset}))
+    payload = json.loads(
+        (manifest.output_dir / "subset_manifest.json").read_text(encoding="utf-8")
+    )
+    selected = pl.concat(
+        [
+            pl.read_parquet(manifest.output_dir / f"{split}.parquet")
+            for split in ("train", "validation", "test")
+        ]
+    )
+
+    assert selected.filter(pl.col("timestamp") == 20).is_empty()
+    assert payload["redteam_join"]["ambiguous_unique_keys"] == 1
+    assert payload["redteam_join"]["ambiguous_auth_rows"] == 2
+    assert payload["redteam_join"]["labelled_auth_rows"] == 0
 
 
 def test_positive_rows_do_not_consume_the_per_split_benign_cap(tmp_path: Path) -> None:
@@ -288,6 +346,17 @@ def test_positive_rows_do_not_consume_the_per_split_benign_cap(tmp_path: Path) -
         "raw": 3,
         "unique_keys": 2,
         "duplicate_rows": 1,
+    }
+    assert manifest["redteam_join"] == {
+        "matched_unique_keys": 2,
+        "unmatched_unique_keys": 0,
+        "ambiguous_unique_keys": 0,
+        "ambiguous_auth_rows": 0,
+        "labelled_auth_rows": 2,
+        "policy": (
+            "evaluate only published unique keys with exactly one authentication "
+            "match; exclude absent and ambiguous keys"
+        ),
     }
     assert manifest["selection"]["benign_cap_rule"] == (
         "max_*_events limit benign rows only"

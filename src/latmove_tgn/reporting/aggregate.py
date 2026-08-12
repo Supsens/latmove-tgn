@@ -7,7 +7,7 @@ import shutil
 import tempfile
 from collections import defaultdict
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import cast
@@ -73,6 +73,8 @@ class RunRecord:
     split_event_counts: dict[str, int]
     labelled_event_count: int
     source_hashes: dict[str, str]
+    redteam_label_rows: dict[str, int] = field(default_factory=dict)
+    redteam_join: dict[str, object] = field(default_factory=dict)
     feature_version: str = "unavailable"
     git_revision: str = "unavailable"
     observed_device: str = "unavailable"
@@ -163,7 +165,7 @@ def _load_records(
             test_event_count=int(manifest["event_count"]),
             alert_count=int(manifest["alert_count"]),
             split_event_counts={
-                str(name): int(value)
+                str(name): int(cast(int | str, value))
                 for name, value in cast(
                     dict[str, int], manifest["split_event_counts"]
                 ).items()
@@ -175,6 +177,15 @@ def _load_records(
                     dict[str, object], manifest["source_hashes"]
                 ).items()
             },
+            redteam_label_rows={
+                str(name): int(cast(int | str, value))
+                for name, value in cast(
+                    dict[str, object], manifest.get("redteam_label_rows", {})
+                ).items()
+            },
+            redteam_join=cast(
+                dict[str, object], manifest.get("redteam_join", {})
+            ),
             feature_version=str(manifest["feature_version"]),
             git_revision=str(manifest["git_revision"]),
             observed_device=str(environment.get("execution_device", "unavailable")),
@@ -422,6 +433,25 @@ def _dataset_statistics(records: list[RunRecord]) -> list[dict[str, object]]:
                 "test_event_count": split_counts["test"],
                 "total_selected_event_count": sum(split_counts.values()),
                 "labelled_event_count": record.labelled_event_count,
+                "redteam_raw_label_rows": record.redteam_label_rows.get("raw", 0),
+                "redteam_unique_label_keys": record.redteam_label_rows.get(
+                    "unique_keys", 0
+                ),
+                "redteam_duplicate_label_rows": record.redteam_label_rows.get(
+                    "duplicate_rows", 0
+                ),
+                "redteam_matched_unique_keys": record.redteam_join.get(
+                    "matched_unique_keys", 0
+                ),
+                "redteam_unmatched_unique_keys": record.redteam_join.get(
+                    "unmatched_unique_keys", 0
+                ),
+                "redteam_ambiguous_unique_keys": record.redteam_join.get(
+                    "ambiguous_unique_keys", 0
+                ),
+                "redteam_ambiguous_auth_rows": record.redteam_join.get(
+                    "ambiguous_auth_rows", 0
+                ),
                 "auth_sha256": record.source_hashes["auth"],
                 "redteam_sha256": record.source_hashes["redteam"],
                 "note": (
@@ -554,6 +584,8 @@ def _provenance_payload(
                 "dataset_hash": record.dataset_hash,
                 "feature_version": record.feature_version,
                 "source_hashes": record.source_hashes,
+                "redteam_label_rows": record.redteam_label_rows,
+                "redteam_join": record.redteam_join,
             }
         )
     run_set: dict[str, object] = {
@@ -678,7 +710,9 @@ def _results_readme(
         "confirmed benign. LANL has no complete path truth. Reconstructed "
         "alert sequences are exploratory and unvalidated, and the production "
         "experiment matrix does not run the optional controlled-scenario "
-        "protocol assets.\n\n"
+        "protocol assets. Published red-team labels are evaluated only when a "
+        "unique four-field key has exactly one authentication match; absent and "
+        "ambiguous keys are excluded and counted in `dataset_statistics.csv`.\n\n"
         "CPU wall-clock measurements are descriptive for the recorded device "
         "and software environment. They are not hardware-independent speed "
         "claims; threshold variants that share scoring also share recorded "
@@ -778,7 +812,9 @@ def build_results(
             "experiment matrix does not run the controlled scenario; its code and "
             "fixtures remain optional standalone protocol assets. The enriched "
             "case-control subset is not prevalence-preserving, label-0 events are not "
-            "confirmed benign, runtime is device-specific, and anomaly scores do not "
+            "confirmed benign, and published label keys absent from authentication "
+            "data or matching multiple rows are excluded with reconciliation counts "
+            "in `dataset_statistics.csv`. Runtime is device-specific, and anomaly scores do not "
             "guarantee zero-day detection.\n",
             encoding="utf-8",
         )

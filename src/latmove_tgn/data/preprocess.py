@@ -4,6 +4,7 @@ import hashlib
 import json
 import shutil
 import tempfile
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
@@ -123,11 +124,23 @@ def preprocess_lanl(
             "validation": 0,
             "test": 0,
         }
+        batch_match_counts = Counter(
+            key
+            for event in batch.events
+            if (key := event_key(event)) in redteam_keys
+        )
+        for key, count in batch_match_counts.items():
+            matched_counts[key] += count
         for event in batch.events:
             key = event_key(event)
-            label = int(key in redteam_keys)
-            if label:
-                matched_counts[key] += 1
+            match_count = batch_match_counts.get(key, 0)
+            if match_count > 1:
+                # The published key cannot identify one of several identical
+                # authentication rows. Exclude all candidates from both labels
+                # and causal feature state rather than assign ground truth
+                # arbitrarily or contaminate label-0 evaluation.
+                continue
+            label = int(match_count == 1)
             split = assign_split(event.timestamp, config.split)
             if not _select(
                 split,
@@ -177,11 +190,18 @@ def preprocess_lanl(
 
 
     unmatched = [key for key, count in matched_counts.items() if count == 0]
-    duplicates = [key for key, count in matched_counts.items() if count > 1]
-    if unmatched:
-        raise ValueError(f"{len(unmatched)} red-team keys did not match authentication events")
-    if duplicates:
-        raise ValueError(f"{len(duplicates)} red-team keys matched more than one event")
+    ambiguous = [key for key, count in matched_counts.items() if count > 1]
+    redteam_join = {
+        "matched_unique_keys": sum(count == 1 for count in matched_counts.values()),
+        "unmatched_unique_keys": len(unmatched),
+        "ambiguous_unique_keys": len(ambiguous),
+        "ambiguous_auth_rows": sum(matched_counts[key] for key in ambiguous),
+        "labelled_auth_rows": sum(count == 1 for count in matched_counts.values()),
+        "policy": (
+            "evaluate only published unique keys with exactly one authentication "
+            "match; exclude absent and ambiguous keys"
+        ),
+    }
 
     output_dir = config.dataset.processed_dir
     output_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -220,6 +240,7 @@ def preprocess_lanl(
             "unique_keys": redteam_report.unique_key_count,
             "duplicate_rows": redteam_report.duplicate_row_count,
         },
+        "redteam_join": redteam_join,
         "event_id_hashes": event_id_hashes,
         "feature_columns": feature_columns,
         "split": config.split.model_dump(mode="json"),
@@ -231,8 +252,9 @@ def preprocess_lanl(
             ),
             "horizon": "[0, end_time_seconds)",
             "positive_rule": (
-                "retain every matched published red-team event without consuming "
-                "benign capacity"
+                "retain every unique published red-team key with exactly one "
+                "authentication match without consuming benign capacity; exclude "
+                "absent and ambiguous keys"
             ),
             "scope": "deterministic enriched case-control subset",
         },

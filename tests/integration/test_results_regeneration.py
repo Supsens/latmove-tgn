@@ -91,6 +91,13 @@ def test_deleted_results_regenerate_with_identical_logical_manifest(
     assert statistics["validation_event_count"] == "1"
     assert statistics["test_event_count"] == "4"
     assert statistics["labelled_event_count"] == "2"
+    assert statistics["redteam_raw_label_rows"] == "2"
+    assert statistics["redteam_unique_label_keys"] == "2"
+    assert statistics["redteam_duplicate_label_rows"] == "0"
+    assert statistics["redteam_matched_unique_keys"] == "2"
+    assert statistics["redteam_unmatched_unique_keys"] == "0"
+    assert statistics["redteam_ambiguous_unique_keys"] == "0"
+    assert statistics["redteam_ambiguous_auth_rows"] == "0"
     assert len(statistics["auth_sha256"]) == 64
     assert len(statistics["redteam_sha256"]) == 64
     with (output / "per_seed" / "metrics.csv").open(

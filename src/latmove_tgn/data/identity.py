@@ -11,6 +11,8 @@ IDENTITY_FIELDS = (
     "split",
     "subset",
     "selection",
+    "redteam_label_rows",
+    "redteam_join",
     "feature_columns",
     "feature_version",
     "vocabulary",

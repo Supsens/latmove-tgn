@@ -206,7 +206,7 @@ test:       [validation_end, end)
 
 The paper configuration retains up to 5,000 training events, 100,000 validation
 events, and 50,000 test-context events, while always retaining every matched
-published red-team event. These are explicit laptop-benchmark limits, not a claim
+and unambiguous published red-team event. These are explicit laptop-benchmark limits, not a claim
 of evaluating every LANL authentication. For a fixed model and seed, the model is
 fitted and replayed once; the 10/100/1000 alerts-per-million variants reuse that
 frozen score ranking and differ only in the validation-selected threshold. Each
@@ -249,7 +249,9 @@ The published `redteam.txt.gz` contains repeated identical four-field rows. The
 preprocessor normalizes these to unique event keys before the exact join and
 records raw, unique, and duplicate label-row counts in
 `subset_manifest.json`. A unique key must still match exactly one authentication
-event; unmatched or ambiguous authentication matches fail preprocessing.
+event to enter evaluation. Keys absent from `auth.txt.gz` and keys matching
+multiple indistinguishable rows are excluded from ground truth, with exact
+reconciliation counts carried into `results/dataset_statistics.csv`.
 
 Seed aggregates report mean, sample standard deviation, min/max, and a deterministic bootstrap 95% confidence interval. A difference should not be described as meaningful merely because one mean is numerically larger; inspect seed spread and confidence intervals.
 
