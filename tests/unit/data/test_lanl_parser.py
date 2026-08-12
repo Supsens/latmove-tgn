@@ -48,6 +48,19 @@ def test_auth_parser_ignores_non_logon_orientation(tmp_path: Path) -> None:
     assert list(iter_auth_events(logoff)) == []
 
 
+def test_auth_parser_accepts_official_fail_result_token(tmp_path: Path) -> None:
+    failed = tmp_path / "failed.txt"
+    failed.write_text(
+        "10,U1@D,U1@D,C1,C2,Kerberos,Network,LogOn,Fail\n",
+        encoding="utf-8",
+    )
+
+    events = list(iter_auth_events(failed))
+
+    assert len(events) == 1
+    assert events[0].success is False
+
+
 def test_redteam_key_has_all_four_fields() -> None:
     keys = read_redteam_keys(FIXTURES / "redteam_small.txt")
     assert (20, "U2@DOM1", "C2", "C3") in keys

@@ -53,7 +53,7 @@ def iter_auth_events(path: Path) -> Iterator[AuthEvent]:
             if orientation != "LogOn":
                 continue
             result = row[8].strip()
-            if result not in {"Success", "Failure"}:
+            if result not in {"Success", "Fail", "Failure"}:
                 raise ValueError(
                     f"{path}:{line_number} has invalid result {result!r}"
                 )
