@@ -204,7 +204,7 @@ test:       [validation_end, end)
 - Feature vocabularies and neural weights cannot change during test replay.
 - Scores, thresholds, alerts, path edges, configuration, environment, timing, and hashes are saved per run.
 
-The paper configuration retains up to 5,000 training events, 20,000 validation
+The paper configuration retains up to 5,000 training events, 100,000 validation
 events, and 50,000 test-context events, while always retaining every matched
 published red-team event. These are explicit laptop-benchmark limits, not a claim
 of evaluating every LANL authentication. For a fixed model and seed, the model is
@@ -244,6 +244,12 @@ path metrics are therefore explicitly unavailable. `paths.json` contains
 unvalidated reconstructed alert sequences for exploratory inspection, not
 measured controlled-scenario results. The optional scenario adapter and fixtures
 are not invoked by `run_project.ps1`.
+
+The published `redteam.txt.gz` contains repeated identical four-field rows. The
+preprocessor normalizes these to unique event keys before the exact join and
+records raw, unique, and duplicate label-row counts in
+`subset_manifest.json`. A unique key must still match exactly one authentication
+event; unmatched or ambiguous authentication matches fail preprocessing.
 
 Seed aggregates report mean, sample standard deviation, min/max, and a deterministic bootstrap 95% confidence interval. A difference should not be described as meaningful merely because one mean is numerically larger; inspect seed spread and confidence intervals.
 
