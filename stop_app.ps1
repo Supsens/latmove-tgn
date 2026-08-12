@@ -112,17 +112,22 @@ function Get-RecordedProcessState {
             $CommandLine -match "(?i)uvicorn" -and
             $CommandLine -match "latmove_tgn\.api\.app:create_app"
         )
+        # A Python `-m uvicorn` worker records the interpreter and module
+        # arguments, but not its working directory. Exact command-line and
+        # creation-time identity still bind it to the process started here.
+        $MatchesProject = $true
     }
     else {
         $MatchesService = (
             $CommandLine -match "(?i)next" -and
             $CommandLine -match "(?i)dashboard"
         )
+        $MatchesProject = $BelongsToProject
     }
     return [pscustomobject]@{
         Service = $Service
         Status = if (
-            $IdentityMatches -and $BelongsToProject -and $MatchesService
+            $IdentityMatches -and $MatchesProject -and $MatchesService
         ) { "Owned" } else { "Foreign" }
         ProcessId = $RecordedId
         Process = $ProcessInfo

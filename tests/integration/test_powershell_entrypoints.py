@@ -208,6 +208,46 @@ def test_stop_app_stops_only_verified_project_services(tmp_path: Path) -> None:
                 process.wait(timeout=10)
 
 
+def test_stop_app_stops_exact_api_child_without_project_path(
+    tmp_path: Path,
+) -> None:
+    script = _copied_stop_script(tmp_path)
+    api = subprocess.Popen(
+        [
+            sys.executable,
+            "-c",
+            "import time; time.sleep(60)",
+            "uvicorn",
+            "latmove_tgn.api.app:create_app",
+        ]
+    )
+    try:
+        time.sleep(0.2)
+        identity = _process_identity(api.pid)
+        record = tmp_path / "artifacts" / "app-processes.json"
+        record.write_text(
+            json.dumps(
+                {
+                    "api_pid": api.pid,
+                    "api_command_line": identity["command_line"],
+                    "api_creation_date": identity["creation_date"],
+                    "dashboard_pid": 999_998,
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        result = _powershell("-File", str(script), timeout=30)
+
+        assert result.returncode == 0, result.stderr or result.stdout
+        api.wait(timeout=10)
+        assert not record.exists()
+    finally:
+        if api.poll() is None:
+            api.terminate()
+            api.wait(timeout=10)
+
+
 def _same_looking_api_process(tmp_path: Path) -> subprocess.Popen[bytes]:
     return subprocess.Popen(
         [
