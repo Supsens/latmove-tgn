@@ -4,6 +4,32 @@ A completely local, reproducible research prototype for detecting anomalous auth
 
 The central research rule is simple: **the code never manufactures a TGNN win**. Every value in `results/` is regenerated from saved predictions. If a baseline wins, ties, or produces an inconclusive comparison, that result remains visible.
 
+## Delivered paper-run snapshot
+
+The completed LANL paper run uses dataset identity
+`e947b9bfe983c75049f129a09dcdfda91dc194f505bbbd9fa4dffad3cbd726a8`,
+three seeds, and alert targets of 10, 100, and 1,000 validation alerts per
+million. It generated 72 validated immutable run artifacts. The primary ranking
+metric is average precision (AP), because the evaluation set is highly
+imbalanced.
+
+| Method | Mean AP | Mean F1 at 1,000/M | Interpretation |
+|---|---:|---:|---|
+| TGN without edge features | 0.1822 | 0.0159 | Highest mean AP across all tested methods and ablations. |
+| GRU | 0.1344 | 0.0224 | Strongest primary baseline and highest mean F1. |
+| GraphSAGE | 0.0812 | 0.0000 | Static-graph baseline. |
+| Base TGN | 0.0513 | 0.0028 | Did not beat GRU or GraphSAGE on mean AP. |
+| Isolation Forest | 0.0308 | 0.0000 | Traditional-ML baseline. |
+| Pair Rarity | 0.0304 | 0.0000 | Transparent frequency baseline. |
+
+This supports a narrower and more defensible conclusion than “TGN always
+wins”: the best temporal-graph variant produced the highest mean AP, while the
+base TGN did not, indicating that the current edge-feature encoding is
+harmful. The AP confidence intervals for the best variant and GRU overlap, so
+the mean advantage is not presented as statistically conclusive. Exact
+per-seed values, intervals, alert-budget behavior, and limitations are in
+`results/`; do not replace them with the rounded snapshot above.
+
 ## What is included
 
 - Official LANL `auth.txt.gz` and `redteam.txt.gz` acquisition with resumable downloads, disk checks, SHA-256 receipts, and no stored email address.
