@@ -4,12 +4,23 @@ import csv
 import gzip
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TextIO
 
 from latmove_tgn.contracts import AuthEvent
 
 RedTeamKey = tuple[int, str, str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class RedTeamKeyReport:
+    """Normalized label keys plus source-row multiplicity provenance."""
+
+    keys: frozenset[RedTeamKey]
+    raw_row_count: int
+    unique_key_count: int
+    duplicate_row_count: int
 
 
 @contextmanager
@@ -59,12 +70,14 @@ def iter_auth_events(path: Path) -> Iterator[AuthEvent]:
             event_id += 1
 
 
-def read_redteam_keys(path: Path) -> set[RedTeamKey]:
-    """Read the complete, small LANL red-team key file."""
+def read_redteam_key_report(path: Path) -> RedTeamKeyReport:
+    """Read and deduplicate the complete, small LANL red-team key file."""
 
     keys: set[RedTeamKey] = set()
+    raw_row_count = 0
     with _open_text(path) as handle:
         for line_number, row in enumerate(csv.reader(handle), start=1):
+            raw_row_count += 1
             if len(row) != 4:
                 raise ValueError(
                     f"{path}:{line_number} must contain exactly 4 fields; got {len(row)}"
@@ -76,7 +89,16 @@ def read_redteam_keys(path: Path) -> set[RedTeamKey]:
                     f"{path}:{line_number} has invalid timestamp {row[0]!r}"
                 ) from error
             key = (timestamp, row[1].strip(), row[2].strip(), row[3].strip())
-            if key in keys:
-                raise ValueError(f"{path}:{line_number} duplicates red-team key {key!r}")
             keys.add(key)
-    return keys
+    return RedTeamKeyReport(
+        keys=frozenset(keys),
+        raw_row_count=raw_row_count,
+        unique_key_count=len(keys),
+        duplicate_row_count=raw_row_count - len(keys),
+    )
+
+
+def read_redteam_keys(path: Path) -> set[RedTeamKey]:
+    """Read normalized unique LANL red-team event keys."""
+
+    return set(read_redteam_key_report(path).keys)

@@ -267,7 +267,7 @@ def test_positive_rows_do_not_consume_the_per_split_benign_cap(tmp_path: Path) -
 
     without_earlier, _ = run("14,U3@DOM1,C3,C4\n", "without-earlier-positive")
     with_earlier, manifest = run(
-        "11,U2@DOM1,C2,C3\n14,U3@DOM1,C3,C4\n",
+        "11,U2@DOM1,C2,C3\n11,U2@DOM1,C2,C3\n14,U3@DOM1,C3,C4\n",
         "with-earlier-positive",
     )
 
@@ -283,6 +283,11 @@ def test_positive_rows_do_not_consume_the_per_split_benign_cap(tmp_path: Path) -
         "train": 0,
         "validation": 0,
         "test": 2,
+    }
+    assert manifest["redteam_label_rows"] == {
+        "raw": 3,
+        "unique_keys": 2,
+        "duplicate_rows": 1,
     }
     assert manifest["selection"]["benign_cap_rule"] == (
         "max_*_events limit benign rows only"

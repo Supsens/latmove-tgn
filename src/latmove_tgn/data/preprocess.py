@@ -16,7 +16,7 @@ from latmove_tgn.config import AppConfig
 from latmove_tgn.contracts import DatasetManifest, EventBatch
 from latmove_tgn.data.identity import dataset_identity_hash
 from latmove_tgn.data.labels import event_key
-from latmove_tgn.data.lanl_parser import iter_auth_events, read_redteam_keys
+from latmove_tgn.data.lanl_parser import iter_auth_events, read_redteam_key_report
 from latmove_tgn.data.splits import SplitName, assign_split, group_atomic_batches
 from latmove_tgn.features.causal_features import (
     FEATURE_NAMES,
@@ -86,7 +86,8 @@ def preprocess_lanl(
 ) -> DatasetManifest:
     """Create deterministic, leakage-safe Parquet partitions."""
 
-    redteam_keys = read_redteam_keys(config.dataset.redteam_path)
+    redteam_report = read_redteam_key_report(config.dataset.redteam_path)
+    redteam_keys = set(redteam_report.keys)
     if not redteam_keys:
         raise ValueError("red-team file contains no events")
     vocabulary = _fit_training_vocabulary(config, progress)
@@ -214,6 +215,11 @@ def preprocess_lanl(
         "split_benign_counts": split_benign_counts,
         "split_positive_counts": split_positive_counts,
         "labelled_event_count": labelled_event_count,
+        "redteam_label_rows": {
+            "raw": redteam_report.raw_row_count,
+            "unique_keys": redteam_report.unique_key_count,
+            "duplicate_rows": redteam_report.duplicate_row_count,
+        },
         "event_id_hashes": event_id_hashes,
         "feature_columns": feature_columns,
         "split": config.split.model_dump(mode="json"),
