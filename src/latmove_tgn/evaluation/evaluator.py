@@ -252,6 +252,23 @@ def _path_payload(path: SuspiciousPath) -> dict[str, object]:
     }
 
 
+def _publish_run_dir(staging: Path, run_dir: Path) -> None:
+    """Atomically publish a staging directory, retrying Windows file locks."""
+
+    last_error: OSError | None = None
+    for delay in (0.25, 0.5, 1.0, 2.0, 4.0):
+        try:
+            staging.replace(run_dir)
+            return
+        except PermissionError as error:
+            last_error = error
+            time.sleep(delay)
+    try:
+        shutil.move(str(staging), str(run_dir))
+    except OSError as error:
+        raise last_error or error from error
+
+
 def run_experiment(
     config: AppConfig,
     model_name: str,
@@ -489,10 +506,10 @@ def run_experiment(
             ),
             encoding="utf-8",
         )
-        staging.replace(run_dir)
+        _publish_run_dir(staging, run_dir)
     except Exception:
         if staging.exists():
-            shutil.rmtree(staging)
+            shutil.rmtree(staging, ignore_errors=True)
         raise
 
     validation = validate_run(run_dir)
@@ -672,10 +689,10 @@ def _derive_budget_run(
             ),
             encoding="utf-8",
         )
-        staging.replace(run_dir)
+        _publish_run_dir(staging, run_dir)
     except Exception:
         if staging.exists():
-            shutil.rmtree(staging)
+            shutil.rmtree(staging, ignore_errors=True)
         raise
 
     validation = validate_run(run_dir)
