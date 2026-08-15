@@ -38,6 +38,7 @@ from latmove_tgn.models.base import EventScorer, ModelBatch, replay_batches
 from latmove_tgn.models.feature_models import IsolationForestScorer
 from latmove_tgn.models.registry import create_model
 from latmove_tgn.paths.builder import build_paths
+from latmove_tgn.training.device import resolve_torch_device
 
 
 @dataclass(frozen=True, slots=True)
@@ -438,7 +439,12 @@ def run_experiment(
         )
         (staging / "environment.json").write_text(
             json.dumps(
-                environment_snapshot(Path.cwd(), execution_device="cpu"),
+                environment_snapshot(
+                    Path.cwd(),
+                    execution_device=str(
+                        resolve_torch_device(config.experiment.device)
+                    ),
+                ),
                 indent=2,
             ),
             encoding="utf-8",

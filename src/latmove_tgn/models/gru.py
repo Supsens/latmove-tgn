@@ -66,6 +66,7 @@ class GRULinkScorer:
         hidden_dim: int = 32,
         epochs: int = 20,
         learning_rate: float = 0.01,
+        device: str = "cpu",
     ) -> None:
         if hidden_dim <= 0 or epochs <= 0 or learning_rate <= 0:
             raise ValueError("hidden_dim, epochs, and learning_rate must be positive")
@@ -73,6 +74,7 @@ class GRULinkScorer:
         self.hidden_dim = hidden_dim
         self.epochs = epochs
         self.learning_rate = learning_rate
+        self.device = torch.device(device)
         self.node_to_index: dict[str, int] = {}
         self.feature_dim = 0
         self.network: _GRULinkNetwork | None = None
@@ -104,7 +106,7 @@ class GRULinkScorer:
             len(self.node_to_index) + 1,
             self.feature_dim,
             self.hidden_dim,
-        )
+        ).to(self.device)
 
     def _require_network(self) -> _GRULinkNetwork:
         if self.network is None:
@@ -124,20 +126,30 @@ class GRULinkScorer:
             if destinations is not None
             else tuple(event.destination_host for event in batch.events.events)
         )
-        features = torch.as_tensor(batch.features, dtype=torch.float32)
+        features = torch.as_tensor(
+            batch.features,
+            dtype=torch.float32,
+            device=self.device,
+        )
         sources = torch.tensor(
             [self._index(event.source_host) for event in batch.events.events],
             dtype=torch.long,
+            device=self.device,
         )
         destination_indices = torch.tensor(
             [self._index(node) for node in destination_nodes],
             dtype=torch.long,
+            device=self.device,
         )
         state = torch.stack(
             [
                 self.online_state.get(
                     event.source_host,
-                    torch.zeros(self.hidden_dim, dtype=torch.float32),
+                    torch.zeros(
+                        self.hidden_dim,
+                        dtype=torch.float32,
+                        device=self.device,
+                    ),
                 )
                 for event in batch.events.events
             ]
@@ -258,7 +270,7 @@ class GRULinkScorer:
         grouped: dict[str, list[Tensor]] = defaultdict(list)
         for event, value in zip(batch.events.events, updated, strict=True):
             grouped[event.source_host].append(
-                value if track_gradients else value.detach().cpu()
+                value if track_gradients else value.detach()
             )
         for source, values in grouped.items():
             self.online_state[source] = torch.stack(values).mean(dim=0)
@@ -268,7 +280,7 @@ class GRULinkScorer:
 
     def _detach_online_state(self) -> None:
         self.online_state = {
-            node: state.detach().cpu() for node, state in self.online_state.items()
+            node: state.detach() for node, state in self.online_state.items()
         }
 
     def observe(self, batch: ModelBatch) -> None:
@@ -312,11 +324,14 @@ class GRULinkScorer:
             len(scorer.node_to_index) + 1,
             scorer.feature_dim,
             scorer.hidden_dim,
-        )
+        ).to(scorer.device)
         scorer.network.load_state_dict(
             cast(dict[str, Tensor], payload["model_state"])
         )
         scorer.network.eval()
-        scorer.online_state = cast(dict[str, Tensor], payload["online_state"])
+        scorer.online_state = {
+            node: tensor.to(scorer.device)
+            for node, tensor in cast(dict[str, Tensor], payload["online_state"]).items()
+        }
         scorer.training_losses = cast(list[float], payload["training_losses"])
         return scorer

@@ -1,5 +1,5 @@
 import type { ComparisonRow } from "@/lib/contracts";
-import { formatScore } from "@/lib/time";
+import { formatRatio } from "@/lib/time";
 
 interface ComparisonTableProps {
   rows: ComparisonRow[];
@@ -8,8 +8,8 @@ interface ComparisonTableProps {
   onSelectModel: (modelName: string) => void;
 }
 
-function percent(mean: string, deviation: string): string {
-  return `${formatScore(Number(mean))} ± ${formatScore(Number(deviation))}`;
+function ratio(mean: string, deviation: string): string {
+  return `${formatRatio(Number(mean))} ± ${formatRatio(Number(deviation))}`;
 }
 
 export function ComparisonTable({ rows, selectedModel, inspectableModels, onSelectModel }: ComparisonTableProps) {
@@ -19,9 +19,9 @@ export function ComparisonTable({ rows, selectedModel, inspectableModels, onSele
         <thead>
           <tr>
             <th>Model</th>
-            <th>F1 ↑</th>
             <th>Average precision ↑</th>
-            <th>False alerts per million label-0 test events ↓</th>
+            <th>F1 ↑</th>
+            <th>False alerts per million ↓</th>
             <th>Runtime ↓</th>
             <th>Memory Δ</th>
             <th>Seeds</th>
@@ -48,8 +48,8 @@ export function ComparisonTable({ rows, selectedModel, inspectableModels, onSele
                     {row.model_name}
                   </button>
                 </td>
-                <td>{percent(row.f1_mean, row.f1_std)}</td>
-                <td>{percent(row.average_precision_mean, row.average_precision_std)}</td>
+                <td>{ratio(row.average_precision_mean, row.average_precision_std)}</td>
+                <td>{ratio(row.f1_mean, row.f1_std)}</td>
                 <td>{Number(row.false_alerts_mean).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ± {Number(row.false_alerts_std).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
                 <td>{Number(row.runtime_seconds_mean).toFixed(2)}s</td>
                 <td>{Number(row.memory_delta_mb_mean).toFixed(1)} MB</td>

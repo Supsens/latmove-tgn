@@ -66,6 +66,7 @@ def test_paper_config_contains_full_comparison() -> None:
         "tgn_no_edge_features",
     )
     assert config.dataset.name == "lanl"
+    assert config.experiment.device == "auto"
     assert config.subset.end_time_seconds == 2_560_648
     assert config.subset.benign_stride == 30
     assert config.subset.max_validation_events == 100_000

@@ -35,12 +35,25 @@ assembly. Do not rename or mix partial files from different sources manually.
 
 The main script requires at least 5 GB free before starting and the downloader performs a larger file-specific check. Free space on the drive containing `MajorProject`; do not point a recursive delete at the project root.
 
-## CPU execution
+## CPU execution / no GPU in PyTorch
 
-The reproducible environment installed on this machine uses the PyTorch CPU
-build. CPU runs are valid but slower than a separately engineered GPU pipeline.
-The environment artifact records the actual Torch/CUDA availability. Do not
-compare runtime across different hardware without stating the device and build.
+The default `uv sync` install on Windows often pulls the **CPU-only** Torch
+wheel (`2.x+cpu`). A laptop GPU then sits unused even though `nvidia-smi`
+works.
+
+Install a CUDA Torch build into `.venv` (driver 13.x can use the cu128 runtime):
+
+```powershell
+uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+Then set `experiment.device: auto` (already the paper config) and rerun
+training. Do not compare those scores bit-for-bit with the older CPU paper
+snapshot.
+
+If `torch.cuda.is_available()` is still false, the wheel does not match this
+GPU/driver. Try `cu126` instead of `cu128` on the same command.
 
 ## A run already exists but is invalid
 

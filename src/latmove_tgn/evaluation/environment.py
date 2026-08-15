@@ -9,6 +9,8 @@ from pathlib import Path
 
 import torch
 
+from latmove_tgn.training.device import cuda_device_name
+
 
 def git_revision(project_root: Path | None = None) -> str:
     result = subprocess.run(
@@ -48,11 +50,12 @@ def environment_snapshot(
         "platform": platform.platform(),
         "processor": platform.processor(),
         "cpu_count": os.cpu_count(),
-        # The current scorers execute on CPU. CUDA availability is host
-        # capability, not evidence that a run actually used CUDA.
+        # execution_device is the device the scorers actually used.
+        # cuda_available is host capability and may differ from that device.
         "execution_device": execution_device,
         "cuda_available": torch.cuda.is_available(),
         "cuda_version": torch.version.cuda,
+        "cuda_device_name": cuda_device_name(),
         "git_revision": git_revision(project_root),
         "packages": versions,
     }

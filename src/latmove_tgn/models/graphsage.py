@@ -66,6 +66,7 @@ class GraphSAGELinkScorer:
         hidden_dim: int = 32,
         epochs: int = 30,
         learning_rate: float = 0.01,
+        device: str = "cpu",
     ) -> None:
         if hidden_dim <= 0 or epochs <= 0 or learning_rate <= 0:
             raise ValueError("hidden_dim, epochs, and learning_rate must be positive")
@@ -73,6 +74,7 @@ class GraphSAGELinkScorer:
         self.hidden_dim = hidden_dim
         self.epochs = epochs
         self.learning_rate = learning_rate
+        self.device = torch.device(device)
         self.node_to_index: dict[str, int] = {}
         self.network: _GraphSAGENetwork | None = None
         self.edge_index = torch.empty((2, 0), dtype=torch.long)
@@ -121,30 +123,38 @@ class GraphSAGELinkScorer:
             (destination, source) for source, destination in directed_edges
         ]
         graph_edges = [*directed_edges, *reverse_edges]
-        self.edge_index = torch.tensor(graph_edges, dtype=torch.long).T.contiguous()
+        self.edge_index = torch.tensor(
+            graph_edges,
+            dtype=torch.long,
+            device=self.device,
+        ).T.contiguous()
         self.network = _GraphSAGENetwork(
             len(self.node_to_index) + 1,
             self.hidden_dim,
-        )
+        ).to(self.device)
         network = self._require_network()
         optimizer = torch.optim.Adam(network.parameters(), lr=self.learning_rate)
         positive_sources = torch.tensor(
             [source for source, _ in directed_edges],
             dtype=torch.long,
+            device=self.device,
         )
         positive_destinations = torch.tensor(
             [destination for _, destination in directed_edges],
             dtype=torch.long,
+            device=self.device,
         )
         node_indices = tuple(range(1, len(self.node_to_index) + 1))
         negative_pairs = _static_negative_pairs(directed_edges, node_indices)
         negative_sources = torch.tensor(
             [source for source, _ in negative_pairs],
             dtype=torch.long,
+            device=self.device,
         )
         negative_destinations = torch.tensor(
             [destination for _, destination in negative_pairs],
             dtype=torch.long,
+            device=self.device,
         )
 
         self.training_losses.clear()
@@ -185,10 +195,12 @@ class GraphSAGELinkScorer:
         sources = torch.tensor(
             [self._index(event.source_host) for event in batch.events.events],
             dtype=torch.long,
+            device=self.device,
         )
         destinations = torch.tensor(
             [self._index(event.destination_host) for event in batch.events.events],
             dtype=torch.long,
+            device=self.device,
         )
         with torch.no_grad():
             embeddings = network(self.edge_index)
@@ -235,11 +247,11 @@ class GraphSAGELinkScorer:
             learning_rate=cast(float, payload["learning_rate"]),
         )
         scorer.node_to_index = cast(dict[str, int], payload["node_to_index"])
-        scorer.edge_index = cast(Tensor, payload["edge_index"])
+        scorer.edge_index = cast(Tensor, payload["edge_index"]).to(scorer.device)
         scorer.network = _GraphSAGENetwork(
             len(scorer.node_to_index) + 1,
             scorer.hidden_dim,
-        )
+        ).to(scorer.device)
         scorer.network.load_state_dict(
             cast(dict[str, Tensor], payload["model_state"])
         )

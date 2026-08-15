@@ -45,7 +45,7 @@ test("compares runs and replays exact ordered evidence", async ({ page }) => {
   await mockApi(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Model comparison" })).toBeVisible();
-  await expect(page.getByText("80.0% ± 4.0%")).toBeVisible();
+  await expect(page.getByText("0.8000 ± 0.0400")).toBeVisible();
   await expect(page.getByText("42, 43, 44").first()).toBeVisible();
   await page.getByLabel("Research run").selectOption("graphsage-s42");
   await expect(page.getByLabel("Research run")).toHaveValue("graphsage-s42");

@@ -78,6 +78,8 @@ The local services are:
 
 The dashboard reads saved artifacts. It does not inspect live network traffic and does not retrain models.
 
+New to the project? Read **[docs/getting-started.md](docs/getting-started.md)** first. It explains why F1 can be 0, how the live dashboard works, and how to train on a GPU.
+
 ## The result-regeneration guarantee
 
 `results/` is derived output. It can be deleted safely while the immutable runs remain in `artifacts/runs/`.

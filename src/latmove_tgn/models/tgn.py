@@ -106,6 +106,7 @@ class TGNScorer:
         use_time_encoding: bool = True,
         use_memory: bool = True,
         use_edge_features: bool = True,
+        device: str = "cpu",
     ) -> None:
         if (
             hidden_dim <= 0
@@ -122,6 +123,7 @@ class TGNScorer:
         self.use_time_encoding = use_time_encoding
         self.use_memory = use_memory
         self.use_edge_features = use_edge_features
+        self.device = torch.device(device)
         self.node_to_index: dict[str, int] = {}
         self.feature_dim = 0
         self.network: _TGNNetwork | None = None
@@ -176,7 +178,7 @@ class TGNScorer:
         self.feature_dim = batches[0].features.shape[1]
         if any(batch.features.shape[1] != self.feature_dim for batch in batches):
             raise ValueError("all TGN batches must share one feature dimension")
-        self.network = _TGNNetwork(self.feature_dim, self.hidden_dim)
+        self.network = _TGNNetwork(self.feature_dim, self.hidden_dim).to(self.device)
 
     def _index(self, node: str) -> int:
         index = self.node_to_index.get(node)
@@ -186,7 +188,7 @@ class TGNScorer:
         return index
 
     def _zero(self) -> Tensor:
-        return torch.zeros(self.hidden_dim, dtype=torch.float32)
+        return torch.zeros(self.hidden_dim, dtype=torch.float32, device=self.device)
 
     def _node_memory(self, index: int) -> Tensor:
         if not self.use_memory:
@@ -206,10 +208,12 @@ class TGNScorer:
         sources = torch.tensor(
             [self._index(event.source_host) for event in batch.events.events],
             dtype=torch.long,
+            device=self.device,
         )
         destination_indices = torch.tensor(
             [self._index(node) for node in destination_nodes],
             dtype=torch.long,
+            device=self.device,
         )
         return sources, destination_indices
 
@@ -223,7 +227,11 @@ class TGNScorer:
         timestamp: int,
     ) -> Tensor:
         if not self.use_time_encoding:
-            return torch.zeros((len(sources), self.hidden_dim), dtype=torch.float32)
+            return torch.zeros(
+                (len(sources), self.hidden_dim),
+                dtype=torch.float32,
+                device=self.device,
+            )
         deltas = []
         for source, destination in zip(
             sources.tolist(),
@@ -235,7 +243,7 @@ class TGNScorer:
                 self.last_update.get(int(destination), timestamp),
             )
             deltas.append(max(0, timestamp - most_recent))
-        values = torch.tensor(deltas, dtype=torch.float32).reshape(-1, 1)
+        values = torch.tensor(deltas, dtype=torch.float32, device=self.device).reshape(-1, 1)
         return cast(Tensor, self._require_network().time_encoder(values))
 
     def _neighbour_matrix(self, sources: Tensor, destinations: Tensor) -> Tensor:
@@ -264,11 +272,16 @@ class TGNScorer:
             return torch.zeros(
                 (len(batch.events.events), self.hidden_dim),
                 dtype=torch.float32,
+                device=self.device,
             )
         return cast(
             Tensor,
             self._require_network().edge_encoder(
-                torch.as_tensor(batch.features, dtype=torch.float32)
+                torch.as_tensor(
+                    batch.features,
+                    dtype=torch.float32,
+                    device=self.device,
+                )
             ),
         )
 
@@ -421,12 +434,12 @@ class TGNScorer:
             strict=True,
         ):
             grouped[int(source)].append(
-                source_value if track_gradients else source_value.detach().cpu()
+                source_value if track_gradients else source_value.detach()
             )
             grouped[int(destination)].append(
                 destination_value
                 if track_gradients
-                else destination_value.detach().cpu()
+                else destination_value.detach()
             )
         if self.use_memory:
             for node, values in grouped.items():
@@ -456,7 +469,7 @@ class TGNScorer:
 
     def _detach_memory(self) -> None:
         self.memory = {
-            node: memory.detach().cpu() for node, memory in self.memory.items()
+            node: memory.detach() for node, memory in self.memory.items()
         }
 
     def observe(self, batch: ModelBatch) -> None:
@@ -536,12 +549,17 @@ class TGNScorer:
         )
         scorer.feature_dim = cast(int, payload["feature_dim"])
         scorer.node_to_index = cast(dict[str, int], payload["node_to_index"])
-        scorer.network = _TGNNetwork(scorer.feature_dim, scorer.hidden_dim)
+        scorer.network = _TGNNetwork(scorer.feature_dim, scorer.hidden_dim).to(
+            scorer.device
+        )
         scorer.network.load_state_dict(
             cast(dict[str, Tensor], payload["model_state"])
         )
         scorer.network.eval()
-        scorer.memory = cast(dict[int, Tensor], payload["memory"])
+        scorer.memory = {
+            int(node): tensor.to(scorer.device)
+            for node, tensor in cast(dict[int, Tensor], payload["memory"]).items()
+        }
         scorer.last_update = cast(dict[int, int], payload["last_update"])
         scorer.recent_neighbors = defaultdict(
             list,

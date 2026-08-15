@@ -14,7 +14,7 @@ import {
 } from "@/lib/contracts";
 import { eventWindowQuery } from "@/lib/time";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
+export const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
 
 export class ArtifactContractError extends Error {
   constructor(public readonly cause: ZodError) {
@@ -72,4 +72,21 @@ export function getPaths(runId: string): Promise<PathRecord[]> {
 
 export function getComparison(): Promise<ComparisonRow[]> {
   return request("/api/v1/results/comparison", comparisonListSchema);
+}
+
+export const runtimeSchema = z.object({
+  cuda_available: z.boolean(),
+  device: z.string(),
+  cuda_device_name: z.string().nullable(),
+});
+
+export type RuntimeInfo = z.infer<typeof runtimeSchema>;
+
+export function getRuntime(): Promise<RuntimeInfo> {
+  return request("/api/v1/runtime", runtimeSchema);
+}
+
+export function streamUrl(runId: string, limit = 500): string {
+  const query = new URLSearchParams({ limit: String(limit) });
+  return `${API_BASE}/api/v1/runs/${encodeURIComponent(runId)}/stream?${query.toString()}`;
 }

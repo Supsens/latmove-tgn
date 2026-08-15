@@ -342,3 +342,25 @@ def test_event_api_bounds_a_50000_event_replay_after_filters(
         "49994",
     ]
     assert excessive.status_code == 422
+
+
+def test_runtime_reports_training_device(tmp_path: Path) -> None:
+    client, _ = client_with_run(tmp_path)
+    payload = client.get("/api/v1/runtime").json()
+    assert payload["device"] in {"cpu", "cuda"}
+    assert isinstance(payload["cuda_available"], bool)
+
+
+def test_event_stream_emits_saved_events_then_completes(tmp_path: Path) -> None:
+    client, manifest = client_with_run(tmp_path)
+    with client.stream(
+        "GET",
+        f"/api/v1/runs/{manifest.run_id}/stream",
+        params={"limit": 5},
+    ) as response:
+        assert response.status_code == 200
+        assert "text/event-stream" in response.headers["content-type"]
+        body = "".join(response.iter_text())
+    assert "data: " in body
+    assert "event: done" in body
+    assert '"complete": true' in body

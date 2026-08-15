@@ -30,7 +30,7 @@ describe("ComparisonTable", () => {
   it("renders measured values, seed variability, and selection", () => {
     const onSelect = vi.fn();
     render(<ComparisonTable rows={[row]} selectedModel="tgn" inspectableModels={new Set(["tgn"])} onSelectModel={onSelect} />);
-    expect(screen.getByText("80.0% ± 4.0%")).toBeInTheDocument();
+    expect(screen.getByText("0.8000 ± 0.0400")).toBeInTheDocument();
     expect(screen.getByText("42, 43, 44")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /inspect tgn/i }));
     expect(onSelect).toHaveBeenCalledWith("tgn");

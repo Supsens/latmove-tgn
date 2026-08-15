@@ -2,6 +2,53 @@ export function formatScore(score: number): string {
   return `${(score * 100).toFixed(1)}%`;
 }
 
+export function formatRatio(value: number): string {
+  if (!Number.isFinite(value)) return "—";
+  if (value === 0) return "0";
+  const magnitude = Math.abs(value);
+  if (magnitude < 0.0001) return value.toExponential(2);
+  return value.toFixed(4);
+}
+
+export function liveEventMetrics(events: Array<{ label: number; is_alert: boolean }>): {
+  tp: number;
+  fp: number;
+  fn: number;
+  tn: number;
+  precision: number;
+  recall: number;
+  f1: number;
+  seen: number;
+  alerts: number;
+} {
+  let tp = 0;
+  let fp = 0;
+  let fn = 0;
+  let tn = 0;
+  for (const event of events) {
+    const predicted = event.is_alert;
+    const positive = event.label === 1;
+    if (predicted && positive) tp += 1;
+    else if (predicted && !positive) fp += 1;
+    else if (!predicted && positive) fn += 1;
+    else tn += 1;
+  }
+  const precision = tp + fp ? tp / (tp + fp) : 0;
+  const recall = tp + fn ? tp / (tp + fn) : 0;
+  const f1 = precision + recall ? (2 * precision * recall) / (precision + recall) : 0;
+  return {
+    tp,
+    fp,
+    fn,
+    tn,
+    precision,
+    recall,
+    f1,
+    seen: events.length,
+    alerts: tp + fp,
+  };
+}
+
 export function formatDuration(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) {
     throw new Error("relative seconds must be a non-negative finite number");
