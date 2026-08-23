@@ -1,0 +1,23 @@
+{
+  "dataset": "LANL Comprehensive, Multi-Source Cyber-Security Events",
+  "doi": "10.17021/1179829",
+  "files": [
+    {
+      "bytes_written": 7626505167,
+      "filename": "auth.txt.gz",
+      "sha256": "eee54f2ee202756f25e403b7b896ec1d4c6152f1ab65fc1b5beb3a3187faf53d"
+    },
+    {
+      "bytes_written": 4858,
+      "filename": "redteam.txt.gz",
+      "sha256": "e8ffba5383035389b0de67ccbe8ec61ba10d3cb4467e754cb9f5188b3d7a4aff"
+    },
+    {
+      "bytes_written": 1083479100,
+      "filename": "flows.txt.gz",
+      "sha256": "63998b3abfe7e411aa92c0e903b5b7dbb8aafe882874041f9111fe53e3ff98d5"
+    }
+  ],
+  "source": "mirror",
+  "source_page": "https://lanl.ma.ic.ac.uk/data/cyber1/"
+}

@@ -1,0 +1,195 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Baselines}
+Three baselines isolate three different assumptions.
+\emph{XGBoost}~\cite{chen2016xgboost} is a supervised gradient-boosted tree
+ensemble over per-connection features (per-host idle time plus the six edge
+features); it represents the strong ``score each connection independently''
+tradition and has access to exactly the same labels as our supervised head, but no
+graph. \emph{Isolation Forest}~\cite{liu2008iforest} is an unsupervised outlier
+detector over the same table; it represents the classical no-labels anomaly
+baseline. \emph{GraphSAGE}~\cite{hamilton2017graphsage} is a two-layer static GNN
+over the row-normalized adjacency of the whole slice, with an edge classifier on
+concatenated endpoint embeddings; it has the graph but not the clock, so the gap
+between it and the TGN isolates the value of continuous time. We also report a
+random ranker, whose expected PR-AUC equals the positive base rate.
+
+\subsection{Hyperparameters and protocol}
+The TGN uses $d_M=64$ memory dimensions, $d_T=16$ time-encoding dimensions, Adam
+at learning rate $10^{-3}$, batch size $256$, gradient-norm clipping at $5$, and
+four epochs over the training split; memory is reset and replayed from the start
+of the stream at the beginning of each epoch, so epoch $k$ never carries state
+leaked from epoch $k-1$'s later events. GraphSAGE also trains with Adam at
+$10^{-3}$. All models are trained on the training split, all thresholds are
+selected on validation, and all reported numbers are computed on the untouched
+test split. The full run---slicing $8.7$\,GB of compressed logs, training four
+models, and evaluating them---completes in a single Kaggle GPU session.
+
+\subsection{Metrics}
+We report PR-AUC (average precision) as the headline, following the explicit
+recommendation of Euler~\cite{king2022euler} and
+Argus~\cite{xu2024argus} and the general argument of Davis and
+Goadrich~\cite{davis2006prroc} that ROC curves are dominated by the abundant
+negative class under extreme imbalance. We report ROC-AUC alongside it only to
+demonstrate that effect concretely. At the calibrated operating point we report
+precision, recall, FPR, F1, the raw confusion matrix, and alerts per day. We also
+report a \emph{detection delay}: the number of seconds between the first red-team
+event in the test split and the first alert the detector raises at or after that
+event.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Main comparison}
+Table~\ref{tab:main} gives the primary result. The TGN attains PR-AUC
+$0.0284$ against a base rate of $3.49\times10^{-4}$: an $81\times$ improvement
+over a random ranker, $16\times$ over static GraphSAGE, $21\times$ over XGBoost,
+and $109\times$ over Isolation Forest. Every model is evaluated on the identical
+$607{,}088$-event test stream containing $212$ red-team events.
+
+\begin{table}[t]
+\centering
+\caption{Test-set results on the LANL slice ($607{,}088$ events, $212$ red-team
+positives, base rate $0.035\%$). PR-AUC is the headline metric; ROC-AUC is shown
+only to expose the imbalance illusion. Thresholds were fitted on validation.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{PR-AUC} & \textbf{ROC-AUC} & \textbf{Prec.} & \textbf{Rec.} & \textbf{FPR} & \textbf{Delay}\\
+ & \textbf{(AP)} & & & & (\%) & (s)\\
+\midrule
+Random & 0.00035 & 0.500 & --- & --- & --- & ---\\
+Isolation Forest & 0.00026 & 0.388 & 0.000 & 0.000 & 1.86 & 745{,}301\\
+XGBoost & 0.00134 & 0.820 & 0.0028 & 0.009 & 0.12 & 72{,}485\\
+GraphSAGE & 0.00178 & \textbf{0.877} & 0.0019 & 0.057 & 1.03 & 451\\
+\textbf{TGN (ours)} & \textbf{0.02839} & 0.832 & \textbf{0.0134} & \textbf{0.373} & 0.96 & 494\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three observations matter more than the ordering itself.
+
+\textbf{ROC-AUC ranks the wrong model first.} GraphSAGE has the best ROC-AUC
+($0.877$ versus $0.832$) and the second-worst PR-AUC. Fig.~\ref{fig:pr} and
+Fig.~\ref{fig:roc} show why: with $606{,}876$ negatives, a model that separates
+red-team events from the \emph{easy} majority of benign traffic earns a high ROC
+curve even if it never places positives near the top of the ranking. The
+precision--recall curve, which ignores true negatives entirely, collapses for
+GraphSAGE and remains measurably above the floor for the TGN. This reproduces, on
+our own slice and with our own code, the effect that Euler and Argus warn about.
+
+\textbf{Time is where the gain comes from.} XGBoost sees the same features and the
+same labels; GraphSAGE sees the same graph. Only the TGN sees the ordered
+interleaving of events per host, and it is the only model whose PR-AUC leaves the
+floor. That is the paper's central empirical claim.
+
+\textbf{Unsupervised outlier detection fails outright.} Isolation Forest scores
+ROC-AUC $0.388$---worse than chance, meaning its notion of ``outlier'' is
+anti-correlated with the red team---and PR-AUC below the base rate. Argus reports
+essentially the same finding (AP $\approx\!3\times10^{-4}$), which we take as
+independent confirmation that our protocol is not accidentally easy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pr_kaggle.png}
+\caption{Precision--recall curves on the test split. The random-ranker
+expectation is $3.49\times10^{-4}$. The TGN is the only model whose curve stays
+meaningfully above it; absolute precision remains low for all models, which is
+the honest state of red-team edge classification on LANL.}
+\label{fig:pr}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/roc_kaggle.png}
+\caption{ROC curves for the same scores. GraphSAGE dominates here
+($0.877$) while ranking positives far worse than the TGN, illustrating why we do
+not headline ROC-AUC. Isolation Forest falls below the diagonal.}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Operating point and analyst load}
+Table~\ref{tab:oper} converts scores into the decision an operations centre would
+actually deploy. At the validation-calibrated threshold ($0.393$), the TGN
+recovers $79$ of $212$ red-team events ($37.3\%$ recall) at a $0.96\%$
+false-positive rate, producing $5{,}820$ false positives.
+
+\begin{table}[t]
+\centering
+\caption{Confusion matrix and analyst load at the calibrated threshold. Alerts per
+day estimate the test window as $4.40$ days from the benign clock fraction; the
+malicious split is cut over the malicious sequence rather than the clock, so this
+is an estimate, and the ordering of the columns, not the exact rate, is the point.}
+\label{tab:oper}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{F1} & \textbf{Alerts/day}\\
+\midrule
+Isolation Forest & 0 & 11{,}259 & 212 & 0.000 & $\approx$2{,}558\\
+XGBoost & 2 & 706 & 210 & 0.004 & $\approx$161\\
+GraphSAGE & 12 & 6{,}252 & 200 & 0.004 & $\approx$1{,}423\\
+\textbf{TGN (ours)} & \textbf{79} & 5{,}820 & \textbf{133} & \textbf{0.026} & $\approx$1{,}340\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We state plainly that $\approx\!1{,}340$ alerts per day is not deployable.
+Hopper~\cite{ho2021hopper} targets fewer than nine per day, and Argus reaches
+FPR $5\times10^{-4}$. Our threshold was chosen to maximize F1 under a $5\%$ FPR
+cap, which is far too permissive for this base rate; the cap, not the model, sets
+the alert volume. Two properties of Table~\ref{tab:oper} are nevertheless
+meaningful. First, at \emph{comparable} alert volume the TGN finds $6.6\times$ as
+many red-team events as GraphSAGE ($79$ versus $12$ for $5{,}820$ versus $6{,}252$
+false positives), so the ranking improvement survives the thresholding step.
+Second, XGBoost's low alert count is not restraint but blindness: it fires rarely
+and finds two positives. Section~\ref{sec:future} describes the concrete change we
+would make---calibrate to a fixed daily budget (top-$k$ per day) or to
+FPR\,$\le\!0.05\%$ instead of maximizing F1.
+
+\subsection{Detection latency}
+Detection delay is $494$\,s for the TGN and $451$\,s for GraphSAGE, versus
+$72{,}485$\,s for XGBoost and $745{,}301$\,s for Isolation Forest. Both graph
+models respond within roughly eight minutes of the campaign becoming visible in
+the test stream, which is the regime in which lateral movement can still be
+interrupted; the per-connection models effectively notice after the fact. Because
+the two graph models are close on this metric, we read it as a property of graph
+context in general rather than evidence for the TGN specifically.
+
+\subsection{Path reconstruction on injected chains}
+Path quality cannot be measured on \texttt{redteam.txt} directly: roughly $95\%$
+of the labeled events involve the single foothold host C17693, so the ground-truth
+labels form a star rather than a chain, and a ``path'' metric over them would
+mostly measure that one host. We therefore evaluate the reconstructor as a
+separate, controlled experiment. Using the local $9{,}954$-node checkpoint, we
+inject $20$ synthetic five-hop pass-the-hash chains from the foothold, mix in $40$
+decoy edges per trial, score everything with the TGN, and run the reconstructor of
+Fig.~\ref{fig:pathalgo}.
+
+The mean hop recall---the fraction of injected malicious hops appearing in the
+reconstructed path---is $0.950$, and the \emph{complete ordered} chain is recovered
+in $90\%$ of trials. Mean risk on injected hops is $0.441$ against $0.030$ on
+decoys, a $15\times$ separation. These numbers describe the reconstruction stage
+given a detected seed; they are not LANL red-team detection numbers and must not
+be quoted as such. Reported together, they say something specific: the weak part
+of the pipeline is ranking real red-team edges out of a benign flood, not
+assembling a chain once a hop has been caught.
+
+\subsection{Comparison with published systems}
+Against Euler~\cite{king2022euler}, whose LANL detection AP is $0.039$--$0.052$
+with ROC-AUC $0.991$, our PR-AUC of $0.028$ is the same order of magnitude on the
+same kind of task with a much smaller model and a $30$-day slice rather than the
+full dump. Against Argus~\cite{xu2024argus} (AP $0.3227$, FPR $5\times10^{-4}$) we
+are an order of magnitude behind, and the reasons are legible: Argus optimizes an
+AP-shaped objective, uses richer edge features, and aggregates over communities,
+while we optimize weighted BCE with feature-poor authentication edges and a
+one-neighbor encoder. Against Jbeil~\cite{khoury2024jbeil} (AUC $0.9973$) we make
+no comparison at all, because its task is inductive link and path prediction with
+threat augmentation; the federated study of both systems~\cite{entente2025}
+reports the same asymmetry. We present this work as a compact prototype that
+reproduces the field's central methodological lesson end to end, not as a
+state-of-the-art detector.

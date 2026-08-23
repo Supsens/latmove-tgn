@@ -1,0 +1,154 @@
+% =====================================================================
+%  Compact Temporal Graph Network for Lateral-Movement Detection (LANL)
+%  IEEE-conference-STYLE paper.
+%
+%  NOTE: The official IEEEtran.cls was not available in the offline build
+%  environment, so this preamble emulates the IEEE conference look
+%  (two-column, 10pt, Times, Roman-numeral small-caps section heads).
+%  To switch to the official class where it is installed, replace the
+%  layout block below with:  \documentclass[conference]{IEEEtran}
+%  and wrap the author line in \IEEEauthorblockN / \IEEEauthorblockA.
+% =====================================================================
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[letterpaper,top=0.75in,bottom=1.0in,left=0.68in,right=0.68in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage[bottom]{footmisc}
+
+% ---- IEEE-like sectioning ----
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}[block]{\centering\normalsize\scshape}{\thesection.\quad}{0pt}{}
+\titleformat{\subsection}[block]{\normalsize\itshape}{\thesubsection.\quad}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{1em}
+\setlength{\textfloatsep}{8pt}
+\captionsetup[table]{skip=2pt}
+
+\newcommand{\keywords}[1]{\vspace{2pt}\noindent\textbf{\textit{Index Terms}---}#1}
+
+\begin{document}
+% ===================== TITLE =====================
+\twocolumn[
+  \begin{@twocolumnfalse}
+  \begin{center}
+  {\LARGE\bfseries A Compact Temporal Graph Network for\\[2pt]
+  Detecting Lateral Movement in Enterprise\\[2pt]
+  Authentication Logs\par}
+  \vspace{10pt}
+  {\large [Author Name]\textsuperscript{1}\quad
+   [Co-author Name]\textsuperscript{1}\par}
+  \vspace{4pt}
+  {\itshape\small \textsuperscript{1}[Department], [Institution], [City, Country]\\
+  \{author, coauthor\}@[institution].edu \quad|\quad Supervisor: [Supervisor Name]\par}
+  \vspace{12pt}
+  \begin{minipage}{0.90\textwidth}
+  \small
+  \textbf{\textit{Abstract}}---Multi-stage intrusions rarely announce themselves
+  in a single event; an adversary who steals one credential then \emph{moves
+  laterally}, hopping from host to host until reaching a target. We model an
+  enterprise as a graph that evolves in time---hosts are nodes and each
+  authentication or network flow is a time-stamped, directed edge---and score
+  every new edge with a \emph{compact Temporal Graph Network} (TGN) that
+  combines a per-node GRU memory, a harmonic time encoding, and a last-neighbor
+  summary. High-risk edges are stitched into a time-respecting path so an
+  analyst sees a foothold-to-target chain rather than a red row in a table. On a
+  four-million-event slice of the real Los Alamos National Laboratory (LANL)
+  Comprehensive Cyber-Security Events dataset, in which labeled red-team
+  authentications form only \textbf{0.035\%} of the test window, the TGN attains
+  a precision--recall AUC of \textbf{0.028}---roughly \textbf{80$\times$} a random
+  ranker and an order of magnitude above per-connection XGBoost (0.001),
+  Isolation Forest ($\approx$0), and a static GraphSAGE baseline (0.002)---while
+  recovering \textbf{37\%} of red-team edges at a \textbf{0.96\%} false-positive
+  rate with a median detection delay of 494\,s. In a controlled path-recovery
+  experiment on injected five-hop chains, the reconstructor recovers 95\% of
+  malicious hops and the full ordered chain in 90\% of trials. We report
+  precision--recall AUC and an operating-point analysis (alerts per day) rather
+  than accuracy or ROC-AUC, which we show are misleading under extreme class
+  imbalance, and we position the system honestly against recent IEEE\,S\&P work
+  (Argus, Jbeil) as a compact prototype rather than a state-of-the-art claim.
+
+  \vspace{6pt}
+  \keywords{intrusion detection, lateral movement, temporal graph networks,
+  graph neural networks, class imbalance, LANL, precision--recall AUC.}
+  \end{minipage}
+  \vspace{14pt}
+  \end{center}
+  \end{@twocolumnfalse}
+]
+\section{Introduction}
+Enterprise breaches are seldom a single decisive action. After an initial
+foothold---a phished laptop, a reused password, an exposed service---an attacker
+typically performs \emph{lateral movement}: authenticating from the compromised
+host to others, escalating privilege, and pivoting toward high-value targets
+such as domain controllers or file servers~\cite{ho2021hopper}. Each individual
+login looks ordinary; the threat lives in the \emph{pattern over time and across
+hosts}. This makes lateral movement a natural fit for graph-based reasoning, and
+a poor fit for detectors that score one connection in isolation.
+
+Two properties make the problem hard. First, the signal is \emph{temporal}: the
+same two hosts communicating every morning is benign, whereas a 3\,a.m. login
+from a host that has just been reached by a new foothold is suspicious. Static
+graph models that see only a snapshot discard exactly this cue. Second, the
+signal is \emph{extremely rare}: in the canonical LANL benchmark, labeled
+red-team authentications are a few hundred events among more than a billion, so
+a detector can score $99.9\%$ accuracy while catching nothing, and a receiver
+operating characteristic (ROC) curve can look excellent while precision remains
+near zero~\cite{king2022euler,xu2024argus}.
+
+We build a detector that respects both properties. Hosts are nodes; each
+authentication and network flow is a directed, time-stamped edge carrying a
+small feature vector. A \emph{compact Temporal Graph Network} maintains a memory
+vector per host (updated by a GRU as events arrive), encodes the time gap since a
+host was last active with a harmonic (Bochner-style) encoding, and summarizes
+each endpoint's most recent neighbor. From this representation two heads produce
+(i) an edge-realism score and (ii) a supervised maliciousness score, which we
+fuse into a single risk value in $[0,1]$. When risk crosses a
+validation-calibrated threshold, a time-respecting walk over recent high-risk
+edges reconstructs a foothold-to-target path, and a short natural-language
+explanation is emitted for the analyst console.
+
+\noindent\textbf{Contributions.}
+\begin{itemize}\itemsep2pt
+\item A compact, from-scratch TGN encoder (GRU memory $+$ harmonic time encoding
+$+$ last-neighbor summary $+$ dual heads) for edge-level lateral-movement
+detection on real LANL auth and flow logs.
+\item A rare-event evaluation protocol on a reservoir-sampled, time-split slice
+that avoids a global-time leakage artifact we identified in a naive baseline,
+reported with precision--recall AUC and an operating-point (alerts-per-day)
+analysis rather than ROC-AUC or accuracy.
+\item A time-respecting path reconstructor and an analyst console that renders a
+numbered foothold-to-target chain, evaluated separately on injected multi-hop
+chains (95\% hop recall, 90\% full-chain recovery).
+\item An honest positioning against recent temporal-graph IDS work
+(Euler, Jbeil, Argus), clarifying why their $\sim$0.99 AUC figures are not
+comparable to red-team edge classification.
+\end{itemize}
+
+\noindent\textbf{Reproducibility.} The slice builder, model, baselines, path
+reconstructor, and console are implemented in PyTorch and FastAPI; all reported
+numbers come from a single scripted run whose outputs (metrics table, curves,
+threshold, and confusion matrices) are written to disk by the evaluation script.
+
+\input{sec_related}
+\input{sec_problem}
+\input{sec_method}
+\input{sec_results}
+\input{sec_discussion}
+\input{sec_refs}
+\end{document}

@@ -1,0 +1,154 @@
+\section{Analyst Console}
+\label{sec:console}
+
+A detector that emits a ranked list of event identifiers is not usable by the
+person who has to act on it. The console (Fig.~\ref{fig:console}) is therefore
+part of the contribution rather than a demo wrapper. A FastAPI service holds the
+slice and the trained checkpoint, fits the threshold once on the validation split
+at start-up, and exposes a small stepping API: reset the stream, advance $n$
+events, inject a synthetic chain, and fetch the current alert. The frontend is a
+Next.js application built against an explicit design specification.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/ui_console.png}
+\caption{The analyst console during replay. Left: the event stream with per-event
+risk. Centre: the reconstructed hop chain. Right: the alert card with the
+generated explanation. The layout follows a written design specification rather
+than a graph-library default.}
+\label{fig:console}
+\end{figure*}
+
+Two design decisions are worth stating because they were made against the grain of
+what graph libraries make easy. First, the path is drawn as a
+\emph{left-to-right hop diagram} ordered by time (Fig.~\ref{fig:path}), never as a
+force-directed layout. A force-directed view of a few hundred hosts is a hairball
+in which the one thing the analyst needs---the order of the hops---is the one
+thing that is not visible, and re-running a physics layout on every replay tick
+makes the picture move for reasons unrelated to the data. Second, every alert
+carries a generated English summary naming the foothold, the ordered hops, the
+protocol mix, and the elapsed time (Fig.~\ref{fig:alert}), so the first thing the
+analyst reads is a sentence, not a number.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/ui_path.png}
+\caption{Time-ordered hop diagram: foothold on the left, current target on the
+right, per-hop risk beneath each edge.}
+\label{fig:path}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\columnwidth]{figures/ui_alert.png}
+\caption{Alert card. The natural-language explanation is generated from the
+reconstructed path, not templated per incident.}
+\label{fig:alert}
+\end{figure}
+
+The service is bound to localhost with cross-origin access restricted to the
+development frontend, and it carries \emph{no authentication on any endpoint}. That
+is acceptable for a single-user research prototype and unacceptable for anything
+else: the injection endpoint mutates the live stream, so any deployment beyond a
+loopback interface would need authentication and authorization before exposure.
+We note this explicitly rather than leaving it implicit.
+
+\section{Limitations}
+\label{sec:limits}
+
+\textbf{One campaign, one foothold.} All positives come from a single red-team
+exercise, and roughly $95\%$ of them involve host C17693. The model may therefore
+have learned properties of one attacker's tempo rather than of lateral movement in
+general, and no held-out campaign exists in this dataset to test that.
+
+\textbf{A slice, not the dataset.} We use $4.05$M events over $14{,}007$ hosts
+drawn from a $30$-day window, with benign traffic deliberately subsampled and
+oversampled near attack windows. The base rate we report is a property of that
+construction. Numbers are therefore comparable across the four models we trained
+and only loosely comparable to work using the full $1.65$B-event dump.
+
+\textbf{An intentionally compact encoder.} The last-neighbor shortcut replaces
+TGN's temporal neighbor sampler and attention; memory is updated outside the
+autograd graph; training runs four epochs. Each of these makes the model cheaper
+and weaker, and we have not measured the individual cost of any of them.
+
+\textbf{No variance estimates.} Every number is from a single seed and a single
+run. With $212$ test positives, a binomial confidence interval on a recall of
+$0.373$ is roughly $\pm6$ percentage points, so small differences between models
+should not be over-read; the order-of-magnitude PR-AUC gaps are what we rely on.
+
+\textbf{Feature-poor authentication edges.} Four of six feature slots are zero for
+authentication events, which is the majority of the stream. The comparison to
+XGBoost is fair in that both see the same features, but the absolute ceiling is set
+by information we chose not to extract.
+
+\textbf{Optimistic labels.} Every event not in \texttt{redteam.txt} is treated as
+benign. Real unlabeled malicious activity in the logs would be scored as a false
+positive, so our precision is a lower bound and our FPR an upper bound.
+
+\textbf{Operating point.} As discussed, the $5\%$ FPR cap yields an
+alert volume no analyst could absorb. The ranking result stands; the deployment
+configuration does not.
+
+\section{Future Work}
+\label{sec:future}
+
+We rank the following by expected gain per unit of effort, because that ordering is
+itself a finding.
+
+\emph{Enrich authentication features (highest value).} Logon type, authentication
+type, orientation, success/failure ratio over a recent window, and time-of-day are
+all present in the raw LANL records and currently discarded. Filling the four zero
+slots costs no architectural change and directly attacks the ceiling identified
+above.
+
+\emph{Replace F1-maximization with a budget.} Calibrating to a fixed daily alert
+budget, or to FPR $\le0.05\%$, would convert the ranking gain into a defensible
+operating point and make the alerts-per-day column comparable to
+Hopper~\cite{ho2021hopper}.
+
+\emph{Optimize an AP-shaped objective.} Argus~\cite{xu2024argus} attributes much of
+its AP advantage to training for average precision rather than cross-entropy. A
+ranking loss over the same encoder is the cheapest plausible route toward
+Euler-and-beyond AP.
+
+\emph{Restore the neighbor sampler.} Moving from one last neighbor to $k$ sampled
+temporal neighbors with attention recovers the full TGN formulation and lets us
+report the ablation that our current design implicitly assumes is cheap.
+
+\emph{Report variance and an ablation table.} Five seeds with confidence
+intervals, plus a factorial ablation over the memory, the time encoding, the
+last-neighbor summary, and the dual-head fusion of Eq.~\eqref{eq:risk}.
+
+\emph{Scale the static baseline.} The GraphSAGE baseline materializes a dense
+$n\times n$ adjacency ($\approx\!785$\,MB at $14{,}007$ nodes and quadratic
+thereafter); a sparse implementation is required before any larger slice.
+
+\emph{Generalize.} A second dataset such as OpTC, a TGAT variant on the identical
+slice, and user-level causal inference in the spirit of
+Hopper~\cite{ho2021hopper} would each address the single-campaign limitation from
+a different direction.
+
+\section{Conclusion}
+We built a compact Temporal Graph Network that scores every authentication and flow
+event in an enterprise log stream as a time-stamped edge, fuses an unsupervised
+edge-realism signal with a supervised maliciousness signal into one risk value, and
+stitches high-risk edges into a time-respecting foothold-to-target path for an
+analyst console. On a $4.05$M-event slice of the real LANL dataset with a
+$0.035\%$ test base rate, the model reaches PR-AUC $0.028$: an $81\times$
+improvement over chance and an order of magnitude above per-connection XGBoost,
+Isolation Forest, and a static GraphSAGE encoder, recovering $37\%$ of red-team
+events at $0.96\%$ FPR with a $494$\,s detection delay. On injected five-hop
+chains the reconstructor recovers $95\%$ of hops and the complete ordered chain in
+$90\%$ of trials.
+
+The absolute precision is low, and we have argued at length that this is the
+honest state of red-team edge classification on LANL rather than a defect peculiar
+to our model: the same slice yields a $0.877$ ROC-AUC for the model with the second
+\emph{worst} ranking quality, which is exactly the illusion that Euler and Argus
+warn against. What the experiment does establish cleanly is that continuous-time
+graph context is where the gain lives---the same features and the same labels,
+scored per connection or over a static graph, do not leave the floor---and that
+once a single hop is caught, reconstructing the chain around it is comparatively
+easy. Both findings point the next round of work at the encoder's inputs and its
+objective rather than at its topology.

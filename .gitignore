@@ -1,0 +1,41 @@
+# LANL raw dumps — never commit
+*.gz
+data/raw/*.gz
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Training artifacts
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Local processed graphs (keep code; not multi-GB arrays)
+data/processed/
+!data/processed/.gitkeep
+.ipynb_checkpoints/
+
+# Node / Next.js frontend
+node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+
+# Bulk run artifacts (regenerate with the scripts; keep the small JSON/CSV)
+results/kaggle_artifacts.zip
+results/*.npz
+
+# LaTeX build products (keep the .tex sources and the committed PDF)
+*.aux
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+paper/*.log

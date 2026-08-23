@@ -1,0 +1,107 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Sequence models and static graphs}
+The first generation of learned log detectors treated logs as \emph{sequences}.
+DeepLog~\cite{du2017deeplog} trains an LSTM to predict the next log key and
+flags deviations as anomalies, reporting F-measures above $90\%$ on HDFS and
+OpenStack traces. Such models are strong when the anomaly is a local violation
+of a single host's routine, but a lateral-movement hop is individually
+well-formed: it is a successful logon that happens to be unprecedented
+\emph{relative to the rest of the network}. Purely sequential models have no
+place to put that relational context.
+
+Graph formulations supply the missing structure. Log2vec~\cite{liu2019log2vec}
+builds a heterogeneous graph over log relations, embeds it, and clusters
+malicious from benign entries; GraphSAGE~\cite{hamilton2017graphsage} provides
+the canonical inductive neighborhood-aggregation encoder that many enterprise-log
+systems reuse. Both are \emph{static}: the graph is a snapshot, so a pair of
+hosts that talk every morning and a pair that talk once at 3\,a.m.\ are
+indistinguishable once the edge exists. We keep a static GraphSAGE encoder as a
+baseline precisely to measure what discarding time costs.
+
+\subsection{Snapshot graph neural networks with recurrence}
+Euler~\cite{king2022euler} discretizes LANL authentications into snapshots,
+encodes each with a GNN (GCN or GraphSAGE), and threads the snapshot embeddings
+through an RNN, scoring anomalous links. Its contribution to \emph{how the field
+reports results} matters as much as its architecture: Euler shows that on LANL a
+GCN\,+\,GRU can reach ROC-AUC $0.991$ while average precision (AP) is only
+$\approx\!0.05$ and precision $\approx\!0.005$. Argus~\cite{xu2024argus} makes
+the same point systematically, demonstrating that generic unsupervised network
+representation learners look excellent under AUC and collapse under AP on noisy
+LANL data; it then raises AP to $0.3227$ using discrete temporal graphs, an
+edge-feature-aware message-passing encoder, and an AP-oriented objective.
+Argus is the closest published protocol to ours and is the comparison we treat
+as the yardstick.
+
+\subsection{Continuous-time temporal graphs}
+TGAT~\cite{xu2020tgat} replaces positional encodings with a harmonic
+(Bochner-style) functional time encoding and attends over temporal neighbors.
+TGN~\cite{rossi2020tgn} generalizes this family by adding a per-node
+\emph{memory} updated by a GRU as events stream in, subsuming Jodie, DyRep, and
+TGAT as special cases; on social graphs it reports average precision in the high
+nineties for edge prediction. Jbeil~\cite{khoury2024jbeil} applies a TGN-style
+encoder to authentication events and reports LANL AUC $99.73\%$ with recall
+$99.25\%$ under $30\%$ unseen nodes and edges.
+
+We adopt the TGN memory idea and deliberately simplify it (Section~\ref{sec:method}).
+We also state plainly what Jbeil's numbers measure: inductive lateral-movement
+\emph{link and path prediction} with threat-sample augmentation, in which the
+positive class is abundant by construction. That is not the task of ranking $212$
+red-team edges inside $607{,}088$ test events. We therefore do not claim to
+``underperform Jbeil''; the tasks differ, and a recent federated study over both
+Euler and Jbeil~\cite{entente2025} independently confirms the split: in
+link-prediction mode AP exceeds $0.9$, while red-team \emph{edge classification}
+AP stays low for every method tested.
+
+\subsection{Path- and causality-centric detectors}
+Hopper~\cite{ho2021hopper} builds a login graph, infers causal paths, and
+combines rules with an anomaly score, reporting $94.5\%$ detection at fewer than
+nine alerts per day on fifteen months of private enterprise logins.
+LMTracker~\cite{chen2022lmtracker} embeds paths in a heterogeneous log/traffic
+graph and scores them with an autoencoder. These systems establish the two
+requirements that a purely edge-level detector cannot satisfy on its own: the
+output an analyst wants is a \emph{path}, and the deployment metric an analyst
+cares about is \emph{alerts per day}. Our path reconstructor and console are
+answers to that requirement, and our operating-point analysis reports alerts per
+day for the same reason.
+
+\subsection{Why $0.99$ AUC elsewhere is not $0.99$ here}
+\label{sec:metricgap}
+Table~\ref{tab:related} collects what each line of work actually measured.
+Three tasks are routinely conflated. (i) \emph{Link prediction}: does this edge
+exist? Negatives are sampled, so the classes are balanced and AP near $1.0$ is
+achievable. (ii) \emph{Path or scenario detection}: was this multi-hop chain
+malicious? Positives are whole chains, and one detected hop can score the chain.
+(iii) \emph{Red-team edge classification}: is this single event part of the red
+team's campaign? Positives are a few hundred events among hundreds of thousands
+to billions. Our protocol is (iii), the hardest of the three, and it is the only
+one in which a $0.03$ PR-AUC can simultaneously be a weak absolute number and an
+$80\times$ improvement over chance.
+
+\begin{table*}[t]
+\centering
+\caption{What prior work measured on (or near) LANL, and whether the task is
+comparable to red-team edge classification. Numbers are as reported by the
+respective authors and must not be mixed across rows.}
+\label{tab:related}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllp{4.5cm}@{}}
+\toprule
+\textbf{Work} & \textbf{Venue} & \textbf{Task} & \textbf{Reported} & \textbf{Relation to our protocol} \\
+\midrule
+DeepLog~\cite{du2017deeplog}      & CCS'17   & seq.\ anomaly & F1 $>0.90$ (HDFS) & No: single-host log sequences \\
+GraphSAGE~\cite{hamilton2017graphsage} & NeurIPS'17 & node classif. & node benchmarks & Encoder only; our static baseline \\
+Log2vec~\cite{liu2019log2vec}     & CCS'19   & static embed. & AUC $\approx0.91$ & Partly: no streaming, no time \\
+TGAT / TGN~\cite{xu2020tgat,rossi2020tgn} & ICLR/ICML'20 & link pred. & AP $>0.9$ (social) & No: not attack detection \\
+Hopper~\cite{ho2021hopper}        & USENIX'21& causal paths & $94.5\%$, $<9$ alerts/day & Path goal shared; private data \\
+Euler~\cite{king2022euler}        & NDSS'22 & rare-link det. & AUC $0.99$, \textbf{AP $\approx0.05$} & \textbf{Yes}: same metric problem \\
+LMTracker~\cite{chen2022lmtracker}& Neurocom.'22 & path anomaly & AUC $\approx0.95$ & Paths, but different labels \\
+Jbeil~\cite{khoury2024jbeil}      & S\&P'24  & induct.\ link pred. & AUC $0.997$, rec. $0.99$ & No: augmented link/path prediction \\
+Argus~\cite{xu2024argus}          & S\&P'24  & red-team edges & \textbf{AP $0.32$}, FPR $5\!\times\!10^{-4}$ & \textbf{Closest}: AP loss, richer features \\
+\midrule
+\textbf{This work}                & ---      & red-team edges & \textbf{PR-AUC $0.028$}, ROC $0.83$ & Compact TGN, $4.05$M-event slice \\
+\bottomrule
+\end{tabular}
+\end{table*}

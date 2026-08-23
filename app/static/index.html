@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LANL temporal graph IDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/app.css" />
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>LANL temporal graph IDS</h1>
+      <p class="sub">Hosts as nodes · time-stamped edges · TGN risk</p>
+    </div>
+    <div class="actions">
+      <button id="btn-replay" type="button">Replay</button>
+      <button id="btn-pause" type="button" class="ghost">Pause</button>
+      <button id="btn-attack" type="button" class="primary">Inject lateral movement</button>
+      <button id="btn-reset" type="button" class="ghost">Reset</button>
+    </div>
+  </header>
+  <main>
+    <section class="panel" id="log-panel">
+      <h2>Events</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>t</th><th>src</th><th>dst</th><th>risk</th></tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel" id="graph-panel">
+      <h2>Host graph</h2>
+      <div id="cy"></div>
+    </section>
+    <aside class="panel" id="alert-panel">
+      <h2>Alert</h2>
+      <div id="alert-empty" class="muted">No alert</div>
+      <div id="alert-body" hidden>
+        <p class="path" id="alert-path"></p>
+        <p class="muted" id="alert-delay"></p>
+        <table class="hops">
+          <thead><tr><th>src</th><th>dst</th><th>risk</th></tr></thead>
+          <tbody id="hop-body"></tbody>
+        </table>
+        <p id="alert-expl"></p>
+      </div>
+      <h2 class="mt">Slice</h2>
+      <pre id="meta" class="meta"></pre>
+    </aside>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
