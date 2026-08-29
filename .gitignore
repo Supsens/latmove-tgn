@@ -2,6 +2,13 @@
 *.gz
 data/raw/*.gz
 
+# Streamed / downsampled intermediates from the real dump (multi-GB, regenerate
+# with scripts/stream_lanl.sh). The awk samplers themselves ARE committed.
+data/raw/*.csv
+data/raw/*.log
+data/raw/red_times.txt
+data/raw/focus_hosts.txt
+
 # Python
 .venv/
 venv/
@@ -39,3 +46,6 @@ results/*.npz
 *.fls
 *.fdb_latexmk
 paper/*.log
+
+# Run logs (regenerate; the small JSON/CSV/MD results ARE committed)
+results/*.log

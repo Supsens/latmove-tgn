@@ -1,0 +1,48 @@
+{
+  "epochs": 3,
+  "batch": 256,
+  "seed": 1337,
+  "runs": [
+    {
+      "split": "strict",
+      "n_train": 1621105,
+      "n_val": 648443,
+      "n_test": 972660,
+      "pos_train": 513,
+      "pos_val": 118,
+      "pos_test": 75,
+      "test_base_rate": 7.710813645055826e-05,
+      "pr_auc": 0.007059701788646624,
+      "lift_over_random": 91.55586055660035,
+      "roc_auc": 0.929386668860134,
+      "threshold": 0.6594771672487196,
+      "precision": 0.011551983927674536,
+      "recall": 0.30666666666666664,
+      "fpr": 0.0020234735267354526,
+      "tp": 23,
+      "fp": 1968,
+      "positives_before_first_test_negative": 0
+    },
+    {
+      "split": "legacy",
+      "n_train": 2269404,
+      "n_val": 486366,
+      "n_test": 486438,
+      "pos_train": 353,
+      "pos_val": 141,
+      "pos_test": 212,
+      "test_base_rate": 0.00043582121462550213,
+      "pr_auc": 0.029791031781264334,
+      "lift_over_random": 68.35608451705028,
+      "roc_auc": 0.8255365507102876,
+      "threshold": 0.30885343300390916,
+      "precision": 0.025412684622067767,
+      "recall": 0.5518867924528302,
+      "fpr": 0.009228218976360787,
+      "tp": 117,
+      "fp": 4487,
+      "positives_before_first_test_negative": 165
+    }
+  ],
+  "ap_inflation": 4.219871132400255
+}

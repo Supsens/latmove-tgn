@@ -1,0 +1,11 @@
+{
+  "n_events": 3000,
+  "wall_seconds": 4.803,
+  "events_per_second": 624.6,
+  "latency_ms_p50": 1.539,
+  "latency_ms_p95": 1.684,
+  "latency_ms_p99": 2.199,
+  "latency_ms_mean": 1.559,
+  "device": "cpu",
+  "n_nodes": 13986
+}

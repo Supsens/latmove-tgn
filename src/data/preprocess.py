@@ -205,8 +205,46 @@ def stream_flows(
     return ts, srcs, dsts, feats, ys
 
 
+def strict_time_splits(
+    t: np.ndarray, train_frac: float = 0.50, val_frac: float = 0.20
+) -> np.ndarray:
+    """One wall-clock boundary for *every* event — the only split you may quote.
+
+    Train, val and test occupy disjoint, increasing time intervals regardless of
+    label, so nothing in train or val happens after a test event. That is the
+    property `time_splits` below silently violates.
+
+    LANL's red-team campaign is front-loaded (median label at ~45% of the stream),
+    so the default 50/20/30 cut is the earliest boundary that still leaves a
+    usable number of test positives. It costs a lot of them (706 -> ~75), which is
+    exactly the honesty tax: a strict cut cannot invent attacks in the future.
+    """
+    n = len(t)
+    split = np.zeros(n, dtype=np.int8)
+    a = int(n * train_frac)
+    b = int(n * (train_frac + val_frac))
+    # snap the boundaries to a timestamp change so identical-t events never straddle
+    while 0 < a < n and t[a] == t[a - 1]:
+        a += 1
+    while 0 < b < n and t[b] == t[b - 1]:
+        b += 1
+    split[a:b] = 1
+    split[b:] = 2
+    return split
+
+
 def time_splits(t: np.ndarray, y: np.ndarray | None = None, train_frac: float = 0.70, val_frac: float = 0.15) -> np.ndarray:
-    """Chronological split. Malicious edges use an earlier/later campaign cut so train sees labels."""
+    """LEGACY label-aware split — kept only to reproduce the v1 `*1` result files.
+
+    Positives are cut at 50%/70% of the *label* sequence while negatives are cut
+    at 70%/85% of the *event* sequence. The two boundaries land at different wall
+    clock times, so the training set contains benign traffic from t≈1.34e6 while
+    the test set is scored on red-team events from t≈1.10e6 — i.e. the model sees
+    the future relative to the events it is judged on, and the test split is not
+    a time slice at all (165 of 212 test positives precede every test negative).
+
+    Do not use for new numbers. Use `strict_time_splits`.
+    """
     n = len(t)
     split = np.zeros(n, dtype=np.int8)
     if y is None:
