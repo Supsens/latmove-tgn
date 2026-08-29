@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>latmove-tgn · real-time temporal graph IDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+<!-- inline favicon: one rust hop arrow on the warm-dark canvas, no extra request -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161615'/%3E%3Ccircle cx='8' cy='16' r='3.4' fill='none' stroke='%23c45c26' stroke-width='2'/%3E%3Cline x1='12' y1='16' x2='20' y2='16' stroke='%23c45c26' stroke-width='2'/%3E%3Ccircle cx='24' cy='16' r='3.4' fill='%23c45c26'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="app">
+  <header class="hdr">
+    <div class="hdr-id">
+      <p class="k-label">LANL · Temporal Graph Network · live replay</p>
+      <h1>latmove-tgn <span class="v2chip">v2</span></h1>
+      <p class="sub">Hosts are nodes. Every authentication and flow is a timed edge. The attack path is the output.</p>
+    </div>
+    <div class="hdr-live">
+      <div class="live-dot-wrap"><span class="live-dot" id="liveDot"></span><span id="liveText">connecting</span></div>
+      <div class="eps-wrap">
+        <span class="k-label">rate</span>
+        <input type="range" id="epsSlider" min="1" max="120" value="12">
+        <span class="mono" id="epsVal">12 ev/s</span>
+      </div>
+      <div class="btns">
+        <button id="btnPlay" class="btn">Start replay</button>
+        <button id="btnPause" class="btn ghost">Pause</button>
+        <button id="btnDrill" class="btn alert">Red-team drill</button>
+        <button id="btnReset" class="btn ghost">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="statbar" id="statbar">
+    <div class="stat"><span class="k-label">events scored</span><span class="mono big" id="stProcessed">0</span><span class="mono dim" id="stTotal"></span></div>
+    <div class="stat"><span class="k-label">throughput</span><span class="mono big" id="stEps">0</span><span class="mono dim">ev/s</span></div>
+    <div class="stat"><span class="k-label">red-team seen</span><span class="mono big" id="stRed">0</span></div>
+    <div class="stat"><span class="k-label">red-team flagged</span><span class="mono big alert-t" id="stRedFlag">0</span></div>
+    <div class="stat"><span class="k-label">benign flagged</span><span class="mono big" id="stBenFlag">0</span></div>
+    <div class="stat"><span class="k-label">alerts</span><span class="mono big" id="stAlerts">0</span></div>
+    <div class="stat"><span class="k-label">drill (excluded)</span><span class="mono big dim" id="stDrill">0</span></div>
+    <div class="stat"><span class="k-label">threshold</span><span class="mono big" id="stThr">—</span></div>
+    <div class="stat grow"><span class="k-label">risk · last 240 events</span><canvas id="spark" height="34"></canvas></div>
+  </div>
+
+  <main class="cols">
+    <section class="col events">
+      <h2 class="k-label panel-h">Live event stream</h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>t</th><th>type</th><th>src</th><th>dst</th><th class="num">risk</th></tr></thead>
+          <tbody id="evBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="col path">
+      <h2 class="k-label panel-h" id="pathTitle">Reconstructed path</h2>
+      <div id="pathHost" class="path-host">
+        <div class="empty" id="pathEmpty">
+          Start the replay. Real LANL test traffic streams through the TGN one edge
+          at a time. When a hop crosses the alert threshold the time-respecting
+          path walker draws the foothold → target chain here.
+        </div>
+        <svg id="pathSvg" class="hidden" role="img"></svg>
+      </div>
+      <div class="alert-strip hidden" id="alertStrip">
+        <p class="mono" id="alertChain"></p>
+        <p class="explain" id="alertExplain"></p>
+      </div>
+    </section>
+
+    <aside class="col side">
+      <h2 class="k-label panel-h">Current alert</h2>
+      <div class="side-scroll">
+        <div id="alertBox" class="alert-box"><p class="dim-p">No alert yet.</p></div>
+        <h2 class="k-label panel-h" style="margin-top:14px">Alert history</h2>
+        <ol id="histList" class="hist"></ol>
+        <h2 class="k-label panel-h" style="margin-top:14px">Model &amp; data</h2>
+        <dl class="meta mono" id="metaBox"></dl>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="ftr">
+    <span>Dataset: LANL Comprehensive Multi-Source Cyber-Security Events (public, DOI 10.17021/1179829) — real red-team ground truth.</span>
+    <span class="mono" id="ftrClock"></span>
+  </footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
