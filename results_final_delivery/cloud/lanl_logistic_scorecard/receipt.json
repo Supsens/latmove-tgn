@@ -1,0 +1,17 @@
+{
+  "provider": {
+    "logistic_lanl": {
+      "version": 1,
+      "kernel": "supsen/latmove-logistic-lanl-s42-20261124",
+      "receipt_sha256": "110e74f63ff7e4356696692cc8ec4032139354b10617974b6e48ef2a56c48e3d"
+    },
+    "matched_lanl": {
+      "version": 2,
+      "kernel": "supsen/latmove-kev-matched-logistic-20261124",
+      "receipt_sha256": "8a26aee1723ad9061a8149cba1b07475c3b70cacbaabe680d02e50f64e9dea30"
+    }
+  },
+  "archive_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+  "comparison_sha256": "dc9a8951f59ad607e9ead970542a1b5b9de9521f9f2351d6f800f3cf70c049bc",
+  "verified": "Three chronological nonoverlapping ID sets, canonical ordered validation/test IDs, timestamps, annotations, finite scores, independently recomputed AP, validation thresholds, counts and test confusion."
+}

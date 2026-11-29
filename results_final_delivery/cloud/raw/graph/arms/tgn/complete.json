@@ -1,0 +1,8 @@
+{
+  "arm": "tgn",
+  "manifest_sha256": "531b4af68a11244813b962deb2a3159865ffab58496b9e531b2782c042454244",
+  "sha256": {
+    "validation_predictions.parquet": "8cd2d4cd571f6ecb67bc50d55aa05d92d372e78e8f652d838d72fb828c3a6b58",
+    "test_predictions.parquet": "cf02407b88334eeef5df0ac16332283351a8ac0a7484263cffd9f634169799e5"
+  }
+}

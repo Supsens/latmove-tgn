@@ -1,0 +1,3 @@
+use_time_encoding: true
+use_memory: false
+use_edge_features: true

@@ -1,0 +1,10 @@
+{
+  "id": "supsen/latmove-kev-frozen-bundle-20261124",
+  "title": "Latmove Kev Frozen Bundle 20261124",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "description": "Private project support: frozen pointer-head checkpoint, runner and frozen evaluation row references. No underlying LANL events, raw features, credentials or predictions."
+}

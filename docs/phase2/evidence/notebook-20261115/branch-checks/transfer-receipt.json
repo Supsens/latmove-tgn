@@ -1,0 +1,12 @@
+{
+  "scope": "byte integrity of online reports; no local model or statistical execution",
+  "source_manifest_sha256": "0888b89016464a7df9b1a66034f78f0c5b4816e5a0e5785aa0aeb3e9b7ee5009",
+  "verified_files": 18,
+  "files": {
+    "checks-receipt.json": "0888b89016464a7df9b1a66034f78f0c5b4816e5a0e5785aa0aeb3e9b7ee5009",
+    "lint.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "pytest.log": "a3743b2a379a4c611aab88f2dd4a717b1f18ae345d3b524353c6daddbbda95ef",
+    "pytest.xml": "5d22d6fe01279337a3a14ddcf25b88500c3440140fde17ac7edd0e38b42d2371",
+    "tests/phase2/.pytest_cache/README.md": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+  }
+}

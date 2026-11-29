@@ -1,0 +1,22 @@
+{
+  "run_id": "star_tgn-s42-holdPassTheHash-b50000-9660960648",
+  "model_name": "star_tgn",
+  "seed": 42,
+  "held_out_technique": "PassTheHash",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.6413468718528748,
+  "test_event_count": 666,
+  "test_path_count": 30,
+  "alert_count": 34,
+  "path_count": 0,
+  "average_precision": 0.2476311826706046,
+  "precision": 0.14705882352941177,
+  "recall": 0.045871559633027525,
+  "f1": 0.06993006993006994,
+  "false_alerts_per_million": 52064.63195691203,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

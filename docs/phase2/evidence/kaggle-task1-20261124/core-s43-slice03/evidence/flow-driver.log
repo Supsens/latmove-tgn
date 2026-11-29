@@ -1,0 +1,12 @@
+/tmp/latmove-session-1795525123619000009/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+{"model": "STAR head", "epoch": 2, "selection_metric": 0.01111490432943053}
+{"model": "STAR head", "epoch": 3, "selection_metric": 0.01152245900790541}
+{"model": "STAR head", "epoch": 4, "selection_metric": 0.012511998517396958}
+{"model": "STAR head", "epoch": 5, "selection_metric": 0.012986012489252668}
+{"model": "STAR head", "epoch": 6, "selection_metric": 0.013133835500487332}
+{"model": "STAR head", "epoch": 7, "selection_metric": 0.013169710369271122}
+{"model": "STAR head", "epoch": 8, "selection_metric": 0.013172442655887302}
+{"model": "STAR head", "epoch": 9, "selection_metric": 0.013146968086721143}
+{"model": "STAR head", "epoch": 10, "selection_metric": 0.013157965643004896}
+{"model": "STAR head", "epoch": 11, "selection_metric": 0.013165072679277435}

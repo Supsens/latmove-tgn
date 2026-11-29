@@ -1,0 +1,4 @@
+study,id,label,average_precision
+kev,released_kev,Released Kev,0.544693748282839
+kev,tuned_kev,Kev with tuned decision head,0.8755283623557533
+kev,logistic,Logistic regression,0.9655520105355557

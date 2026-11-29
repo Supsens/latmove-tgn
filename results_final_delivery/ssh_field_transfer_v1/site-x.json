@@ -1,0 +1,54 @@
+{
+  "site": "x",
+  "source": "https://zenodo.org/records/20001206",
+  "archive_bytes": 2135289,
+  "range_bytes": 29620,
+  "yaml_sha256": "f5969561028676b97e3be3a72e8c73b05e646c97fbf79c932af0726ab3cf2767",
+  "auth_members": [
+    {
+      "name": "auth.log",
+      "size": 17891,
+      "sha256": "3380d7a0b1f0a307e1c12da8ba62261e954e718fb4481b1e3563c6c07d72a205"
+    },
+    {
+      "name": "auth.log.1",
+      "size": 116568,
+      "sha256": "22a6e5c66e7dc188d7608708906ba6ca69acafec8ea2aff9373d1d7f2de691ff"
+    },
+    {
+      "name": "auth.log.2.gz",
+      "size": 4517,
+      "sha256": "f269c2b623b6318e0bfc2d21ba0d241e9151ceab113f052d2395f5838ae2eaff"
+    },
+    {
+      "name": "auth.log.3.gz",
+      "size": 5935,
+      "sha256": "3cbb76968c4c4fcbeb19688e76141b6b674737fc96b33f8319cc72b7477c993f"
+    },
+    {
+      "name": "auth.log.4.gz",
+      "size": 4540,
+      "sha256": "6a6f74cc39ac29c59e1c6c080cf7a201a9ff5bbf016d97a7b2c517b7478fb611"
+    }
+  ],
+  "counts": {
+    "auth_log_lines": 4334,
+    "publisher_auth_rule_match": 0,
+    "successful": 1
+  },
+  "eligible_events": 1,
+  "scored": 1,
+  "timestamp_groups_scored": 1,
+  "hosts_scored": 2,
+  "source_hosts_scored": 1,
+  "destination_hosts_scored": 1,
+  "threshold_flags": {
+    "graph": 0,
+    "neural_no_graph": 0,
+    "logistic": 0,
+    "xgb_current": 0,
+    "xgb_history": 0
+  },
+  "classification_ranks": null,
+  "reason": "Publisher SSH rules depend on acceptance/failure text; no independent ground truth for lateral movement."
+}

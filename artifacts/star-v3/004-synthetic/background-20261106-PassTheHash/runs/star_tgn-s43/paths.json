@@ -1,0 +1,36 @@
+[
+  {
+    "path_id": "path-962ea11f361d0431",
+    "event_ids": [
+      "6628",
+      "6684"
+    ],
+    "nodes": [
+      "WS-077",
+      "SRV-27",
+      "SRV-02"
+    ],
+    "score": 0.9468850140783641,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "6628",
+        "timestamp": 162943,
+        "source": "WS-077",
+        "destination": "SRV-27",
+        "score": 0.9785475730895996,
+        "threshold": 0.9117587804794312,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "6684",
+        "timestamp": 163829,
+        "source": "SRV-27",
+        "destination": "SRV-02",
+        "score": 0.9162469506263733,
+        "threshold": 0.9117587804794312,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  }
+]

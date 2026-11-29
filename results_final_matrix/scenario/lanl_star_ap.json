@@ -1,0 +1,19 @@
+{
+  "model": "star_tgn",
+  "dataset": "lanl",
+  "metric": "average_precision",
+  "seeds": {
+    "42": 0.021839573702905794,
+    "43": 0.07133573203617627,
+    "44": 0.0725412971133908,
+    "45": 0.0673089855817287,
+    "46": 0.03862062287790193
+  },
+  "source_run_ids": [
+    "star_tgn-s42-b10-228a334020",
+    "star_tgn-s43-b10-0de30537e0",
+    "star_tgn-s44-b10-6e13c546ec",
+    "star_tgn-s45-b10-e96e4cf966",
+    "star_tgn-s46-b10-fd06e4882b"
+  ]
+}

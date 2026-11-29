@@ -1,0 +1,25 @@
+{
+  "ImageId": "ami-0d6dd9e8265d48906",
+  "InstanceType": "c7i.2xlarge",
+  "MinCount": 1,
+  "MaxCount": 1,
+  "ClientToken": "phase2-20261111-session01-export-lab",
+  "SubnetId": "subnet-0ad30dcca5c03e022",
+  "SecurityGroupIds": ["sg-0a11b170eabd24310"],
+  "IamInstanceProfile": {"Name": "latmove-worker"},
+  "InstanceInitiatedShutdownBehavior": "terminate",
+  "MetadataOptions": {"HttpTokens": "required", "HttpEndpoint": "enabled"},
+  "BlockDeviceMappings": [{
+    "DeviceName": "/dev/sda1",
+    "Ebs": {"VolumeSize": 40, "VolumeType": "gp3", "Encrypted": true, "DeleteOnTermination": true}
+  }],
+  "TagSpecifications": [{
+    "ResourceType": "instance",
+    "Tags": [
+      {"Key": "Name", "Value": "phase2-export-lab-session01"},
+      {"Key": "Project", "Value": "latmove-phase2"},
+      {"Key": "BudgetCeilingUSD", "Value": "1"},
+      {"Key": "MaximumRuntimeMinutes", "Value": "110"}
+    ]
+  }]
+}

@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\usepackage{booktabs,longtable,array,amsmath,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\emergencystretch=3em
+\def\UrlBreaks{\do\/\do\-\do\_\do\a\do\b\do\c\do\d\do\e\do\f\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\title{STAR-TGN Hybrid: Experimental Supplement\\\large Protocol and execution snapshot, 6 November 2026}
+\author{Team 05: Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, E. Deepak}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} This supplement accompanies an implementation manuscript with partial results. It is not evidence that the full experiment matrix has completed. The first synthetic background does not establish superiority of STAR-TGN Hybrid. The report and slides are Phase-I deliverables; a final empirical paper requires the remaining experiments and analysis.
+
+\section{Identity and artifact boundaries}
+The approved project title is \emph{Temporal Graph Neural Network for Detecting Multi-Stage Lateral Movement and Generalizing to Unseen Network Attacks}. The institution is VNR Vignana Jyothi Institute of Engineering \& Technology; department CSE (AIML \& IoT), R\&AI; guide Ms. Ch. Divya; team 05. Student identifiers are Ch. Pranava Sri, 23071A66E3; M. Bala Rohith, 23071A66H8; Supriyo Senapati, 23071A66K2; and E. Deepak, 24075A6618. Individual contributions, signatures, guide designations beyond the confirmed name, and certification statements remain unasserted.
+
+Legacy models, saved results, original submission templates, and the prior manuscript are preserved. The new implementation lives in versioned hybrid, causal-flow, protocol, cloud-runner, API, and dashboard modules. The hybrid scorer version is \texttt{star-hybrid-v3.0}. The official TGN source is pinned to \nolinkurl{d55bbe678acabb9fc3879c408fd1f2e15919667c}. Its license remains in the vendored source tree. Numerical memory commitment is corrected in a separate adapter, without weakening its consistency assertion.
+
+\section{Frozen experiment settings}
+\begin{longtable}{p{.30\textwidth}p{.64\textwidth}}
+\toprule Setting & Value and interpretation\\\midrule\endhead
+LANL windows & Training $[0,14)$ days; validation $[14,21)$; test $[21,30)$.\\
+Benign event caps & 100,000 / 100,000 / 250,000, plus all uniquely matched known positives. Selection is deterministic across each complete partition.\\
+Positive coverage rule & At least 20 uniquely matched positives in validation and test before AP selection. Failed coverage stops dependent experiments.\\
+Completed audit & Positive counts 598 / 52 / 50; selected event counts 100,598 / 100,052 / 250,050.\\
+Training contamination & Observed attacks retained. Attack labels are removed from self-supervised objectives and temporal-state inputs. Validation labels select checkpoints.\\
+Flow availability & Same directed host pair; flow completion strictly earlier than authentication; 60 / 300 / 1,800 second histories. Missing coverage is explicit.\\
+Main expert grid & Hidden dimension 32 or 64; learning rate 0.001 or 0.003; four configurations.\\
+Optimization & Maximum 20 epochs; patience three; norm-one gradient clipping; Adam; temporal training truncation after 32 timestamp batches.\\
+Final training seeds & 42, 43, 44, 45, 46.\\
+Risk settings & Joint training percentile above 0.95; midrank ties; decay time constant 1,800 seconds; propagation coefficient 0.8; evidence divisor 0.25.\\
+Risk update policy & Score and compute updates from one pre-timestamp snapshot; combine candidates by maximum; commit together. Risk remains outside gradients.\\
+Fusion & Frozen graph and source-GRU experts; learned convex weighting initialized to the exact mean.\\
+Path builder & Strictly increasing timestamps; directed connectivity; gap at most 1,800 seconds; two to five hops; beam width 20; geometric mean score; no repeated-node cycles.\\
+Primary metric & Average precision.\\
+Operating point & At most 1,000 alerts per million sampled validation events; save exact threshold semantics and achieved validation rate.\\
+Secondary metrics & Recall, F1, false alerts, detection delay, replay/export duration, process RSS. Path metrics only with actual path truth.\\
+Delay definition & Earliest true-positive alert time minus earliest labeled-positive time in the partition; null if no true-positive alert. This is not mean scenario delay.\\
+Paired AP analysis & 2,000 shared temporal-block and training-seed bootstrap replicates; one-day LANL blocks, one-hour synthetic blocks; require five matched seeds.\\
+Synthetic path analysis & Shared scenario/seed resampling. Scenario detection requires a true scenario event inside a reconstructed path. Also report true-edge coverage and exact recovery.\\
+Multiplicity & Exploratory percentile intervals, not multiplicity adjusted.\\\bottomrule
+\end{longtable}
+
+\section{Data provenance and limitations}
+LANL source specification: \url{https://csr.lanl.gov/data/cyber1/}. SHA-256 of the downloaded authentication source is
+\begin{quote}\ttfamily\small\nolinkurl{eee54f2ee202756f25e403b7b896ec1d4c6152f1ab65fc1b5beb3a3187faf53d}.\end{quote}
+The red-team source SHA-256 is
+\begin{quote}\ttfamily\small\nolinkurl{e8ffba5383035389b0de67ccbe8ec61ba10d3cb4467e754cb9f5188b3d7a4aff}.\end{quote}
+The cloud download receipt and flow dataset manifest record the flow source hash. Label matching uses source user, timestamp, source host, and destination host. The audit records 749 label rows, 34 duplicate rows, 715 eligible unique keys before day 30, 700 unique matches, one ambiguous key, and 14 unmatched keys. The selected stream contains presumed-benign unmatched events, not proven benign events.
+
+The flow manifest records its parent authentication dataset hash and matched fractions by partition and window. Vocabulary and scaling use training events only. The flow join is prepared in the cloud by completion-time ordering, with bounded external sorting. Preselecting relevant host pairs is a storage optimization; the scoring features still depend only on flows completed before the scored event. Every method sees the same authentication selection. Pair rarity and static GraphSAGE do not consume event/flow attributes and are labeled structural controls.
+
+LANL evidence was examined before this v3 study. The reused source must not be called an untouched test. Sampling enriches the positive proportion and reduces authentication history density. All per-million operating rates describe the selected population. No claim about enterprise-wide deployment prevalence follows from this benchmark.
+
+AuthChain generator seeds are 20261106 and 20261107. Both use 6,000 benign events; benign-chain fractions are 0.40 and 0.55. The horizon is 172,800 seconds with train/validation cutoffs 115,200 / 147,600. Known scenario techniques are RDP, SMB, WinRM, PsExec, ScheduledTask, and ServiceInstall. Held-out settings are WMI, DCOM, PassTheHash, and SSH. These are generator labels, not executed exploits. Backgrounds and settings share design assumptions and are not independent real-world networks.
+
+\section{Artifacts and reproduction}
+The project cloud prefix is
+\begin{quote}\small\nolinkurl{s3://mlcha-2026-908768512420/latmove/star-v3-20261106/}\end{quote}
+under the user's AWS account. This is a private reproducibility location, not a public dataset release. Source bundles contain code, tests, configs, fixtures, and the pinned reference. They exclude local credentials, user submission documents, and result directories. Results include dataset manifests, selection records, training checkpoints, validation/test predictions, component evidence, thresholds, reconstructed paths, metrics, and completion hashes.
+
+The important result directories are \nolinkurl{003-prepare-auth}, \nolinkurl{004-synthetic}, \nolinkurl{005-prepare-flow}, \nolinkurl{006-train-auth}, \nolinkurl{007-train-flow}, and \nolinkurl{008-analysis}. A completed run has a \texttt{complete.json} marker under its dataset's \texttt{runs} directory. The public dashboard mirror includes evidence files but need not include large model checkpoints; it verifies the public files it serves. A public-file hash mismatch rejects the run rather than silently updating the manifest.
+
+To reproduce in an authorized Linux cloud runtime, install the project and requirements, set \texttt{STAR\_TGN\_CLOUD=1}, and set the runtime deadline. The runnable entry points are:
+\begin{quote}\small\ttfamily
+python cloud/star\_v3/verify\_cloud.py\\
+python cloud/star\_v3/prepare\_data.py auth\\
+python cloud/star\_v3/prepare\_data.py flow\\
+python cloud/star\_v3/prepare\_data.py synthetic\\
+python cloud/star\_v3/run\_matrix.py DATASET\_DIRECTORY\\
+python cloud/star\_v3/regenerate\_research.py RESULT\_ROOTS --output ANALYSIS\_DIRECTORY
+\end{quote}
+The preparation commands use \nolinkurl{STAR_DATA} and \nolinkurl{STAR_RESULTS}; flow preparation additionally accepts \nolinkurl{STAR_AUTH_DATA}. Use the saved job JSON for exact dataset paths, model subsets, seeds, and source versions. The authentication-only hybrid is the no-flow control. A standalone no-flow model alias is intentionally rejected because it cannot safely remove features already inside a dataset.
+
+Metric regeneration verifies prediction hashes, recomputes thresholds from saved validation scores, and checks event metrics against saved manifests. Pairing requires identical event identity, time, and label columns across all five seeds and both methods. Flow-view comparison additionally checks correspondence across its distinct dataset hashes. Partial pairs are written to \texttt{pending\_pairs.json}. Existing analysis is reused only when its input completion hashes and bootstrap count match.
+
+\section{Execution snapshot and recovery}
+The first worker completed full authentication and flow preparation and 340 synthetic model/setting/seed runs before the observed official-reference numerical issue stopped that service. Of these, 300 cover all 15 methods, four settings, and five seeds in the first new background. The other 40 represent partial second-background work and are not substituted for a complete result set. The reference repair was replayed from the failing checkpoint successfully. Newer source bundles record the corrected adapter.
+
+The current worker is \texttt{i-0a06679a23c9a89b1}, region \texttt{us-east-1}, launched 6 November 2026 at 21:37:48 IST. Its hard termination timer is 7 November 2026 at 07:38:06 IST. It is a c7i.2xlarge instance with an encrypted 60 GB gp3 root volume deleted at termination. The verified compute quote is USD 0.357/hour. This worker's ten-hour compute ceiling is approximately USD 3.57, plus storage and network charges. The project allocation remains USD 70 compute, USD 10 storage/transfer, and USD 20 reserve. Credit availability was checked at launch, but billing can lag.
+
+The final analysis/verification bundle is v9, SHA-256
+\begin{quote}\ttfamily\small\nolinkurl{179874a4954c175435824550a39bbc70a44927925afd5c31eed12bb51d5dea7b}.\end{quote}
+At 22:32 IST the worker had 387 completed runs (381 synthetic, six LANL), 56 paired comparisons, and 47 incomplete pairs. Training continues with its previously loaded source; v7 contains the numerical reference correction. Earlier artifacts remain preserved. Analysis v9 reads completed predictions with bounded memory, atomic output writes, and a deadline. The environment snapshot records Python 3.12.3, installed packages, hardware, and cloud verification. The last training runs may finish after analysis stops and require regeneration tomorrow.
+
+Check status JSON and job logs before resuming. ``Interrupted'' means a bounded runtime stop, not a completed matrix; ``failed'' requires traceback inspection. Restore result/checkpoint directories from S3 on a fresh worker and redownload missing public raw files. Keep data and training configuration signatures identical when resuming a checkpoint. Changed inputs require distinct outputs and caches. No automatic replacement instance is provisioned by the overnight worker.
+
+\section{Verification and remaining acceptance criteria}
+Local verification passed 22 focused tests with fixed/untrained weights, arithmetic fixtures, and API artifacts; frontend verification passed 21 tests. Cloud verification passed 22 tests with one Windows-only guard test skipped, including real optimizer and recovery checks. Browser checks cover desktop/mobile replay, reset, filtering, overflow, and a real saved two-edge path.
+
+Completion requires accounting for every planned run, reconciling reference provenance, regenerating paired AP and scenario uncertainty, reviewing operating-point/path results, and updating the manuscript from the evidence. Preserve stronger baseline results and negative ablations.
+
+Training time may cover only a resumed/cached invocation; replay time includes export; RSS is measured at completion, not peak. Broader efficiency claims require consistent measurement. Exploratory intervals remain conditional on the benchmark and do not establish real-world transfer.
+\end{document}

@@ -1,0 +1,26 @@
+{
+  "observed_date": "2026-11-24",
+  "provider": "kaggle",
+  "dataset": "supsen/latmove-flow-branches-20261121/4",
+  "visibility": "private",
+  "status": "ready",
+  "package": "artifacts/portable/flow-branches-v6",
+  "manifest_sha256": "5e508ea4dc79f86073dce866ce81daad020b53035cb1a7ee0ec8826c737a817a",
+  "primary": {
+    "kernel": "supsen/latmove-flow-controls-s42-slice02-20261124/1",
+    "snapshot_sha256": "1701ba5bcb6d6e41ac286d75bb6813897daabd1aecbdc6c176076649fc43b845",
+    "bytes": 191278475,
+    "verified_members": 279,
+    "research_returncode": 124,
+    "state": "interrupted controls stage; four base-TGN grid trials and three control completion markers preserved"
+  },
+  "static": {
+    "kernel": "supsen/latmove-flow-static-s42-20261115/1",
+    "snapshot_sha256": "6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5",
+    "bytes": 85542415,
+    "verified_members": 160,
+    "research_returncode": 0
+  },
+  "uploaded_files": 5,
+  "acceptance": "Remote inventory and sizes match the packaged opaque archives; hosted consumers require this exact manifest and verify both archive hashes and shared identity. Controls/report use the primary lineage directly."
+}

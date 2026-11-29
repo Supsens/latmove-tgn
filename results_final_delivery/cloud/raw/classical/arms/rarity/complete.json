@@ -1,0 +1,8 @@
+{
+  "arm": "rarity",
+  "manifest_sha256": "cb25e52446c6a4f61ce2ae9d178227691e4e9e5ce8dc2ff935b4e21d278bcaeb",
+  "sha256": {
+    "validation_predictions.parquet": "811b07c64ddc477a78b863924076c031a267af4ff585910ae824cd4d13b476c9",
+    "test_predictions.parquet": "9eab3c1c248801fa102e2816ed46dbe07810d8253162a1c9566e66ecd73b9681"
+  }
+}

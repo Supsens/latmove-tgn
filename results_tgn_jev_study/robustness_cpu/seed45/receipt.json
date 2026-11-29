@@ -1,0 +1,52 @@
+{
+  "scope": "two-arm retrospective case-control validation pilot",
+  "parameters": {
+    "seed": 45,
+    "hidden_dim": 32,
+    "learning_rate": 0.001,
+    "epochs": 1,
+    "device": "cpu"
+  },
+  "runtime": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": null
+  },
+  "input_hashes": {
+    "manifest.json": "5fd3c66b9b48618a931f7c08803f12cfebf023a3a22cca0e707a5c4dc3b57ae1",
+    "train.parquet": "c91ef36b9c0f95b6c3bf572ade49680b128c795da72fa617f266092c321d4c88",
+    "validation.parquet": "5d43aeb0c0d662801f90f0c47612faae3b0a638e30a2225cd7d893078354df7c"
+  },
+  "source_hashes": {
+    "scripts/pilot_tgn_auth_features.py": "a4001653e10828f34a6c783068309d6efe5571a8bfbb680f20080d3934baedbe",
+    "src/latmove_tgn/models/tgn.py": "3c0a130cca0e7e5333096cea57682ae327d62eb8f3bc0bc2fe444024b2cde536",
+    "src/latmove_tgn/features/causal_features.py": "43d0666925f41fd9a2a619f54df87548c20f99a8e0ac31d9cc508a72c1604b66",
+    "src/latmove_tgn/features/counterfactual_auth.py": "777cd1a302227a20dc6bd1867967d66f5ec020c14e6a24e7e387477efa6347a8",
+    "src/latmove_tgn/features/scaling.py": "53e4e6a347f45dd86564ce8a85d6da2715474c743e5458db7605b6bf3979c891",
+    "src/latmove_tgn/training/negative_sampling.py": "a9c7244264f45b0463eb860071bb033c40dcbb3539ddd61a37aff99b64660b28",
+    "docs/phase2/tgn-jev-protocol-2026-11-24.md": "f472f7c534a5dc5bf8ec5092ec2f641b26f18d151af3a804150458f425c4af1f"
+  },
+  "training_rows": 3000,
+  "validation_rows": 3064,
+  "validation_positive_rows": 52,
+  "measurements": {
+    "reused_positive_features": {
+      "validation_ap": 0.13494108785179834,
+      "fit_seconds": 12.177275499999269,
+      "training_loss": 0.6945463440206469,
+      "weights_verified": true
+    },
+    "recomputed_features": {
+      "validation_ap": 0.20629725374582145,
+      "fit_seconds": 9.652553400000215,
+      "training_loss": 0.6397335954159846,
+      "weights_verified": true
+    }
+  },
+  "artifacts": {
+    "recomputed_features.pt": "2a35f18fb15a14eaf454d0870754bcb5350305f92053cf1f490732d299d77f1c",
+    "reused_positive_features.pt": "de64c631fc1a76cd330ce757a110dba2a6a09631e56576b271ef0e9ec4403fb7",
+    "training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "validation_predictions.parquet": "c39ace3f722e801bf4f142cbed894cd5a6140346025607154411decc46da03fd"
+  }
+}

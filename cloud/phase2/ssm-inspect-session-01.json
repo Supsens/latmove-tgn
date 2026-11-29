@@ -1,0 +1,7 @@
+{
+  "commands": [
+    "systemctl list-timers phase2-hard-limit.timer --no-pager",
+    "tail -n 25 /var/log/phase2-bootstrap.log",
+    "df -h /opt/phase2"
+  ]
+}

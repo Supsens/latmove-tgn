@@ -1,0 +1,23 @@
+{
+  "tp": 0,
+  "fp": 0,
+  "fn": 110,
+  "tn": 557,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "average_precision": 0.16491754122938532,
+  "false_alerts_per_million": 0.0,
+  "detection_delay_seconds": null,
+  "pr_precision": [
+    0.16491754122938532,
+    1.0
+  ],
+  "pr_recall": [
+    1.0,
+    0.0
+  ],
+  "pr_thresholds": [
+    0.4928082823753357
+  ]
+}

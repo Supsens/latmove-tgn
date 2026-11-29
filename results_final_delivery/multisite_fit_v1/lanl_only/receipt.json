@@ -1,0 +1,128 @@
+{
+  "counts": {
+    "lanl": {
+      "calibration": 50026,
+      "calibration_pos": 1,
+      "first_calibration_second": 1482859,
+      "last_meta_second": 1482856,
+      "meta": 50026,
+      "meta_pos": 51,
+      "train": 100598,
+      "train_pos": 598
+    }
+  },
+  "device": "cuda",
+  "files": {
+    "cutoff_validation.parquet": "a40f624346f1ea3e9d2d8440f6d170ede8a6de3f07448d95ec063c03ba949f16",
+    "history_xgb.ubj": "fe4283874f334fec02916a4ccc0c1367938784aa19c876785df1ed40f1672bf2",
+    "logistic.npz": "0cbc9098a80a65ada0c5e875418cf755de4eb73c808c3632334414802ef28625",
+    "no_neighbors-42.npz": "8e8849a33084d6fd52fd69f65fb3d9db3156682317787c61d312a5954977039f",
+    "no_neighbors-43.npz": "a7268880b5d7d11102d856643a2f119ad46f979dc3c99af7e33cd59e87052d98",
+    "no_neighbors-44.npz": "8d7109b9a2904794efba27eb45d8c0bd489b90cdd1e7783d8877a8f0e25a1e4d",
+    "tgnn-42.npz": "4e360698ae969adaf12f3256df3237a3b3ad73b18b01b0077e4fecbf759ab00a",
+    "tgnn-43.npz": "6deca90443b0d1a9c7120e3b42afed2ffe1ba7ce39756bf8206e36fb101ebb6f",
+    "tgnn-44.npz": "b63271f00bec6eacd0b8d4254057b79a71149ee0694bdcc542ce5f703db30fdc",
+    "tgnn_xgb_stack.ubj": "eee7af4142e1f357f3e390d02055eeb88a31ecce2dc872ae41d32a1714aa7f93",
+    "tree_only_stack.ubj": "0cf13694e9ab474afcd8af94a36b58452a21bfb6b209b72b0bdcfd98a4b9eee7"
+  },
+  "input_sha256": {
+    "lanl": {
+      "train": "c91ef36b9c0f95b6c3bf572ade49680b128c795da72fa617f266092c321d4c88",
+      "validation": "5d43aeb0c0d662801f90f0c47612faae3b0a638e30a2225cd7d893078354df7c"
+    }
+  },
+  "policy_sha256": "35563478df4f7dc296c98d5b7da8b909c114a1e961ead6508bc2d6ffb71d65d4",
+  "python": "3.11.15",
+  "rules": {
+    "history_xgb": {
+      "achieved_alert_count": 49,
+      "achieved_validation_alerts_per_million": 979.4906648542758,
+      "configured_budget_per_million": 1000,
+      "target_alert_count": 50,
+      "threshold": 0.6095746755599976,
+      "threshold_semantics": "strict",
+      "validation_event_count": 50026
+    },
+    "logistic": {
+      "achieved_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0,
+      "configured_budget_per_million": 1000,
+      "target_alert_count": 50,
+      "threshold": 0.41535988450050354,
+      "threshold_semantics": "strict",
+      "validation_event_count": 50026
+    },
+    "no_neighbors": {
+      "achieved_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0,
+      "configured_budget_per_million": 1000,
+      "target_alert_count": 50,
+      "threshold": 0.403678039709727,
+      "threshold_semantics": "strict",
+      "validation_event_count": 50026
+    },
+    "tgnn": {
+      "achieved_alert_count": 50,
+      "achieved_validation_alerts_per_million": 999.4802702594651,
+      "configured_budget_per_million": 1000,
+      "target_alert_count": 50,
+      "threshold": 0.48262980580329895,
+      "threshold_semantics": "inclusive",
+      "validation_event_count": 50026
+    },
+    "tgnn_xgb_stack": {
+      "achieved_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0,
+      "configured_budget_per_million": 1000,
+      "target_alert_count": 50,
+      "threshold": 0.3851655423641205,
+      "threshold_semantics": "strict",
+      "validation_event_count": 50026
+    },
+    "tree_only_stack": {
+      "achieved_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0,
+      "configured_budget_per_million": 1000,
+      "target_alert_count": 50,
+      "threshold": 0.2440669983625412,
+      "threshold_semantics": "strict",
+      "validation_event_count": 50026
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "torch": "2.11.0+cu128",
+  "training_sha256": "227c77fdbccb9e45c9977122ec9ff51eb1bd479039007feb18204c63e03daea9",
+  "vocab": {
+    "auth": [
+      "?",
+      "kerberos",
+      "microsoft_authentication_pack",
+      "microsoft_authentication_packa",
+      "microsoft_authentication_packag",
+      "microsoft_authentication_package",
+      "microsoft_authentication_package_",
+      "microsoft_authentication_package_v",
+      "microsoft_authentication_package_v1",
+      "microsoft_authentication_package_v1_",
+      "microsoft_authentication_package_v1_0",
+      "negotiate",
+      "ntlm"
+    ],
+    "logon": [
+      "?",
+      "batch",
+      "cachedinteractive",
+      "interactive",
+      "network",
+      "networkcleartext",
+      "newcredentials",
+      "remoteinteractive",
+      "service",
+      "unlock"
+    ]
+  }
+}

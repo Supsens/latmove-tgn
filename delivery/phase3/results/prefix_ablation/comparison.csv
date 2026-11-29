@@ -1,0 +1,3 @@
+arm,incident_prefixes,available_exact_prefixes,candidates,candidate_ap,budget_per_8h,shifts,reviewed,exact_prefix_hits,prefix_recall
+path_xgb,101,101,2946,0.28312691,5,1,5,0,0.0
+path_xgb_plus_frozen_tgnn,101,101,2946,0.41471393,5,1,5,4,0.03960396

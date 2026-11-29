@@ -1,0 +1,32 @@
+{
+  "observed_date": "2026-11-24",
+  "provider": "kaggle",
+  "dataset": "supsen/latmove-flow-branches-20261121/5",
+  "visibility": "private",
+  "status": "ready",
+  "package": "artifacts/portable/flow-branches-v7",
+  "manifest_sha256": "399d01930f544bbeab40e80c64f46e7855e8a7b02c98b00f033c5933dfc4e97b",
+  "primary": {
+    "kernel": "supsen/latmove-flow-controls-s42-slice03-20261124/1",
+    "snapshot_sha256": "c0960f36accd214ff0df33b3c42d37fcaeb500b5392528e222dc365c79e5a86b",
+    "bytes": 195207776,
+    "verified_members": 306,
+    "research_returncode": 0,
+    "verified_requested_controls": 4,
+    "preserved_seed42_run_markers": 11
+  },
+  "static": {
+    "kernel": "supsen/latmove-flow-static-s42-20261115/1",
+    "snapshot_sha256": "6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5",
+    "bytes": 85542415,
+    "verified_members": 160
+  },
+  "uploaded_files": 5,
+  "remote_readback_files": {
+    "branch-manifest.json": "399d01930f544bbeab40e80c64f46e7855e8a7b02c98b00f033c5933dfc4e97b",
+    "core-s42-c0960f36accd-latest.json": "c38fa6e7e78cb6df894c2a735b6daa51693a6097e6c940f901127aaf6145bd90",
+    "static-s42-6b31d56c6855-latest.json": "e7f4c87d997bf3c5b9361bcd8abc3f6dc32473a9c30f2c7d3a674717def3358b"
+  },
+  "readback_directory": "artifacts/portable/flow-controls-dataset-readback-v5",
+  "acceptance": "All three remote JSON files match their package hashes; both archive names/sizes match inventory. The complete seed-42 report restores the primary lineage directly and verifies archive identity online."
+}

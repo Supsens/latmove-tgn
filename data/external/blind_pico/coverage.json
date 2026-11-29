@@ -1,0 +1,79 @@
+{
+  "source_repository": "https://github.com/iHeartGraph/PicoDomain",
+  "commit": "4581111701c78bdad42275b1b37e4e0a45ef368f",
+  "inputs": {
+    "redlog.xlsx": {
+      "url": "https://raw.githubusercontent.com/iHeartGraph/PicoDomain/4581111701c78bdad42275b1b37e4e0a45ef368f/Red%20Log.xlsx",
+      "sha256": "7d8e197b50cac14d6044da1710113a10762331f6ee87caf82591a551f33e2fd7"
+    },
+    "zeek.7z": {
+      "url": "https://raw.githubusercontent.com/iHeartGraph/PicoDomain/4581111701c78bdad42275b1b37e4e0a45ef368f/Zeek_Logs.7z",
+      "sha256": "9bf14456ed264b237c111e529d6552980828e7964cc6439b2f6e33659f5aaab0"
+    }
+  },
+  "capture": "All three published days; internal nonself unicast; held-out source",
+  "reference": [
+    {
+      "path_id": "PicoDomain-2019-07-20-pivots",
+      "hops": [
+        {
+          "source_host": "10.99.99.152",
+          "destination_host": "10.99.99.30",
+          "start": 1563635184,
+          "end": 1563635327,
+          "action_utc": "15:07:24",
+          "callback_utc": "15:07:47",
+          "red_activity_rows": "19-20"
+        },
+        {
+          "source_host": "10.99.99.30",
+          "destination_host": "10.99.99.29",
+          "start": 1563642620,
+          "end": 1563642762,
+          "action_utc": "17:11:20",
+          "callback_utc": "17:11:42",
+          "red_activity_rows": "36-37"
+        },
+        {
+          "source_host": "10.99.99.29",
+          "destination_host": "10.99.99.27",
+          "start": 1563643049,
+          "end": 1563643185,
+          "action_utc": "17:18:29",
+          "callback_utc": "17:18:45",
+          "red_activity_rows": "39-40"
+        }
+      ]
+    }
+  ],
+  "strict_auth": {
+    "row_count": 1678,
+    "host_count": 6,
+    "per_date": {
+      "2019-07-19": 660,
+      "2019-07-20": 542,
+      "2019-07-21": 476
+    },
+    "directed_rows_within_operator_timing": [
+      2,
+      0,
+      0
+    ]
+  },
+  "tcp_flow_secondary": {
+    "row_count": 3517,
+    "host_count": 7,
+    "per_date": {
+      "2019-07-19": 1628,
+      "2019-07-20": 1084,
+      "2019-07-21": 805
+    },
+    "directed_rows_within_operator_timing": [
+      2,
+      2,
+      1
+    ]
+  },
+  "timing": "Original manual action/callback interval plus 60s either side (publisher section VI.A).",
+  "limitation": "Day-2 four-host path only. Not red-team event IDs or the entire intrusion. A repeated pair of regular SMB NTLM successes overlaps hop 1; time and endpoints alone do not prove malicious session attribution. Auth unknown/AS/TGS excluded, no outcome imputation. NTLM uses the published negotiation timestamp; the outcome becomes available later. This is retrospective completed-record replay, not online alert latency. Transport observation uses ceil(conn.ts + duration), not connection-start time or target login."
+}

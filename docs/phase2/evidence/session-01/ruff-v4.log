@@ -1,0 +1,12 @@
+E501 Line too long (102 > 100)
+  --> cloud/phase2/verify_bundle.py:43:101
+   |
+41 |         maximum_feature_error = max(maximum_feature_error, float(np.abs(actual - expected).max()))
+42 |         np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10,
+43 |                                    err_msg="operational features differ from saved training features")
+   |                                                                                                     ^^
+44 |         actual_batch, expected_batch = ModelBatch(batch, actual), ModelBatch(batch, expected)
+45 |         a = bundle.model.score_before_observe(actual_batch)
+   |
+
+Found 1 error.

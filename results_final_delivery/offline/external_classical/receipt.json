@@ -1,0 +1,71 @@
+{
+  "scope": "Independent simulated authentication study; not production generalization",
+  "missing_primary_arms": [
+    "static_graphsage",
+    "tgn",
+    "fixed_xgb_tgn",
+    "kev_released",
+    "kev_frozen_lanl"
+  ],
+  "all_primary_present": false,
+  "input_file_hashes": [
+    {
+      "file": "results_tgn_jev_study/external_public/PROTOCOL.md",
+      "sha256": "6de0c60a8a8fda294962dc1242e568204c32f7c2b2f2a5e0781b44bde1e17a89"
+    },
+    {
+      "file": ".build/external-auth-verification-v1/synthetic-auth/manifest.json",
+      "sha256": "831b248179366f3d70ef0e7c79f3de6a0103a0b760e1bd9854d45a6106a3786e"
+    },
+    {
+      "file": ".build/external-auth-verification-v1/synthetic-auth/validation.parquet",
+      "sha256": "92eae08b6d8bb10b48e97a01de7e81039f6c897f4795a7723b8588e127c0355a"
+    },
+    {
+      "file": ".build/external-auth-verification-v1/synthetic-auth/test.parquet",
+      "sha256": "fea7b88340dd7605fe524139d3deb649137ce8bf43a950f0c3e4bc3f1e81481e"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/xgboost_supervised/validation_predictions.parquet",
+      "sha256": "a92ac2d07c451ab0c99584e91479d6adbf80963e39cf03ef2c2c829377760280"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/xgboost_supervised/test_predictions.parquet",
+      "sha256": "413f1a0512aa595438135d3456b706fbb1aaead8fd16d8906349c3757b09101f"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/logistic_frozen_lanl/validation_predictions.parquet",
+      "sha256": "1786a92ad8ccb375075eb14209d4bf827883f0311fd4ef1bbb2294cc93829c76"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/logistic_frozen_lanl/test_predictions.parquet",
+      "sha256": "f17ca417741911a09b822869db733bca3c66828171068e4ecff9aaded6108d0a"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/logistic/validation_predictions.parquet",
+      "sha256": "db84839b835518b73fead4d9402f2441a0411453dc936166ee4428687dda131f"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/logistic/test_predictions.parquet",
+      "sha256": "29324c1a6dcce068690f64b59671e58c262abafcdf2a20df5cb81ba7ed7b019d"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/rarity/validation_predictions.parquet",
+      "sha256": "811b07c64ddc477a78b863924076c031a267af4ff585910ae824cd4d13b476c9"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/rarity/test_predictions.parquet",
+      "sha256": "9eab3c1c248801fa102e2816ed46dbe07810d8253162a1c9566e66ecd73b9681"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/isolation_forest/validation_predictions.parquet",
+      "sha256": "66ea60fee8b0d636b8d44c804f0f9eda05a0ede0b68b8103df621e95485d12ed"
+    },
+    {
+      "file": "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/isolation_forest/test_predictions.parquet",
+      "sha256": "167ce5e0f62df3bf2faaecc52f4f4cf951ab7ef0295e17736fe2f71b4e97cac2"
+    }
+  ],
+  "code_sha256": "e96f3edf93da1097897483500ae0c5f85fc1a09f5bcea66a2ca51e4707e15dd6",
+  "comparison_sha256": "a2cfcb1e528589b48e3ab4951b861861457e75521786058b63d89d282ffb08cf"
+}

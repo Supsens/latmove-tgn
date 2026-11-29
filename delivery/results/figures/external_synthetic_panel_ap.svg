@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="988" viewBox="0 0 876 988" role="img" aria-labelledby="title description" data-prevalence="0.48828125" data-source-table="external_synthetic/kev_uniform_panel.csv">
+  <title id="title">External authentication: uniform test panel: average precision</title>
+  <desc id="description">512 events; 250 authored positives. Constant-score AP: 0.4883. XGBoost (supervised): 0.957424945347426; Fixed XGBoost + TGN: 0.843961265598267; Logistic (frozen LANL): 0.8168991634443921; Logistic (in-domain): 0.79962292919561; Pair rarity: 0.769917736534167; GRU: 0.7398778937543767; STAR-TGN hybrid: 0.7395019352556317; STAR-TGN without risk: 0.7394706243727787; STAR-TGN without path: 0.7383836513893725; Static GraphSAGE: 0.7120216993159763; TGN without edge features: 0.6968263057726615; Isolation Forest: 0.5398316662815188; TGN + GRU mean: 0.5297042116692902; Kev (frozen LANL head): 0.5256771498204516; Base TGN: 0.5159334265400656; TGN without memory: 0.4820201821981539; TGN without time: 0.44612851215632343; STAR-TGN without sequence: 0.42502794199456556; Attention TGN: 0.42502794199456556; Kev (released): 0.40751291177873394. All arms use the same 512 label-blind random draws without replacement from 90,000 test events. Kev heads use no synthetic fitting; panel AP is not full-test AP. No alert threshold was set.</desc>
+  <rect x="0" y="0" width="876" height="988" fill="#ffffff" />
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="28" font-size="12" fill="#086660" font-weight="bold" letter-spacing="1.3">SAMPLED PUBLIC SIMULATION</text>
+    <text x="32" y="66" font-size="32" fill="#172932" font-weight="bold">External authentication: uniform test panel</text>
+    <text x="33" y="94" font-size="18" fill="#465963">512 events  ·  250 authored positives</text>
+    <line x1="33" y1="121" x2="61" y2="121" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <text x="70" y="126" font-size="15" fill="#8b4910">Constant-score AP = prevalence (0.4883)</text>
+    <text x="32" y="161" font-size="15" fill="#465963" font-weight="bold">Model</text>
+    <text x="295" y="161" font-size="15" fill="#465963" font-weight="bold">Average precision (0–1)</text>
+    <text x="844" y="161" font-size="15" fill="#465963" text-anchor="end" font-weight="bold">AP</text>
+    <line x1="295.0" y1="174" x2="295.0" y2="838" stroke="#dae2e2" stroke-width="1" />
+    <text x="295.0" y="860" font-size="14" fill="#465963" text-anchor="middle">0</text>
+    <line x1="413.25" y1="174" x2="413.25" y2="838" stroke="#dae2e2" stroke-width="1" />
+    <text x="413.25" y="860" font-size="14" fill="#465963" text-anchor="middle">0.25</text>
+    <line x1="531.5" y1="174" x2="531.5" y2="838" stroke="#dae2e2" stroke-width="1" />
+    <text x="531.5" y="860" font-size="14" fill="#465963" text-anchor="middle">0.5</text>
+    <line x1="649.75" y1="174" x2="649.75" y2="838" stroke="#dae2e2" stroke-width="1" />
+    <text x="649.75" y="860" font-size="14" fill="#465963" text-anchor="middle">0.75</text>
+    <line x1="768.0" y1="174" x2="768.0" y2="838" stroke="#dae2e2" stroke-width="1" />
+    <text x="768.0" y="860" font-size="14" fill="#465963" text-anchor="middle">1</text>
+    <line x1="525.95703" y1="174" x2="525.95703" y2="838" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <g data-model="xgboost_supervised" data-ap="0.957424945347426">
+      <text x="32" y="193" font-size="16" fill="#172932">XGBoost (supervised)</text>
+      <line x1="295" y1="188" x2="747.86200" y2="188" stroke="#086660" stroke-width="3" />
+      <circle cx="747.86200" cy="188" r="4.7" fill="#086660" />
+      <text x="844" y="193" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.9574</text>
+    </g>
+    <g data-model="fixed_xgb_tgn" data-ap="0.843961265598267">
+      <text x="32" y="226" font-size="16" fill="#172932">Fixed XGBoost + TGN</text>
+      <line x1="295" y1="221" x2="694.19368" y2="221" stroke="#086660" stroke-width="3" />
+      <circle cx="694.19368" cy="221" r="4.7" fill="#086660" />
+      <text x="844" y="226" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.8440</text>
+    </g>
+    <g data-model="logistic_frozen_lanl" data-ap="0.8168991634443921">
+      <text x="32" y="259" font-size="16" fill="#172932">Logistic (frozen LANL)</text>
+      <line x1="295" y1="254" x2="681.39330" y2="254" stroke="#086660" stroke-width="3" />
+      <circle cx="681.39330" cy="254" r="4.7" fill="#086660" />
+      <text x="844" y="259" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.8169</text>
+    </g>
+    <g data-model="logistic" data-ap="0.79962292919561">
+      <text x="32" y="292" font-size="16" fill="#172932">Logistic (in-domain)</text>
+      <line x1="295" y1="287" x2="673.22165" y2="287" stroke="#086660" stroke-width="3" />
+      <circle cx="673.22165" cy="287" r="4.7" fill="#086660" />
+      <text x="844" y="292" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7996</text>
+    </g>
+    <g data-model="rarity" data-ap="0.769917736534167">
+      <text x="32" y="325" font-size="16" fill="#172932">Pair rarity</text>
+      <line x1="295" y1="320" x2="659.17109" y2="320" stroke="#086660" stroke-width="3" />
+      <circle cx="659.17109" cy="320" r="4.7" fill="#086660" />
+      <text x="844" y="325" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7699</text>
+    </g>
+    <g data-model="gru" data-ap="0.7398778937543767">
+      <text x="32" y="358" font-size="16" fill="#172932">GRU</text>
+      <line x1="295" y1="353" x2="644.96224" y2="353" stroke="#086660" stroke-width="3" />
+      <circle cx="644.96224" cy="353" r="4.7" fill="#086660" />
+      <text x="844" y="358" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7399</text>
+    </g>
+    <g data-model="star_tgn_hybrid" data-ap="0.7395019352556317">
+      <text x="32" y="391" font-size="16" fill="#172932">STAR-TGN hybrid</text>
+      <line x1="295" y1="386" x2="644.78442" y2="386" stroke="#086660" stroke-width="3" />
+      <circle cx="644.78442" cy="386" r="4.7" fill="#086660" />
+      <text x="844" y="391" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7395</text>
+    </g>
+    <g data-model="star_tgn_hybrid_no_risk" data-ap="0.7394706243727787">
+      <text x="32" y="424" font-size="16" fill="#172932">STAR-TGN without risk</text>
+      <line x1="295" y1="419" x2="644.76961" y2="419" stroke="#086660" stroke-width="3" />
+      <circle cx="644.76961" cy="419" r="4.7" fill="#086660" />
+      <text x="844" y="424" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7395</text>
+    </g>
+    <g data-model="star_tgn_hybrid_no_path" data-ap="0.7383836513893725">
+      <text x="32" y="457" font-size="16" fill="#172932">STAR-TGN without path</text>
+      <line x1="295" y1="452" x2="644.25547" y2="452" stroke="#086660" stroke-width="3" />
+      <circle cx="644.25547" cy="452" r="4.7" fill="#086660" />
+      <text x="844" y="457" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7384</text>
+    </g>
+    <g data-model="static_graphsage" data-ap="0.7120216993159763">
+      <text x="32" y="490" font-size="16" fill="#172932">Static GraphSAGE</text>
+      <line x1="295" y1="485" x2="631.78626" y2="485" stroke="#086660" stroke-width="3" />
+      <circle cx="631.78626" cy="485" r="4.7" fill="#086660" />
+      <text x="844" y="490" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7120</text>
+    </g>
+    <g data-model="tgn_no_edge_features" data-ap="0.6968263057726615">
+      <text x="32" y="523" font-size="16" fill="#172932">TGN without edge features</text>
+      <line x1="295" y1="518" x2="624.59884" y2="518" stroke="#086660" stroke-width="3" />
+      <circle cx="624.59884" cy="518" r="4.7" fill="#086660" />
+      <text x="844" y="523" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.6968</text>
+    </g>
+    <g data-model="isolation_forest" data-ap="0.5398316662815188">
+      <text x="32" y="556" font-size="16" fill="#172932">Isolation Forest</text>
+      <line x1="295" y1="551" x2="550.34038" y2="551" stroke="#086660" stroke-width="3" />
+      <circle cx="550.34038" cy="551" r="4.7" fill="#086660" />
+      <text x="844" y="556" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.5398</text>
+    </g>
+    <g data-model="tgn_gru_mean" data-ap="0.5297042116692902">
+      <text x="32" y="589" font-size="16" fill="#172932">TGN + GRU mean</text>
+      <line x1="295" y1="584" x2="545.55009" y2="584" stroke="#086660" stroke-width="3" />
+      <circle cx="545.55009" cy="584" r="4.7" fill="#086660" />
+      <text x="844" y="589" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.5297</text>
+    </g>
+    <g data-model="kev_frozen_lanl" data-ap="0.5256771498204516">
+      <text x="32" y="622" font-size="16" fill="#172932">Kev (frozen LANL head)</text>
+      <line x1="295" y1="617" x2="543.64529" y2="617" stroke="#086660" stroke-width="3" />
+      <circle cx="543.64529" cy="617" r="4.7" fill="#086660" />
+      <text x="844" y="622" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.5257</text>
+    </g>
+    <g data-model="tgn" data-ap="0.5159334265400656">
+      <text x="32" y="655" font-size="16" fill="#172932">Base TGN</text>
+      <line x1="295" y1="650" x2="539.03651" y2="650" stroke="#086660" stroke-width="3" />
+      <circle cx="539.03651" cy="650" r="4.7" fill="#086660" />
+      <text x="844" y="655" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.5159</text>
+    </g>
+    <g data-model="tgn_no_memory" data-ap="0.4820201821981539">
+      <text x="32" y="688" font-size="16" fill="#172932">TGN without memory</text>
+      <line x1="295" y1="683" x2="522.99555" y2="683" stroke="#086660" stroke-width="3" />
+      <circle cx="522.99555" cy="683" r="4.7" fill="#086660" />
+      <text x="844" y="688" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4820</text>
+    </g>
+    <g data-model="tgn_no_time" data-ap="0.44612851215632343">
+      <text x="32" y="721" font-size="16" fill="#172932">TGN without time</text>
+      <line x1="295" y1="716" x2="506.01879" y2="716" stroke="#086660" stroke-width="3" />
+      <circle cx="506.01879" cy="716" r="4.7" fill="#086660" />
+      <text x="844" y="721" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4461</text>
+    </g>
+    <g data-model="star_tgn_hybrid_no_sequence" data-ap="0.42502794199456556">
+      <text x="32" y="754" font-size="16" fill="#172932">STAR-TGN without sequence</text>
+      <line x1="295" y1="749" x2="496.03822" y2="749" stroke="#086660" stroke-width="3" />
+      <circle cx="496.03822" cy="749" r="4.7" fill="#086660" />
+      <text x="844" y="754" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4250</text>
+    </g>
+    <g data-model="tgn_attn" data-ap="0.42502794199456556">
+      <text x="32" y="787" font-size="16" fill="#172932">Attention TGN</text>
+      <line x1="295" y1="782" x2="496.03822" y2="782" stroke="#086660" stroke-width="3" />
+      <circle cx="496.03822" cy="782" r="4.7" fill="#086660" />
+      <text x="844" y="787" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4250</text>
+    </g>
+    <g data-model="kev_released" data-ap="0.40751291177873394">
+      <text x="32" y="820" font-size="16" fill="#172932">Kev (released)</text>
+      <line x1="295" y1="815" x2="487.75361" y2="815" stroke="#086660" stroke-width="3" />
+      <circle cx="487.75361" cy="815" r="4.7" fill="#086660" />
+      <text x="844" y="820" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4075</text>
+    </g>
+    <line x1="32" y1="880" x2="844" y2="880" stroke="#dae2e2" stroke-width="1" />
+    <text x="32" y="904" font-size="15" fill="#465963">All arms use the same 512 label-blind random draws without replacement from 90,000 test events.</text>
+    <text x="32" y="924" font-size="15" fill="#465963">Kev heads use no synthetic fitting; panel AP is not full-test AP. No alert threshold was set.</text>
+    <text x="32" y="969" font-size="13" fill="#465963">Source: external_synthetic/kev_uniform_panel.csv</text>
+  </g>
+</svg>

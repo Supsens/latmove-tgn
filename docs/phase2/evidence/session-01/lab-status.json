@@ -1,0 +1,13 @@
+{
+  "state": "complete",
+  "started_at": 1794375525.8306582,
+  "finished_at": 1794375985.1894252,
+  "returncode": 0,
+  "command": [
+    "/opt/phase2/venv/bin/python",
+    "-m",
+    "cloud.phase2.run_cloud_lab",
+    "/opt/phase2/evidence/trained-bundle",
+    "/opt/phase2/evidence/lab-session01"
+  ]
+}

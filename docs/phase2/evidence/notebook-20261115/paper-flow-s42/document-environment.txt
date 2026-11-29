@@ -1,0 +1,5 @@
+fonts-texgyre	20180621-6
+poppler-utils	24.02.0-1ubuntu9.11
+texlive-fonts-recommended	2023.20240207-1
+texlive-publishers	2023.20240207-1
+texlive-xetex	2023.20240207-1

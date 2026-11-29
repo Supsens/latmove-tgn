@@ -1,0 +1,6 @@
+10,U1@DOM1,U1@DOM1,C1,C2,Kerberos,Network,LogOn,Success
+17,U8@DOM1,U8@DOM1,C8,C7,Kerberos,Network,LogOn,Success
+20,U2@DOM1,U2@DOM1,C2,C3,NTLM,Network,LogOn,Success
+20,U9@DOM1,U9@DOM1,C8,C6,Kerberos,Network,LogOn,Success
+30,U3@DOM1,U3@DOM1,C3,C4,NTLM,Network,LogOn,Success
+40,U4@DOM1,U4@DOM1,C9,C9,Negotiate,Service,LogOn,Success

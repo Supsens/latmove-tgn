@@ -1,0 +1,8 @@
+hidden_dim: 32
+epochs: 20
+learning_rate: 0.01
+neighbor_limit: 10
+num_heads: 2
+use_time_encoding: true
+use_memory: true
+use_edge_features: true

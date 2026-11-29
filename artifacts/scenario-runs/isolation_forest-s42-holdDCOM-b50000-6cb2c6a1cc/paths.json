@@ -1,0 +1,16 @@
+[
+  {
+    "path_id": "path-0957074cfa1621da",
+    "event_ids": [
+      "4901",
+      "4967"
+    ],
+    "nodes": [
+      "WS-084",
+      "WS-019",
+      "SRV-26"
+    ],
+    "score": 0.9665259219490491,
+    "aggregation": "geometric_mean"
+  }
+]

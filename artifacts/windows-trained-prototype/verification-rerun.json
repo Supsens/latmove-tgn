@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "scope": "Windows CPU engineering fixture, not production load or efficacy",
+  "windows": {
+    "release": "10.0.26200",
+    "version": "Windows 11 Home Single Language",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logical_cpus": 16,
+    "chrome": "158.0.8127.38"
+  },
+  "bundle_hash": "60fe71c2e3c3e1410f52fe4ebe9acdd396f17b707fc1752a43f42ff88a5f6a82",
+  "model_sha256": "42c5bc4cca174146189ae77bf0f7a2131840c8b216ad26e0fc5c573d9ddbae65",
+  "training_provenance": "tgn-s42; dataset:3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb; provenance audit required",
+  "threshold_provenance": "validation rule from manifest sha256:a21d35384399015fe909e6edf479082bcd96fdbf274ba5b63a7bb8834bb300e0",
+  "hosted_reference": "docs/phase2/evidence/session-01/lab-session01/decisions.json",
+  "hosted_reference_sha256": "7080bb9c6fca771e4da36d34853311d74e0f04296f34b3fe6139e1c7632f03bc",
+  "cpu_score_tolerance": 0.000001,
+  "max_absolute_score_error": 0,
+  "exact_event_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "exact_alert_ids": [
+    5
+  ],
+  "smoke_scoring_ms": {
+    "count": 5,
+    "p50": 1.4324000003398396,
+    "p95": 3.4965000004376634,
+    "p99": 3.4965000004376634,
+    "max": 3.4965000004376634
+  },
+  "smoke_receive_to_browser_render_ms": {
+    "count": 5,
+    "p50": 379.632080078125,
+    "p95": 2388.031005859375,
+    "p99": 2388.031005859375,
+    "max": 2388.031005859375
+  },
+  "latency_pilot": {
+    "paced_events_per_second": 10,
+    "scope": "100 events; frozen 1000-event warm-up remains active",
+    "scoring_ms": {
+      "count": 100,
+      "p50": 1.106600000639446,
+      "p95": 2.2969999999986612,
+      "p99": 2.891799999815703,
+      "max": 3.994300000158546
+    },
+    "receive_to_browser_render_ms": {
+      "count": 100,
+      "p50": 2408.302001953125,
+      "p95": 3669.8330078125,
+      "p99": 4092.035888671875,
+      "max": 4189.759033203125
+    },
+    "scoring_target_ms": 250,
+    "browser_target_ms": 5000,
+    "browser_measurement": "server received_time_us to first React DOM row mutation observed by Chromium; shared laptop clock"
+  },
+  "missing_weights_no_listener": true,
+  "changed_weights_no_listener": true,
+  "authenticated_health": true,
+  "reader_cannot_post": true,
+  "epoch_preserved": true,
+  "duplicate_redelivery_preserved_decisions_and_alerts": true,
+  "startup_ms": 3522.8320000000003,
+  "restart_ms": 3404.9640999999974,
+  "api_shutdown_clean": true,
+  "both_loopback_ports_closed": true,
+  "desktop_console_unresolved_warnings_and_errors": [],
+  "desktop_console_nonblocking_diagnostics": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:3004/favicon.ico",
+      "explanation": "Optional browser favicon is absent; live route and scripts are unaffected."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:3004/_next/static/css/18ab0606cd37e532.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "url": "http://127.0.0.1:3004/live",
+      "explanation": "Next.js prefetches CSS for the linked /hybrid route; both live stylesheets and this asset returned 200."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:3004/_next/static/css/18ab0606cd37e532.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "url": "http://127.0.0.1:3004/live",
+      "explanation": "Next.js prefetches CSS for the linked /hybrid route; both live stylesheets and this asset returned 200."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:3004/_next/static/css/18ab0606cd37e532.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "url": "http://127.0.0.1:3004/live",
+      "explanation": "Next.js prefetches CSS for the linked /hybrid route; both live stylesheets and this asset returned 200."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:3004/_next/static/css/18ab0606cd37e532.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "url": "http://127.0.0.1:3004/live",
+      "explanation": "Next.js prefetches CSS for the linked /hybrid route; both live stylesheets and this asset returned 200."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:3004/_next/static/css/18ab0606cd37e532.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "url": "http://127.0.0.1:3004/live",
+      "explanation": "Next.js prefetches CSS for the linked /hybrid route; both live stylesheets and this asset returned 200."
+    }
+  ],
+  "desktop_viewport": "1440x900",
+  "mobile_viewport": "390x844"
+}

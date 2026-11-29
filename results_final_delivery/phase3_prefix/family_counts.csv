@@ -1,0 +1,9 @@
+arm,family,references,available,reviewed_hits
+path_xgb,DCOM,27,27,0
+path_xgb,PassTheHash,24,24,0
+path_xgb,SSH,25,25,0
+path_xgb,WMI,25,25,0
+path_xgb_plus_frozen_tgnn,DCOM,27,27,1
+path_xgb_plus_frozen_tgnn,PassTheHash,24,24,2
+path_xgb_plus_frozen_tgnn,SSH,25,25,0
+path_xgb_plus_frozen_tgnn,WMI,25,25,1

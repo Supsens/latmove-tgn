@@ -1,0 +1,9 @@
+{
+  "available": true,
+  "scenario_detection_rate": 0.06666666666666667,
+  "true_edge_coverage": 0.035398230088495575,
+  "predicted_path_precision": 0.5714285714285714,
+  "exact_path_recovery": 0.03333333333333333,
+  "first_alert_delay_seconds": 92.5,
+  "unseen_technique_recall": 0.06666666666666667
+}

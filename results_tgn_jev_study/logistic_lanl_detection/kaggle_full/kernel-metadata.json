@@ -1,0 +1,17 @@
+{
+  "id": "supsen/latmove-logistic-lanl-s42-20261124",
+  "title": "Latmove Logistic LANL S42 20261124",
+  "code_file": "run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "supsen/latmove-flow-inputs-20261115/3",
+    "supsen/latmove-flow-branches-20261121/5"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

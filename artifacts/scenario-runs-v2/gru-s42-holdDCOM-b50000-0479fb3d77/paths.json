@@ -1,0 +1,58 @@
+[
+  {
+    "path_id": "path-481e0d15cf1f3999",
+    "event_ids": [
+      "6355",
+      "6368"
+    ],
+    "nodes": [
+      "SRV-07",
+      "WS-081",
+      "WS-043"
+    ],
+    "score": 0.9350508594254915,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-b5741ecd573198d9",
+    "event_ids": [
+      "6304",
+      "6318"
+    ],
+    "nodes": [
+      "SRV-37",
+      "WS-031",
+      "WS-015"
+    ],
+    "score": 0.9236316638494542,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-fec8e7fe9336832b",
+    "event_ids": [
+      "6347",
+      "6362"
+    ],
+    "nodes": [
+      "WS-105",
+      "WS-119",
+      "WS-080"
+    ],
+    "score": 0.9203886453826341,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-21cca1de93c729f2",
+    "event_ids": [
+      "6123",
+      "6124"
+    ],
+    "nodes": [
+      "WS-009",
+      "WS-023",
+      "WS-105"
+    ],
+    "score": 0.8918596940444614,
+    "aggregation": "geometric_mean"
+  }
+]

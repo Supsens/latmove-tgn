@@ -1,0 +1,40 @@
+{
+  "stages": {
+    "classical": {
+      "kernel": "supsen/latmove-synthetic-auth-classical-20261124",
+      "version": 1,
+      "receipt_sha256": "8d4df079615d5448c624f91290fced24a326050da625597cba0ddda79b28e734"
+    },
+    "graph": {
+      "kernel": "supsen/latmove-synthetic-auth-graph-20261124",
+      "version": 1,
+      "receipt_sha256": "077254a17c2a796a05a196e59e9f481964a948dbf853a929b549182c3c0e1b1f"
+    },
+    "ablation": {
+      "kernel": "supsen/latmove-synthetic-auth-ablation-20261124",
+      "version": 1,
+      "receipt_sha256": "07e8298b7599e93beed8c1b76ee38de64190291b2afe0f204b89e637854983ae"
+    },
+    "attention": {
+      "kernel": "supsen/latmove-synthetic-auth-attention-20261124",
+      "version": 1,
+      "receipt_sha256": "097843bc34ecb22360be0af98ed0bfe788f4419f60159599d939f887fe011eef"
+    }
+  },
+  "split_counts": {
+    "train": 71891,
+    "validation": 18109,
+    "test": 90000
+  },
+  "positive_counts": {
+    "train": 14037,
+    "validation": 8523,
+    "test": 42300
+  },
+  "checked": "Hashes, strict split chronology, unique and disjoint split IDs, exact ordered prediction IDs/time/labels, recomputed AP, validation cutoff rule and confusion counts.",
+  "comparison_sha256": "49ff40a0f3f8c53758aeba0081a7330f58731bde8f05e3ebad5294c53f02c30f",
+  "missing_primary_arms": [
+    "kev_released",
+    "kev_frozen_lanl"
+  ]
+}

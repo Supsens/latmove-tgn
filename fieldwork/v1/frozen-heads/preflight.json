@@ -1,0 +1,20 @@
+{
+  "capsule_sha256": "51e13d95fff37f2bf9c6f59c24aadef1d1c47d9a85c19a12943455241ef08ba3",
+  "data_used": "Only synthetic development.npz; no holdout array, field telemetry or incident labels used to fit or test restoration.",
+  "development_prefix_matches": 102,
+  "frozen_heads_sha256": {
+    "path_xgb.ubj": "4ffd60a6c6cd1b83f1fafc72d1d66b1c513bb687a7efe33693bd3d8ddf3b8eae",
+    "path_xgb_plus_frozen_tgnn.ubj": "70d28c6a12bfaf8a59e3d6ddf9b0f4ad9daaabc09efb94f9a9f145bf736c623b"
+  },
+  "identical_predictions_after_reload": true,
+  "scope": "Two-hop prefix XGBoost heads only. Model files are not a raw-log collector or a deployed research scorer.",
+  "status": "pre-enrollment; no site observations",
+  "training_candidates_and_reload_checks_per_head": 9235,
+  "training_protocol_sha256": "d8281e2fc30d8dde03d5f5fd7a2bc4776fc2c171544f8e10550b34305a9bf695",
+  "upstream_event_model_receipt_sha256": "cb391c53052fadfeb568132ac510b7784348867347bb6a7be802c6ad82e070ef",
+  "versions": {
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.2.0"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "verified_runs": [
+    {
+      "run_id": "tgn_attn-s42",
+      "model": "tgn_attn",
+      "seed": 42,
+      "complete_sha256": "8cf853562a4076dfa168086fe714a3abb332fa8f67bd13639e5f04d9c8218952",
+      "tp": 13,
+      "fp": 566,
+      "fn": 37,
+      "tn": 249434,
+      "precision": 0.022452504317789293,
+      "recall": 0.26,
+      "f1": 0.041335453100158986,
+      "average_precision": 0.01625533132282185,
+      "false_alerts_per_million": 2264.0,
+      "detection_delay_seconds": 30.0
+    },
+    {
+      "run_id": "gru-s42",
+      "model": "gru",
+      "seed": 42,
+      "complete_sha256": "4a836fb2ddcebc216a3aa98eeafc02be0b3b3f4b7180629749fefd16402a3c74",
+      "tp": 6,
+      "fp": 284,
+      "fn": 44,
+      "tn": 249716,
+      "precision": 0.020689655172413793,
+      "recall": 0.12,
+      "f1": 0.03529411764705882,
+      "average_precision": 0.011733158478431505,
+      "false_alerts_per_million": 1136.0,
+      "detection_delay_seconds": 0.0
+    }
+  ],
+  "complete_count": 2,
+  "expected_count": 7,
+  "pending": [
+    "tgn_gru_mean-s42",
+    "star_tgn_hybrid-s42",
+    "star_tgn_hybrid_no_risk-s42",
+    "star_tgn_hybrid_no_path-s42",
+    "star_tgn_hybrid_no_sequence-s42"
+  ],
+  "scope": "descriptive flow evidence; five-seed paired inference remains pending"
+}

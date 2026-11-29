@@ -1,0 +1,293 @@
+{
+  "source": {
+    "row_count": 1000000,
+    "first_row_ordinal": 1,
+    "last_row_ordinal": 1000000,
+    "sampling": "first CSV data records in file order; header excluded; no row or label filters",
+    "source_csv_columns": [
+      "Id",
+      "OrgId",
+      "IncidentId",
+      "AlertId",
+      "Timestamp",
+      "DetectorId",
+      "AlertTitle",
+      "Category",
+      "MitreTechniques",
+      "IncidentGrade",
+      "ActionGrouped",
+      "ActionGranular",
+      "EntityType",
+      "EvidenceRole",
+      "DeviceId",
+      "Sha256",
+      "IpAddress",
+      "Url",
+      "AccountSid",
+      "AccountUpn",
+      "AccountObjectId",
+      "AccountName",
+      "DeviceName",
+      "NetworkMessageId",
+      "EmailClusterId",
+      "RegistryKey",
+      "RegistryValueName",
+      "RegistryValueData",
+      "ApplicationId",
+      "ApplicationName",
+      "OAuthApplicationId",
+      "ThreatFamily",
+      "FileName",
+      "FolderPath",
+      "ResourceIdName",
+      "ResourceType",
+      "Roles",
+      "OSFamily",
+      "OSVersion",
+      "AntispamDirection",
+      "SuspicionLevel",
+      "LastVerdict",
+      "CountryCode",
+      "State",
+      "City"
+    ],
+    "parquet_columns": [
+      {
+        "name": "OrgId",
+        "type": "string"
+      },
+      {
+        "name": "IncidentId",
+        "type": "string"
+      },
+      {
+        "name": "AlertId",
+        "type": "string"
+      },
+      {
+        "name": "Timestamp",
+        "type": "string"
+      },
+      {
+        "name": "DetectorId",
+        "type": "string"
+      },
+      {
+        "name": "Category",
+        "type": "string"
+      },
+      {
+        "name": "IncidentGrade",
+        "type": "string"
+      },
+      {
+        "name": "EntityType",
+        "type": "string"
+      },
+      {
+        "name": "DeviceId",
+        "type": "string"
+      },
+      {
+        "name": "AccountSid",
+        "type": "string"
+      }
+    ],
+    "empty_field_policy": "preserve empty strings",
+    "csv_prefix_sha256": "589f82c2accf2332b1ceb627bc36d67eb077fe00719beb8eb0ef70812bb5cd65",
+    "csv_prefix_bytes": 254850986,
+    "csv_prefix_digest_scope": "original uncompressed CSV bytes: header through last sampled record inclusive",
+    "parquet_sha256": "4b984289651506682d97748bb0269857729e38a620efc47ee05b32863fcf0314",
+    "source_kind": "official Kaggle public dataset file",
+    "source_uri": "https://www.kaggle.com/datasets/Microsoft/microsoft-security-incident-prediction/versions/2",
+    "source_file": "GUIDE_Train.csv",
+    "dataset_version": 2,
+    "transport": "raw CSV over HTTPS",
+    "publisher_reported_file_bytes": 2425409087,
+    "acquired_utc": "2026-11-25T06:27:03.480333+00:00"
+  },
+  "observations": {
+    "source_rows": 1000000,
+    "valid_observation_rows": 1000000,
+    "selected_alert_bucket_evidence_rows": 549646,
+    "observed_incidents": 307500,
+    "training_nonapplicable_identifiers": {
+      "DeviceId": "98799",
+      "AccountSid": "441377"
+    }
+  },
+  "fit": {
+    "seed": 42,
+    "features": 116,
+    "history_relations": [
+      "device",
+      "account"
+    ],
+    "splits": {
+      "train": {
+        "count": 210742,
+        "min_row_index": 0,
+        "max_row_index": 307499
+      },
+      "validation": {
+        "count": 47244,
+        "min_row_index": 1337,
+        "max_row_index": 307167
+      },
+      "test": {
+        "count": 47517,
+        "min_row_index": 708,
+        "max_row_index": 307392
+      }
+    },
+    "neural_device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "neural_deterministic_algorithms": true,
+    "cuda_version": "12.8",
+    "cublas_workspace_config": ":4096:8",
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.9.0",
+      "torch": "2.11.0+cu128",
+      "xgboost": "3.2.0"
+    },
+    "arms": {
+      "logistic": {
+        "model_file": "logistic.joblib",
+        "fit_sha256": "dbc5ed3a1806e6f7d02c269dd0904fefcf9ef3ebf0154ef81d4fa2bb124060f2",
+        "config": {
+          "random_state": 42,
+          "max_iter": 1000,
+          "solver": "lbfgs"
+        },
+        "feature_normalization": "StandardScaler fit on training current features",
+        "inputs": "current only",
+        "fit_split": "train only"
+      },
+      "static_xgb": {
+        "model_file": "static_xgb.ubj",
+        "fit_sha256": "aeae79ba6adbbd8d7f7bd7de368b37917ee27f178b19fc0c05920be520bbdb55",
+        "config": {
+          "n_estimators": 150,
+          "max_depth": 5,
+          "learning_rate": 0.07,
+          "tree_method": "hist",
+          "device": "cpu",
+          "n_jobs": 4,
+          "subsample": 1.0,
+          "colsample_bytree": 1.0,
+          "objective": "binary:logistic",
+          "eval_metric": "logloss",
+          "random_state": 42
+        },
+        "feature_normalization": "none",
+        "inputs": "current only",
+        "fit_split": "train only; fixed rounds"
+      },
+      "history_xgb": {
+        "model_file": "history_xgb.ubj",
+        "fit_sha256": "035ad35f077058bf82f8d9839ef523ed50656e0e02d306509b9ed05adadaef9f",
+        "config": {
+          "n_estimators": 150,
+          "max_depth": 5,
+          "learning_rate": 0.07,
+          "tree_method": "hist",
+          "device": "cpu",
+          "n_jobs": 4,
+          "subsample": 1.0,
+          "colsample_bytree": 1.0,
+          "objective": "binary:logistic",
+          "eval_metric": "logloss",
+          "random_state": 42
+        },
+        "feature_normalization": "none",
+        "inputs": "current, masked per-relation means, and mask bits",
+        "fit_split": "train only; fixed rounds"
+      },
+      "static_mlp": {
+        "parameters": 35009,
+        "epochs_run": 10,
+        "best_epoch": 7,
+        "best_validation_average_precision": 0.25791976375635656,
+        "validation_average_precision_by_epoch": [
+          0.23363585221029257,
+          0.23653415796209304,
+          0.24212045292259163,
+          0.22755057567747616,
+          0.24161914751948993,
+          0.24878755663959104,
+          0.25791976375635656,
+          0.24493921978667438,
+          0.2398092296923644,
+          0.24496220332887014
+        ],
+        "config": {
+          "hidden": 64,
+          "batch_size": 512,
+          "learning_rate": 0.001,
+          "weight_decay": 0.01,
+          "epochs": 12,
+          "patience": 3,
+          "dropout": 0.1,
+          "optimizer": "AdamW",
+          "loss": "unweighted binary cross entropy with logits",
+          "selection": "maximum validation average precision; first epoch on ties"
+        },
+        "model_file": "static_mlp.pt",
+        "fit_sha256": "e241f9259cd587d229b5dd740f236184e6eaaacea3a4172dcba605a89031c92a",
+        "feature_normalization": "training current; history/mask clamped to zero",
+        "inputs": "current only (identical network; history/mask zeroed)",
+        "fit_split": "train only; validation only for checkpoint selection"
+      },
+      "temporal_gnn": {
+        "parameters": 35009,
+        "epochs_run": 10,
+        "best_epoch": 7,
+        "best_validation_average_precision": 0.2638761366476031,
+        "validation_average_precision_by_epoch": [
+          0.23091841347203929,
+          0.23485826373249483,
+          0.23756896808551925,
+          0.23026964230370625,
+          0.24320482511531388,
+          0.2463119754485517,
+          0.2638761366476031,
+          0.24785401852319627,
+          0.2528139980926347,
+          0.2569661806118725
+        ],
+        "config": {
+          "hidden": 64,
+          "batch_size": 512,
+          "learning_rate": 0.001,
+          "weight_decay": 0.01,
+          "epochs": 12,
+          "patience": 3,
+          "dropout": 0.1,
+          "optimizer": "AdamW",
+          "loss": "unweighted binary cross entropy with logits",
+          "selection": "maximum validation average precision; first epoch on ties"
+        },
+        "model_file": "temporal_gnn.pt",
+        "fit_sha256": "0a25631a428405237bac26770b8b34f77ec40e5aa060319cf1b6fb7fedc09928",
+        "feature_normalization": "training current and observed history by relation",
+        "inputs": "current, masked per-relation means, and mask bits",
+        "fit_split": "train only; validation only for checkpoint selection"
+      }
+    }
+  },
+  "predictions_sha256": "be368fa03fe5553dc7f855523c86e1b417d824e94dbcfba0427febd2f38e108a",
+  "input_sha256": "4b984289651506682d97748bb0269857729e38a620efc47ee05b32863fcf0314",
+  "protocol_sha256": "aa65cd6c8f0b8bdd6d03f64748012352f19b2a9e53e4ca4644e1bffae6ae458c",
+  "observations_scored": 47517,
+  "locked_at_utc": "2026-11-25T06:29:08.902800+00:00",
+  "code_sha256": {
+    "features.py": "f4801b74da868acdde1a1d07f9969cc1aba6bcab2c35b31fcf14802e02ffdaaa",
+    "models.py": "3d8fd26340b581e39ca8d5238deb8098156dc51f7a178147b1086d99d94047e0",
+    "evaluate.py": "206c3abcb25aa6b083f151b2c65d6ba285e51764f6a9d46d8db1243fe6a4db7b",
+    "run.py": "cce283609e8ae9a1c2322ace96999903c90acea170553ef86d030a843fde5899"
+  },
+  "work_directory": ".build\\guide-org-v1\\fits\\20261125T062732484598Z",
+  "finished_utc": "2026-11-25T06:29:17.849702+00:00",
+  "duration_seconds": 105.4
+}

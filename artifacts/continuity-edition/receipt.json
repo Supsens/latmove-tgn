@@ -1,0 +1,93 @@
+{
+  "development_before": 115200,
+  "feature_names": {
+    "agreement": [
+      "log_gap",
+      "first_rarity",
+      "second_rarity",
+      "first_history",
+      "second_history",
+      "first_graph",
+      "second_graph",
+      "account_observed",
+      "account_equal",
+      "auth_observed",
+      "auth_equal",
+      "logon_observed",
+      "logon_equal"
+    ],
+    "continuity": [
+      "log_gap",
+      "first_rarity",
+      "second_rarity",
+      "first_history",
+      "second_history",
+      "first_graph",
+      "second_graph",
+      "account_observed",
+      "account_equal",
+      "auth_observed",
+      "auth_equal",
+      "logon_observed",
+      "logon_equal",
+      "prior_arrival_at_start",
+      "prior_departure_at_start",
+      "prior_arrival_at_relay",
+      "prior_departure_at_relay",
+      "first_at_latest_account_arrival_time"
+    ],
+    "graph": [
+      "log_gap",
+      "first_rarity",
+      "second_rarity",
+      "first_history",
+      "second_history",
+      "first_graph",
+      "second_graph"
+    ],
+    "history": [
+      "log_gap",
+      "first_rarity",
+      "second_rarity",
+      "first_history",
+      "second_history"
+    ]
+  },
+  "heads_sha256": {
+    "agreement": "949be108f99842df6b8d8834422b5c9215ee8cde84c86d730c687d3fb825ed2f",
+    "continuity": "2e6a53a7f0e1a4705959405ebeaaebdcccdfbef3ceaedfc07e2ae20832740dec",
+    "graph": "70d28c6a12bfaf8a59e3d6ddf9b0f4ad9daaabc09efb94f9a9f145bf736c623b",
+    "history": "4ffd60a6c6cd1b83f1fafc72d1d66b1c513bb687a7efe33693bd3d8ddf3b8eae"
+  },
+  "labels_sha256": "a0d1a54df498ebf64e3c9b129a53ba21852cc79e7f7f8c9e3d22a7f3871d8e2f",
+  "matrix_sha256": {
+    "agreement": "1faaff3bad0c0c11be59e9d8b8c77a368b4283343e8a4467e7e39eb67622100c",
+    "continuity": "8815af423c81715997dcfbc0870596a2343bcf30a345663eaeb202aba2a361c7",
+    "graph": "bdfa5acd0b2d7ab41fedb2cf5fc898f4dbb3ed0dd08f860e77b53e1b70536d0d",
+    "history": "db7f98886ae85f3e03da8576a790d0ecd5af672ba560b93f0319ddaa3ea6a233"
+  },
+  "policy_sha256": "d8281e2fc30d8dde03d5f5fd7a2bc4776fc2c171544f8e10550b34305a9bf695",
+  "prior_window_seconds": 1800,
+  "training_candidates": 9235,
+  "training_events": 3103,
+  "training_families": [
+    "PsExec",
+    "RDP",
+    "SMB",
+    "ScheduledTask",
+    "ServiceInstall",
+    "WinRM"
+  ],
+  "training_positive_candidates": 102,
+  "training_seed": 2026,
+  "training_sha256": "60a71ed526c4fafc9f4b1690375ee52301151a2643094a7e777e60fab77e6c08",
+  "tree": {
+    "learning_rate": 0.07,
+    "max_depth": 3,
+    "n_estimators": 60,
+    "n_jobs": 1,
+    "random_state": 42,
+    "tree_method": "hist"
+  },
+  "upstream_receipt_sha256": "cb391c53052fadfeb568132ac510b7784348867347bb6a7be802c6ad82e070ef"
+}

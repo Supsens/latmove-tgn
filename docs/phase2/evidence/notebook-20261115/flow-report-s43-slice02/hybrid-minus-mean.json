@@ -1,0 +1,16 @@
+{
+  "per_seed": [
+    {
+      "seed": 42,
+      "hybrid_minus_mean_ap": 0.00047162371400053665
+    },
+    {
+      "seed": 43,
+      "hybrid_minus_mean_ap": -0.0016960866154426173
+    }
+  ],
+  "uncertainty": {
+    "state": "pending",
+    "reason": "all five aligned seed pairs are required"
+  }
+}

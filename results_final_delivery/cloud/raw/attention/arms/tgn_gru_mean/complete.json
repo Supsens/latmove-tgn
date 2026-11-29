@@ -1,0 +1,8 @@
+{
+  "arm": "tgn_gru_mean",
+  "manifest_sha256": "ba89c04170dc5d40a889bc2b7fc914e9a037a1d11ded6c1bf4d2df8974c97193",
+  "sha256": {
+    "validation_predictions.parquet": "887a82184e00effbacca9a8421ba4cbdd1fa1c1250a84dfbd88c775944aa3340",
+    "test_predictions.parquet": "7f0be0ab67caab3aaf0f9d248e67e58f483c2c42a4296747cc085fa92701b862"
+  }
+}

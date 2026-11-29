@@ -1,0 +1,32 @@
+{
+  "schema": "authchain_passive_family_path_audit/v1",
+  "budget_per_million": 50000,
+  "metric_units": "Event-edges are unique event IDs; hit = at least one in any predicted path. Exact = full ordered IDs equal a single prediction.",
+  "entry_definition": "First annotated true event is present anywhere in saved paths (not all isolated alerts). This is not initial network/perimeter compromise.",
+  "prefix_definition": "First two ordered true events start one predicted path. Denominator excludes truth paths shorter than two. All-edges-in-union ignores order and fragmentation.",
+  "scope": "Posthoc archived in-project fixtures, not external attack generalization. Repeats reuse the same paths across 5 seeds; not independent incidents. No new model fit, threshold, synthetic event or attack replay.",
+  "grades": "48 cells on seeds 42-44 directly recalculate IDs and corroborate indexed rates; 32 on seeds 45-46 use only pinned index. No imputation of entry or prefix metrics. Legacy STAR excluded.",
+  "source_sha256": {
+    "results_final_delivery/authchain_holdouts_v1/receipt.json": "8b81a359a45754c1cbcd674940fbfe09d5ddf6129e2b9c31b59ec5c4185990ab",
+    "results_final_delivery/audit_scenario_holdouts.py": "b6dcddb3787276030122caf927cc5ca0d589d1cccd01e990dfc59b160ba57273",
+    "src/latmove_tgn/datasets/scenario_adapter.py": "74772e7d906475371d955decff02ade9303e2bbdf6d9ae104f40be5916b77126",
+    "src/latmove_tgn/datasets/scenario_pipeline.py": "b422809973f1e7f36115347e540f90451d0c0516284e9bdd25bbd758e940bd64",
+    "src/latmove_tgn/evaluation/path_metrics.py": "fa4f46b5c81d0e0174b71af840c3fad79a0a7293f93239297a6a482a91749d4e",
+    "data/scenarios/authchain/authchain_manifest.json": "c18e943733124099a3da676e50f24f2cdf6700a4af169608e4fd11b11f9c4a9b",
+    "data/scenarios/authchain/authchain.csv": "60a71ed526c4fafc9f4b1690375ee52301151a2643094a7e777e60fab77e6c08",
+    "results_final_matrix/scenario/v1_combined_50k.csv": "180473ff7517921a4540328b3a4094507dc2a6ad9c0235748e972af7689d189b",
+    "data/scenarios/authchain-v2/authchain_manifest.json": "00f5c2371c1cf157b2025dbf8459a8d570423c8cc510eb3fbe451cd9b44422a6",
+    "data/scenarios/authchain-v2/authchain.csv": "17f6c6355a931d1433556d12bc667c11959c1e8e384a147f9a8e9c24cf1a8825",
+    "results_final_matrix/scenario/v2_combined_50k.csv": "3c6f991758a30c45908f64f8c129baab8dd1b670d27398eae21fbdaa49bc6561"
+  },
+  "retained_predicted_path_set_sha256": {
+    "v1": "f14711c9402c392dac4389257594822607613de37e072ae634daf5e1c934f9ae",
+    "v2": "7cec8e2620e486654dc4581e11697d466282837204c5e1d5d62c57a5398b9abb"
+  },
+  "implementation_sha256": "9b1d0d850ceaa192407bfe5ae7fe228db9c45f363730a1ddaf09a939ef7c180a",
+  "output_sha256": {
+    "seed_cells.csv": "019af45a168d98115216c82459eaecbc5db347446f03da013f372c6de35d5301",
+    "family_comparison.csv": "cf6988bf5c0e601e3730fd7bbb08a77d53a606a2ed3dd1ca3033505c8730571b",
+    "paired_family.csv": "ce8bbea83aed94cad6feb131b8d7b37885a0ca12c80ad6507dfadca01f43ce3a"
+  }
+}

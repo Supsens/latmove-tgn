@@ -1,0 +1,48 @@
+{
+  "scope": "descriptive five-seed replication on the same retrospective validation rows",
+  "runtime": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": null
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "reused_positive_features": 0.07685319242646904,
+      "recomputed_features": 0.19053841493983595,
+      "change": 0.11368522251336691
+    },
+    {
+      "seed": 43,
+      "reused_positive_features": 0.04551261017665506,
+      "recomputed_features": 0.19918762935141207,
+      "change": 0.153675019174757
+    },
+    {
+      "seed": 44,
+      "reused_positive_features": 0.060482835524997176,
+      "recomputed_features": 0.28394644399100955,
+      "change": 0.22346360846601238
+    },
+    {
+      "seed": 45,
+      "reused_positive_features": 0.13494108785179834,
+      "recomputed_features": 0.20629725374582145,
+      "change": 0.0713561658940231
+    },
+    {
+      "seed": 46,
+      "reused_positive_features": 0.20822392966565398,
+      "recomputed_features": 0.19170873676390268,
+      "change": -0.016515192901751297
+    }
+  ],
+  "mean": {
+    "reused_positive_features": 0.10520273112911471,
+    "recomputed_features": 0.21433569575839634,
+    "change": 0.10913296462928163
+  },
+  "minimum_change": -0.016515192901751297,
+  "maximum_change": 0.22346360846601238,
+  "positive_seeds": 4
+}

@@ -1,0 +1,6 @@
+hidden_dim: 32
+learning_rate: 0.001
+epochs: 20
+neighbor_limit: 10
+risk_decay_seconds: 1800.0
+risk_propagate: 0.8

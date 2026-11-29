@@ -1,0 +1,87 @@
+{
+  "scope": "public annotation membership, retrospective and case-control",
+  "label_zero": "missing a published positive annotation, actual attack status unknown",
+  "warning": "These scores are not probabilities of attack and are not calibrated to LANL traffic prevalence.",
+  "train_count": 256,
+  "validation_count": 104,
+  "validation_positives": 52,
+  "kev_source_commit": "6b719c3c3f367295f6ef336f4f751cf5ff970abc",
+  "kev_adapter_revision": "bf75a6a8848ea6960ff2ed108d9ed44c2941174f",
+  "qwen_base_revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "released_head_temperature": 2.3510958125672174,
+  "tuned_head_temperature": 1.0,
+  "recipe": {
+    "method": "supervised pointer-head-only; bfloat16 base with merged, frozen release LoRA",
+    "seed": 42,
+    "epochs": 8,
+    "lr": 0.0001,
+    "batch": 16,
+    "feature_batch": 1,
+    "optimizer": "AdamW",
+    "loss": "binary two-way cross entropy"
+  },
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "peak_allocated_bytes": 1634019328,
+    "peak_reserved_bytes": 1763704832
+  },
+  "elapsed_seconds": 63.94129750000138,
+  "token_counts": {
+    "train_max": 147,
+    "validation_max": 151
+  },
+  "loss_history": [
+    0.7424353584647179,
+    0.6899116896092892,
+    0.6841114535927773,
+    0.6794130951166153,
+    0.6759321354329586,
+    0.6560860387980938,
+    0.6371388807892799,
+    0.6139311753213406
+  ],
+  "pointer_weight_delta_l2": 2.072609109435347,
+  "released_forward_readout_parity_abs_error": 0.0,
+  "logistic_reference_unchanged_validation_ap": 0.9655520105355557,
+  "kev_released": {
+    "average_precision": 0.544693748282839,
+    "auroc": 0.4127218934911243,
+    "brier": 0.2695142691684961,
+    "accuracy_at_0_5": 0.5
+  },
+  "kev_released_raw_temperature_one": {
+    "average_precision": 0.544693748282839,
+    "auroc": 0.4127218934911243,
+    "brier": 0.33026868905681056,
+    "accuracy_at_0_5": 0.5
+  },
+  "kev_pointer_head_tuned": {
+    "average_precision": 0.8755283623557533,
+    "auroc": 0.8720414201183431,
+    "brier": 0.2085539797985856,
+    "accuracy_at_0_5": 0.7596153846153846
+  },
+  "input_sha256": {
+    "logistic_validation.parquet": "68dd22da3d08d03173678c8d7c2485786334c1ca64c8a2ed03d06e391e7bded8",
+    "train.jsonl": "596edce992a6f0a7cdbde9d65b7c2613a2a718b9165d65dc4bf0a00ecc5267e3",
+    "validation.jsonl": "0fd249a25f8ef7d93b75b40fec0a423f66263162dc92bf23ef04db9ddcddbf49"
+  },
+  "pinned_file_sha256": {
+    "adapter_config.json": "748acb2cda88454cb1ba69d745ba336f3fcb5486eac349e90960c8b8d8d3e854",
+    "adapter_model.safetensors": "9b908623acb162118575f4e7a94524f9c139c335be4bfb74d6cfceca01e1885a",
+    "head.pt": "f400bd12802b2b105ae45d6b03774a158a3db4fccff42413734ddca2e5c920b6",
+    "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "model.safetensors-00001-of-00001.safetensors": "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c",
+    "model.safetensors.index.json": "ce9a885efdf27d3664fdef5d512ad365216f1074051ef840c7cd8e5431495d0a",
+    "tokenizer.json": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+    "tokenizer_config.json": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+  },
+  "artifact_sha256": {
+    "tuned_pointer_head.safetensors": "3ae667378c2a6230fcf98163ce0354f1ca68665f470c06d5f1b5dc9789cbb327",
+    "validation_scores.csv": "f0f276a1acb25a19f09f30eaad04f7f29bcf29c1f2c6bbb090a3fa5cf3862ca0"
+  }
+}

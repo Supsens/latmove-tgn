@@ -1,0 +1,13 @@
+{
+  "scope": "byte integrity of online reports; no local model or statistical execution",
+  "source_manifest_sha256": "d08cb08a655378be6fa524adefe4cbdd3aa3db026b65346b1a8635b748616f75",
+  "verified_files": 5,
+  "files": {
+    "hybrid-minus-mean.json": "69ad6a0a33eea170307563c4b80a0b0770a2b1233c7db3244900357e2d99ab7e",
+    "inventory.json": "33236c7765df67cb29cf64f41c8e9bf3da4553d463b06eeac209cd045d765d10",
+    "operating-points.csv": "594134d62ff62d1bb267b8966947c97dc3261f690b154f99c42220519d8743d6",
+    "report-manifest.json": "d08cb08a655378be6fa524adefe4cbdd3aa3db026b65346b1a8635b748616f75",
+    "result-audit.json": "4f2ca21f61a8a79c9ee8fcaa742d468f0501e0ea503ffbf3f390d06d9b4089eb",
+    "summary.md": "4eaa35f7a96585078d6b61ce7b51833a3ed054d905f4939e4285970904447eaf"
+  }
+}

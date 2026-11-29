@@ -1,0 +1,344 @@
+{
+  "lock": {
+    "predictions_sha256": "91279b618f0350f073b33844a5f9fc2598efcfc72871cf98a3935f63ce2262df",
+    "input_sha256": "4b984289651506682d97748bb0269857729e38a620efc47ee05b32863fcf0314",
+    "baseline_predictions_sha256": "be368fa03fe5553dc7f855523c86e1b417d824e94dbcfba0427febd2f38e108a",
+    "primary_arm": "kev_released",
+    "locked_utc": "2026-11-25T07:20:38.269777+00:00",
+    "observations_scored": 47517,
+    "protocol_sha256": "5803afe6975db683b66a7c48a1d308c821bfc85efb3c03b81ec382b1eccdd552"
+  },
+  "preparation": {
+    "observations.parquet": "264ae2592ee83f0477d239890b0c83928fff0cdc5b866fcedb3daf176053eba3",
+    "states.parquet": "c9d12b2e1a3c5ab8b08e3909263a377ff8d8041168f09a1107e23f8ecb334349",
+    "controls.json": "93a982111628cb412b87df2e0899cd306b0d43835dff833c0a8db412d0732cf1",
+    "input_sha256": "4b984289651506682d97748bb0269857729e38a620efc47ee05b32863fcf0314",
+    "unique_prompts": 20811,
+    "observations": 307500
+  },
+  "encoder": {
+    "schema": "guide-kev-frozen-encoder/v1",
+    "n_states": 20811,
+    "prompt": "Based only on this first security alert, is the incident a true positive rather than a benign or false positive?",
+    "schema_fields": [
+      "Alert category",
+      "Detector code",
+      "Evidence types",
+      "Evidence rows",
+      "Distinct types",
+      "Linked devices",
+      "Linked accounts"
+    ],
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "versions": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.17.0",
+      "peft": "0.21.0",
+      "accelerate": "1.15.0",
+      "huggingface-hub": "1.32.0",
+      "tokenizers": "0.23.2",
+      "safetensors": "0.8.0"
+    },
+    "python": "3.11.15",
+    "cuda": "12.8",
+    "dtype": "BF16 backbone, float32 hidden/readout",
+    "options": [
+      "false",
+      "true"
+    ],
+    "temperatures": {
+      "released": 2.3510958125672174,
+      "lanl_tuned": 1.0
+    },
+    "base_revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "release_revision": "bf75a6a8848ea6960ff2ed108d9ed44c2941174f",
+    "upstream_source_commit": "6b719c3c3f367295f6ef336f4f751cf5ff970abc",
+    "source_module_tree_sha256": "3952c9f96bd88b7050130b5400d92807ff30101c52d3f0d0c03dd558238bce39",
+    "files_sha256": {
+      "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "model.safetensors-00001-of-00001.safetensors": "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c",
+      "model.safetensors.index.json": "ce9a885efdf27d3664fdef5d512ad365216f1074051ef840c7cd8e5431495d0a",
+      "tokenizer.json": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+      "tokenizer_config.json": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de",
+      "adapter_config.json": "748acb2cda88454cb1ba69d745ba336f3fcb5486eac349e90960c8b8d8d3e854",
+      "adapter_model.safetensors": "9b908623acb162118575f4e7a94524f9c139c335be4bfb74d6cfceca01e1885a",
+      "head.pt": "f400bd12802b2b105ae45d6b03774a158a3db4fccff42413734ddca2e5c920b6",
+      "tuned_pointer_head.safetensors": "3ae667378c2a6230fcf98163ce0354f1ca68665f470c06d5f1b5dc9789cbb327"
+    },
+    "encoder_sha256": "b1276cd41373ddfd401d2044f139f83ecc8fe36119e320a01626e6fe2bee79aa",
+    "states_sha256": "c9d12b2e1a3c5ab8b08e3909263a377ff8d8041168f09a1107e23f8ecb334349",
+    "representations_sha256": "4c53ec9b6b750825d21d80b25c046e0649de14943375351440f6f260a597a607",
+    "backend": "local PyTorch CUDA, merged release LoRA; equal token lengths, single-row fallback",
+    "batch_size": 16,
+    "max_tokens": 85,
+    "parity_max_abs_error": 2.384185791015625e-07,
+    "batch_geometry_check": {
+      "per_head_abs_error_limit": 0.015,
+      "embedding_cosine_minimum": 0.999,
+      "synthetic_trials": [
+        {
+          "batch_size": 16,
+          "seconds": 0.4047954999987269,
+          "released_abs_error": 0.0025117993354797363,
+          "lanl_tuned_abs_error": 0.014094293117523193,
+          "embedding_min_cosine": 0.9999212622642517,
+          "pass": true
+        }
+      ],
+      "per_length_validations": {
+        "70": {
+          "released_abs_error": 0.0018747448921203613,
+          "lanl_tuned_abs_error": 0.009606480598449707,
+          "embedding_min_cosine": 0.9999551773071289,
+          "pass": true
+        },
+        "71": {
+          "released_abs_error": 0.006217777729034424,
+          "lanl_tuned_abs_error": 0.015597999095916748,
+          "embedding_min_cosine": 0.9999478459358215,
+          "pass": false
+        },
+        "72": {
+          "released_abs_error": 0.001319289207458496,
+          "lanl_tuned_abs_error": 0.018674790859222412,
+          "embedding_min_cosine": 0.999964714050293,
+          "pass": false
+        },
+        "73": {
+          "released_abs_error": 0.0037710070610046387,
+          "lanl_tuned_abs_error": 0.005940675735473633,
+          "embedding_min_cosine": 0.9999600648880005,
+          "pass": true
+        },
+        "74": {
+          "released_abs_error": 0.0008225440979003906,
+          "lanl_tuned_abs_error": 0.02848881483078003,
+          "embedding_min_cosine": 0.9999590516090393,
+          "pass": false
+        },
+        "75": {
+          "released_abs_error": 0.00506746768951416,
+          "lanl_tuned_abs_error": 0.0021812915802001953,
+          "embedding_min_cosine": 0.9999596476554871,
+          "pass": true
+        },
+        "76": {
+          "released_abs_error": 0.005226790904998779,
+          "lanl_tuned_abs_error": 0.012772440910339355,
+          "embedding_min_cosine": 0.9999493956565857,
+          "pass": true
+        },
+        "77": {
+          "released_abs_error": 0.0019189119338989258,
+          "lanl_tuned_abs_error": 0.016915321350097656,
+          "embedding_min_cosine": 0.9999634027481079,
+          "pass": false
+        },
+        "78": {
+          "released_abs_error": 0.005112826824188232,
+          "lanl_tuned_abs_error": 0.02959287166595459,
+          "embedding_min_cosine": 0.9999651908874512,
+          "pass": false
+        },
+        "79": {
+          "released_abs_error": 0.003693699836730957,
+          "lanl_tuned_abs_error": 0.0023447275161743164,
+          "embedding_min_cosine": 0.9999614357948303,
+          "pass": true
+        },
+        "80": {
+          "released_abs_error": 0.003965020179748535,
+          "lanl_tuned_abs_error": 0.004941582679748535,
+          "embedding_min_cosine": 0.9999560713768005,
+          "pass": true
+        },
+        "81": {
+          "released_abs_error": 0.0026549696922302246,
+          "lanl_tuned_abs_error": 0.0038747191429138184,
+          "embedding_min_cosine": 0.9999484419822693,
+          "pass": true
+        },
+        "82": {
+          "released_abs_error": 0.0016794204711914062,
+          "lanl_tuned_abs_error": 0.003155648708343506,
+          "embedding_min_cosine": 0.9999614357948303,
+          "pass": true
+        },
+        "83": {
+          "released_abs_error": 0.005239605903625488,
+          "lanl_tuned_abs_error": 0.0133095383644104,
+          "embedding_min_cosine": 0.9999571442604065,
+          "pass": true
+        },
+        "84": {
+          "released_abs_error": 0.00376051664352417,
+          "lanl_tuned_abs_error": 0.014274358749389648,
+          "embedding_min_cosine": 0.9999608397483826,
+          "pass": true
+        },
+        "85": {
+          "released_abs_error": 0.0007439851760864258,
+          "lanl_tuned_abs_error": 0.0004711747169494629,
+          "embedding_min_cosine": 0.9999626874923706,
+          "pass": true
+        }
+      }
+    },
+    "elapsed_scoring_seconds": 2231.7144647000005,
+    "embedding": "final hidden state at the single decision token before either pointer head",
+    "score": "positive option softmax mass under fixed triage question, not calibrated incident risk",
+    "tuned_scope": "imported supervised LANL annotation pointer head; zero GUIDE fitting"
+  },
+  "fit": {
+    "primary_arm": "kev_released",
+    "primary_tie_order": [
+      "kev_released",
+      "kev_lanl_head",
+      "kev_guide_readout",
+      "kev_plus_exact"
+    ],
+    "arms": {
+      "kev_released": {
+        "validation_ap": 0.2641663756051471
+      },
+      "kev_lanl_head": {
+        "validation_ap": 0.21877854718412254
+      },
+      "kev_guide_readout": {
+        "selected_c": 10.0,
+        "validation_ap": 0.21781428764723235,
+        "candidates": [
+          {
+            "c": 0.01,
+            "validation_ap": 0.20518776543755762,
+            "iterations": 7
+          },
+          {
+            "c": 0.1,
+            "validation_ap": 0.20735667271583128,
+            "iterations": 7
+          },
+          {
+            "c": 1.0,
+            "validation_ap": 0.21490948678213562,
+            "iterations": 8
+          },
+          {
+            "c": 10.0,
+            "validation_ap": 0.21781428764723235,
+            "iterations": 8
+          }
+        ]
+      },
+      "exact_logistic": {
+        "selected_c": 0.1,
+        "validation_ap": 0.2572521536363605,
+        "candidates": [
+          {
+            "c": 0.01,
+            "validation_ap": 0.2508847996920946,
+            "iterations": 8
+          },
+          {
+            "c": 0.1,
+            "validation_ap": 0.2572521536363605,
+            "iterations": 9
+          },
+          {
+            "c": 1.0,
+            "validation_ap": 0.2456917572948383,
+            "iterations": 10
+          },
+          {
+            "c": 10.0,
+            "validation_ap": 0.24263144488523564,
+            "iterations": 14
+          }
+        ]
+      },
+      "kev_plus_exact": {
+        "selected_c": 0.1,
+        "validation_ap": 0.25476261848215825,
+        "candidates": [
+          {
+            "c": 0.01,
+            "validation_ap": 0.24962284100888518,
+            "iterations": 8
+          },
+          {
+            "c": 0.1,
+            "validation_ap": 0.25476261848215825,
+            "iterations": 9
+          },
+          {
+            "c": 1.0,
+            "validation_ap": 0.24549131379933758,
+            "iterations": 10
+          },
+          {
+            "c": 10.0,
+            "validation_ap": 0.24245247018998056,
+            "iterations": 16
+          }
+        ]
+      }
+    },
+    "selection": "maximum unweighted incident-level validation AP; no validation refit",
+    "training": {
+      "incidents": 210742,
+      "signatures": 15768,
+      "positive_incidents": 44175,
+      "weighted_rows": 31536,
+      "sample_weight": "observed train signature/class counts; no class rebalancing",
+      "solver": "newton-cg",
+      "tol": 1e-08,
+      "max_iter": 300,
+      "penalty": "L2"
+    },
+    "validation": {
+      "incidents": 47244,
+      "signatures": 3636,
+      "positive_incidents": 11004
+    },
+    "c_grid_ascending_tie_preference": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "projection": {
+      "rng": "numpy PCG64",
+      "seed": 42,
+      "input_dim": 1024,
+      "output_dim": 128,
+      "matrix": "iid Gaussian / sqrt(128)",
+      "scaling": "train incident mean/std, then divide by sqrt(128)"
+    },
+    "exact_features": {
+      "vocabulary_fit": "train signatures only; unseen key ignored",
+      "n_features": 3746,
+      "scaling": "as supplied"
+    },
+    "model_file": "guide_readouts.joblib",
+    "model_sha256": "7d5f7babad5a0e707a5a9599f2f231e791ae7619f09415f2de7b21dfe784110b",
+    "versions": {
+      "python": "3.11.15",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit_learn": "1.9.0",
+      "joblib": "1.5.3"
+    }
+  },
+  "readout_and_evaluation_seconds": 76.19,
+  "finished_utc": "2026-11-25T07:20:59.075322+00:00",
+  "software_sha256": {
+    "audit.py": "1646066025eb946b76de44485621c1c00a95f07f70be4fe0ea1000589c3b03c9",
+    "encoder.py": "b1276cd41373ddfd401d2044f139f83ecc8fe36119e320a01626e6fe2bee79aa",
+    "evaluation.py": "1303f1a620009c83087db7a9f668983bd1ad9bca2e69d3b440cfa39793784afa",
+    "prepare.py": "50f4c8bd5288226b47fae247b611d95306b02309180cd58104a0451640600bf4",
+    "readout.py": "cd66b8e7a508ef453442baddb2a187867b13cf3790df1a502f2babd736b5adec",
+    "run.py": "1cbe4bca02328e4748a40e0052b958b0ba181b407632fbcabae874d5bb82e3e3"
+  },
+  "fit_directory": ".build\\guide-kev-v1\\fits\\20261125T071942677568Z",
+  "exact_baseline_reproduction": true
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "fixed_xgb_tgn/v1",
+  "scope": "Single-seed retrospective enriched LANL flow benchmark",
+  "rows": [
+    {
+      "id": "xgboost_supervised-s42",
+      "label": "XGBoost (supervised)",
+      "seed": 42,
+      "average_precision": 0.6316677708218162,
+      "precision": 0.24342105263157895,
+      "recall": 0.74,
+      "f1": 0.36633663366336633,
+      "true_alerts": 37,
+      "false_alerts": 115,
+      "false_alerts_per_million": 460.0,
+      "test_alerts_per_million": 607.878424315137,
+      "threshold": 0.1409430205821991,
+      "threshold_semantics": "inclusive",
+      "validation_alerts": 100,
+      "validation_alerts_per_million": 999.4802702594651
+    },
+    {
+      "id": "tgn-s42",
+      "label": "Base TGN",
+      "seed": 42,
+      "average_precision": 0.0018706191257306611,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_alerts": 0,
+      "false_alerts": 776,
+      "false_alerts_per_million": 3104.0,
+      "test_alerts_per_million": 3103.379324135173,
+      "threshold": 0.9728555083274841,
+      "threshold_semantics": "inclusive",
+      "validation_alerts": 100,
+      "validation_alerts_per_million": 999.4802702594651
+    },
+    {
+      "id": "fixed_xgb_tgn-s42",
+      "label": "Fixed 50:50 XGBoost + TGN",
+      "seed": 42,
+      "average_precision": 0.06409395206313774,
+      "precision": 0.03515625,
+      "recall": 0.36,
+      "f1": 0.06405693950177936,
+      "true_alerts": 18,
+      "false_alerts": 494,
+      "false_alerts_per_million": 1976.0,
+      "test_alerts_per_million": 2047.5904819036193,
+      "threshold": 0.9933484588014232,
+      "threshold_semantics": "inclusive",
+      "validation_alerts": 100,
+      "validation_alerts_per_million": 999.4802702594651
+    }
+  ],
+  "sample_sizes": {
+    "validation_events": 100052,
+    "validation_labeled_positives": 52,
+    "test_events": 250050,
+    "test_labeled_positives": 50,
+    "test_negative_labeled_events": 250000
+  },
+  "validation_alert_target_per_million": 1000,
+  "provenance": {
+    "archive_path": "artifacts/portable/flow-controls-s42-slice03-output-v1/latmove-output/snapshot-1795509142957390585-c0960f36accd.bin",
+    "archive_sha256": "c0960f36accd214ff0df33b3c42d37fcaeb500b5392528e222dc365c79e5a86b",
+    "audit_path": "docs/phase2/evidence/notebook-20261115/flow-report-seed42-complete/result-audit.json",
+    "audit_sha256": "9f4964f49aeedab3741d340707fe5fb504785cbc535374d03914a3ffb9527d91",
+    "plan_sha256": "1b882fb425ebee2ea37d0dd3aac04ac6d008bc0fc1d1613fc6a720302aaf21b4",
+    "implementation_sha256": "2f3923dff447d4262c5de6ff15b4787893f4d96e54adcbc21422c24688ab6165",
+    "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+    "complete_and_input_member_hashes": {
+      "evidence/results/lanl-flow/runs/xgboost_supervised-s42/complete.json": "6fd3af7234a240d4efeb832886dd29d0fcd1639635f9ee894eef3744ec4dfd9f",
+      "evidence/results/lanl-flow/runs/xgboost_supervised-s42/manifest.json": "698bbdc328f4af384a93775d66a5c3110898c0642dfe90ff8f44af12aeae420f",
+      "evidence/results/lanl-flow/runs/xgboost_supervised-s42/validation_scores.parquet": "1b9bccc29fc8bdec2fd2f3ac11322f90918a4063303e0560b7a9f3cc02068649",
+      "evidence/results/lanl-flow/runs/xgboost_supervised-s42/scores.parquet": "6f8211fa5f87010c347069ce7e78351e8860947a9dcfd464736cb2033196c88a",
+      "evidence/results/lanl-flow/runs/tgn-s42/complete.json": "8ac3115675b6174926705d34e363bbd1529e07768ecc6916e8643f9f1ca557b6",
+      "evidence/results/lanl-flow/runs/tgn-s42/manifest.json": "2899587f918fcd1d80617840fa244189141861840f74ab406215055eb261034f",
+      "evidence/results/lanl-flow/runs/tgn-s42/validation_scores.parquet": "492daaaad7cb09c2358410b3f398cea951b80a3986346560c88aeed5042134d2",
+      "evidence/results/lanl-flow/runs/tgn-s42/scores.parquet": "89af87e191651275a6c5cd91fceab51471ed367c0a4252c58e33f72fe68a8fa4"
+    },
+    "eligibility": "Pinned source, completion IDs and artifact members validated; exact chronological validation/test ID, time and label alignment confirmed.",
+    "constituent_metrics_verified_against_audit": true,
+    "numpy": "2.4.6",
+    "polars": "1.43.2",
+    "scikit_learn": "1.9.0",
+    "predictions_sha256": "e229e250972636d027e1d03b74cf0df902f155ec788fc94ffb71e8fac5799490",
+    "comparison_csv_sha256": "d479921e6ac413a87bd72bd812d3e9ffd566487c898a12d62e21de023548ac5a"
+  },
+  "caveats": [
+    "Fixed 50:50 mean of each model's right-continuous validation ECDF percentiles.",
+    "No new training. XGBoost uses supervised information and so does the hybrid.",
+    "The same retrospective test events are used for all three arms; not independent.",
+    "Average precision is threshold-free. Other metrics use each validation-frozen rule.",
+    "False alerts are unmatched to the available labels, not known benign events."
+  ]
+}

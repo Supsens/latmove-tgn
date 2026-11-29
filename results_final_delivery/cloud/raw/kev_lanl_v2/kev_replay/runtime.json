@@ -1,0 +1,28 @@
+{
+  "scope": "exact prepared retrospective LANL benchmark, not whole raw dataset or calibrated attack probability",
+  "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+  "private_input_archive_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+  "input_member_sha256": {
+    "manifest.json": "5fd3c66b9b48618a931f7c08803f12cfebf023a3a22cca0e707a5c4dc3b57ae1",
+    "train.parquet": "c91ef36b9c0f95b6c3bf572ade49680b128c795da72fa617f266092c321d4c88",
+    "validation.parquet": "5d43aeb0c0d662801f90f0c47612faae3b0a638e30a2225cd7d893078354df7c",
+    "test.parquet": "644cf132276de2179da515ea50f0e4dd4cae530d8cc042c76aec47878ad88132"
+  },
+  "pinned_base": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "pinned_adapter": "bf75a6a8848ea6960ff2ed108d9ed44c2941174f",
+  "pinned_code": "6b719c3c3f367295f6ef336f4f751cf5ff970abc",
+  "head_sha256": "3ae667378c2a6230fcf98163ce0354f1ca68665f470c06d5f1b5dc9789cbb327",
+  "cloud_source_sha256": "98e08812b4d0c80c471ad93ea4b4d874b245cb91d334efe08037ebbc62e8c160",
+  "cloud_protocol_sha256": "3e52f38c3b029d762178e57f5e87802487fd8854ed808ed1c74a0870f51d6918",
+  "local_replay_source_sha256": "dab5b2eae2d33bbe1107f3d698a814f779592ffcc1ba18cb93ac0dfa4b6d1286",
+  "gpu": "Tesla T4",
+  "capability": [
+    7,
+    5
+  ],
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.17.0",
+  "numpy": "2.4.6",
+  "polars": "1.43.2"
+}

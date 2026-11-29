@@ -1,0 +1,3 @@
+capture,archive_records,event_4624,nonzero_logon_guid_4624,event_4648,nonzero_logon_guid_4648,event_4769,nonzero_logon_guid_4769,nonzero_target_guid_4648,matched_4624_any_join,network_logons,nonlocal_ip_network_logons,named_cross_host_network_logons,two_hop_candidates
+SDWIN-191027055035,5489,18,12,2,0,3,3,1,1,12,9,4,0
+SDWIN-200806130039,619,3,3,0,0,1,1,0,0,3,2,2,0

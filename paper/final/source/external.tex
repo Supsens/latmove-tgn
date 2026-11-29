@@ -1,0 +1,70 @@
+\section{External comparison on a published authentication simulation}\label{sec:external}
+An independent publisher's synthetic enterprise authentication logs \cite{syntheticauth} allow a test outside the LANL data-generating process. This is an external \emph{dataset}, not a second monitored organization. We use the 180,000-event file from release 2 only. The positive class is the generator's malicious-authentication designation. It is not evidence that each flagged event is an independently adjudicated lateral hop. We distinguish an in-domain model fitted on simulated training records from a frozen model transferred from LANL without updating the weights.
+
+\begin{table}[!htbp]
+\tcap{tab:extdata}{Chronological simulation splits. Days are relative to the publisher's first simulated day. There is no background downsampling.}
+{\small\begin{tabularx}{\linewidth}{@{}Xlrr@{}}
+\toprule Split & Days & Events & Simulated positives \\
+\midrule Training & 1--12 & 71,891 & 14,037 \\
+Validation & 13--15 & 18,109 & 8,523 \\
+Test & 16--30 & 90,000 & 42,300 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The converter retains chronological order and scores equal-time groups from shared past state. Accounts and hosts are grouping keys; event IDs, labels, generator roles, phases, techniques and chain identifiers are not predictors. For methods consuming the tabular feature vector, eleven authentication fields encode pair count and recency, source and destination recency, fan-out, fan-in, past source failure rate, authentication and logon categories, self-loop status, and current failure. Static GraphSAGE instead uses training-only adjacency and learned node-ID embeddings, with a shared index for unseen nodes; it does not consume the same eleven numeric covariates. Comparing identical held-out events does not imply identical model inputs. No network flow is manufactured. Category mapping uses the LANL training-domain vocabulary with an explicit unknown code. An audit found 151 generator chains crossing the training--validation boundary; a split by time is not a split by chain.
+
+The frozen LANL logistic control uses the same 256 fitting examples as the tuned Kev head. The in-domain logistic and supervised boosted-tree arms instead have access to simulated training labels. Both use the same event row identities at evaluation; this does not equate their training information. Rarity and Isolation Forest are controls without fitted attack labels. Hyperparameters and model families were specified before inspecting target test scores, but this single synthetic evaluation is not an estimate over independent simulations. For the external graph arms, the fixed training cap is three epochs; those arms are not reproductions of the 20-epoch LANL selection grid.
+
+\begin{table}[!htbp]
+\tcap{tab:external}{External simulation: AP on all 90,000 chronological test events and counts at each method's own validation-selected 1,000/M rule. Positive and other denote generator labels, not human adjudication.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule Method & Test AP & Val. alerts & Test positive & Test other \\
+\midrule
+\ExternalRows
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+At test prevalence .47, a constant score has AP .47. The validation count cap is just 18 events. The frozen LANL logistic control ranks many positives above other events yet its extreme tail flags 59 other events and no positives. Pair rarity admits no validation or test alerts because its cutoff tie would exceed the budget. XGBoost flags 202 positives and no other events, detecting only .48\% of the 42,300 positives. In-domain logistic detects 609 positives, but sends 711 items to review. The highest AP, largest count of detected positives and best transferred workload are three different properties of a model. The dramatic contrast with LANL precision is also a contrast of target definitions and class frequencies; it is not a measured gain on the same task.
+
+The fixed equal-weight XGBoost--TGN percentile blend achieves .818716 AP, between the raw constituent rankings (.962904 and .482706). It sends 136 simulated positives to review and no other test events, compared with 202 and zero for XGBoost. Static GraphSAGE produces .765650 AP but no test alerts at its transferred cutoff. Neither absence of alerts nor a clean but small queue demonstrates comprehensive detection.
+
+Removing edge features raises base-TGN AP from .482706 to .686835 in this one external run while reducing its queue from 1,430 alerts (420 simulated positives) to 83 (67 positives). Removing time encoding instead yields .450748 AP and 7,752 alerts, of which 2,214 match the positive label. Without memory, AP is .438180. Improved ranking, lower workload and higher recall do not coincide; these single-seed comparisons do not establish why the changes occurred.
+
+\subsection{Sequence experts, fusion and frozen transfer}
+The sequence expert (GRU) reached .755852 AP, compared with .395104 for the attention-based TGN expert and .491561 for their mean. The learned STAR hybrid reached .753682: it exceeded the fixed expert mean but not the GRU alone. Removing the sequence contribution gave the same AP and the same alert counts as the attention expert. Removing the risk component changed AP by less than .00003. At the transferred cutoff, the hybrid admitted 10,642 events (8,504 simulated positives and 2,138 others), compared with 202 events for XGBoost. A validation cap of 18 events did not fix the size of either queue on test.
+
+\paragraph{Frozen transfer on a matched CPU panel.}
+We specified a supplemental transfer evaluation after seeing the full classical and base-graph scorecard but before inspecting panel labels, panel scores, or Kev's external output. From the 90,000 ordered test events, 512 indices were sampled without replacement (PCG64 seed 20261124), without using labels, and restored to chronological order. Of these, 250 were simulator positives. The released and LANL-tuned heads used the same frozen backbone, the original LANL question and eleven inputs; neither was adapted to the simulator. All 20 arms were evaluated on the same indices. Table~\ref{tab:transferpanel} reports selected controls; the source archive includes every arm.
+
+\begin{table}[!htbp]
+\tcap{tab:transferpanel}{AP on the same 512 sampled external test events. A constant score has AP .488281. No cutoff was selected and no full-test Kev AP is inferred.}
+{\small\begin{tabularx}{\linewidth}{@{}XrXr@{}}
+\toprule Model & Panel AP & Model & Panel AP \\
+\midrule
+Released Kev & .407513 & LANL-tuned Kev & .525677 \\
+Base TGN & .515933 & Static GraphSAGE & .712022 \\
+Frozen LANL logistic & .816899 & In-domain logistic & .799623 \\
+Fixed XGBoost--TGN & .843961 & In-domain XGBoost & .957425 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The tuned head gained .118164 AP over the released head here. It ranked just above base TGN on this panel, but far below the logistic model trained on the same LANL examples and fields. A gain over the released checkpoint is therefore not evidence that this is the best transferable ranking method. The unchanged LANL annotation question may not match the simulator's target; the experiment measures that particular frozen transfer, not all uses of the model.
+
+\subsection{Sensitivity to the mixture of simulated days}
+To test whether the aggregate ordering is driven by a particular part of the simulated test, we vary the weight assigned to each of the 15 natural days (days 16--30). We draw 15 whole days with replacement per replicate, using the same multiplicities for both methods. For each of 500 draws (PCG64 seed 20261124) we recompute pooled AP from the reweighted event predictions, not the average of 15 daily APs. We also compute contrasts on each day individually. This secondary analysis was specified after seeing the primary scorecard but before calculating these sensitivities.
+
+\begin{table}[!htbp]
+\tcap{tab:daysens}{External paired whole-day reweighting. Point difference is left minus right AP on the full 90,000 rows. The range is descriptive, not a confidence interval for a new organization or simulator run.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule Contrast & Full AP difference & Empirical 2.5th--97.5th percentiles \\
+\midrule Base TGN minus XGBoost & $-.48020$ & [$-.52243$, $-.41721$] \\
+50:50 blend minus XGBoost & $-.14419$ & [$-.14959$, $-.13523$] \\
+GraphSAGE minus base TGN & $+.28294$ & [$+.22062$, $+.32429$] \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+All three contrast directions persisted on every individual day and in all 500 draws; none was undefined. The analysis reweights already-scored days from a single run. It does not refit models, generate new traffic or show that another simulator configuration, organization, or independently collected test would reproduce the contrasts.

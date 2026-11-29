@@ -1,0 +1,37 @@
+{
+  "input_sha256": {
+    "docs/superpowers/plans/2026-11-25-multisite-fit.md": "35563478df4f7dc296c98d5b7da8b909c114a1e961ead6508bc2d6ffb71d65d4",
+    "results_final_delivery/multisite_eval_v1/lanl_only-guzu.parquet": "16710b63b98c8ae6f0bfb99e4e1d9c85e02d3d8851d7fbf5c5c5666d390bd1b8",
+    "results_final_delivery/multisite_eval_v1/lanl_only-rba.parquet": "7567fb862b72a80acf66a804aa6b301a724fa0b95fb86cb5d7bdd50e6684c091",
+    "results_final_delivery/multisite_eval_v1/lanl_only-synthetic_time.parquet": "133afbf61728ac9ae48bda497ec1619d09f257838e4f67125483768a4215c025",
+    "results_final_delivery/multisite_eval_v1/lanl_only-unraveled_partial.parquet": "475a70e402b3afa9c3e37e13da43717cb841e1d3571f69cc32022111177f27bf",
+    "results_final_delivery/multisite_eval_v1/multi_source-guzu.parquet": "16186fa0dec137aa4d3ee1537c04070fefb586d1b92e22bf5e484524d6df9141",
+    "results_final_delivery/multisite_eval_v1/multi_source-rba.parquet": "1fa4d6787005dbd64e106977ddcfc85701da6a9d67530aa9dbe65798d3d80daa",
+    "results_final_delivery/multisite_eval_v1/multi_source-synthetic_time.parquet": "79cebaee3ecac0c4ecd91e1547eedf59358a65b9006c8b5a89638bec7e046ad4",
+    "results_final_delivery/multisite_eval_v1/multi_source-unraveled_partial.parquet": "163969feb4804934525f75aa8e903e7df3641b4e9eb86a9eb77644d851fdeb4a",
+    "results_final_delivery/multisite_eval_v1/neural_seeds.csv": "0fbb9f0a694adfdca6a53efeb1708c94dca7cd94a2f62dfcec8b42d5955216b3",
+    "results_final_delivery/multisite_eval_v1/ranking.csv": "f781ab2cbf17ff3169bcb5b0aef90236032d114bcf5ffee4a1421c457ff756cd",
+    "results_final_delivery/multisite_eval_v1/receipt.json": "e3644ca3c1b48daaf466b1f580c36e1eb1c7819e32d169c6d2899b6c7bfa9c2a",
+    "results_final_delivery/multisite_fit_v1/freeze.json": "61ed65f59b8a96d175aca155b429e73a66fa870914c375e9e78e902c922a21a3",
+    "results_final_delivery/multisite_fit_v1/lanl_only/cutoff_validation.parquet": "a40f624346f1ea3e9d2d8440f6d170ede8a6de3f07448d95ec063c03ba949f16",
+    "results_final_delivery/multisite_fit_v1/lanl_only/receipt.json": "bbe8b0ae1ce39050b91d9e43420d786c7619b963e8e462137de9f591084f61d8",
+    "results_final_delivery/multisite_fit_v1/multi_source/cutoff_validation.parquet": "74042ae2e9aa433172bd874ec0d81578e9a1278b0e7c647e52ec849775e8f69f",
+    "results_final_delivery/multisite_fit_v1/multi_source/receipt.json": "cb391c53052fadfeb568132ac510b7784348867347bb6a7be802c6ad82e070ef"
+  },
+  "output_sha256": {
+    "contrasts.csv": "88d37b0f38d8f2a7a76974cfc844651ed796e3c46f5466a6a68fe55811fef2e3",
+    "neural_seeds.csv": "0fbb9f0a694adfdca6a53efeb1708c94dca7cd94a2f62dfcec8b42d5955216b3",
+    "ranking.csv": "f781ab2cbf17ff3169bcb5b0aef90236032d114bcf5ffee4a1421c457ff756cd"
+  },
+  "schema": "multisite-event-publication/v1",
+  "verification": {
+    "byte_identical_frozen_csvs": [
+      "ranking.csv",
+      "neural_seeds.csv"
+    ],
+    "contrasts": "Descriptive paired-population deltas (left minus right); no significance claims.",
+    "cutoff_rules_verified": 12,
+    "endpoints": 5
+  },
+  "verifier_sha256": "bb0e088f69208970f8b4553c35557c1c2fe4de37d2d3118eaf6e9de71db9e6c1"
+}

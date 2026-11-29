@@ -1,0 +1,36 @@
+{
+  "scope": "Terminal private T4 training-only precision gates; not held-out detection metrics",
+  "provider_checked_utc": "2026-11-25T03:22:58Z",
+  "required_both_heads": {"probe_training_rows":96,"reference":"CPU BF16, single row","max_absolute_probability_difference":0.035,"minimum_spearman":0.98},
+  "array_order": ["released", "frozen_lanl_tuned"],
+  "jobs": [
+    {
+      "kernel": "supsen/latmove-kev-lanl-frozen-replay-20261124",
+      "version": 3, "provider_status": "ERROR", "phase": "training_precision_gate",
+      "required_rows": {"validation":100052,"test":250050}, "scored_heldout_rows": {"validation":0,"test":0},
+      "routes": [
+        {"dtype":"float16","eligible":false,"head_probability_max_abs":[0.004258960485458374,0.036558449268341064],"head_spearman":[0.9911964188822571,0.9293000542593597]},
+        {"dtype":"float32","eligible":false,"head_probability_max_abs":[0.004209607839584351,0.03777426481246948],"head_spearman":[0.9907759088442757,0.92622083559414]}
+      ],
+      "cloud_raw_folder": "raw/kev_lanl_v3",
+      "file_sha256": {
+        "latmove-kev-lanl-frozen-replay-20261124.log":"9ca710454b6f23f047ee2efa5a7914a2a4185ba7b7bcd8c874b9694f6320fe46",
+        "kev_replay/runtime.json":"0c1d79c109999431cc070f0700ef995f69321de6b35b9e253e9ac30f6811f08c"
+      }
+    },
+    {
+      "kernel": "supsen/latmove-kev-synthetic-auth-transfer-20261124",
+      "version": 2, "provider_status": "ERROR", "phase": "training_precision_gate",
+      "required_rows": {"validation":18109,"test":90000}, "scored_heldout_rows": {"validation":0,"test":0},
+      "routes": [
+        {"dtype":"float16","eligible":false,"head_probability_max_abs":[0.004081100225448608,0.03604471683502197],"head_spearman":[0.9922544763971785,0.9403147042864893]},
+        {"dtype":"float32","eligible":false,"head_probability_max_abs":[0.004222601652145386,0.035776227712631226],"head_spearman":[0.9919696147585458,0.9422544763971785]}
+      ],
+      "cloud_raw_folder": "raw/kev_external_v2",
+      "file_sha256": {
+        "latmove-kev-synthetic-auth-transfer-20261124.log":"8c2cf839d9d2d01a9573b0a44969ee0328babef9df35539c2ceec50c9cd2d97c",
+        "kev_external_transfer/dataset_manifest.json":"831b248179366f3d70ef0e7c79f3de6a0103a0b760e1bd9854d45a6106a3786e"
+      }
+    }
+  ]
+}

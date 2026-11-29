@@ -1,0 +1,8 @@
+model,status
+logistic,verified
+xgboost_supervised,verified
+static_graphsage,not_in_this_snapshot
+tgn,not_in_this_snapshot
+fixed_xgb_tgn,not_in_this_snapshot
+kev_released,not_in_this_snapshot
+kev_frozen_lanl,not_in_this_snapshot

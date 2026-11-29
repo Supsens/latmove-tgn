@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "session": "cloud-development-session01",
+  "split": "development",
+  "started_at": 1794375525.9871454,
+  "finished_at": 1794375984.178841,
+  "health": {
+    "ready": true,
+    "failure": null,
+    "environment_id": "cloud-development-session01",
+    "mode": "live",
+    "model_name": "tgn",
+    "bundle_hash": "60fe71c2e3c3e1410f52fe4ebe9acdd396f17b707fc1752a43f42ff88a5f6a82",
+    "state_epoch": "c38775df-6ffd-4708-a67d-fc9c3875f802",
+    "processing_sequence": 5,
+    "counts": {
+      "scored": 5
+    },
+    "warm_up": true,
+    "oldest_pending_age_ms": 0,
+    "last_receive_time_us": 1794375921447938,
+    "lateness_ms": 2000.0,
+    "capacity_events": 100000,
+    "capacity_hosts": 10000
+  },
+  "decisions": 5,
+  "manager_image": "sha256:b906ebfc77d78446e9b676e1a0b3cd78e2bf3ac2341688f1726b09c29e0aa826\n",
+  "endpoint_image": "sha256:3014fca19cf6500426a1d2b582feb0f1c670c1456e891ed6bdeb6a544e6d9214\n",
+  "archive_sha256": "a1618ce6723699484597a27e25eab6e2f0d44ef1847650311c8755d89270812e",
+  "claim": "real authorized SSH and Wazuh integration; no detection-efficacy claim"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "source": "phase2-host-a",
+    "destination": "phase2-host-b",
+    "scenario": "ordinary-login",
+    "expected_success": true,
+    "start_time_ns": 1794375906830562971,
+    "end_time_ns": 1794375907066079361,
+    "returncode": 0,
+    "stderr": "Warning: Permanently added 'phase2-host-b' (ED25519) to the list of known hosts.\n"
+  },
+  {
+    "source": "phase2-host-a",
+    "destination": "phase2-host-c",
+    "scenario": "benign-administrator-fanout",
+    "expected_success": true,
+    "start_time_ns": 1794375909066274103,
+    "end_time_ns": 1794375909299609127,
+    "returncode": 0,
+    "stderr": "Warning: Permanently added 'phase2-host-c' (ED25519) to the list of known hosts.\n"
+  },
+  {
+    "source": "phase2-host-a",
+    "destination": "phase2-host-b",
+    "scenario": "failed-login-control",
+    "expected_success": false,
+    "start_time_ns": 1794375911299718820,
+    "end_time_ns": 1794375914467556493,
+    "returncode": 255,
+    "stderr": "lab@phase2-host-b: Permission denied (publickey,password,keyboard-interactive).\n"
+  },
+  {
+    "source": "phase2-host-a",
+    "destination": "phase2-host-b",
+    "scenario": "controlled-multihost-use",
+    "expected_success": true,
+    "start_time_ns": 1794375916467648324,
+    "end_time_ns": 1794375916710340906,
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "source": "phase2-host-b",
+    "destination": "phase2-host-c",
+    "scenario": "controlled-multihost-use",
+    "expected_success": true,
+    "start_time_ns": 1794375918710441221,
+    "end_time_ns": 1794375918947156909,
+    "returncode": 0,
+    "stderr": "Warning: Permanently added 'phase2-host-c' (ED25519) to the list of known hosts.\n"
+  }
+]

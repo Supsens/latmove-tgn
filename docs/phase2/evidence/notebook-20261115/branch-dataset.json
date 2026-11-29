@@ -1,0 +1,25 @@
+{
+  "observed_date": "2026-11-21",
+  "provider": "kaggle",
+  "dataset": "supsen/latmove-flow-branches-20261121/1",
+  "visibility": "private",
+  "status": "ready",
+  "package": "artifacts/portable/flow-branches-v3",
+  "manifest_sha256": "d231a411090257dfa4a14f22821654e2697008aafd2c32026d7803875f8b1f16",
+  "core": {
+    "kernel": "supsen/latmove-flow-core-s42-slice02-20261115/1",
+    "snapshot_sha256": "59be7da48ca4662483b07e53b8e6f8f310ebaa1d403f4ceb33d3c9b605cbe6de",
+    "bytes": 118551836,
+    "verified_members": 158,
+    "research_returncode": 124
+  },
+  "static": {
+    "kernel": "supsen/latmove-flow-static-s42-20261115/1",
+    "snapshot_sha256": "6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5",
+    "bytes": 85542415,
+    "verified_members": 160,
+    "research_returncode": 0
+  },
+  "uploaded_files": 5,
+  "acceptance": "Hosted notebooks must verify the exact manifest, archive hashes, member inventories and shared scientific/environment identity before reuse."
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.001
+    },
+    "validation_ap": 0.0024805099942868582,
+    "seconds": 1187.999583001998
+  }
+]

@@ -1,0 +1,959 @@
+{
+  "generated_at_utc": "2026-08-15T10:15:15.793848+00:00",
+  "reporting_seed": 2026,
+  "bootstrap_samples": 1000,
+  "source_run_ids": [
+    "graphsage-s42-b10-2fdee99d1c",
+    "graphsage-s42-b100-baf62ea9e2",
+    "graphsage-s42-b1000-a13c2d4b87",
+    "graphsage-s43-b10-2fa077513c",
+    "graphsage-s43-b100-aebc92ec8c",
+    "graphsage-s43-b1000-e3cc870269",
+    "graphsage-s44-b10-1a6b967951",
+    "graphsage-s44-b100-33a721d9f2",
+    "graphsage-s44-b1000-cde6ca92f3",
+    "gru-s42-b10-f5f7211f31",
+    "gru-s42-b100-b5d6a25938",
+    "gru-s42-b1000-23b5742119",
+    "gru-s43-b10-32738da1c8",
+    "gru-s43-b100-26bb826302",
+    "gru-s43-b1000-39634112e7",
+    "gru-s44-b10-e3f2b7f52d",
+    "gru-s44-b100-3ef08519d8",
+    "gru-s44-b1000-35279d7dda",
+    "isolation_forest-s42-b10-b389589ed7",
+    "isolation_forest-s42-b100-e1297d4c36",
+    "isolation_forest-s42-b1000-6745c03468",
+    "isolation_forest-s43-b10-0692e9b0b1",
+    "isolation_forest-s43-b100-d16ba6663e",
+    "isolation_forest-s43-b1000-3dd34cb28b",
+    "isolation_forest-s44-b10-6c83f4bdfa",
+    "isolation_forest-s44-b100-2624a617cd",
+    "isolation_forest-s44-b1000-07a7b16bef",
+    "rarity-s42-b10-1d110d830e",
+    "rarity-s42-b100-e10ecebabf",
+    "rarity-s42-b1000-dcb126e944",
+    "rarity-s43-b10-e8d59570ed",
+    "rarity-s43-b100-d4ff5b1ecf",
+    "rarity-s43-b1000-f5de1308ca",
+    "rarity-s44-b10-59bdfc2bdc",
+    "rarity-s44-b100-28742437e6",
+    "rarity-s44-b1000-24a04c666b",
+    "tgn-s42-b10-9da5ca1846",
+    "tgn-s42-b100-03c97e7e48",
+    "tgn-s42-b1000-8ae961708f",
+    "tgn-s43-b10-cb8ddb2d66",
+    "tgn-s43-b100-ea05c980c0",
+    "tgn-s43-b1000-3466f8ccb5",
+    "tgn-s44-b10-7c3cc54c38",
+    "tgn-s44-b100-c57ac58a12",
+    "tgn-s44-b1000-404f8848cc",
+    "tgn_no_edge_features-s42-b10-2b913cb7da",
+    "tgn_no_edge_features-s42-b100-5ddb0844d6",
+    "tgn_no_edge_features-s42-b1000-8df23fc90b",
+    "tgn_no_edge_features-s43-b10-6132d74d9c",
+    "tgn_no_edge_features-s43-b100-24fb8119ca",
+    "tgn_no_edge_features-s43-b1000-1a7617d0a4",
+    "tgn_no_edge_features-s44-b10-6aa2561b72",
+    "tgn_no_edge_features-s44-b100-8948258795",
+    "tgn_no_edge_features-s44-b1000-7ca61b693c",
+    "tgn_no_memory-s42-b10-7496abedcf",
+    "tgn_no_memory-s42-b100-7ff3ab85c5",
+    "tgn_no_memory-s42-b1000-4946f8c37d",
+    "tgn_no_memory-s43-b10-8dd7bcb151",
+    "tgn_no_memory-s43-b100-4f146991d9",
+    "tgn_no_memory-s43-b1000-66f135babd",
+    "tgn_no_memory-s44-b10-5c3de5d482",
+    "tgn_no_memory-s44-b100-496165298c",
+    "tgn_no_memory-s44-b1000-232ae25564",
+    "tgn_no_time-s42-b10-109b4c0ed2",
+    "tgn_no_time-s42-b100-6be008d2b1",
+    "tgn_no_time-s42-b1000-c372cbe29e",
+    "tgn_no_time-s43-b10-1b5c1f8a49",
+    "tgn_no_time-s43-b100-896095b436",
+    "tgn_no_time-s43-b1000-6456cd0c43",
+    "tgn_no_time-s44-b10-ca4b825732",
+    "tgn_no_time-s44-b100-1bf2801299",
+    "tgn_no_time-s44-b1000-f1ef762afb"
+  ],
+  "dataset_hashes": [
+    "e947b9bfe983c75049f129a09dcdfda91dc194f505bbbd9fa4dffad3cbd726a8"
+  ],
+  "config_fingerprint": "dcf9060931035d78ea69a45b42a8cf3368dffce1f010c5aa7f22bcb29126ce9c",
+  "config_source": {
+    "status": "available",
+    "kind": "repository-relative",
+    "path": "configs/paper.yaml"
+  },
+  "run_set": {
+    "source_run_ids": [
+      "graphsage-s42-b10-2fdee99d1c",
+      "graphsage-s42-b100-baf62ea9e2",
+      "graphsage-s42-b1000-a13c2d4b87",
+      "graphsage-s43-b10-2fa077513c",
+      "graphsage-s43-b100-aebc92ec8c",
+      "graphsage-s43-b1000-e3cc870269",
+      "graphsage-s44-b10-1a6b967951",
+      "graphsage-s44-b100-33a721d9f2",
+      "graphsage-s44-b1000-cde6ca92f3",
+      "gru-s42-b10-f5f7211f31",
+      "gru-s42-b100-b5d6a25938",
+      "gru-s42-b1000-23b5742119",
+      "gru-s43-b10-32738da1c8",
+      "gru-s43-b100-26bb826302",
+      "gru-s43-b1000-39634112e7",
+      "gru-s44-b10-e3f2b7f52d",
+      "gru-s44-b100-3ef08519d8",
+      "gru-s44-b1000-35279d7dda",
+      "isolation_forest-s42-b10-b389589ed7",
+      "isolation_forest-s42-b100-e1297d4c36",
+      "isolation_forest-s42-b1000-6745c03468",
+      "isolation_forest-s43-b10-0692e9b0b1",
+      "isolation_forest-s43-b100-d16ba6663e",
+      "isolation_forest-s43-b1000-3dd34cb28b",
+      "isolation_forest-s44-b10-6c83f4bdfa",
+      "isolation_forest-s44-b100-2624a617cd",
+      "isolation_forest-s44-b1000-07a7b16bef",
+      "rarity-s42-b10-1d110d830e",
+      "rarity-s42-b100-e10ecebabf",
+      "rarity-s42-b1000-dcb126e944",
+      "rarity-s43-b10-e8d59570ed",
+      "rarity-s43-b100-d4ff5b1ecf",
+      "rarity-s43-b1000-f5de1308ca",
+      "rarity-s44-b10-59bdfc2bdc",
+      "rarity-s44-b100-28742437e6",
+      "rarity-s44-b1000-24a04c666b",
+      "tgn-s42-b10-9da5ca1846",
+      "tgn-s42-b100-03c97e7e48",
+      "tgn-s42-b1000-8ae961708f",
+      "tgn-s43-b10-cb8ddb2d66",
+      "tgn-s43-b100-ea05c980c0",
+      "tgn-s43-b1000-3466f8ccb5",
+      "tgn-s44-b10-7c3cc54c38",
+      "tgn-s44-b100-c57ac58a12",
+      "tgn-s44-b1000-404f8848cc",
+      "tgn_no_edge_features-s42-b10-2b913cb7da",
+      "tgn_no_edge_features-s42-b100-5ddb0844d6",
+      "tgn_no_edge_features-s42-b1000-8df23fc90b",
+      "tgn_no_edge_features-s43-b10-6132d74d9c",
+      "tgn_no_edge_features-s43-b100-24fb8119ca",
+      "tgn_no_edge_features-s43-b1000-1a7617d0a4",
+      "tgn_no_edge_features-s44-b10-6aa2561b72",
+      "tgn_no_edge_features-s44-b100-8948258795",
+      "tgn_no_edge_features-s44-b1000-7ca61b693c",
+      "tgn_no_memory-s42-b10-7496abedcf",
+      "tgn_no_memory-s42-b100-7ff3ab85c5",
+      "tgn_no_memory-s42-b1000-4946f8c37d",
+      "tgn_no_memory-s43-b10-8dd7bcb151",
+      "tgn_no_memory-s43-b100-4f146991d9",
+      "tgn_no_memory-s43-b1000-66f135babd",
+      "tgn_no_memory-s44-b10-5c3de5d482",
+      "tgn_no_memory-s44-b100-496165298c",
+      "tgn_no_memory-s44-b1000-232ae25564",
+      "tgn_no_time-s42-b10-109b4c0ed2",
+      "tgn_no_time-s42-b100-6be008d2b1",
+      "tgn_no_time-s42-b1000-c372cbe29e",
+      "tgn_no_time-s43-b10-1b5c1f8a49",
+      "tgn_no_time-s43-b100-896095b436",
+      "tgn_no_time-s43-b1000-6456cd0c43",
+      "tgn_no_time-s44-b10-ca4b825732",
+      "tgn_no_time-s44-b100-1bf2801299",
+      "tgn_no_time-s44-b1000-f1ef762afb"
+    ],
+    "models": [
+      "graphsage",
+      "gru",
+      "isolation_forest",
+      "rarity",
+      "tgn",
+      "tgn_no_edge_features",
+      "tgn_no_memory",
+      "tgn_no_time"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "configured_alert_budgets_per_million": [
+      10,
+      100,
+      1000
+    ],
+    "active_run_set_manifest": {
+      "config_fingerprint": "dcf9060931035d78ea69a45b42a8cf3368dffce1f010c5aa7f22bcb29126ce9c",
+      "dataset_hash": "e947b9bfe983c75049f129a09dcdfda91dc194f505bbbd9fa4dffad3cbd726a8",
+      "dataset_name": "lanl",
+      "expected_alert_budgets_per_million": [
+        10,
+        100,
+        1000
+      ],
+      "expected_models": [
+        "rarity",
+        "isolation_forest",
+        "gru",
+        "graphsage",
+        "tgn",
+        "tgn_no_time",
+        "tgn_no_memory",
+        "tgn_no_edge_features"
+      ],
+      "expected_run_ids": [
+        "graphsage-s42-b10-2fdee99d1c",
+        "graphsage-s42-b100-baf62ea9e2",
+        "graphsage-s42-b1000-a13c2d4b87",
+        "graphsage-s43-b10-2fa077513c",
+        "graphsage-s43-b100-aebc92ec8c",
+        "graphsage-s43-b1000-e3cc870269",
+        "graphsage-s44-b10-1a6b967951",
+        "graphsage-s44-b100-33a721d9f2",
+        "graphsage-s44-b1000-cde6ca92f3",
+        "gru-s42-b10-f5f7211f31",
+        "gru-s42-b100-b5d6a25938",
+        "gru-s42-b1000-23b5742119",
+        "gru-s43-b10-32738da1c8",
+        "gru-s43-b100-26bb826302",
+        "gru-s43-b1000-39634112e7",
+        "gru-s44-b10-e3f2b7f52d",
+        "gru-s44-b100-3ef08519d8",
+        "gru-s44-b1000-35279d7dda",
+        "isolation_forest-s42-b10-b389589ed7",
+        "isolation_forest-s42-b100-e1297d4c36",
+        "isolation_forest-s42-b1000-6745c03468",
+        "isolation_forest-s43-b10-0692e9b0b1",
+        "isolation_forest-s43-b100-d16ba6663e",
+        "isolation_forest-s43-b1000-3dd34cb28b",
+        "isolation_forest-s44-b10-6c83f4bdfa",
+        "isolation_forest-s44-b100-2624a617cd",
+        "isolation_forest-s44-b1000-07a7b16bef",
+        "rarity-s42-b10-1d110d830e",
+        "rarity-s42-b100-e10ecebabf",
+        "rarity-s42-b1000-dcb126e944",
+        "rarity-s43-b10-e8d59570ed",
+        "rarity-s43-b100-d4ff5b1ecf",
+        "rarity-s43-b1000-f5de1308ca",
+        "rarity-s44-b10-59bdfc2bdc",
+        "rarity-s44-b100-28742437e6",
+        "rarity-s44-b1000-24a04c666b",
+        "tgn-s42-b10-9da5ca1846",
+        "tgn-s42-b100-03c97e7e48",
+        "tgn-s42-b1000-8ae961708f",
+        "tgn-s43-b10-cb8ddb2d66",
+        "tgn-s43-b100-ea05c980c0",
+        "tgn-s43-b1000-3466f8ccb5",
+        "tgn-s44-b10-7c3cc54c38",
+        "tgn-s44-b100-c57ac58a12",
+        "tgn-s44-b1000-404f8848cc",
+        "tgn_no_edge_features-s42-b10-2b913cb7da",
+        "tgn_no_edge_features-s42-b100-5ddb0844d6",
+        "tgn_no_edge_features-s42-b1000-8df23fc90b",
+        "tgn_no_edge_features-s43-b10-6132d74d9c",
+        "tgn_no_edge_features-s43-b100-24fb8119ca",
+        "tgn_no_edge_features-s43-b1000-1a7617d0a4",
+        "tgn_no_edge_features-s44-b10-6aa2561b72",
+        "tgn_no_edge_features-s44-b100-8948258795",
+        "tgn_no_edge_features-s44-b1000-7ca61b693c",
+        "tgn_no_memory-s42-b10-7496abedcf",
+        "tgn_no_memory-s42-b100-7ff3ab85c5",
+        "tgn_no_memory-s42-b1000-4946f8c37d",
+        "tgn_no_memory-s43-b10-8dd7bcb151",
+        "tgn_no_memory-s43-b100-4f146991d9",
+        "tgn_no_memory-s43-b1000-66f135babd",
+        "tgn_no_memory-s44-b10-5c3de5d482",
+        "tgn_no_memory-s44-b100-496165298c",
+        "tgn_no_memory-s44-b1000-232ae25564",
+        "tgn_no_time-s42-b10-109b4c0ed2",
+        "tgn_no_time-s42-b100-6be008d2b1",
+        "tgn_no_time-s42-b1000-c372cbe29e",
+        "tgn_no_time-s43-b10-1b5c1f8a49",
+        "tgn_no_time-s43-b100-896095b436",
+        "tgn_no_time-s43-b1000-6456cd0c43",
+        "tgn_no_time-s44-b10-ca4b825732",
+        "tgn_no_time-s44-b100-1bf2801299",
+        "tgn_no_time-s44-b1000-f1ef762afb"
+      ],
+      "expected_seeds": [
+        42,
+        43,
+        44
+      ],
+      "schema_version": 1
+    }
+  },
+  "dataset_identity": [
+    {
+      "dataset_name": "lanl",
+      "dataset_hash": "e947b9bfe983c75049f129a09dcdfda91dc194f505bbbd9fa4dffad3cbd726a8",
+      "feature_version": "causal-case-control-v2",
+      "source_hashes": {
+        "auth": "eee54f2ee202756f25e403b7b896ec1d4c6152f1ab65fc1b5beb3a3187faf53d",
+        "redteam": "e8ffba5383035389b0de67ccbe8ec61ba10d3cb4467e754cb9f5188b3d7a4aff"
+      },
+      "redteam_label_rows": {
+        "raw": 749,
+        "unique_keys": 715,
+        "duplicate_rows": 34
+      },
+      "redteam_join": {
+        "matched_unique_keys": 700,
+        "unmatched_unique_keys": 14,
+        "ambiguous_unique_keys": 1,
+        "ambiguous_auth_rows": 2,
+        "labelled_auth_rows": 700,
+        "policy": "evaluate only published unique keys with exactly one authentication match; exclude unmatched in the eligible LogOn horizon and ambiguous keys"
+      }
+    }
+  ],
+  "git_revisions": [
+    "4500dff1a71ed9220633259663bf4f5d3ecf1f00",
+    "712a116a054d619068dd9f66568f520da5c49aa8"
+  ],
+  "configured_devices": [
+    "auto"
+  ],
+  "observed_devices": [
+    "cuda"
+  ],
+  "alert_targets": [
+    {
+      "run_id": "graphsage-s42-b10-2fdee99d1c",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "graphsage-s42-b100-baf62ea9e2",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "graphsage-s42-b1000-a13c2d4b87",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 26,
+      "achieved_validation_alerts_per_million": 260.0
+    },
+    {
+      "run_id": "graphsage-s43-b10-2fa077513c",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "graphsage-s43-b100-aebc92ec8c",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "graphsage-s43-b1000-e3cc870269",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 25,
+      "achieved_validation_alerts_per_million": 250.0
+    },
+    {
+      "run_id": "graphsage-s44-b10-1a6b967951",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "graphsage-s44-b100-33a721d9f2",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "graphsage-s44-b1000-cde6ca92f3",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 44,
+      "achieved_validation_alerts_per_million": 440.0
+    },
+    {
+      "run_id": "gru-s42-b10-f5f7211f31",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "gru-s42-b100-b5d6a25938",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "gru-s42-b1000-23b5742119",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "gru-s43-b10-32738da1c8",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "gru-s43-b100-26bb826302",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 9,
+      "achieved_validation_alerts_per_million": 90.0
+    },
+    {
+      "run_id": "gru-s43-b1000-39634112e7",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 82,
+      "achieved_validation_alerts_per_million": 820.0
+    },
+    {
+      "run_id": "gru-s44-b10-e3f2b7f52d",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "gru-s44-b100-3ef08519d8",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "gru-s44-b1000-35279d7dda",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 62,
+      "achieved_validation_alerts_per_million": 620.0
+    },
+    {
+      "run_id": "isolation_forest-s42-b10-b389589ed7",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "isolation_forest-s42-b100-e1297d4c36",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "isolation_forest-s42-b1000-6745c03468",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "isolation_forest-s43-b10-0692e9b0b1",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "isolation_forest-s43-b100-d16ba6663e",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "isolation_forest-s43-b1000-3dd34cb28b",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "isolation_forest-s44-b10-6c83f4bdfa",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "isolation_forest-s44-b100-2624a617cd",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "isolation_forest-s44-b1000-07a7b16bef",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 99,
+      "achieved_validation_alerts_per_million": 990.0
+    },
+    {
+      "run_id": "rarity-s42-b10-1d110d830e",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "rarity-s42-b100-e10ecebabf",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "rarity-s42-b1000-dcb126e944",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "rarity-s43-b10-e8d59570ed",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "rarity-s43-b100-d4ff5b1ecf",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "rarity-s43-b1000-f5de1308ca",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "rarity-s44-b10-59bdfc2bdc",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "rarity-s44-b100-28742437e6",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "rarity-s44-b1000-24a04c666b",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "tgn-s42-b10-9da5ca1846",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "tgn-s42-b100-03c97e7e48",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "tgn-s42-b1000-8ae961708f",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "tgn-s43-b10-cb8ddb2d66",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn-s43-b100-ea05c980c0",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn-s43-b1000-3466f8ccb5",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn-s44-b10-7c3cc54c38",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "tgn-s44-b100-c57ac58a12",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 0,
+      "achieved_validation_alerts_per_million": 0.0
+    },
+    {
+      "run_id": "tgn-s44-b1000-404f8848cc",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s42-b10-2b913cb7da",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s42-b100-5ddb0844d6",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s42-b1000-8df23fc90b",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s43-b10-6132d74d9c",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s43-b100-24fb8119ca",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s43-b1000-1a7617d0a4",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s44-b10-6aa2561b72",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s44-b100-8948258795",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_edge_features-s44-b1000-7ca61b693c",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_memory-s42-b10-7496abedcf",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_memory-s42-b100-7ff3ab85c5",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_memory-s42-b1000-4946f8c37d",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_memory-s43-b10-8dd7bcb151",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_memory-s43-b100-4f146991d9",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_memory-s43-b1000-66f135babd",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_memory-s44-b10-5c3de5d482",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_memory-s44-b100-496165298c",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_memory-s44-b1000-232ae25564",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_time-s42-b10-109b4c0ed2",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_time-s42-b100-6be008d2b1",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_time-s42-b1000-c372cbe29e",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_time-s43-b10-1b5c1f8a49",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_time-s43-b100-896095b436",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_time-s43-b1000-6456cd0c43",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    },
+    {
+      "run_id": "tgn_no_time-s44-b10-ca4b825732",
+      "configured_alert_budget_per_million": 10,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 1,
+      "achieved_validation_alert_count": 1,
+      "achieved_validation_alerts_per_million": 10.0
+    },
+    {
+      "run_id": "tgn_no_time-s44-b100-1bf2801299",
+      "configured_alert_budget_per_million": 100,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 10,
+      "achieved_validation_alert_count": 10,
+      "achieved_validation_alerts_per_million": 100.0
+    },
+    {
+      "run_id": "tgn_no_time-s44-b1000-f1ef762afb",
+      "configured_alert_budget_per_million": 1000,
+      "validation_event_count": 100000,
+      "target_validation_alert_count": 100,
+      "achieved_validation_alert_count": 100,
+      "achieved_validation_alerts_per_million": 1000.0
+    }
+  ],
+  "evaluation_scope": {
+    "sampling": "enriched_case_control",
+    "label_scope": "published red-team positives plus deterministically sampled label-0 authentication context",
+    "subset": {
+      "end_time_seconds": 2560648,
+      "benign_stride": 30,
+      "max_train_events": 5000,
+      "max_validation_events": 100000,
+      "max_test_events": 50000
+    }
+  },
+  "false_alert_denominator": "label-0 (unlabelled) test events; these are not confirmed benign",
+  "regeneration": {
+    "delete_command": "Remove-Item -LiteralPath .\\results -Recurse -Force",
+    "rebuild_command": ".\\run_project.ps1 -Config 'configs\\paper.yaml' -ReuseArtifacts"
+  },
+  "artifact_map": [
+    "README.md",
+    "dataset_statistics.csv",
+    "figures/model_comparison.pdf",
+    "figures/model_comparison.png",
+    "figures/precision_recall.pdf",
+    "figures/precision_recall.png",
+    "figures/runtime_memory.pdf",
+    "figures/runtime_memory.png",
+    "figures/tgn_ablation.pdf",
+    "figures/tgn_ablation.png",
+    "limitations.md",
+    "manifest.json",
+    "per_seed/metrics.csv",
+    "summary.json",
+    "summary.md",
+    "tables/comparison.csv",
+    "tables/comparison.md",
+    "tables/comparison.tex",
+    "tables/paper_comparison.csv",
+    "tables/paper_comparison.md",
+    "tables/paper_comparison.tex",
+    "tables/path_metrics.csv"
+  ],
+  "artifact_hashes": {
+    "dataset_statistics.csv": "daa06186b385cd1a9a427be26559eddd597dc8f43bcb32b94980a787902e3f0a",
+    "figures/model_comparison.pdf": "7ea4c13d8b01cd80f65f277347b4e57402ba4390477096171be0a1b87e0b8598",
+    "figures/model_comparison.png": "e953c54a46861f7930f799591c422916b65143dbcf66683ff85044b75011bc67",
+    "figures/precision_recall.pdf": "578e9cb3fe5f435b15e7ac6db85ecaaae5dd1aa04207215cb68019b4105bb13f",
+    "figures/precision_recall.png": "2800d008c825284648bffa4a491cd2686f9e5f4e638f1aa75e5daf44f0bf7f36",
+    "figures/runtime_memory.pdf": "4baa75f90b2730d8b4c673e2e9d7f14be3611626c1eac081f252bc7d33d3aaf8",
+    "figures/runtime_memory.png": "e7fd70e8c89791de33583cb00a1181c85661d679937d7c4f3d8665b5d52974e6",
+    "figures/tgn_ablation.pdf": "a8a47e3d095f129579ddb7204c516f5e5884bfb8e72ae6e103497e94f3402590",
+    "figures/tgn_ablation.png": "d5b77ba954d5c3569ebd4bd6ea0275e3719ad96468cfb4c595f7e2651e5136a7",
+    "limitations.md": "32b6ee151774487adb447395d75901b34fdc388c1f603800b48c6760c2d6df70",
+    "per_seed/metrics.csv": "ebb36c8e68f1a7cfb8981be60a209d99a1f05820f6ab54e36710ed8ecfdca68c",
+    "README.md": "04faf95fa4010d4ba20fe4aa072781e0ea1806f7c68c21608540c2b26d7ae436",
+    "summary.json": "f119339e666276cc7eced512d1fc780de9578d281c76794876c79339fada97fb",
+    "summary.md": "a90d9011a2ad78f0ba95ecc21a2e64b45f18686064fabc6155be9a028e53119c",
+    "tables/comparison.csv": "532c47458100a825af39a8ac67b4e9a499a20a3d674251904e60ab4fb5fda900",
+    "tables/comparison.md": "7d6ec8c3bd49df8dc64dd8915f5f9fff73bf3d6a5ad292489c97735cc60bdfde",
+    "tables/comparison.tex": "b2945fe4c61963b4d410a5357590a94850a2aa95b3d1fd72d1711d105d1c7287",
+    "tables/paper_comparison.csv": "a119eb939624340767f11fcd0c00dac3d97f78e063ee8ca0066f4c5bd285b031",
+    "tables/paper_comparison.md": "92f89b10f2552f6865639b2e43d7e7f4c32c84390b4e5d5a03108308dcb5e496",
+    "tables/paper_comparison.tex": "f6c68c9073068eea939fc20b322388c22a69348f1b1049a32f57273fd9b6dd5a",
+    "tables/path_metrics.csv": "8f780b825adbf5d923ed386383acff587d560ed138ed28a3db83139ed83a5eb9"
+  }
+}

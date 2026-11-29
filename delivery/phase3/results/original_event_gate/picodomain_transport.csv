@@ -1,0 +1,7 @@
+dataset,model,policy,eligible_events,review_budget,boundary_ties,chosen_at_boundary,event_alerts,generated_paths,path_reviews,references,excluded_failed,first_hops_observable,all_hops_observable,first_hits,full_hits,first_recall,full_recall,unmatched_path_reviews
+picodomain_transport,history_xgb,frozen,3517,36,,,0,0,0,1,0,1,1,0,0,0.0,0.0,0
+picodomain_transport,history_xgb,one_percent,3517,36,516,35,36,0,0,1,0,1,1,0,0,0.0,0.0,0
+picodomain_transport,tgnn,frozen,3517,36,,,0,0,0,1,0,1,1,0,0,0.0,0.0,0
+picodomain_transport,tgnn,one_percent,3517,36,1,1,36,0,0,1,0,1,1,0,0,0.0,0.0,0
+picodomain_transport,tgnn_xgb_stack,frozen,3517,36,,,0,0,0,1,0,1,1,0,0,0.0,0.0,0
+picodomain_transport,tgnn_xgb_stack,one_percent,3517,36,296,3,36,0,0,1,0,1,1,0,0,0.0,0.0,0

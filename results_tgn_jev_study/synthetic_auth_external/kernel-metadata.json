@@ -1,0 +1,14 @@
+{
+  "id": "supsen/latmove-synthetic-auth-prep-20261124",
+  "title": "LatMove Synthetic Auth Prep 20261124",
+  "code_file": "prepare_synthetic_auth.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["codewithdaniel1/synthetic-enterprise-auth-logs/2"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

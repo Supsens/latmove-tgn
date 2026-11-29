@@ -1,0 +1,43 @@
+{
+  "dataset_hash": "3920cfe0063eb2eca9b98cf961fb4de72fb8acead0b83d74698b3a18934ca7c0",
+  "seed": 42,
+  "configuration": {
+    "prior_count_offset": 1
+  },
+  "supervision": "unsupervised streaming history",
+  "validation_rule": {
+    "configured_budget_per_million": 1000,
+    "validation_event_count": 18109,
+    "target_alert_count": 18,
+    "achieved_alert_count": 0,
+    "achieved_validation_alerts_per_million": 0.0,
+    "threshold": 1.0,
+    "threshold_semantics": "strict"
+  },
+  "train_seconds": 0.0024733789999800138,
+  "fit_sample_sizes": {
+    "train": 71891,
+    "validation": 18109,
+    "test": 90000
+  },
+  "training_source_sha256": "a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489",
+  "expert_identities": null,
+  "arm": "rarity",
+  "metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 42300,
+    "tn": 47700,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "average_precision": 0.7906912917563951,
+    "false_alerts_per_million": 0.0,
+    "detection_delay_seconds": null,
+    "test_alerts_per_million": 0.0
+  },
+  "sha256": {
+    "validation_predictions.parquet": "811b07c64ddc477a78b863924076c031a267af4ff585910ae824cd4d13b476c9",
+    "test_predictions.parquet": "9eab3c1c248801fa102e2816ed46dbe07810d8253162a1c9566e66ecd73b9681"
+  }
+}

@@ -1,0 +1,4 @@
+study,id,label,seed,average_precision,precision,recall,f1,true_alerts,false_alerts,false_alerts_per_million,test_alerts_per_million,threshold,threshold_semantics,validation_alerts,validation_alerts_per_million
+xgb_fusion,xgboost_supervised-s42,XGBoost (supervised),42,0.6316677708218162,0.24342105263157895,0.74,0.36633663366336633,37,115,460.0,607.878424315137,0.1409430205821991,inclusive,100,999.4802702594651
+xgb_fusion,tgn-s42,Base TGN,42,0.0018706191257306611,0.0,0.0,0.0,0,776,3104.0,3103.379324135173,0.9728555083274841,inclusive,100,999.4802702594651
+xgb_fusion,fixed_xgb_tgn-s42,Fixed 50:50 XGBoost + TGN,42,0.06409395206313774,0.03515625,0.36,0.06405693950177936,18,494,1976.0,2047.5904819036193,0.9933484588014232,inclusive,100,999.4802702594651

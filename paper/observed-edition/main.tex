@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr,amsmath}
+\usepackage[a4paper,left=23mm,right=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{teal}{HTML}{085D58}\definecolor{ink}{HTML}{193B40}
+\color{ink}\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\sffamily Tracepoint}\fancyhead[R]{\small\sffamily Authentication path reconstruction}
+\fancyfoot[R]{\small\sffamily\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\renewcommand{\arraystretch}{1.18}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\captiontext}[1]{{\small #1}\par}
+\input{numbers}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{teal} AUTHENTICATION SECURITY \hfill 28 November 2026}\par\vspace{5pt}
+{\raggedright\fontsize{24}{27}\selectfont\bfseries When do two sign-ins belong to the same path?\par}
+{\large Auditing a temporal graph ranker against independent transaction receipts}\par\vspace{4pt}
+\textbf{Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, and E. Deepak}\\
+{\small Department of CSE (AIML \& IoT), R\&AI, VNR Vignana Jyothi Institute of Engineering \& Technology. Project guide: Ms. Ch. Divya.}
+
+\subhead{Abstract}
+A graph can connect two sign-ins at a shared host even when they belong to different transactions. In an earlier replay of 250,050 sampled Los Alamos National Laboratory (LANL) records, none of 50 tagged sign-ins had an eligible recorded predecessor. We examine observation density, timestamp precision and route selection. Caller-side completion records verify 384 two-event transactions in each of three continuous application captures. With a cap of five distinct routes per block, preserving native time changed exact recovery from \FastLegacyHits{} to \FastNativeHits{} in the fast workload and from \SlowLegacyHits{} to \SlowNativeHits{} in the slower workload. We then fitted a pair ranker on both captures and froze it before collecting eight previously unseen business routes. On this prospective holdout it recovered \ConfirmFit{} pairs against \ConfirmNative{} for the native-time baseline in 60 reviews each. \EnterpriseAbstract{} Real enterprise incident-path recall remains unmeasured.
+
+\section{The question behind zero out of fifty}
+Consider successful sign-ins $e_1:A\!\to\!B$ and $e_2:B\!\to\!C$ for distinct hosts. Their directions and observation times can establish \emph{eligibility}. Proving they belong to one transaction requires a separate record linking those exact events. Proving malicious intent requires another kind of evidence again. This study records which of these claims each data source can support.
+
+Hopper used authentication context to infer possible login paths and evaluated alerts on an enterprise trace~\cite{hopper}. Temporal graph networks model earlier interactions at an event's endpoints~\cite{rossi}. We use previously fitted graph and tree models and ask a narrower question: which verified event pairs reach a fixed review queue, and where do the remaining pairs disappear?
+
+\newpage
+\section{What the earlier evidence establishes}
+The original simulator identified the first two event IDs of every completed scenario. All 779 eligible reference pairs reached the candidate inventory and survived route selection. Eight shifts at five reviews offered only 40 slots. The previous graph model selected 16 exact matches. Eleven other slots went to ordinary background chains and seven joined events from different scenarios. Six selected other incident positions or prefixes of incomplete incidents.
+
+In a second experiment, sixteen fresh generator draws supplied 1,556 eligible references. At five reviews per shift the previous graph model found 35 exact starts, the account-and-protocol agreement model found 46, and the full continuity model found 39. At fifty reviews those counts were 260, 308 and 481. The full model therefore provides the frozen baseline for testing observation-time precision, with its performance at modest review depth open to empirical evaluation.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{31mm}X p{38mm}@{}}\toprule
+Source & Basis for matching & Unit measured\\\midrule
+AuthChain generator & Scenario records provide ordered event IDs & Simulated incident prefix\\
+LANL enterprise & Publisher identifies individual red-team login tuples & Tagged sign-in and possible prior observations\\
+PicoDomain archive & Known host sequence and time windows; two later hops lack a matching strict-auth observation & Host/time compatibility\\
+Controlled application & Callers record the two IDs returned by the authenticating services & Exact benign transaction\\\bottomrule
+\end{tabularx}\end{center}
+\captiontext{\textbf{Table 1.} A time-compatible sign-in can be counted in an availability audit without being assigned to a confirmed incident.}
+
+\subhead{Why the previous real-data test could return zero}
+The original LANL test extract retained 50 unambiguous published tags and 250,000 sampled other records from a test population of 66,599,593 sign-in records. The frozen heads scored 164,432 proposals across 27 independently initialized shifts. None contained a tagged terminal. Reviewing individual events instead recovered 13 of 50 tags with the same 135 slots. Since the entire pair inventory had zero tagged terminals, the experiment could not estimate conditional ranking quality for that endpoint.
+
+LANL publishes timestamp, user and source/destination information for tagged events, without a pointer to a causal predecessor~\cite{lanl}. Our source review also examined public range and simulation records. Step-level process labels, a known visit to a host, and a direction-compatible network flow are each informative, but none supplies a missing successful authentication event ID.
+
+\newpage
+\section{A continuous capture with independent receipts}
+Eight logical services on one Windows machine accept fixed local business requests over loopback HTTP. Each destination authenticates the request with a short-lived signed message and a service-specific key, records a fresh random event ID, and returns it. For a two-call transaction, the intermediate service issues a fixed downstream request after accepting the first. Four of eight business routes preserve the principal; the other four use a service identity on the second call.
+
+The receiving services write an uninterrupted passive event log. Each client independently journals the returned event ID, transaction and step, endpoints, principal, response status, and request start and completion times. Reconciliation requires one response for each observed event, matching endpoint and outcome, and a downstream request nested inside the first call. The passive scorer never receives the transaction IDs, operation type, ordinal, or receipt times. The reference is independently recorded within the same instrumented application. It has no external incident adjudicator.
+
+Each run comprises 12 work blocks. A block contains 32 two-call workflows and 64 independent calls, drawn from the same services and employee pool. Up to eight jobs overlap. The services drain the block before the next begins and continue listening through each pause. Each capture has 1,536 authentication attempts and 384 verified transactions. Six single calls per block are intentionally denied. Actual clock readings are retained as integers in nanosecond units from the Windows precise wall clock. A timestamp unit alone does not establish the clock's effective resolution.
+
+\subhead{Two workload cadences}
+The fast capture used 1--3 ms between submissions and 6--14 ms of relay processing. The uninterrupted block span was \FastSpan{} s. Because this short workload strongly favors fine time resolution, a second cadence was registered after the fast ranking was sealed and before its receipt-matched results were tabulated. It used 20--40 ms submissions and 0.5--2.5 s relay processing. Its measured span was \SlowSpan{} s. For the original three-arm comparison, both captures were evaluated with the settings fixed in advance. Their results informed a separate prospective experiment in Section~\ref{sec:fit}.
+
+\subhead{A priori scoring and workload}
+The retained continuity head is a 60-tree XGBoost model~\cite{xgb} trained on 9,235 synthetic pairs, including 102 exact positives. Its inputs combine elapsed time, prior edge frequency, upstream history and graph scores, account and protocol agreement, and earlier activity at the source and relay. The baseline and its two timing controls keep the same fitted weights throughout. For each evaluation we seal the candidate IDs, scores, route representatives and ranks before joining the response journal.
+
+\newpage
+\section{Time resolution changes what the model can rank}
+The \emph{whole-second} baseline floors the observed times using the released convention. The \emph{native-time} model changes ordering, historical context and elapsed time to use the recorded precision. Both keep the same learned weights, express numeric durations in seconds, batch genuine ties, and retain at most 32 candidate predecessors per terminal event. Both select one scored representative per ordered three-service route in each block.
+
+The \emph{agreement/short-gap} control uses the same native candidates. It orders known equal principals first, then shorter measured gaps, then the frozen score and stable candidate identity. This rule was specified before scoring. Within a block each method can issue at most five reviews at the primary budget. A queue with too few eligible routes spends fewer slots.
+
+\begin{center}\small\begin{tabular}{@{}llrrrr@{}}\toprule
+Capture & Method & Proposed$^*$ & Represented$^*$ & Reviews & Exact hits\\\midrule
+\StageRows\bottomrule
+\end{tabular}\end{center}
+\captiontext{\textbf{Table 2.} $^*$Counts of receipt-verified pairs among all candidates and among route representatives. Each capture has 384 reference pairs. Reviews and exact hits are measured at five slots per block.}
+\begin{center}\includegraphics[width=.97\linewidth]{budgets.pdf}\end{center}
+\captiontext{\textbf{Figure 1.} Exact two-event transactions retrieved at three prespecified budgets. The horizontal axis gives the maximum number of distinct routes per block. Each panel uses the same vertical scale.}
+
+\newpage
+\section{Why verified pairs still disappear}
+In the fast capture, \FastTies{} of 384 verified pairs fell within one whole second. In the slow capture, this occurred for \SlowTies{}. The baseline discards a tied pair because the data it consumes cannot establish which observation came first. Native timestamps can restore a genuine order when the two observed values differ. Inventing a tie order from row position would instead let export formatting decide causality.
+
+\subhead{Repeated routes compete for a single representative}
+Every block contains four independent executions of each of eight true business routes. Even an oracle can keep only eight of its 32 true transactions if it retains one occurrence per route. With five review slots the absolute maximum across twelve blocks is 60 of 384. In the fast run the native head proposed \FastNativeGen{} true pairs, retained \FastNativeRep{} as route representatives and delivered \FastNativeHits{} to review. In the slow run these counts were \SlowNativeGen{}, \SlowNativeRep{} and \SlowNativeHits{}. The difference between the first two counts is an observable loss attributable to representative selection; the difference between the last two is the budget cutoff.
+
+\subhead{Identity changes at the relay}
+\IdentityText{} A persistent principal helps distinguish some pairs, yet independent requests draw on the same identity pool. Conversely, an authenticated service can legitimately act on its own credentials downstream. Principal changes are assigned by route in this experiment, so these counts cannot isolate an identity effect from the route itself.
+
+\subhead{One transaction from the response journal}
+\ExampleText{} The same inspection is available for every reference in the prototype. It exposes the measured gap and the matching event IDs that were returned by the two services.
+
+\subhead{Interpreting the paired counts}
+\PairedText{} The 12 blocks in each capture reuse one service graph, one workload design, and one machine. A difference in counts measures behavior on the recorded workload. It cannot be converted into a cross-organization accuracy estimate or an incident-detection rate.
+
+\newpage
+\section{Prospective test on new business routes}\label{sec:fit}
+After reviewing the timing results, we amended the earlier restriction on using the captures for ranking development. We preserved the original comparisons and used the fast and slow runs as labeled development data. Only the subsequently collected third run is a holdout for the new model. Every positive had to match both IDs in a transaction receipt. All other proposed pairs were negatives for this reconstruction target because the caller and receiver inventories reconciled in full. We fixed the features, regularization, test cadence, new route set and review budget in a separate protocol before the third run.
+
+\subhead{A fitted alternative to the short-gap rule}
+The new logistic model combines the frozen continuity score and principal agreement with elapsed seconds, intervening successful inbound and outbound activity at the relay, timing relative to prior gaps between successful relay events in either direction, and the prior concentration of an account's departures at the relay. These inputs describe how busy the intermediate service was and whether it commonly used the observed identity. They contain no literal service, principal, route or transaction identifiers. The fit standardizes features on 22,669 development candidates, including 768 positives, and uses balanced class weights and L2 regularization with $C=1$. Scores order competing pairs; the resulting probabilities are not estimates of enterprise incident risk.
+
+\subhead{A later capture after the weights were frozen}
+The third run used the same eight logical services but changed all eight ordered business routes. Submissions were separated by 10--20 ms and relay processing by 0.12--0.65 s. Its measured span was \ConfirmSpan{} s. The twelve blocks retained 384 verified transactions and 768 independent calls. Every arm saw the same passive records and the same per-block five-review limit.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Method & Proposed$^*$ & Represented$^*$ & Reviews & Exact hits\\\midrule
+\ConfirmRows\bottomrule\end{tabular}\end{center}
+\captiontext{\textbf{Table 3.} Prospective results on previously unseen directed route triples. $^*$Counts only verified transaction pairs. All proposed pairs were scored without access to the confirmation receipts.}
+
+\ConfirmText{} These counts describe transfer to new routes and a new cadence inside one instrumented application. Independent site and incident validation would test a different claim.
+
+\newpage
+\section{Enterprise coverage and conclusions}
+\input{enterprise}
+
+\subhead{What changed in Tracepoint}
+The prototype retains whole-second scoring for inputs that supply only seconds. For captures with native timestamps the scorer preserves the observed order and emits event IDs, gaps, route representatives and ranks. Optional independent references can be evaluated after sealing the scores. The offline study view shows recovered and missed pairs. The archive contains the three controlled event logs, response receipts and comparison tables.
+
+\subhead{Limits of the evidence}
+The controlled work used a single clock, logical application services on loopback, short transactions, a known set of legitimate routes, and a bounded queue. HMAC authenticates the calling service's signed request; the employee or delegated name is an application assertion. The logs do not establish behavior across independently synchronized hosts, Windows interactive logons or a compromised account. The enterprise data supply real activity but do not connect a tagged sign-in to a verified predecessor. Testing real incident-path recall still requires independent ordered sign-in IDs from a continuously recorded incident.
+
+{\footnotesize
+\begin{thebibliography}{4}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{hopper} G. Ho et al. \href{https://www.usenix.org/conference/usenixsecurity21/presentation/ho}{Hopper: Modeling and detecting lateral movement}. USENIX Security, 2021.
+\bibitem{rossi} E. Rossi et al. \href{https://arxiv.org/abs/2006.10637}{Temporal graph networks for deep learning on dynamic graphs}. 2020.
+\bibitem{xgb} T. Chen and C. Guestrin. \href{https://doi.org/10.1145/2939672.2939785}{XGBoost: A scalable tree boosting system}. KDD, 2016.
+\bibitem{lanl} A. D. Kent. \href{https://csr.lanl.gov/data/cyber1/}{Comprehensive, multi-source cybersecurity events}. Los Alamos National Laboratory, 2015. DOI 10.17021/1179829.
+\end{thebibliography}}
+\end{document}

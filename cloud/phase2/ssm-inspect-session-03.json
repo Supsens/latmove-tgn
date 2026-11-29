@@ -1,0 +1,7 @@
+{
+  "commands": [
+    "ps -eo pid,args | grep -E 'part-001|phase2|pytest|pip' | grep -v grep || true",
+    "tail -100 /var/log/phase2-bootstrap.log",
+    "cat /opt/phase2/evidence/verification.log /opt/phase2/evidence/ruff.log /opt/phase2/evidence/analysis.log /opt/phase2/evidence/session-status.json 2>/dev/null || true"
+  ]
+}

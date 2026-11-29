@@ -1,0 +1,9 @@
+{
+  "stage": "classical",
+  "arms": [
+    "logistic",
+    "xgboost_supervised",
+    "rarity",
+    "isolation_forest"
+  ]
+}

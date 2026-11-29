@@ -1,0 +1,12 @@
+{
+  "commands": [
+    "set -eu",
+    "/opt/phase2/venv/bin/aws s3 cp s3://mlcha-2026-908768512420/latmove/phase2-20261111/session-01/source-v2.zip /opt/phase2/source-v2.zip --only-show-errors",
+    "echo '65961ca15d15ccda436a48ecfefaea25562aac32b0fc23d5cbc811445b338c23  /opt/phase2/source-v2.zip' | sha256sum -c -",
+    "mkdir -p /opt/phase2/source-v2",
+    "unzip -q /opt/phase2/source-v2.zip -d /opt/phase2/source-v2",
+    "ln -s /opt/phase2/venv /opt/phase2/source-v2/.venv",
+    "mkdir -p /opt/phase2/source-v2/.build",
+    "systemd-run --unit=phase2-export-lab-v2 --working-directory=/opt/phase2/source-v2 /bin/bash -c 'source /opt/phase2/venv/bin/activate; source /opt/phase2/runtime/environment; export PYTHONPATH=/opt/phase2/source-v2/src:/opt/phase2/source-v2; export STAR_TGN_DEADLINE=$(( $(cat /opt/phase2/start-time) + 6300 )); python -m ruff check cloud/phase2 src/latmove_tgn/streaming src/latmove_tgn/connectors src/latmove_tgn/api/live_app.py src/latmove_tgn/api/live_routes.py src/latmove_tgn/api/live_schemas.py tests/phase2 > /opt/phase2/evidence/ruff-v2.log 2>&1; python -m cloud.phase2.session_jobs export && python -m cloud.phase2.session_jobs lab'"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "lr.npz": "0a0d1fd665e7e920ef7950fc0db9b4956483b09196986df0c50fc77a54a87e73",
+    "off.npz": "5c1f4fd1fa9e1164143c2dd4988091b620732ca7f9ddb73b8cd389b4997abddf",
+    "xgb_current.ubj": "ccad20228867f41d7d0e9b1d75b2c10983ba307fe5e8053301b949da9239f907",
+    "xgb_history.ubj": "30add35347c6d0893559ef5dc5b6e16ae7e43593c2ada3d2a2ffe29dff27de07"
+  },
+  "original_study_sha256": "0bebe3c8938ca46a3dfb962da0fbb1ee8e8b881686108b676bee57bfcdb099cc",
+  "validation_rows": 100052
+}

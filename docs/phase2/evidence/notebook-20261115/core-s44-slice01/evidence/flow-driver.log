@@ -1,0 +1,12 @@
+/tmp/latmove-session-1795509374440967276/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+{"model": "tgn_attn", "epoch": 1, "loss": 0.12744625524841735, "selection_metric": 0.004055021030475327, "best": 0.004055021030475327}
+{"model": "tgn_attn", "epoch": 2, "loss": 0.11150676962947531, "selection_metric": 0.0032456278018180088, "best": 0.004055021030475327}
+{"model": "tgn_attn", "epoch": 3, "loss": 0.09514149287640548, "selection_metric": 0.0036029227589405074, "best": 0.004055021030475327}
+{"model": "tgn_attn", "epoch": 4, "loss": 0.10534636233494216, "selection_metric": 0.0012122598113269158, "best": 0.004055021030475327}
+{"model": "gru", "epoch": 1, "loss": 0.8543604791149445, "selection_metric": 0.011715853234531259, "best": 0.011715853234531259}
+{"model": "gru", "epoch": 2, "loss": 0.5783080307655947, "selection_metric": 0.013027162410292328, "best": 0.013027162410292328}
+{"model": "gru", "epoch": 3, "loss": 0.4043327682953472, "selection_metric": 0.012337120990432689, "best": 0.013027162410292328}
+{"model": "gru", "epoch": 4, "loss": 0.28759824347905516, "selection_metric": 0.014296449140967374, "best": 0.014296449140967374}
+{"model": "gru", "epoch": 5, "loss": 0.21546353820226338, "selection_metric": 0.015373502188831436, "best": 0.015373502188831436}
+{"model": "gru", "epoch": 6, "loss": 0.17137198795924674, "selection_metric": 0.015386323086842325, "best": 0.015386323086842325}

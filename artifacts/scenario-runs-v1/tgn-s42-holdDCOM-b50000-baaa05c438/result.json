@@ -1,0 +1,22 @@
+{
+  "run_id": "tgn-s42-holdDCOM-b50000-baaa05c438",
+  "model_name": "tgn",
+  "seed": 42,
+  "held_out_technique": "DCOM",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.7770463228225708,
+  "test_event_count": 670,
+  "test_path_count": 30,
+  "alert_count": 23,
+  "path_count": 0,
+  "average_precision": 0.23500302549406712,
+  "precision": 0.13043478260869565,
+  "recall": 0.02654867256637168,
+  "f1": 0.044117647058823525,
+  "false_alerts_per_million": 35906.642728904844,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

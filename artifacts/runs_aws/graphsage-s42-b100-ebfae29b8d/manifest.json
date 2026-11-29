@@ -1,0 +1,76 @@
+{
+  "run_id": "graphsage-s42-b100-ebfae29b8d",
+  "model_name": "graphsage",
+  "dataset_name": "lanl",
+  "dataset_hash": "f087dcfa1e9a7a61f7378028e04f179186e9d9f574817353578632ace36c2d21",
+  "source_hashes": {
+    "auth": "eee54f2ee202756f25e403b7b896ec1d4c6152f1ab65fc1b5beb3a3187faf53d",
+    "redteam": "e8ffba5383035389b0de67ccbe8ec61ba10d3cb4467e754cb9f5188b3d7a4aff"
+  },
+  "split_event_id_hashes": {
+    "test": "6b2d05e46ddef97c5244ebc7b756ebe8f6eaabb8796efaadec3d1bf8bc35de73",
+    "train": "22cd50af797425d4763de935f3a6ed44c59317cc36da4715094f94c8ae5b864e",
+    "validation": "b1708d68c8f698a633e9d2e3dd0ae1dc6e575e07bca30b4fcc8a025d5f1932c7"
+  },
+  "split_event_counts": {
+    "test": 100700,
+    "train": 25000,
+    "validation": 100000
+  },
+  "labelled_event_count": 700,
+  "redteam_label_rows": {
+    "duplicate_rows": 34,
+    "raw": 749,
+    "unique_keys": 715
+  },
+  "redteam_join": {
+    "ambiguous_auth_rows": 2,
+    "ambiguous_unique_keys": 1,
+    "labelled_auth_rows": 700,
+    "matched_unique_keys": 700,
+    "policy": "evaluate only published unique keys with exactly one authentication match; exclude unmatched in the eligible LogOn horizon and ambiguous keys",
+    "unmatched_unique_keys": 14
+  },
+  "feature_version": "causal-case-control-v3",
+  "feature_scaling": "train-zscore-v1",
+  "feature_mean": [
+    19.05772,
+    1361.8756,
+    138.4,
+    2.77524,
+    199.41732,
+    0.002643386969697406,
+    3.86208,
+    5.05856,
+    0.16128,
+    0.003,
+    1259.17368
+  ],
+  "feature_std": [
+    48.96464835370106,
+    2406.6602132176117,
+    772.1407403835133,
+    5.3967993238956,
+    145.9381275884325,
+    0.04207376638928076,
+    4.798301582185096,
+    0.5946517690211641,
+    0.3677890177805749,
+    0.05469003565550127,
+    2521.3058895253585
+  ],
+  "configured_alert_budget_per_million": 100,
+  "validation_event_count": 100000,
+  "target_validation_alert_count": 10,
+  "achieved_validation_alert_count": 10,
+  "achieved_validation_alerts_per_million": 100.0,
+  "threshold": 0.9998733401298523,
+  "threshold_semantics": "inclusive",
+  "alert_budget_per_million": 100,
+  "seed": 42,
+  "git_revision": "712a116a054d619068dd9f66568f520da5c49aa8",
+  "event_count": 100700,
+  "alert_count": 5,
+  "path_count": 0,
+  "derived_from_run_id": "graphsage-s42-b10-b2e8174c8b"
+}

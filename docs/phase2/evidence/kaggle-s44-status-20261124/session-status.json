@@ -1,0 +1,16 @@
+{
+  "state": "complete",
+  "returncode": 0,
+  "job": "core",
+  "provider": "kaggle",
+  "started_unix": 1795525135.890811,
+  "finished_unix": 1795532876.7257378,
+  "error": null,
+  "input_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+  "gpu_requested": false,
+  "scope": "requested stages/seeds",
+  "seeds": [
+    44
+  ],
+  "minutes": 180
+}

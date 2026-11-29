@@ -1,0 +1,143 @@
+{
+  "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2021MicroservicesTraces/MSCallGraph/MSCallGraph_12.tar.gz",
+  "prefix_sha256": "6949729fe768fd011a3ab47506f427e9c55f1ef6a91be8bf66ede6fa7067b44c",
+  "source_rows": 42412,
+  "admitted_rows": 4058,
+  "reference_counts": {
+    "admitted_call_keys": 3868,
+    "absent_or_nonunique_parent": 2590,
+    "unique_publisher_links": 1136,
+    "duplicate_child_key_or_root": 142,
+    "timestamp_tie": 55,
+    "return_to_source": 113,
+    "reversed_time": 10,
+    "eligible_unique_links": 958
+  },
+  "model_seal": {
+    "format": "observed-auth-v1",
+    "events_sha256": "c4cc7e06ef8c2b34298207297b9c4a3777b550be970899f7e20f784805a8a3f0",
+    "model_sha256": "dfff71f740bee21b42f9c5dc75eb95ec91c1e4486470bfd3986783296989aa6c",
+    "candidates_sha256": "c26ad4a87b771613e58c64ef66279b13432e269b9b7ecdd6bf25c4a942722ab5",
+    "queues_sha256": "cfc0b30547f09eee58058bb982dcb14b36f18056301f46dc3bccf1777a7242d4",
+    "blocks": {
+      "120": 320,
+      "121": 396,
+      "122": 726,
+      "123": 457,
+      "124": 384,
+      "125": 452,
+      "126": 282,
+      "127": 311,
+      "128": 371,
+      "129": 359
+    },
+    "arms": [
+      "legacy",
+      "native",
+      "agreement",
+      "calibrated"
+    ],
+    "calibrated_sha256": "ef4f3c479bc06d5b5713481335cb6b4ddde1ed398392f5517b9c305ed2226113"
+  },
+  "unique_proposals": 25652,
+  "proposed_reference_links": 958,
+  "review": {
+    "native": {
+      "ambiguous_same_parent_keys": 2,
+      "reviews": 50,
+      "hits": 3,
+      "hits_by_block": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "blocks": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ]
+    },
+    "calibrated": {
+      "ambiguous_same_parent_keys": 0,
+      "reviews": 50,
+      "hits": 0,
+      "hits_by_block": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blocks": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ]
+    },
+    "shortest_gap": {
+      "ambiguous_same_parent_keys": 6,
+      "reviews": 50,
+      "hits": 32,
+      "hits_by_block": [
+        3,
+        3,
+        0,
+        5,
+        4,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "blocks": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ]
+    }
+  },
+  "overlap_audit": {
+    "discovery_sha256": "1048a22c4982e63789eeb826c6ac74e851e1417bc955254f83088ac4a0455b7f",
+    "protocol_sha256": "5c064585253a2a156f7a3d08043d5a9287e06f8ccaf8d59de81f0245a6603361",
+    "before_exclusions": 42412,
+    "discovery_trace_count": 950,
+    "followup_trace_count": 861,
+    "shared_traces": 0,
+    "shared_trace_rpc_keys": 0,
+    "excluded_rows": 0
+  }
+}

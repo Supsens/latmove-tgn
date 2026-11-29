@@ -1,0 +1,9 @@
+{
+  "job": "static-controls",
+  "returncode": 0,
+  "state": "complete",
+  "started_unix": 1795061289.9925256,
+  "finished_unix": 1795061779.960411,
+  "program_sha256": "e8bf4b6851fc74c325609b0cff0ae83117769c210c90e2144a085440ad2414e9",
+  "scope": "three requested seed-42 static controls"
+}

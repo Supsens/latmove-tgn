@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr,amsmath}
+\usepackage[a4paper,left=22mm,right=22mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{teal}{HTML}{06665D}\definecolor{ink}{HTML}{1F3542}
+\color{ink}\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\sffamily Tracepoint}\fancyhead[R]{\small\sffamily Two-hop authentication retrieval}
+\fancyfoot[R]{\small\sffamily\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\renewcommand{\arraystretch}{1.17}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\captiontext}[1]{{\small #1}\par}
+\input{measurements}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{teal} AUTHENTICATION SECURITY \hfill 28 November 2026}\par\vspace{5pt}
+{\raggedright\fontsize{23}{26}\selectfont\bfseries Ranking two-hop authentication leads with account continuity\par}
+{\large A fixed-workload experiment and a chronological LANL replay}\par\vspace{3pt}
+\textbf{Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, and E. Deepak}\\
+{\small Department of CSE (AIML \& IoT), R\&AI, VNR Vignana Jyothi Institute of Engineering \& Technology. Project guide: Ms. Ch. Divya.}
+
+\subhead{Abstract}
+An analyst can review only a few sign-in sequences per shift. We examine why a temporal graph ranker recovered \OldHits{} of \OldRefs{} simulated incident prefixes in \OldSlots{} reviews. Every reference reached the ranking stage. The queue had room for at most forty matches, and ordinary simulated sign-in chains occupied eleven slots. We added cross-event account and protocol agreement and the account's earlier activity at the source and intermediate host. Across sixteen fresh simulator draws, the extended head recovered \SN{} exact prefixes in \SSlots{} reviews, against \SG{} for the previous graph head. The agreement-only ablation recovered \SA{}. We then applied the frozen models to \RealRows{} real, de-identified Los Alamos National Laboratory (LANL) authentication records. None of the \RealTags{} tagged events had a qualifying earlier incoming sign-in to its source in the same sampled shift. In an exploratory comparison at equal workload, reserving one slot per shift for individual sign-ins retrieved \MixedTags{} tagged events. Reviewing individual sign-ins in all five slots retrieved \SingleTags{}. These results measure event retrieval and leave the preceding route unknown.
+
+\section{What counts as a recovered prefix?}
+For observed successful sign-ins $A\!\to\!B$ and $B\!\to\!C$, a shared host and increasing timestamps establish a possible connection. In the simulation, a match requires the identities of both events, in order, at positions one and two of a completed incident. A second occurrence of the same host sequence is a different lead. On LANL, published tags identify individual events. We can ask whether a reviewed pair ends in a tagged event, but cannot identify its causal predecessor from those tags.
+
+Prior authentication-graph work ranks unusual edges~\cite{bowman}. Hopper combines inferred login paths and user context to prioritize investigations~\cite{hopper}. Our comparison tests account and protocol agreement jointly, then measures the incremental value of earlier account activity on the same two-event proposals. It also measures how many references survive long enough to receive any score.
+
+{\footnotesize\textbf{Registered project:} Temporal Graph Neural Networks for Lateral Entry Attacks and Path Detection and Generalization to Unseen Attacks.}
+
+\newpage
+\section{Locating the original misses}
+The starting point was eight previously evaluated draws from the project's AuthChain v2 simulator. We reopened the frozen score ledgers, reapplied route deduplication and compared the ranked event-ID pairs with the original references. We regenerated the simulator streams and matched their hashes before using scenario labels to explain occupied slots.
+
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+Earlier graph queue at five reviews per shift & Count\\\midrule
+Completed reference prefixes & \OldRefs\\
+Exact prefixes in the candidate inventory & 779\\
+Exact prefixes surviving route deduplication & 779\\
+Maximum possible hits across eight five-slot queues & \OldSlots\\
+Exact prefixes actually reviewed & \OldHits\\
+Exact representatives ranked below position 50 & \OldDeep\\\bottomrule
+\end{tabular}\end{center}
+\captiontext{\textbf{Table 1.} Reference recall was $16/779=2.05\%$. A perfect ranker at this workload could reach $40/779=5.13\%$. The observed yield was $16/40=40\%$ of reviewed slots.}
+
+\subhead{Which sequences consumed the other 24 slots?}
+\Ordinary{} pairs belonged to the same ordinary simulated background chain. \Mixed{} joined observations from different scenarios. \Interior{} belonged to the same simulated incident in another position, and \Incomplete{} matched the first two events of an incident whose later route included a failed hop. The latter six remain meaningful investigative observations under a different endpoint. Their event IDs did not match an eligible completed-incident prefix. This partition explains what the old ranker selected. It cannot identify a unique underlying cause for each score.
+
+\subhead{The proposed change}
+The original history head used elapsed time, prior frequency of each directed host pair and two frozen history-model scores. The original graph head added two temporal graph scores. Neither compared the observed account, authentication type or logon type across the two hops. A coincidental meeting at a busy host could therefore receive a high score without evidence of a shared account.
+
+We add six binary fields that encode availability and agreement for each of the three attributes. The full model adds five more fields for earlier account activity. Ordinary scripted background chains also preserve these attributes, so agreement alone supplies evidence of continuity, not an incident verdict.
+
+\newpage
+\section{Fit, freeze and evaluate}
+\subhead{Common candidate inventory}
+Each two-hop sequence stays within one site, links two successful remote authentications, visits three different hosts, and advances strictly in time. The candidate search retains at most 32 predecessors per terminal observation within 24 hours. Shorter gaps take priority and stable event-ID hashes resolve ties. No model score or reference label enters this search. Each head chooses one representative per ordered host route in the shift. It ranks those representatives by descending score, with deterministic candidate-identifier tie breaks. The review queue is computed after the shift closes.
+
+\subhead{Four heads on the same development observations}
+Both original heads and the two extensions use XGBoost~\cite{chen} with 60 depth-three trees, a 0.07 learning rate and random state 42. The training set contains 9,235 candidate pairs, including 102 exact positives from seed 2026. Refitting the two original heads reproduced their archived model hashes. Frozen upstream event scores come from a history tree and an ensemble of three directed temporal-neighborhood networks trained on prepared LANL and a separately published simulator. These graph models pool past messages at the endpoints. Temporal graph networks supply the architectural setting~\cite{rossi}.
+
+The agreement head adds the six observed/equal flags. The continuity head additionally records whether the corresponding account arrived at or departed from the first source before hop one and the relay before hop two, within 30 minutes. Its final flag checks whether the first hop shares the latest same-account incoming timestamp at the relay. Equal-time observations cannot supply prior state to one another. Account strings are normalized for comparison with their domain preserved. Missing accounts cannot demonstrate agreement. Neither fitted head receives account names, host IDs, family labels or generator order.
+
+\subhead{Fresh draws and primary endpoint}
+Seeds 2036--2051 were fixed before inspecting their outcomes. Each draw uses 6,000 background records and the registered 0.40 chained-background parameter. Evaluation begins at second 147600 and ends before second 172800, inside one aligned eight-hour shift. The path heads were fitted on six development family labels. Four other family labels occur in the evaluation partition. The upstream encoders have no certified family exclusion.
+
+The primary comparison is the paired change in exact hits at five reviews between the full continuity head and the previous graph head. The agreement head is the partial-feature control. Smaller and larger budgets characterize workload sensitivity. Average precision (AP) uses positive event-pair labels before route deduplication. The simulator draw is the paired experimental unit. Repeated budgets and candidate pairs share observations.
+
+\newpage
+\section{Results on the fresh simulation draws}
+Across 16 shifts, each head received \SSlots{} reviews for \SRefs{} completed references. The original graph head recovered \SG{} exact starts and the continuity head recovered \SN{}. This increased yield to \SynPrec\% of the reviewed slots. End-to-end reference recall reached \SynRecall\%, with an oracle ceiling of \SynMax\% at the same workload.
+
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Head & Exact hits & Yield (\%) & Recall (\%) & Mean AP\\\midrule
+\SyntheticRows\bottomrule\end{tabular}\end{center}
+\captiontext{\textbf{Table 2.} Counts sum over all fresh shifts. AP is calculated on all candidate pairs in each draw and then averaged across draws. Yield is conditional on being reviewed.}
+
+\begin{center}\includegraphics[width=\linewidth]{fresh-draws.pdf}\end{center}
+\captiontext{\textbf{Figure 1.} At left, paired exact matches for each prespecified seed at five reviews. At right, the same heads at five discrete workload settings. The same references can recur at multiple budgets.}
+
+The full model improved the primary count on \Wins{} draws, tied on \Ties{} and declined on \Losses{}. The median paired change was \MedianDiff{}. At 50 reviews per shift the graph and continuity heads recovered \OldFifty{} and \NewFifty{} starts respectively, using 800 reviews per head. The agreement head recovered \SA{} exact starts at five. Adding the five prior-context fields improved candidate AP on average but reduced hits in the first five slots relative to agreement alone. AP rewards gains throughout the ranking. The top-five measure depends only on the first distinct routes.
+
+\newpage
+\section{Replay on real LANL authentication records}
+LANL released de-identified Windows and Active Directory authentication records and a separate list of red-team observations~\cite{kent,lanl}. We used the existing chronological test partition, seconds 1814402--2591999. Upstream model training ended at second 1209587 and validation at 1814398. The earlier project had already examined this organization's data. Its test extract retained the 50 unambiguous tagged events and sampled 250,000 other records by minimum hash across a population of 66,599,593 eligible events. The untagged population has unknown incident status. This enriched sample covers every shift but thins the host histories used to connect events.
+
+We initialized each of \RealShifts{} aligned eight-hour shifts independently, prohibited cross-shift links, and scored every eligible proposal using the unchanged heads. We sealed candidate IDs, scores and queues before reading the reference column. Across \RealRows{} input records, the process generated \RealCandidates{} pairs ending in \RealTerms{} distinct observed events. The primary endpoint counts distinct tagged \emph{terminal} events in the reviewed leads. Each arm consumed \RealSlots{} reviews at five per shift.
+
+\subhead{Where observability ended}
+All \RealTags{} tagged events were successful remote sign-ins. For every one, the recorded source had zero earlier eligible incoming sign-ins in its sampled shift. Consequently \RealAvailable{} tagged events entered a pair in terminal position. End-to-end terminal-tag retrieval was zero for every head at every budget. Candidate-conditional recall and AP for terminal tags are undefined because the candidate set contains zero positive terminals. The audit localizes this loss before beam pruning or model scoring. It cannot establish whether the unsampled enterprise stream contained the missing connections.
+
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+& \multicolumn{2}{c}{Primary: terminal tags} & \multicolumn{2}{c}{Exploratory: first tags}\\
+Head & Hits at 5 & Available AP & Hits at 25 & Hits at 50\\\midrule
+\RealResults\bottomrule\end{tabular}\end{center}
+\captiontext{\textbf{Table 3.} Each budget is per shift. Dashes denote an undefined metric. First-event results use the same scored proposals and queues, with the tag sought at the start of the pair. Pair rarity is a frozen frequency control.}
+
+An exploratory position audit found \FirstAvail{} tagged events as the first observation of a generated pair. The full head retained \FirstReps{} distinct tagged first events as route representatives. It reviewed \FirstHits{} at five and \FirstDeep{} at 25 per shift. This answers a different event-retrieval question. A tag on either endpoint cannot establish the other endpoint's attribution.
+
+\newpage
+\section{What an analyst can verify}
+\subhead{Handling a sign-in with no predecessor}
+\input{fallback.tex}
+
+\subhead{From a proposed route to its observations}
+The offline Tracepoint study view exposes the model, elapsed shift time and rank of each archived lead. The reviewer can inspect the two event IDs, check their directions and times, and see the publisher's tag status. The associated replay tool accepts normalized sign-in observations and computes two-hop scores with frozen parameters. A missing predecessor is recorded as a gap. An analyst disposition remains separate from model score and publisher annotation.
+
+\subhead{Limits and conclusion}
+The improvement on sixteen draws measures variation under one generator and a fixed development fit. Simulated accounts and protocols can remain stable across hops in ways that differ from a real organization. The LANL replay is one enriched subset at a site previously used to fit the event encoders. Deployment precision, incident recall and cross-site generalization remain unmeasured. Attributing an observed two-hop sequence through three distinct hosts requires independent incident evidence.
+
+At five reviews per shift, relational context raised the primary synthetic result from \SG{} to \SN{} exact starts. Agreement alone surfaced \SA{}. On LANL, the primary two-hop endpoint was limited by missing observable predecessors. Evaluating further gains in operational path retrieval requires continuously sampled directed sign-ins and independent adjudication of linked events.
+
+{\small
+\begin{thebibliography}{6}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{bowman} B. Bowman et al. \href{https://www.usenix.org/conference/raid2020/presentation/bowman}{Detecting lateral movement in enterprise computer networks with unsupervised graph AI}. RAID, 2020.
+\bibitem{hopper} G. Ho et al. \href{https://www.usenix.org/conference/usenixsecurity21/presentation/ho}{Hopper: Modeling and detecting lateral movement}. USENIX Security, 2021.
+\bibitem{chen} T. Chen and C. Guestrin. \href{https://doi.org/10.1145/2939672.2939785}{XGBoost: A scalable tree boosting system}. KDD, 2016.
+\bibitem{rossi} E. Rossi et al. \href{https://arxiv.org/abs/2006.10637}{Temporal graph networks for deep learning on dynamic graphs}. 2020.
+\bibitem{kent} A. D. Kent. Cybersecurity data sources for dynamic network research. In \textit{Dynamic Networks in Cybersecurity}, Imperial College Press, 2015.
+\bibitem{lanl} A. D. Kent. \href{https://csr.lanl.gov/data/cyber1/}{Comprehensive, multi-source cybersecurity events}. Los Alamos National Laboratory, 2015. DOI 10.17021/1179829.
+\end{thebibliography}}
+\end{document}

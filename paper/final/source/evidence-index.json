@@ -1,0 +1,151 @@
+{
+  "schema": "tracepoint-paper-aggregates/1",
+  "scope": "Byte-preserved aggregate artifacts only; no raw scores or private event records",
+  "members": [
+    {
+      "name": "multisite-ranking.csv",
+      "repository_path": "results_final_delivery/multisite_publication_v1/ranking.csv",
+      "sha256": "f781ab2cbf17ff3169bcb5b0aef90236032d114bcf5ffee4a1421c457ff756cd"
+    },
+    {
+      "name": "multisite-seeds.csv",
+      "repository_path": "results_final_delivery/multisite_publication_v1/neural_seeds.csv",
+      "sha256": "0fbb9f0a694adfdca6a53efeb1708c94dca7cd94a2f62dfcec8b42d5955216b3"
+    },
+    {
+      "name": "multisite-contrasts.csv",
+      "repository_path": "results_final_delivery/multisite_publication_v1/contrasts.csv",
+      "sha256": "88d37b0f38d8f2a7a76974cfc844651ed796e3c46f5466a6a68fe55811fef2e3"
+    },
+    {
+      "name": "multisite-chain.csv",
+      "repository_path": "results_final_delivery/multisite_paths/comparison.csv",
+      "sha256": "af892037a259fcd35482a2ff9ae34fc7e23436c20a551338b915e12b66c84064"
+    },
+    {
+      "name": "fresh-corpus-ranking.csv",
+      "repository_path": "results_final_delivery/fresh_auth_publication_v1/ranking.csv",
+      "sha256": "e12750f3d2c9561852f728c4ecfff281d3782e86fe9602d9f64a216bff34d7bd"
+    },
+    {
+      "name": "fresh-corpus-coverage.csv",
+      "repository_path": "results_final_delivery/fresh_auth_publication_v1/coverage.csv",
+      "sha256": "b43b029b204c73b71505f3f008f83fa7c1d4fa0fc8abcfa1ecf7c6c74b7aeaf2"
+    },
+    {
+      "name": "supervised-shadow.csv",
+      "repository_path": "results_final_delivery/supervised_shadow_publication_v1/comparison.csv",
+      "sha256": "2a57d49d794056827b5cdad401ad27a475a60a2d9564ac8c34394e132f564124"
+    },
+    {
+      "name": "path-generalization-family.csv",
+      "repository_path": "results_final_delivery/path_generalization_v1/family_comparison.csv",
+      "sha256": "cf6988bf5c0e601e3730fd7bbb08a77d53a606a2ed3dd1ca3033505c8730571b"
+    },
+    {
+      "name": "path-generalization-seeds.csv",
+      "repository_path": "results_final_delivery/path_generalization_v1/seed_cells.csv",
+      "sha256": "019af45a168d98115216c82459eaecbc5db347446f03da013f372c6de35d5301"
+    },
+    {
+      "name": "canonical-summary.csv",
+      "repository_path": "docs/phase2/evidence/session-03/analysis/summary.csv",
+      "sha256": "9c03ff0c597f084034d8d349675477db8d35e9b0dea1a7975eff6f9301f1ad8b"
+    },
+    {
+      "name": "canonical-paired.json",
+      "repository_path": "docs/phase2/evidence/session-03/analysis/paired.json",
+      "sha256": "0aad76ca222ef7e245d7e842a81cd94b7c2cf61fa15b93c45b87ea8f065b37eb"
+    },
+    {
+      "name": "canonical-per-seed.csv",
+      "repository_path": "docs/phase2/evidence/session-03/analysis/per_seed.csv",
+      "sha256": "eba06cdddc9711c0fa6a3fdc687d92941e11b753edf2296b60087b1b620503b7"
+    },
+    {
+      "name": "historical-summary.csv",
+      "repository_path": "results_final_delivery/offline/mentor/historical_benchmark.csv",
+      "sha256": "5d0551c20ccce2cb203ef197bbc5be8f9ef5570d465077ca7d3fb29bb269f47b"
+    },
+    {
+      "name": "historical-seeds.csv",
+      "repository_path": "results_final_delivery/offline/lanl_historical_per_seed.csv",
+      "sha256": "c5011dadd1d84e2167de86d5841a97c293e97f219c9d3b4685bd11f24033f717"
+    },
+    {
+      "name": "kev-pilot.csv",
+      "repository_path": "results_final_delivery/offline/mentor/kev_annotation_proxy.csv",
+      "sha256": "e7867a59dee6dae6211405cbd7c7d5bdc722a02896d2cb397215469d2b54898e"
+    },
+    {
+      "name": "kev-lanl-panel.csv",
+      "repository_path": "results_final_delivery/offline/kev_lanl_panel.csv",
+      "sha256": "53e42decef9cd7ac32afd0835612e3cc2b9db15c1611f97ea38478c2e6c54b88"
+    },
+    {
+      "name": "lanl-full-seed42.csv",
+      "repository_path": "results_final_delivery/offline/lanl_flow_matched_full.csv",
+      "sha256": "34688c4235a0317789106e436382e1284889122b780792671ff75ae307e4f4e8"
+    },
+    {
+      "name": "simulation-full.csv",
+      "repository_path": "results_final_delivery/cloud/external_classical_graph_ablation_attention_v1/comparison.csv",
+      "sha256": "49ff40a0f3f8c53758aeba0081a7330f58731bde8f05e3ebad5294c53f02c30f"
+    },
+    {
+      "name": "simulation-kev-panel.csv",
+      "repository_path": "results_final_delivery/cloud/external_cpu_panel/accepted_v2/comparison.csv",
+      "sha256": "adba479c6fa5534617084687c65394e1d915235d947f4abc87a63eee15f863b3"
+    },
+    {
+      "name": "lanl-flow-seed-coverage.csv",
+      "repository_path": "results_final_delivery/offline/lanl_flow_coverage.csv",
+      "sha256": "26e92901ae812007986c5cd0faef2e97303976705480df84d841d95fa8041f84"
+    },
+    {
+      "name": "lanl-flow-paired.csv",
+      "repository_path": "results_final_delivery/offline/lanl_flow_paired_hybrid.csv",
+      "sha256": "dcf69555f67ec6f814382282f918de63d7688862a36f650759f91c4e6ec11005"
+    },
+    {
+      "name": "small-rank-fusion.csv",
+      "repository_path": "results_final_delivery/offline/mentor/matched_tgn_fusion.csv",
+      "sha256": "f6169019367b56dc2eb765ee2a96829b13b4636097fd51291b984a9016da94a9"
+    },
+    {
+      "name": "simulation-paired-day-sensitivity.csv",
+      "repository_path": "results_final_delivery/external_time_sensitivity/paired_ap_sensitivity.csv",
+      "sha256": "332925931df4e972d583a1b7df426bd2f85a81ee32b97cccfea262f79951020e"
+    },
+    {
+      "name": "simulation-daily.csv",
+      "repository_path": "results_final_delivery/external_time_sensitivity/daily_average_precision.csv",
+      "sha256": "1a88bb4749788339caed41abb2a7c50fb581e97d783abb22897f0ae0700f7f0d"
+    },
+    {
+      "name": "lanl-kev-queue.csv",
+      "repository_path": "results_final_delivery/lanl_kev_queue_v1/comparison.csv",
+      "sha256": "fdf76046c65d6b557da4bb7bf04ad8a238e67e6a2b1ca98c9fcaf144f158bbda"
+    },
+    {
+      "name": "authchain-index.csv",
+      "repository_path": "results_final_delivery/authchain_holdouts_v1/comparison.csv",
+      "sha256": "6f5c5a6851aba3e8e572fb888e92078abc6744f0d3d7365d4ac8e3eb17b680e5"
+    },
+    {
+      "name": "score-fusion-coefficients.csv",
+      "repository_path": "results_final_delivery/logistic_tgn_fusion_v1/coefficients.csv",
+      "sha256": "7abec064d76a0d1ce662fb275a7ba1013f2177c73de96f6e74ac2ad576ad6cd5"
+    },
+    {
+      "name": "score-fusion-comparison.csv",
+      "repository_path": "results_final_delivery/logistic_tgn_fusion_v1/comparison.csv",
+      "sha256": "e57b03e1c82da5611aa82aabf67a5735a14ac0739a1b7a5e2cfa898aae3a2aa5"
+    },
+    {
+      "name": "score-fusion-contrasts.csv",
+      "repository_path": "results_final_delivery/logistic_tgn_fusion_v1/contrasts.csv",
+      "sha256": "b88b84a3a2616a6c69fb352542a244c1665657511cb29ceaf095b2dba7e0dfef"
+    }
+  ]
+}

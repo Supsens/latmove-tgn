@@ -1,0 +1,26 @@
+{
+  "observed_date": "2026-11-21",
+  "provider": "kaggle",
+  "dataset": "supsen/latmove-flow-branches-20261121/2",
+  "visibility": "private",
+  "status": "ready",
+  "package": "artifacts/portable/flow-branches-v4",
+  "manifest_sha256": "a96fef4f656f29ca848d6dbb223735f256f6ff431b0bf44a7bdcb27b648f8f21",
+  "core": {
+    "kernel": "supsen/latmove-flow-core-s42-slice03-20261121/1",
+    "snapshot_sha256": "189567cbf4bb9748218ac55f7c7050354d6516c8d49bc469d15bd97696bfb968",
+    "bytes": 171345147,
+    "verified_members": 206,
+    "research_returncode": 0,
+    "verified_core_runs": 7
+  },
+  "static": {
+    "kernel": "supsen/latmove-flow-static-s42-20261115/1",
+    "snapshot_sha256": "6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5",
+    "bytes": 85542415,
+    "verified_members": 160,
+    "research_returncode": 0
+  },
+  "uploaded_files": 5,
+  "acceptance": "Hosted consumers pin this version and verify the manifest, snapshot bytes and shared scientific/environment identity before reuse."
+}

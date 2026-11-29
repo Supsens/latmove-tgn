@@ -1,0 +1,17 @@
+seed,arm,exact,unfinished_prefix,other_within_incident,same_background_chain,different_scenarios
+2028,history,2,0,1,1,1
+2028,graph,2,1,0,1,1
+2029,history,2,0,1,1,1
+2029,graph,2,0,1,0,2
+2030,history,2,0,2,1,0
+2030,graph,3,0,0,1,1
+2031,history,1,0,2,0,2
+2031,graph,3,0,0,1,1
+2032,history,1,0,1,2,1
+2032,graph,1,0,1,2,1
+2033,history,2,1,1,1,0
+2033,graph,2,0,1,2,0
+2034,history,0,0,3,1,1
+2034,graph,2,1,0,2,0
+2035,history,2,0,1,1,1
+2035,graph,1,1,0,2,1

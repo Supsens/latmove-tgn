@@ -1,0 +1,10 @@
+dataset,model,path_id,hop,candidates,eligible_events,best_rank_low,best_rank_high
+picodomain_transport,history_xgb,PicoDomain-2019-07-20-pivots,1,2,3517,1740,2713
+picodomain_transport,history_xgb,PicoDomain-2019-07-20-pivots,2,2,3517,2742,2743
+picodomain_transport,history_xgb,PicoDomain-2019-07-20-pivots,3,1,3517,1711,1739
+picodomain_transport,tgnn,PicoDomain-2019-07-20-pivots,1,2,3517,2111,2112
+picodomain_transport,tgnn,PicoDomain-2019-07-20-pivots,2,2,3517,1997,1998
+picodomain_transport,tgnn,PicoDomain-2019-07-20-pivots,3,1,3517,2321,2321
+picodomain_transport,tgnn_xgb_stack,PicoDomain-2019-07-20-pivots,1,2,3517,2027,2288
+picodomain_transport,tgnn_xgb_stack,PicoDomain-2019-07-20-pivots,2,2,3517,330,2026
+picodomain_transport,tgnn_xgb_stack,PicoDomain-2019-07-20-pivots,3,1,3517,2289,2349

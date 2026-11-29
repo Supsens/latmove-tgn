@@ -1,0 +1,14 @@
+[
+  {
+    "cohort": "lanl_test",
+    "graph_minus_no_graph": 0.6318703842034604,
+    "strongest_measured_baseline": "xgb_history",
+    "graph_minus_best": 0.13350340633619862
+  },
+  {
+    "cohort": "synthetic_transfer",
+    "graph_minus_no_graph": -0.3093158465417669,
+    "strongest_measured_baseline": "neural_no_graph",
+    "graph_minus_best": -0.3093158465417669
+  }
+]

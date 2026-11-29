@@ -1,0 +1,14 @@
+/tmp/latmove-session-1795241492362082429/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+{"model": "tgn", "epoch": 4, "loss": 0.07840776830731544, "selection_metric": 0.007946294687718602, "best": 0.007946294687718602}
+{"model": "tgn", "epoch": 5, "loss": 0.0856481925587993, "selection_metric": 0.002953333312091722, "best": 0.007946294687718602}
+{"model": "tgn", "epoch": 6, "loss": 0.08543656740479433, "selection_metric": 0.009050660846785876, "best": 0.009050660846785876}
+{"model": "tgn", "epoch": 7, "loss": 0.08369542999317253, "selection_metric": 0.002733013459703278, "best": 0.009050660846785876}
+{"model": "tgn", "epoch": 8, "loss": 0.0835701179406311, "selection_metric": 0.0023321099985716847, "best": 0.009050660846785876}
+{"model": "tgn", "epoch": 9, "loss": 0.07954933228067396, "selection_metric": 0.0034777433438683775, "best": 0.009050660846785876}
+{"model": "tgn", "epoch": 1, "loss": 0.13925603248904164, "selection_metric": 0.0008153837594564689, "best": 0.0008153837594564689}
+{"model": "tgn", "epoch": 2, "loss": 0.10281449596506313, "selection_metric": 0.0030179109341216225, "best": 0.0030179109341216225}
+{"model": "tgn", "epoch": 3, "loss": 0.10771738249097601, "selection_metric": 0.003512617177953401, "best": 0.003512617177953401}
+{"model": "tgn", "epoch": 4, "loss": 0.10430485174897966, "selection_metric": 0.0032462667947750524, "best": 0.003512617177953401}
+{"model": "tgn", "epoch": 5, "loss": 0.11295074651082243, "selection_metric": 0.005505444629365316, "best": 0.005505444629365316}
+{"model": "tgn", "epoch": 6, "loss": 0.11397269142768164, "selection_metric": 0.0007935170423414202, "best": 0.005505444629365316}

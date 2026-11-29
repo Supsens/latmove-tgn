@@ -1,0 +1,44 @@
+\section{Tracepoint analyst workstation and offline replay}
+\label{sec:workstation}
+
+A reviewer needs to know which records support a proposed route and why another pair of records through the same hosts might fit equally well. Tracepoint exposes both questions through a Windows workstation for case review and a command-line scorer for supplied authentication logs. The workstation opens in a browser on the loopback interface and keeps its case journal in SQLite. The distribution includes its own CPU runtime. Its initial workspace contains 87 archived LANL observations involving 64 hosts and seven historical model flags. These counts describe the bundled demonstration. The host names refer to archived machines, and the alerts retain their original event identifiers.
+
+\subsection{Following the evidence in a case}
+
+From the overview, a reviewer can select an alert, inspect the associated asset and open the trigger record. A guided investigation compares two archived cases under the same retrieval rule. An earlier observation qualifies when it ends at the source of the trigger, the two hops involve three distinct hosts, and the trigger follows the earlier observation within one hour. Case 13438830 offers two possible predecessors. Selecting either branch displays the original event identifiers, times, accounts, protocols and outcomes side by side. Case 12428700 has no qualifying predecessor in the workspace. The guide shows the trigger and explicitly reports the missing earlier link. This distinction matters when a sparse archive leaves a reviewer with evidence for only one sign-in.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/workstation.png}
+\caption{The guided workstation displays two earlier sign-ins ending at C523 before its sign-in to C2106. The selected record, 13432410, preceded the trigger by 99 seconds. Both records show successful Kerberos authentication, but their account identifiers differ. The reviewer can switch to the other predecessor and inspect its record before documenting a disposition.}
+\label{fig:workstation}
+\end{figure}
+
+The selected pair in Figure~\ref{fig:workstation} illustrates the attribution problem. The shared relay and elapsed time are directly observable. Establishing whether a single actor initiated both events would require independent evidence linking them. Opening the full case lets a reviewer record that distinction in a note, assign the case and change its status. Reloading the workspace preserves the review, and the exported case includes its activity history. The interface therefore supports documenting an unresolved interpretation as well as recording a decision.
+
+An analyst can also add a local observation or preview a batch before committing it. For supported Windows Security XML exports, the importer reads successful and failed logon records (event identifiers 4624 and 4625) and converts host and account names to workspace-specific aliases. The raw XML is processed in memory. Repeating an import with the same event identifiers allows the journal to recognize duplicates. Local intake has its own frozen event model, with alerts suppressed during the first 1,000 warm-up observations, and a separate rule for repeated authentication failures. These event-level signals and the guided lookback serve a different decision from ranking exact pairs across a review block.
+
+\subsection{Scoring a supplied passive log}
+
+The packaged \texttt{SCORE-PATHS.cmd} launcher accepts one JSON record per observation. The declared fields comprise a review-block identifier, a unique event identifier, integer epoch time in nanoseconds, source and destination hosts, a nullable principal, outcome and authentication type. A whole-second source can express that precision by retaining equal timestamps. The score operation reads the observations, forms candidate pairs per block and writes a ranked representative for each directed host triple under each method. The candidate ledger preserves the alternatives that were available before this reduction. Each queue row retains both event identifiers, allowing the reviewer to distinguish repeated traversals of the same hosts.
+
+The scorer needs no completion journal. It writes the candidates, queues and a seal containing their hashes and the input hash. A separate evaluation operation checks those hashes before joining the sealed output to reference pairs. With an independent completion journal, the evaluator can locate a missed transaction at candidate generation, representative selection or the review cutoff. With a partial reference list, the measurable quantity is recovery of the listed pairs. Unlisted pairs may also be genuine. 
+
+\subsection{Inspecting a receipt-linked transaction}
+
+The workstation overview also links to \emph{Inspect verified paths}. This offline study opens on the confirmation capture and lets a reviewer change the capture, method and number of reviews per block. Its comparison table follows each method from proposed reference pairs through retained route representatives to exact hits. Selecting a block and transaction reveals both sign-in identifiers, the principals at each hop, their native timestamps and the reason the method recovered or lost that pair. Changing the budget shows whether a retained pair enters the queue. A pair eliminated before ranking remains unavailable at every budget.
+
+Figure~\ref{fig:verified-study} shows the first reference in the first confirmation block. The completion journal links an employee's sign-in to the catalog service with the catalog account's subsequent sign-in to orders. Although the principals differ, both events belong to the same recorded transaction. Switching to whole-second timing shows that its generator omitted this reference. The native-time and fitted methods both generated the exact pair, but each selected a different pair to represent the same three services. At five reviews per block, the study also shows that the fitted method recovered five of the 192 confirmation transactions that changed principal, while the native-time baseline recovered none. The aggregate count and the individual receipt show how a gain for this group can coexist with a missed transaction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/verified-study.png}
+\caption{Confirmation transaction selected in the offline viewer. The two reference sign-ins were 173.229 milliseconds apart. Their event identifiers distinguish this traversal of fulfillment, catalog and orders from the competing pair that represented the same route in the fitted queue.}
+\label{fig:verified-study}
+\end{figure}
+
+The viewer embeds the released comparisons, per-transaction outcomes and native timestamps. It also displays the route-cap sensitivity and the four prospective replication conditions. A public-data panel shows where the production-call rankers lost known parent links and which Windows records corroborated a sign-in. For another log, a reviewer can open a locally generated queue, select a method and block, and page through all ranked pairs. The interface identifies the filename and marks uploaded rows as scored candidates. Independent receipts and the scorer's hash seal are checked by the separate evaluation operation. The scorer's optional \texttt{--shortest-gap} comparator uses exactly the same passive candidate inventory and route cap as the native model. It lets a reviewer inspect where the simpler ordering succeeds or fails in that workload.
+
+\subsection{Artifact verification}
+
+The journal edition's verification receipt covers \ValidationManifest{} files in the Windows archive. The verifier checked each manifest entry's SHA-256 and launched the extracted workstation with an isolated Python runtime and CPU PyTorch. Browser tests exercised the two archived investigation outcomes, local queue imports at desktop and mobile widths, case review, persistence and export. The packaged scorer replayed the original confirmation capture in a fresh directory. Candidate identities and ranks were checked against the released ledgers, with numerical tolerance $10^{-12}$ for scores. The independent receipt checker also reconstructed all 144 five-review queues from the new 48-block recording. These checks establish reproducibility and traceability. Time saved by human reviewers and diagnostic accuracy at a new enterprise require separate measurement.

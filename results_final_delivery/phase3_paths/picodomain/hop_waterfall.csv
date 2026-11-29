@@ -1,0 +1,13 @@
+dataset,grade,model,path_id,hop,length,compatible_rows,reachable_in_order,generated_prefix,ranked_prefix,reviewed_prefix
+picodomain,public_host_time_auth,pair_rarity,PicoDomain-2019-07-20-pivots,1,3,2,True,True,False,False
+picodomain,public_host_time_auth,pair_rarity,PicoDomain-2019-07-20-pivots,2,3,0,False,False,False,False
+picodomain,public_host_time_auth,pair_rarity,PicoDomain-2019-07-20-pivots,3,3,0,False,False,False,False
+picodomain,public_host_time_auth,history_xgb,PicoDomain-2019-07-20-pivots,1,3,2,True,True,False,False
+picodomain,public_host_time_auth,history_xgb,PicoDomain-2019-07-20-pivots,2,3,0,False,False,False,False
+picodomain,public_host_time_auth,history_xgb,PicoDomain-2019-07-20-pivots,3,3,0,False,False,False,False
+picodomain,public_host_time_auth,tgnn,PicoDomain-2019-07-20-pivots,1,3,2,True,True,False,False
+picodomain,public_host_time_auth,tgnn,PicoDomain-2019-07-20-pivots,2,3,0,False,False,False,False
+picodomain,public_host_time_auth,tgnn,PicoDomain-2019-07-20-pivots,3,3,0,False,False,False,False
+picodomain,public_host_time_auth,tgnn_xgb_stack,PicoDomain-2019-07-20-pivots,1,3,2,True,True,False,False
+picodomain,public_host_time_auth,tgnn_xgb_stack,PicoDomain-2019-07-20-pivots,2,3,0,False,False,False,False
+picodomain,public_host_time_auth,tgnn_xgb_stack,PicoDomain-2019-07-20-pivots,3,3,0,False,False,False,False

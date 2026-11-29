@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr,amsmath}
+\usepackage[a4paper,margin=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{teal}{HTML}{146C70}
+\definecolor{ink}{HTML}{172D3B}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\sffamily Tracepoint}\fancyhead[R]{\small\sffamily Authentication path retrieval}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\displaytitle}[1]{{\raggedright\fontsize{24}{28}\selectfont\bfseries #1\par}}
+\input{measurements}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{teal} APPLIED SECURITY RESEARCH \hfill 28 November 2026}\par\vspace{9pt}
+\displaytitle{Do temporal graph scores improve retrieval of two-hop authentication prefixes?}
+{\large Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, and E. Deepak}\par
+{\small Department of CSE (AIML \& IoT), R\&AI, VNR Vignana Jyothi Institute of Engineering \& Technology. Project guide: Ms. Ch. Divya.}
+\subhead{Abstract}
+An analyst who can review five routes at the close of a shift needs a ranking of investigation leads. We ask whether adding a frozen temporal graph score for each of two successive authentications improves recovery of the exact first two events of a simulated incident. Two matched boosted-tree heads rank the same candidate pairs. We freeze training and repeat the comparison across eight prespecified draws from the same simulator. At five reviews per shift, the history-based head retrieved \BaseHits{} prefixes and the augmented head retrieved \GraphHits{} across \Refs{} completed reference incidents. The augmented head retrieved more prefixes on \Wins{} draws, the same number on \Ties{} and fewer on \Losses{}. A separate complete-route experiment and a public laboratory trace identify two other limits on retrieval: telemetry coverage and candidate generation. The experiment measures the value of the added scores under this simulator and review budget.
+\section{The unit of investigation}
+Consider two observed sign-ins, $A\!\rightarrow\!B$ and $B\!\rightarrow\!C$, separated by a few minutes. Repeated administrative work can produce precisely that route. Even a correct host sequence can point to the wrong pair of records when many people connect through $B$. An analyst deciding which records to open therefore faces a different problem from ranking isolated events.
+ 
+Bowman et al. use an authentication graph to score individual links for anomaly~\cite{bowman}. Hopper reconstructs login paths and infers causal users~\cite{hopper}. Here the attribution and scoring tasks are narrower: given a fixed pool of ordered pairs, which approach returns the referenced pair within an analyst's workload?
+
+Our contribution is a controlled comparison at that decision point. We keep the observations, candidate inventory, workload and reference criteria fixed while varying the information available to a path scorer. Repeated simulator draws reveal whether the four additional hits in the original example recur. We report both the per-draw result and the effect of changing the number of reviews.
+ 
+{\footnotesize\textbf{Registered project.} \hyperref[sec:scope]{Temporal Graph Neural Networks for Lateral Entry Attacks and Path Detection and Generalization to Unseen Attacks}. Section~\ref{sec:scope} relates that broader title to the evidence.}
+\newpage
+\section{Study design}
+AuthChain v2 is the project's synthetic authentication-stream generator. It interleaves background observations, including connected chains, with incidents whose ordered event IDs and outcomes are recorded separately. A draw is one generated stream. The development fixture uses seed 2026 and observations earlier than simulator time 115200. Two path heads were fitted on the same 9,235 training pairs, including 102 exact positive pairs. The fixed fit uses 60 depth-three boosted trees, learning rate 0.07 and random state 42. Evaluation starts at time 147600 in each target fixture and covers the final seven hours of one aligned eight-hour shift per draw. The scorer begins with empty history in each stream. The original 2027 draw serves as a reproducibility check. The eight additional evaluation seeds (2028--2035), background size (6,000) and background chain fraction (0.40) were specified before reading their outcomes.
+\subhead{From a pair of observations to two scores}
+Within a site, the search links successful directed observations with a common intermediate host, strictly increasing time and a gap of at most 24 hours. Routes cannot revisit a host. For each ending event and path length, the search keeps at most 32 continuations. Both heads receive the same two-event proposals. Identifiers preserve event identity for scoring against truth. They do not enter the fitted feature vector.
+\[
+x=(\log(1+\Delta t),r_1,r_2,h_1,h_2),\qquad x^+=(x,g_1,g_2).
+\]
+Here $r_i$ is prior directed-pair rarity, $h_i$ is the probability from one frozen history-based XGBoost event model, and $g_i$ averages event probabilities from three frozen graph checkpoints (training seeds 42, 43 and 44). Each tree head learns a mapping from its own vector to a prefix score using XGBoost~\cite{chen}. The graph scorer uses earlier endpoint interactions. Its parameters come from the existing multisource event model trained on prepared Los Alamos National Laboratory (LANL) authentication records~\cite{lanl} and a separately published simulation. Temporal graph networks provide the architectural context~\cite{rossi}; these results concern this specific scorer.
+\subhead{Selection and matching}
+For each eight-hour shift, each head ranks its candidates and retains one representative of each directed host route. Descending scores determine the representative and the final queue order. A stable candidate identifier breaks score ties at both steps. The first $K$ distinct routes are reviewed after the shift closes. Simulated ground truth identifies the ordered event IDs of each incident. We include incidents with at least two ordered transitions and successful outcomes throughout. A hit requires the exact first and second event IDs, in order. A second occurrence of a host pair cannot substitute for the referenced event.
+ 
+The primary comparison is the paired change in hits at $K=5$. Budgets of 1, 10, 25 and 50 describe workload sensitivity. Candidate average precision (AP) summarizes the ranking before route deduplication. It gives weight to precision at positive candidates throughout the ranking. A strong AP does not guarantee a useful top-five queue.
+\newpage
+\section{Exact prefix retrieval}
+\primarytext
+\begin{center}\includegraphics[width=.95\linewidth]{seed-results.pdf}\end{center}
+{\small\textbf{Figure 1.} Exact prefixes among five reviewed routes per shift. Each row pairs the two heads on the same stream. The previously inspected 2027 stream is excluded.}\par
+\subhead{What varied between draws?}
+\rangeparagraph
+\subhead{Which exact prefixes changed?}
+\overlaptext
+\subhead{Reproduction of the original result}
+The earlier 2027 comparison evaluated 2,946 candidate pairs against 101 completed reference incidents. The history head recovered zero prefixes in five reviews and the graph-augmented head recovered four. Candidate AP was 0.2831 and 0.4147 respectively. Both heads' score fingerprints and the top-five queue fingerprint matched the original run. The eight-draw comparison above gives each new draw equal weight when counting wins, ties and losses. Combining seed 2027 with those draws would include the result that originally motivated the replication.
+\newpage
+\section{Changing the review budget}
+\begin{center}\includegraphics[width=.96\linewidth]{budget-results.pdf}\end{center}
+{\small\textbf{Figure 2.} Exact prefix hits summed across the eight replication draws at each measured budget. Labels give integer totals. The horizontal positions denote discrete choices of workload.}\par
+\budgetparagraph
+\subhead{Ranking before route deduplication}
+\apparagraph{} Candidate AP is measured on event pairs, while a queue admits at most one representative per directed host route. \representativetext
+\subhead{What the uncertainty describes}
+The inferential unit is the simulator draw. Candidate events share hosts, histories, models and generation rules. Treating them as independent observations would overstate the amount of evidence. We give all paired outcomes and summarize their directions descriptively. The eight draws vary the simulator realization while keeping its rules and model checkpoints fixed. They supply no estimate of variation across organizations.
+\newpage
+\section{Complete routes and evidence in the field}\label{sec:scope}
+The project's registered title spans lateral entry, recovery of paths and generalization. Our prefix experiment establishes a narrower endpoint. It measures retrieval of the first two internal transitions in completed simulated incidents. The four evaluation family labels (DCOM, PassTheHash, SSH and WMI) were withheld from path-head fitting. The earlier event-model training has no certified family exclusions. The observed prefix result cannot establish recognition of an unfamiliar attack in production.
+\subhead{Where did complete routes disappear?}
+An earlier experiment followed complete routes through observation, search and review. It used four frozen scoring rules, distinct from the trained two-hop heads. In the 2027 simulator stream all 101 complete reference routes were observable and generated. Depending on the scorer, 98 or 99 survived route deduplication as exact representatives. The other two or three lost to alternative representatives of their host routes. None of the surviving 98 or 99 exact representatives reached five reviews.
+ 
+PicoDomain is an independently published laboratory capture with an operator account of one three-transition route~\cite{pico}. The authentication view supported the first transition and lacked compatible evidence for the final two. The TCP view contained ordered host/time-compatible observations for all three. The bounded search discarded the full route before scoring. Its two sensor views describe the same route. TCP compatibility cannot by itself establish who authenticated or whether authentication succeeded.
+\subhead{What an analyst can inspect}
+Tracepoint presents candidate predecessors with their event identifiers and times so an analyst can check whether the suggested order is supported. An archived LANL case with alternative predecessors and a second case with insufficient evidence illustrate the distinction. This walkthrough measures neither investigation time nor analyst accuracy.
+\subhead{Conclusion}
+\conclusiontext{} Across the wider project, a plausible route can disappear at three distinct points: observation, generation and selection for review. A field evaluation would need independent event-level adjudication, a defined queue budget and several sites before drawing conclusions about operational recovery.
+{\small
+\begin{thebibliography}{4}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{bowman} B. Bowman et al. \href{https://www.usenix.org/conference/raid2020/presentation/bowman}{Detecting lateral movement in enterprise computer networks with unsupervised graph AI}. RAID, 2020.
+\bibitem{lanl} A. D. Kent. \href{https://csr.lanl.gov/data/cyber1/}{Comprehensive, multi-source cybersecurity events}. Los Alamos National Laboratory, 2015. DOI: 10.17021/1179829.
+\bibitem{chen} T. Chen and C. Guestrin. \href{https://doi.org/10.1145/2939672.2939785}{XGBoost: A scalable tree boosting system}. KDD, 2016.
+\bibitem{rossi} E. Rossi et al. \href{https://arxiv.org/abs/2006.10637}{Temporal graph networks for deep learning on dynamic graphs}. arXiv:2006.10637, 2020.
+\bibitem{pico} C. Laprade, B. Bowman and H. H. Huang. \href{https://arxiv.org/abs/2008.09192}{PicoDomain: A compact high-fidelity cybersecurity dataset}. arXiv:2008.09192, 2020.
+\bibitem{hopper} G. Ho et al. \href{https://www.usenix.org/conference/usenixsecurity21/presentation/ho}{Hopper: Modeling and detecting lateral movement}. USENIX Security, pp. 3093--3110, 2021.
+\end{thebibliography}}
+\end{document}

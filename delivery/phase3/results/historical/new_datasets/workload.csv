@@ -1,0 +1,11 @@
+source,cohort,arm,eligible,scored,alerts
+Web Server Log Dataset,Organization X,graph,1,1,0
+Web Server Log Dataset,Organization X,neural_no_graph,1,1,0
+Web Server Log Dataset,Organization X,logistic,1,1,0
+Web Server Log Dataset,Organization X,xgb_current,1,1,0
+Web Server Log Dataset,Organization X,xgb_history,1,1,0
+Web Server Log Dataset,Organization Y,graph,777624,100000,0
+Web Server Log Dataset,Organization Y,neural_no_graph,777624,100000,0
+Web Server Log Dataset,Organization Y,logistic,777624,100000,0
+Web Server Log Dataset,Organization Y,xgb_current,777624,100000,0
+Web Server Log Dataset,Organization Y,xgb_history,777624,100000,0

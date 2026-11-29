@@ -1,0 +1,100 @@
+[
+  {
+    "path_id": "path-e74b2712e897f653",
+    "event_ids": [
+      "4783",
+      "4793"
+    ],
+    "nodes": [
+      "WS-033",
+      "WS-105",
+      "WS-104"
+    ],
+    "score": 0.9384181800443984,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-42588828b9a67af1",
+    "event_ids": [
+      "4139",
+      "4145"
+    ],
+    "nodes": [
+      "WS-001",
+      "WS-019",
+      "WS-020"
+    ],
+    "score": 0.9355091290086066,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-92eee1be781589a9",
+    "event_ids": [
+      "4617",
+      "4622"
+    ],
+    "nodes": [
+      "WS-036",
+      "WS-057",
+      "WS-017"
+    ],
+    "score": 0.898650106384032,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-bcb3fdbb46d36279",
+    "event_ids": [
+      "4250",
+      "4252"
+    ],
+    "nodes": [
+      "WS-035",
+      "WS-020",
+      "WS-010"
+    ],
+    "score": 0.8973720441961724,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-3bc511d1134ea97b",
+    "event_ids": [
+      "4633",
+      "4638"
+    ],
+    "nodes": [
+      "DC-03",
+      "WS-055",
+      "WS-030"
+    ],
+    "score": 0.8791180199017211,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-43f826da788f94f8",
+    "event_ids": [
+      "4375",
+      "4386"
+    ],
+    "nodes": [
+      "WS-111",
+      "WS-010",
+      "WS-041"
+    ],
+    "score": 0.8785003603787405,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-4c2c770360a7cb26",
+    "event_ids": [
+      "4434",
+      "4436"
+    ],
+    "nodes": [
+      "WS-088",
+      "WS-006",
+      "WS-073"
+    ],
+    "score": 0.8550649331011678,
+    "aggregation": "geometric_mean"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "source": "codewithdaniel1/synthetic-enterprise-auth-logs/2",
+  "source_sha256": "ad04cf6263dee8939bb4a9ce356d14b1207c7dbe7ad80a6bae2721119515c347",
+  "source_bytes": 22282217,
+  "canonical_sha256": {
+    "train": "bf7c7120565eb570e996a31b02c99c7bf82044161288fb59b05ac223e45cb00d",
+    "validation": "92eae08b6d8bb10b48e97a01de7e81039f6c897f4795a7723b8588e127c0355a",
+    "test": "fea7b88340dd7605fe524139d3deb649137ce8bf43a950f0c3e4bc3f1e81481e"
+  },
+  "canonical_cols_exactly_matched": [
+    "event_id",
+    "timestamp",
+    "label",
+    "source_host",
+    "destination_host"
+  ],
+  "chronologically_verified_all_rows": 180000,
+  "truth_sha256": "d52e9fba95ef17da112fca2ae525cabf9a4299a934f73aed510ea8d8a1a69d7f",
+  "source_distinct_chains": 16391,
+  "test_members_before_filter": 42300,
+  "test_chains_before_filter": 10680,
+  "test_chains_spanning_development": 0,
+  "excluded_crossing_test_members": 0,
+  "test_only_self_loops": 8883,
+  "test_only_chains_without_directed_edges": 43,
+  "eligible_test_chains": 10637,
+  "eligible_test_members": 33417,
+  "singleton_chains": 388,
+  "earliest_tie_chains": 0,
+  "any_tie_chains": 0,
+  "strict_contiguous_multi_edge_chains": 0
+}

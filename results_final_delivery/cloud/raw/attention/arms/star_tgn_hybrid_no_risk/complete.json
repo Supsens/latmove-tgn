@@ -1,0 +1,8 @@
+{
+  "arm": "star_tgn_hybrid_no_risk",
+  "manifest_sha256": "e886a83eb7664ac436084a85183d092d8625cabce705ccf42738c708033b9834",
+  "sha256": {
+    "validation_predictions.parquet": "b6c34cd92d2bd770527a3e5a1288ad809631016c764dc286a1fa5e2fb5ce84dd",
+    "test_predictions.parquet": "1f5d52883a915b89f5585882d4fcbf83a932084b89f6c02e52aa7889cfe952a0"
+  }
+}

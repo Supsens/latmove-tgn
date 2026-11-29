@@ -1,0 +1,7 @@
+{
+  "stage": "graph",
+  "arms": [
+    "static_graphsage",
+    "tgn"
+  ]
+}

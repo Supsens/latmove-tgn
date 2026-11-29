@@ -1,0 +1,17 @@
+{
+  "study_receipt_sha256": "bc7ffabb8fa990c3896171afe7405f73c3f7f8710a2d0f692d6d3e9eb6da9405",
+  "rows": 246,
+  "models": [
+    "graph",
+    "logistic",
+    "neural_no_graph",
+    "xgb_current",
+    "xgb_history"
+  ],
+  "second_offline_replay": true,
+  "independent_tie_group_AP_tolerance": 1e-12,
+  "all_five_flag_vectors_exact": true,
+  "contains_no_event_host_user_time_or_campaign_ids": true,
+  "ledger_sha256": "6686042163111072e04c37bfdc55dd3133b20ee50ebc15ad543dff5dd14a0d94",
+  "verifier_sha256": "e6dd6dd302f88b8957e6759f0a6e5277905128bd1431ee5217c76c118285cb89"
+}

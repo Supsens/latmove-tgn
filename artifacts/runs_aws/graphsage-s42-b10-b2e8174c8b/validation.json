@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "artifact_hashes": {
+    "alerts.parquet": "b9806398c700078deca6abd2d2e3c933441978110ec198047bb839044536c4bf",
+    "checkpoint/graphsage.bin": "0a6e7f5a41c1a364bac7e739b88cf5ac3602aa65bd31000023bbabd62046304a",
+    "config.yaml": "e6b94ab3fb1bb9ada993265cc0c5309b2713038dfef98d81a7d83e0dd65cff5f",
+    "environment.json": "d5d53647d39bb481c4a36ec251769b79d340802e3f23686dfc2fad1827f53b4f",
+    "event_metrics.json": "86130521c99d9ff7970c153636eb2ac5f9b035c11c78bd636a3a7bb6b836e969",
+    "manifest.json": "79994f51318bd44abefb8f453ee17f3b1e99a1e6a5706c1ea7487071214c89fd",
+    "memory.json": "f53b02e439283c9f60414abd3c3f548e4be783e9ca2415a7a2c474d2c045a62f",
+    "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+    "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "scores.parquet": "33f415bbb3db1a28e5add341c6e8f43cdf747dfd0299b6bf4fac430cd62531a2",
+    "timing.json": "8259e99555f45fe362e05d9594712bbd4656b786ac8e862ac0745723eb39a058",
+    "validation_scores.parquet": "dc6ca687c9a32ce2c4653f095d174358815ab09ea0deb2aaeb5e5f6f1c541bd3"
+  }
+}

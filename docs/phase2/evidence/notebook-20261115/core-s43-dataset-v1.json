@@ -1,0 +1,31 @@
+{
+  "observed_date": "2026-11-24",
+  "provider": "kaggle",
+  "dataset": "supsen/latmove-flow-core-s43-snapshots-20261124/1",
+  "visibility": "private",
+  "status": "ready",
+  "integrity_state": "failed remote pointer readback",
+  "package": "artifacts/portable/flow-core-s43-branches-v1",
+  "manifest_sha256": "432787c223bd6e58002b37d0e8371a73889ed09926b4df4f461653e8df9ce9a8",
+  "primary": {
+    "kernel": "supsen/latmove-flow-core-s43-20261124/1",
+    "snapshot_sha256": "35337db3fdbe0cad12c2a4aabedb849c9ea2ab15fcf7cf92109aebe4c9ba276b",
+    "bytes": 190011879,
+    "verified_members": 260,
+    "research_returncode": 75,
+    "verified_requested_runs": 1,
+    "state": "interrupted core stage; audited attention-TGN output and GRU checkpoint progress preserved"
+  },
+  "static": {
+    "kernel": "supsen/latmove-flow-static-s42-20261115/1",
+    "snapshot_sha256": "6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5",
+    "bytes": 85542415,
+    "verified_members": 160,
+    "research_returncode": 0
+  },
+  "uploaded_files": 5,
+  "observed_remote_core_pointer_sha256": "1701ba5bcb6d6e41ac286d75bb6813897daabd1aecbdc6c176076649fc43b845",
+  "failed_kernel": "supsen/latmove-flow-core-s43-slice02-20261124/1",
+  "failure_stage": "settings cell pointer/snapshot consistency assertion; no controller or training execution",
+  "acceptance": "Rejected: remote names and sizes matched, but core-latest.json contained the controls pointer rather than this Dataset's declared seed-43 snapshot. Preserve this failed version; the replacement uses uniquely named pointers and verifies remote JSON readback."
+}

@@ -1,0 +1,10 @@
+{
+  "state": "complete",
+  "started_at": 1794378232.9768174,
+  "finished_at": 1794378327.2920144,
+  "returncode": 0,
+  "command": [
+    "bash",
+    "cloud/phase2/browser_check.sh"
+  ]
+}

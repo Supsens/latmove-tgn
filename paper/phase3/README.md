@@ -1,0 +1,5 @@
+# Phase 3 manuscript source
+
+The current source is in `source/`. The prior canonical release in `paper/final/` remains historical. New main text and the patterned supplement are assembled by `python -m scripts.nov29_paper` from the repository root. The assembly reuses the immutable historical evidence and narratives without rewriting them. It binds new tables to indexed aggregates and the private-pilot browser QA to the corresponding exact Windows ZIP.
+
+Use `python -m scripts.nov29_paper --out .build/phase3-paper-proof` with a fresh directory to stage, extract, verify and compile a proof. The signed-off delivery files live in `delivery/phase3/`. Copy the complete source ZIP to another machine to compile without the research repository. `source/PAPER-README.md` documents the separate raw-input, fitting, and analogue replay commands; the recovered environment must be compatible when they are run. The title page identifies the revision's build date, not journal submission or institutional sign-off.

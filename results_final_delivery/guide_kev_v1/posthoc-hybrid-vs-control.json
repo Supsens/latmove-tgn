@@ -1,0 +1,12 @@
+{
+  "estimate": 0.00026633727383318373,
+  "ci_lower": -0.003254996663223551,
+  "ci_upper": 0.003570461317853891,
+  "valid_draws": 500,
+  "sites": 614,
+  "seed": 20261125,
+  "left": "kev_plus_exact",
+  "right": "exact_logistic",
+  "scope": "post-hoc descriptive: observed top arm; not selection-adjusted",
+  "predictions_sha256": "91279b618f0350f073b33844a5f9fc2598efcfc72871cf98a3935f63ce2262df"
+}

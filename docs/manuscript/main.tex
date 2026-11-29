@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\title{AuthChain: A Held-Out-Technique Benchmark for Lateral-Movement Detection\\and a Negative Result for Risk-Propagating Temporal Graphs}
+\author{latmove-tgn project}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study event-level detection of lateral movement from authentication logs
+under a strict temporal protocol: models train on known attack techniques and
+are scored on a genuinely future, held-out technique. We release
+\textbf{AuthChain}, a deterministic synthetic benchmark (two distributions,
+v1 seed 2026 and v2 seed 2027 with a heavier benign background) with complete
+multi-hop path ground truth, alongside an 840-result-row comparison across
+five seeds and four held-out techniques (WMI, DCOM, PassTheHash, SSH): 300 v1
+model cells (15 variants, the 11 main ones also evaluated at three alert
+budgets) and 100 v2 cells (5 variants), plus a 126-row LANL matrix. Our
+proposed model, STAR-TGN, adds risk propagation state (RPS), a
+role/structure encoder (RSE), temporal path attention (TPA), and
+technique-invariant masking (TIM) to a temporal graph network. Under
+pre-registered gates, STAR-TGN does \emph{not} beat the TGN baseline on
+unseen-technique recall (0.025 vs 0.033) or average precision (0.279 vs
+0.364); GRU and a supervised XGBoost baseline also rank above it. Only the
+mechanism gate passes: removing RPS collapses recall (0.025 to 0.007) and
+costs AP (0.279 to 0.251). A TGN+GRU late fusion is the best ranker
+(AP 0.393 vs 0.363 for GRU, with bootstrap intervals just separating), but we
+keep it exploratory. We report this as a benchmark-first contribution: the
+dataset, the protocol, the tooling (scenario dashboard with persisted
+past-only taint trails), and an honest negative result with ablations that
+future work can build on.
+\end{abstract}
+
+\section{Introduction}
+Lateral movement---authenticating from a compromised host to further
+systems---is a core post-compromise behaviour (MITRE ATT\&CK TA0008).
+Detection from authentication logs is usually evaluated on the public LANL
+corpus~\cite{kent2015}, which offers event-level red-team labels but no
+complete path truth and no technique-family separation. A model that
+memorises the one red-team exercise can therefore look strong while
+generalising nowhere.
+
+We separate \emph{unseen-attack generalisation} from in-distribution ranking
+with AuthChain: six known techniques plus benign traffic occupy training and
+validation; four unseen techniques appear strictly after the validation
+horizon. Every attack is a labelled multi-hop path, so path-level metrics are
+exact. Our contributions are: (1) the AuthChain generator and two
+distributions; (2) a leakage-controlled benchmark protocol with
+pre-registered gates; (3) STAR-TGN with four ablatable modules and persisted
+taint trails; (4) a five-seed AuthChain matrix (300 v1 cells, 100 v2 cells,
+840 result rows) and a 126-row LANL matrix with all artifacts; and
+(5) the negative result itself, reported without spin.
+
+\section{Related work}
+Temporal Graph Networks~\cite{rossi2020} maintain per-node memory with time
+encoding for continuous-time dynamic graphs. Static graph baselines such as
+GraphSAGE~\cite{hamilton2017} aggregate neighbourhoods without event-time
+memory; sequence baselines such as GRUs~\cite{cho2014} capture time without
+graph structure. Isolation forests~\cite{liu2008} remain the standard
+unsupervised tabular baseline. Security-specific graph approaches include
+unsupervised graph AI for lateral movement~\cite{bowman2020} and temporal
+inductive systems such as Jbeil~\cite{khoury2024}. On evaluation, we follow
+the caution that intrusion-detection ML rarely transfers outside its closed
+world~\cite{sommer2010}: hence separate synthetic (controllable) and LANL
+(real) claims, and average precision over single-threshold F1 under extreme
+class imbalance.
+
+\section{Data}
+\textbf{AuthChain v1} (seed 2026): 30 scenarios per technique, 4000 benign
+events (25\% chained), horizons train\_end 115200, validation\_end 147600,
+end 172800. Six known techniques (RDP, SMB, WinRM, PsExec, ScheduledTask,
+ServiceInstall); four unseen (WMI, DCOM, PassTheHash, SSH), emitted only
+after validation. \textbf{AuthChain v2} (seed 2027) keeps horizons and attack
+mass identical but shifts the background (6000 benign events, 40\% chained):
+a robustness distribution, not a new task. \textbf{LANL}: the documented
+chronological subset (cases and controls, stride 30) with event-level
+red-team labels; no path truth is claimed.
+
+\section{STAR-TGN}
+A temporal link predictor obeying score-before-observe: every signal is read
+before the event updates state. Four modules extend a TGN backbone.
+\textbf{RPS} keeps a deterministic past-only taint per host, seeded by
+first-contact edges, propagated along observed hops, decayed exponentially
+($\tau=1800$s); it needs no labels. \textbf{RSE} embeds a coarse
+in/out-degree role (16 codes). \textbf{TPA} replaces mean-pooled neighbour
+context with attention over recent neighbours keyed by recency, taint, and
+role. \textbf{TIM} zeroes technique-identifying feature columns
+(authentication/logon type) with probability 0.5 during training.
+Ablations switch each module off. Crucially, the RPS vector and per-host
+taint are persisted per run (\texttt{risk\_trail.json}), so the dashboard can
+replay \emph{why} an alert fired without inventing hops.
+
+\section{Protocol and pre-registered gates}
+Temporal leave-one-technique-out: the held-out technique (and all other
+unseen ones) are removed from train/validation and placed strictly after
+validation\_end. Neural features are standardised with training statistics
+only (raw counts otherwise deaden ReLU encoders---a documented collapse we
+reproduced). Operating point: 50000 alerts per million validation events;
+seeds 42--46; bootstrap 95\% CIs with 2000 samples (reporting seed 2026).
+Gates were recorded before STAR-TGN was written and were originally evaluated
+on seeds 42--44; this revision re-evaluates them on all five seeds without
+changing any gate definition. \textbf{G1} STAR-TGN mean unseen recall exceeds
+the strongest baseline (TGN) with non-overlapping CIs; \textbf{G2} detection
+rate and edge coverage not lower; \textbf{G3} STAR-TGN beats
+\texttt{star\_tgn\_no\_rps} on recall; \textbf{G4} LANL mean AP not worse
+than GRU beyond seed CIs. Decision rule: G1+G3 pass $\to$ architecture paper;
+G1 fails $\to$ benchmark-and-negative-result paper. The supervised XGBoost
+baseline receives training labels only through an explicit
+\texttt{uses\_labels} hook; validation and test labels are never passed to any
+scorer.
+
+\section{Results}
+\subsection{Unseen-technique recall (G1, G2)}
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Model & Recall & 95\% CI & AP & 95\% CI & F1 \\
+\midrule
+TGN & 0.033 & [0.020, 0.047] & 0.364 & [0.331, 0.394] & 0.140 \\
+GRU & 0.048 & [0.030, 0.067] & 0.363 & [0.350, 0.375] & 0.190 \\
+XGBoost & 0.050 & [0.030, 0.070] & 0.302 & [0.243, 0.361] & 0.141 \\
+STAR-TGN & 0.025 & [0.015, 0.037] & 0.279 & [0.270, 0.288] & 0.101 \\
+STAR-TGN v2 & 0.023 & [0.010, 0.038] & 0.288 & [0.277, 0.299] & 0.089 \\
+GraphSAGE & 0.052 & [0.043, 0.060] & 0.147 & [0.143, 0.152] & 0.042 \\
+IsolationF & 0.010 & [0.003, 0.017] & 0.152 & [0.145, 0.158] & 0.067 \\
+Rarity & 0.000 & --- & 0.204 & [0.203, 0.205] & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Table entries are means over AuthChain v1 (5 seeds $\times$ 4 held-out
+techniques, 50k alerts/M); XGBoost is deterministic and therefore has zero
+seed variance. Recall at the operating point is tiny for \emph{every} model
+(best $\approx$ 5\%): the future-technique split is genuinely hard, and
+thresholded metrics should be read alongside ranking quality (Figure~F2),
+where TGN (0.364) and GRU (0.363) tie at the top, XGBoost follows (0.302),
+and STAR-TGN trails (0.279). Pooling v1+v2 as pre-registered, STAR-TGN recall
+is 0.028 [0.019, 0.038] versus TGN 0.032 [0.023, 0.041]; the CIs overlap and
+the mean is lower. \textbf{G1 fails; G2 fails} (SDR 0.028 vs 0.032, TEC 0.014
+vs 0.017). Per-technique recall is not flat: GRU concentrates on
+DCOM/PassTheHash (0.073/0.080 vs 0.020 on SSH/WMI), XGBoost fires only on
+PassTheHash/WMI (0.100), and STAR-TGN has a WMI blind spot (0.007), so no
+technique-specific rescue is available.
+
+\subsection{Ablations (G3)}
+On five v1 seeds, removing RPS lowers AP from 0.279 to 0.251 and recall from
+0.025 to 0.007: \textbf{G3 passes} on its pre-registered metric. The other
+modules do not form an improvement story: removing RSE raises AP to 0.296 but
+lowers recall to 0.020; removing TIM raises recall to 0.032 with AP 0.276;
+removing TPA is within noise (AP 0.276, recall 0.022). The earlier three-seed
+observation that every ablation beat the full model on AP does not replicate
+on five seeds. The defensible mechanism claim is narrower: RPS is the only
+module whose removal clearly hurts both ranking and thresholded recall, and
+no module addition is supported as an improvement.
+
+\subsection{AuthChain v2 robustness}
+Under the heavier benign background, all APs fall but the ordering is stable
+among the learned models: XGBoost 0.230 [0.183, 0.273], GRU 0.214 [0.207,
+0.222], TGN 0.211 [0.189, 0.231], STAR-TGN 0.159 [0.152, 0.166], Rarity 0.145
+[0.142, 0.148]. Recall is 0.033/0.043/0.030/0.032/0.000 respectively.
+STAR-TGN remains last among learned models; the distribution shift does not
+rescue the architecture (Figure~F6/F7).
+
+\subsection{Exploratory: TGN+GRU late fusion (not pre-registered)}
+Prompted by GRU leading every thresholded metric, we fused the saved TGN and
+GRU checkpoints with the single pre-specified rule
+$\mathrm{fused}=(\mathrm{tgn}+\mathrm{gru})/2$, thresholds re-selected on
+fused validation scores (no retraining, identical protocol). Raw mean fusion
+is the numerically best ranker at AP 0.393 [0.377, 0.410] versus GRU 0.363
+[0.350, 0.375] and TGN 0.364 [0.331, 0.394]; its interval sits just above
+GRU's upper bound and overlaps TGN's. Its unseen-technique recall is 0.050
+(versus 0.048 for GRU) and its overall F1 is 0.202 (versus 0.190). Isotonic
+calibration fitted on validation labels halves expected calibration error
+(0.123 to 0.063) and slightly raises mean AP (0.402 [0.388, 0.416]), but
+lowers unseen recall to 0.015 and overall F1 to 0.137 because calibration
+creates ties and shifts the re-selected operating point. Calibration and
+ranking gains are therefore separate effects, and the whole fusion analysis
+stays exploratory: the suggestive reading is complementarity (graph memory
+plus sequential state rank better together than apart), not a gated claim.
+
+\subsection{External validity (G4)}
+LANL subset AP over five seeds: GRU 0.146 [0.120, 0.172], TGN 0.101 [0.021,
+0.235], STAR-TGN 0.054 [0.035, 0.071] (seeds 0.022/0.071/0.073/0.067/0.039;
+verdict by \texttt{check\_scenario\_gates.py}). STAR-TGN's mean sits
+below GRU's entire confidence interval, so \textbf{G4 fails}: the architecture
+does not transfer to real LANL traffic either. TGN's wide interval exposes
+seed instability (0.013 to 0.364); removing its edge features raises mean AP
+to 0.104 [0.091, 0.116] and shrinks the spread, so the base model's edge
+encoding adds variance without a mean gain on LANL. STAR-TGN's seed-42
+collapse (0.022) recurs at 0.039 in seed 46; the architecture is unstable as
+well as weaker. The verdict is unanimous except for the narrow mechanism
+gate: G1 fail, G2 fail, G3 pass, G4 fail.
+
+\section{Discussion and limitations}
+The honest reading: temporal memory helps ranking (GRU/TGN top), transparent
+rarity saturates (zero alerts at budget---a baseline property, not a bug), and
+our four STAR modules do not combine into a better unseen-attack detector. A
+supervised tabular model (XGBoost) beats STAR-TGN on both ranking and
+thresholded recall while trailing TGN/GRU on AP, so the graph architecture is
+not earning its complexity on this benchmark. Thresholded recall is also
+seed-fragile for TGN (0.000 to 0.075 across seeds) even when ranking is
+stable, which is why we report seed-level intervals and do not select a
+favourite seed. Synthetic backgrounds, however shifted, are still synthetic;
+LANL has one red-team exercise, so G4 is validity evidence, not proof. The
+operating point (50k/M) is a research choice, not an SOC recommendation. The
+v1 and v2 tables are reported separately: the earlier pooled table weighted
+the two distributions unevenly across models, and that inconsistency is
+corrected here without changing any verdict.
+
+\section{Conclusion}
+We contribute AuthChain (v1+v2), a pre-registered held-out-technique
+protocol, an 840-result-row scenario matrix and a 126-row LANL matrix with
+taint trails, a scenario dashboard, and a documented negative result:
+STAR-TGN loses to TGN where it matters, and even a deterministic supervised
+baseline outperforms it. The benchmark stands regardless, and the ablations
+tell future work exactly which module to fix first: removing RPS is the one
+change that clearly hurts, while attention and masking show no measurable
+benefit.
+
+\section*{Reproducibility}
+Generator seeds, manifests with SHA-256 digests, per-run configs, frozen
+checkpoints, and the gate script are all in the repository; figures rebuild
+with \texttt{scripts/make\_manuscript\_figures.py}. Final tables are in
+\texttt{results\_final\_matrix/}; the gate verdict is
+\texttt{gate\_verdict\_5seed\_final.json}; raw runs are under
+\texttt{latmove/4c/} and \texttt{latmove/4c/supp/} in S3.
+
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+\bibitem{rossi2020} E.~Rossi et al. Temporal Graph Networks for Deep Learning
+on Dynamic Graphs. arXiv:2006.10637, 2020.
+\bibitem{hamilton2017} W.~Hamilton, R.~Ying, J.~Leskovec. Inductive
+Representation Learning on Large Graphs. NeurIPS, 2017.
+\bibitem{cho2014} K.~Cho et al. Learning Phrase Representations using RNN
+Encoder-Decoder. EMNLP, 2014.
+\bibitem{liu2008} F.~T.~Liu, K.~M.~Ting, Z.-H.~Zhou. Isolation Forest. ICDM,
+2008.
+\bibitem{kent2015} A.~D.~Kent. Comprehensive, Multi-Source Cyber-Security
+Events. Los Alamos National Laboratory, 2015.
+\bibitem{sommer2010} R.~Sommer, V.~Paxson. Outside the Closed World. IEEE
+S\&P, 2010.
+\bibitem{bowman2020} B.~Bowman et al. Detecting Lateral Movement with
+Unsupervised Graph AI. RAID, 2020.
+\bibitem{khoury2024} J.~Khoury et al. Jbeil: Temporal Graph-Based Inductive
+Learning for Lateral Movement. IEEE S\&P, 2024.
+\end{thebibliography}
+
+\appendix
+\section{Figures}
+F1 recall by model; F2 AP by model; F3 ablation recall; F4 exemplar taint
+trail; F5 LANL AP panel; F6/F7 AuthChain v2 recall and AP. See
+\texttt{docs/manuscript/figures/}.
+\end{document}

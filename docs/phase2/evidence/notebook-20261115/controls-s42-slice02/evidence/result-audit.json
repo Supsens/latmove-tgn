@@ -1,0 +1,12 @@
+{
+  "verified_runs": [],
+  "complete_count": 0,
+  "expected_count": 4,
+  "pending": [
+    "tgn-s42",
+    "xgboost_supervised-s42",
+    "rarity-s42",
+    "isolation_forest-s42"
+  ],
+  "scope": "descriptive flow evidence; five-seed paired inference remains pending"
+}

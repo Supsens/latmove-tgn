@@ -1,0 +1,285 @@
+{
+  "source": "codewithdaniel1/synthetic-enterprise-auth-logs/2",
+  "file": "synthetic_auth_events_180000.csv",
+  "raw_sha256": "ad04cf6263dee8939bb4a9ce356d14b1207c7dbe7ad80a6bae2721119515c347",
+  "raw_bytes": 22282217,
+  "upstream_md5": "638fe64b49f90200827f04c88db750a6",
+  "split_boundaries": {
+    "origin": "2026-05-01T00:00:00",
+    "train_end": "2026-05-13T00:00:00",
+    "validation_end": "2026-05-16T00:00:00",
+    "end": "2026-05-31T00:00:00"
+  },
+  "time_policy": "Synthetic timezone-naive civil source, grouped by elapsed integer seconds from origin before observe",
+  "feature_columns": [
+    "feature_pair_count",
+    "feature_source_recency",
+    "feature_destination_recency",
+    "feature_source_fan_out",
+    "feature_destination_fan_in",
+    "feature_source_failure_rate",
+    "feature_authentication_type_id",
+    "feature_logon_type_id",
+    "feature_self_loop",
+    "feature_current_failure",
+    "feature_pair_recency"
+  ],
+  "fan_window_seconds": 3600,
+  "feature_case_policy": "Trim and casefold enum lookup; unseen enum maps to 0",
+  "auth_type_ids": {
+    "?": 1,
+    "kerberos": 2,
+    "microsoft_authentication_pack": 3,
+    "microsoft_authentication_packa": 4,
+    "microsoft_authentication_packag": 5,
+    "microsoft_authentication_package": 6,
+    "microsoft_authentication_package_": 7,
+    "microsoft_authentication_package_v": 8,
+    "microsoft_authentication_package_v1": 9,
+    "microsoft_authentication_package_v1_": 10,
+    "microsoft_authentication_package_v1_0": 11,
+    "ntlm": 12,
+    "negotiate": 13
+  },
+  "logon_type_ids": {
+    "?": 1,
+    "batch": 2,
+    "cachedinteractive": 3,
+    "interactive": 4,
+    "network": 5,
+    "networkcleartext": 6,
+    "newcredentials": 7,
+    "remoteinteractive": 8,
+    "service": 9,
+    "unlock": 10
+  },
+  "lanl_vocabulary_verified_train_sha256": "c91ef36b9c0f95b6c3bf572ade49680b128c795da72fa617f266092c321d4c88",
+  "identities": "Host and user pseudonyms used solely for graph grouping; IDs, timestamps and label separate from model inputs",
+  "target": "Published synthetic is_malicious labels, no real-world traffic claim",
+  "preprocessing_version": "synthetic-auth-matched-eleven/v1",
+  "event_id_sha256": {
+    "train": "b9a9417c06307c9b625ff6f6f8ccf19293a3dfda87e3deb6c9808c7ad481f795",
+    "validation": "28c20a2bcf0964b1424fe2eec09750117de069d31e60032725043410ea46d99d",
+    "test": "a37c4f60a80416dac6419d0b8d32cc56da2a5274ca5b42966abbc5604631d690"
+  },
+  "dataset_hash": "3920cfe0063eb2eca9b98cf961fb4de72fb8acead0b83d74698b3a18934ca7c0",
+  "parquet_sha256": {
+    "train.parquet": "bf7c7120565eb570e996a31b02c99c7bf82044161288fb59b05ac223e45cb00d",
+    "validation.parquet": "92eae08b6d8bb10b48e97a01de7e81039f6c897f4795a7723b8588e127c0355a",
+    "test.parquet": "fea7b88340dd7605fe524139d3deb649137ce8bf43a950f0c3e4bc3f1e81481e"
+  },
+  "split_counts": {
+    "train": 71891,
+    "validation": 18109,
+    "test": 90000
+  },
+  "positive_counts": {
+    "train": 14037,
+    "validation": 8523,
+    "test": 42300
+  },
+  "sample_sizes": {
+    "train": {
+      "rows": 71891,
+      "positives": 14037,
+      "negatives": 57854
+    },
+    "validation": {
+      "rows": 18109,
+      "positives": 8523,
+      "negatives": 9586
+    },
+    "test": {
+      "rows": 90000,
+      "positives": 42300,
+      "negatives": 47700
+    }
+  },
+  "split_timestamp_ranges": {
+    "train": [
+      0,
+      1036789
+    ],
+    "validation": [
+      1036815,
+      1295979
+    ],
+    "test": [
+      1296026,
+      2591999
+    ]
+  },
+  "unrecognized_feature_category_counts": {
+    "train": {
+      "feature_authentication_type_id": 0,
+      "feature_logon_type_id": 0
+    },
+    "validation": {
+      "feature_authentication_type_id": 0,
+      "feature_logon_type_id": 0
+    },
+    "test": {
+      "feature_authentication_type_id": 0,
+      "feature_logon_type_id": 0
+    }
+  },
+  "audit": {
+    "chronological_raw_source": true,
+    "distinct_chains": 16391,
+    "chain_split_crossings": {
+      "train->validation": 151
+    },
+    "subsecond_source_rows": 0,
+    "per_day": {
+      "2026-05-01": {
+        "rows": 6053,
+        "positives": 0
+      },
+      "2026-05-02": {
+        "rows": 6063,
+        "positives": 0
+      },
+      "2026-05-03": {
+        "rows": 6021,
+        "positives": 0
+      },
+      "2026-05-04": {
+        "rows": 6011,
+        "positives": 0
+      },
+      "2026-05-05": {
+        "rows": 6067,
+        "positives": 0
+      },
+      "2026-05-06": {
+        "rows": 5834,
+        "positives": 0
+      },
+      "2026-05-07": {
+        "rows": 5951,
+        "positives": 0
+      },
+      "2026-05-08": {
+        "rows": 5978,
+        "positives": 2830
+      },
+      "2026-05-09": {
+        "rows": 6025,
+        "positives": 2799
+      },
+      "2026-05-10": {
+        "rows": 5926,
+        "positives": 2803
+      },
+      "2026-05-11": {
+        "rows": 5933,
+        "positives": 2735
+      },
+      "2026-05-12": {
+        "rows": 6029,
+        "positives": 2870
+      },
+      "2026-05-13": {
+        "rows": 5977,
+        "positives": 2814
+      },
+      "2026-05-14": {
+        "rows": 6000,
+        "positives": 2815
+      },
+      "2026-05-15": {
+        "rows": 6132,
+        "positives": 2894
+      },
+      "2026-05-16": {
+        "rows": 6009,
+        "positives": 2877
+      },
+      "2026-05-17": {
+        "rows": 6133,
+        "positives": 2902
+      },
+      "2026-05-18": {
+        "rows": 6045,
+        "positives": 2876
+      },
+      "2026-05-19": {
+        "rows": 5854,
+        "positives": 2705
+      },
+      "2026-05-20": {
+        "rows": 6144,
+        "positives": 2902
+      },
+      "2026-05-21": {
+        "rows": 5960,
+        "positives": 2778
+      },
+      "2026-05-22": {
+        "rows": 5966,
+        "positives": 2770
+      },
+      "2026-05-23": {
+        "rows": 6056,
+        "positives": 2781
+      },
+      "2026-05-24": {
+        "rows": 5849,
+        "positives": 2749
+      },
+      "2026-05-25": {
+        "rows": 6058,
+        "positives": 2827
+      },
+      "2026-05-26": {
+        "rows": 6236,
+        "positives": 2894
+      },
+      "2026-05-27": {
+        "rows": 5935,
+        "positives": 2836
+      },
+      "2026-05-28": {
+        "rows": 5914,
+        "positives": 2801
+      },
+      "2026-05-29": {
+        "rows": 5925,
+        "positives": 2838
+      },
+      "2026-05-30": {
+        "rows": 5916,
+        "positives": 2764
+      }
+    },
+    "positive_technique_counts_audit_only": {
+      "train": {
+        "T1078": 3581,
+        "T1021": 10456
+      },
+      "validation": {
+        "T1021": 6393,
+        "T1078": 2130
+      },
+      "test": {
+        "T1078": 10680,
+        "T1021": 31620
+      }
+    }
+  },
+  "scope": "Independent synthetic controlled benchmark; no production validation",
+  "label_and_excluded_predictors": [
+    "is_malicious",
+    "attack_chain_id",
+    "mitre_technique",
+    "user_role",
+    "src_subnet",
+    "is_domain_controller_target",
+    "phase",
+    "raw_identities"
+  ],
+  "started_utc": "2026-11-24T16:00:09.445993+00:00",
+  "finished_utc": "2026-11-24T16:00:15.824945+00:00",
+  "polars_version": "1.35.2",
+  "preparer_sha256": "92a95a420bed1bd62c3518bd50d2056eb29981afcc03a1642f716b2825320973"
+}

@@ -1,0 +1,6 @@
+{
+  "total_seconds": 888.07891793,
+  "test_events": 100700,
+  "test_events_per_second": 113.3908236834616,
+  "shared_scoring_run_id": "isolation_forest-s42-b10-9035aae532"
+}

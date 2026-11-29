@@ -1,0 +1,22 @@
+{
+  "run_id": "star_tgn_no_tpa-s44-holdSSH-b50000-8a6e15d960",
+  "model_name": "star_tgn_no_tpa",
+  "seed": 44,
+  "held_out_technique": "SSH",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.6998940706253052,
+  "test_event_count": 667,
+  "test_path_count": 30,
+  "alert_count": 33,
+  "path_count": 4,
+  "average_precision": 0.2719315525559389,
+  "precision": 0.2727272727272727,
+  "recall": 0.08181818181818182,
+  "f1": 0.1258741258741259,
+  "false_alerts_per_million": 43087.97127468582,
+  "scenario_detection_rate": 0.13333333333333333,
+  "true_edge_coverage": 0.045454545454545456,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.13333333333333333,
+  "first_alert_delay_seconds": 164.5
+}

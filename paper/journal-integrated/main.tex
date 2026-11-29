@@ -1,0 +1,79 @@
+% Main document. Edit the title, author line and abstract here.
+% The source archive compiles with pdfLaTeX and BibTeX; no external project files are needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,graphicx}
+\usepackage[a4paper,top=23mm,bottom=23mm,left=23mm,right=23mm,headsep=8mm]{geometry}
+\usepackage{xcolor,fancyhdr,caption,placeins,flafter}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{125F60}
+\definecolor{muted}{HTML}{435461}
+\hypersetup{pdftitle={Temporal Graph Neural Networks for Lateral Entry Attacks and Path Detection and Generalization to Unseen Attacks},
+  pdfauthor={Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, E. Deepak},
+  pdfsubject={Authentication event ranking, path reconstruction and the Tracepoint analyst workstation}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt plus .5pt}
+\widowpenalty=7000
+\clubpenalty=7000
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.75}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Temporal authentication graphs}
+\fancyhead[R]{\small\itshape Tracepoint}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\begin{document}
+\thispagestyle{plain}
+\begin{flushleft}
+{\fontsize{22}{25}\selectfont\bfseries Temporal Graph Neural Networks for Lateral Entry Attacks and Path Detection and Generalization to Unseen Attacks\par}
+\vspace{5pt}
+{\large\color{muted} Event ranking, path reconstruction, and the Tracepoint analyst workstation\par}
+\vspace{9pt}
+{\bfseries Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, and E. Deepak\par}
+{\small Department of CSE (AIML \& IoT), R\&AI, VNR Vignana Jyothi Institute of Engineering \& Technology\par}
+\end{flushleft}
+
+\noindent\textbf{Abstract.}
+Enterprise authentication logs identify sign-ins, but connecting two of them to one incident requires an independent reference. We evaluate temporal graph models at both levels and implement Tracepoint, an offline analyst workstation. On 250,050 chronologically held-out, enriched Los Alamos events, a supervised graph model retrieved 34 of 50 tagged sign-ins in 246 reviews, versus 33 for a history-summary tree. A broader tree retrieved 37 in 152 reviews. Across seven unthinned shift prefixes, only ten of the 50 tagged events had an eligible predecessor, and the release supplies no causal predecessor labels. We then evaluated exact two-event reconstruction using independently recorded completion receipts for controlled business transactions. In a prospective experiment crossing two route sets with two traffic cadences, the frozen fitted ranker recovered 91 of 1,536 transactions in 240 reviews, compared with 40 for native continuity. On two disjoint samples of independently traced Alibaba production service calls, the fitted ranker recovered zero direct parent links in 50 reviews per sample. A shortest-gap rule recovered 41 and 32. Those calls establish transaction parentage but carry no authentication or attack labels. The results locate failures at observation, representative selection, and review ranking, and show how a local reconstruction gain can reverse across workloads.
+
+\smallskip\noindent{\small\textbf{Keywords.} Temporal graph neural networks, lateral movement, authentication logs, path reconstruction, analyst workload.}
+
+\section{Introduction}
+A successful login from one computer to another is commonplace in an enterprise. The same observation can occur during lateral movement. Its significance often depends on what the two computers did earlier and what happened next. Suppose an account signs in from \(A\) to \(B\) and a service on \(B\) subsequently authenticates to \(C\). Those records could describe one delegated task, two unrelated requests, or activity inside a wider incident. An analyst can check that the computers and timestamps line up. Determining that the first event caused the second requires an additional source of evidence.
+
+This distinction affects how a detector should be evaluated. A graph model can rank a known red-team sign-in highly while supplying little information about where the corresponding activity started. A correct sequence may also rank too low for an analyst to see, or several executions of the same route may compete for one review slot. Changes to preprocessing alone can alter the set of connections available to a detector, as prior work on lateral-movement benchmarks has shown~\cite{larroche}. We therefore evaluate the first observed internal transition and the reconstruction of a route as separate outcomes.
+
+We ask three questions. First, how much does earlier activity at the endpoints help a temporal graph model prioritize tagged sign-ins at a fixed operating point? Second, for a documented route or a pair of sign-ins with known identities, where is the reference lost between observation, candidate generation, and analyst review? Third, how does a frozen pair ranker perform in prospective application captures and on independently traced service calls, and what can a reviewer verify in Tracepoint?
+
+The reference determines which question each dataset can answer. LANL annotations identify single enterprise events. PicoDomain documents a laboratory route, while two independent Windows recordings let us test corroboration of individual sign-ins. Simulation supplies exact incident prefixes. In our instrumented application, caller receipts link genuine authenticated requests independently of the passive observations. In Alibaba's production traffic, trace hierarchies independently identify direct parent calls at another organization. Taken together, these sources let us separate missing observations, incorrect pair selection and low review rank, and test whether changing the workload reverses the ordering of the methods.
+
+\input{foundations}
+\input{path_results}
+\input{validation}
+\input{prototype}
+\input{discussion}
+
+\section*{Declarations}
+\noindent\textbf{Acknowledgment.} The project was carried out under the guidance of Ms. Ch. Divya at VNR Vignana Jyothi Institute of Engineering \& Technology.
+
+\noindent\textbf{Data and software availability.} Public sources include LANL's enterprise event annotations, the PicoDomain and OTRF laboratory captures, and Alibaba's sampled production call graphs~\cite{kent,pico,otrf,alibaba}. The editable manuscript archive contains aggregate results, source checksums, exhibit generators, and the bibliography. The Windows research kit includes the workstation, frozen models, recorded service observations, completion receipts, sealed scoring outputs, and study verification code. The enterprise audit additionally requires the original LANL archives and the prepared event partition.
+
+\noindent\textbf{Use of AI-assisted tools.} OpenAI Codex with GPT-6.2 Astra agents assisted with software development, analysis of saved outputs, verification, and manuscript drafting and editing.
+
+\begingroup\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

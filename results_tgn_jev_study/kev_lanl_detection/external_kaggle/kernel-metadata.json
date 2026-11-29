@@ -1,0 +1,20 @@
+{
+  "id": "supsen/latmove-kev-synthetic-auth-transfer-20261124",
+  "title": "Latmove Kev Synthetic Auth Transfer 20261124",
+  "code_file": "kev_synthetic_auth_private.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "supsen/latmove-kev-frozen-bundle-20261124/2",
+    "codewithdaniel1/synthetic-enterprise-auth-logs/2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "supsen/latmove-synthetic-auth-prep-20261124/1"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,57 @@
+\section{Does a decision-model head add value?}\label{app:kevproxy}
+Kev-0.8B is a decision model with a Qwen backbone, low-rank adaptation and a pointer head over response options \cite{palmerkev}. We render eleven observed or strict-past authentication features as text for a fixed yes/no question about resemblance to the published LANL annotations. We never present event identifiers, timestamps, labels, attack descriptions or later context as model inputs. The released and LANL-tuned arms share the frozen representation; only the pointer head was updated on the 256 labeled training examples (eight epochs, seed 42). A logistic regression uses the same eleven numeric fields and training examples. Comparing against this arm, rather than only against untuned Kev, tests whether the larger representation adds information beyond the supplied features.
+
+\begin{table}[!htbp]
+\tcap{tab:kevproxy}{Published-annotation membership, balanced chronological validation: 52 annotated and 52 unmatched events. The scores rank these 104 rows, not a natural traffic stream.}
+{\small\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule Method & Validation AP \\
+\midrule
+\KevProxyRows
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+A separate Google Colab CPU receipt reproduces the matched logistic control (.965552 AP) on these 104 rows; it is not a Colab run of Kev. The released backbone and the low-rank adapter stay frozen in the tuned-head experiment. Head tuning increases AP over the released head but does not match logistic regression. The training rows occur only in the full training split and these 104 pilot validation rows occur only in the full validation split. This identity check rules out direct row overlap with the later test; it does not undo prior inspection of LANL or support a new independent-site claim.
+
+\subsection{Retrospective panel and full-stream controls}
+A second evaluation retains all 50 annotated enriched-test rows and a uniform sample of 1,000 unmatched rows. The panel is distinct from the 104-row validation pilot. On these exact 1,050 rows, released and tuned Kev obtain nonweighted AP .081380 and .302783, respectively. The panel's positive fraction is 4.76\%, compared with .0200\% in the underlying test selection. A threshold or deployment workload cannot be inferred from its AP, and a score computed on all 250,050 rows must not be placed in the same ranking. Table~\ref{tab:kevproxy} and this panel use the same model heads but answer different questions.
+
+\begin{table}[!htbp]
+\tcap{tab:kevpanel}{Same 1,050 retrospective LANL panel events. All seven columns of prediction scores were matched by event identity, timestamp and annotation status. Unweighted AP applies only to this sampled panel.}
+{\small\begin{tabularx}{\linewidth}{@{}Xlr@{}}
+\toprule Model & Fitting information & Panel AP \\
+\midrule
+XGBoost & Labeled LANL train, 33 fields & .942976 \\
+Fixed 50:50 XGBoost + TGN & Frozen XGBoost and base TGN & .835838 \\
+Logistic, matched to tuned Kev & Same 256 rows, 11 fields & .770003 \\
+Logistic, full training fit & Labeled LANL train, 33 fields & .675936 \\
+Base TGN & Observed vs. corrupted links & .312703 \\
+Tuned Kev & Same 256 rows, 11 fields & .302783 \\
+Released Kev & No LANL fit & .081380 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The panel comparison isolates two decisions. At fixed model family, supervised pointer-head adaptation raises panel AP from .081380 to .302783. At fixed examples and features, the matched logistic baseline reaches .770003. The latter advantage cannot be attributed to more labeled examples or richer numeric fields; tabular versus textual encoding and model form still differ. The unadapted head is a reference for the value of adaptation, not the strongest alternative available to an analyst.
+
+On the complete enriched test split, the 11-field logistic control has AP .032649 and flags 25 of 50 annotations plus 574 unmatched events. The fully supervised 33-field logistic fit has AP .010398, with 16 annotated and 1,885 unmatched alerts at its own validation-selected cutoff. The input and fitting populations differ, so this comparison does not isolate the benefit of extra features or training labels. The difference between a panel AP of .770003 and full AP of .032649 for the very same fixed model illustrates why quoting a sampled AP as a traffic-stream result would be misleading.
+
+At this evidence cutoff, neither released nor frozen LANL-tuned Kev has verified complete outputs for the 100,052-event LANL validation and 250,050-event test population, or for the external 18,109-event validation and 90,000-event test population. Their full-stream AP, transferred recall, precision, and workload are unreported. No estimated or partial-stream result fills those cells.
+
+\subsection{Can Kev reorder the existing analyst queue?}
+In a preplanned second-stage test, each method ranked only the events already admitted by XGBoost's frozen inclusive cutoff (.140943). The cutoff selects on the archived model score without inspecting event labels. The test queue contains 37 of the stream's 50 published positives: no reranker can recover the other 13. Its positive fraction (37/152) is also very different from that of the full test. We report average precision within each queue, not the performance of a new detection rule.
+
+\begin{table}[!htbp]
+\tcap{tab:kevqueue}{Conditional average precision on the frozen XGBoost queue. Every column ranks exactly the same events as the other methods in its split.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule Ranking method & Validation (35/100) & Test (37/152) \\
+\midrule
+Original XGBoost score & .765303 & .832016 \\
+Base TGN & .467053 & .455547 \\
+Released Kev head & .453728 & .263527 \\
+LANL-tuned Kev head & .456087 & .266059 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Tuning raised test queue AP by .0025, but neither head improved on the original XGBoost ordering. This is a comparison of rankings, not of analyst decisions or investigation time. The separate full-stream Kev runs on LANL and the simulation stopped before scoring any validation or test event: on 96 training rows per dataset, neither permitted GPU precision setting reproduced the tuned head's CPU reference scores within the prespecified limits. The queue and sampled-panel results remain valid for their own rows; none supplies a full-stream Kev AP.

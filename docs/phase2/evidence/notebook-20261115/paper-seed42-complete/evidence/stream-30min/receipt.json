@@ -1,0 +1,76 @@
+{
+  "scope": "generated authentication load, trained bundle, cloud instance",
+  "full_30_minute_target": true,
+  "duration_seconds": 1800,
+  "rate": 10,
+  "events": 18000,
+  "send_elapsed_seconds": 1800.0834601130002,
+  "gates": {
+    "all_events_scored": true,
+    "no_final_backlog": true,
+    "duplicate_no_transition": true,
+    "restart_epoch_and_count": true,
+    "restart_numerical_parity": true,
+    "p95_scoring_250ms": true,
+    "p95_receive_to_sse_5s": true,
+    "paced_load_kept_up": true,
+    "backlog_not_growing": true
+  },
+  "status": "passed",
+  "model": "tgn",
+  "bundle_hash": "60fe71c2e3c3e1410f52fe4ebe9acdd396f17b707fc1752a43f42ff88a5f6a82",
+  "warm_events_measured": 17000,
+  "scoring_ms": {
+    "count": 17000,
+    "p50": 1.1054490000788064,
+    "p95": 1.277498250146891,
+    "p99": 2.1187272299516557,
+    "max": 3.515299999889976
+  },
+  "receive_to_sse_ms": {
+    "count": 17000,
+    "p50": 2460.5155,
+    "p95": 2991.08355,
+    "p99": 3306.414879999996,
+    "max": 5991.622
+  },
+  "http_post_ms": {
+    "count": 18000,
+    "p50": 6.965275500022017,
+    "p95": 193.72182894985588,
+    "p99": 457.951294529871,
+    "max": 794.6091189996878
+  },
+  "source_to_receive_ms": {
+    "count": 18000,
+    "p50": 3.022,
+    "p95": 189.36034999999995,
+    "p99": 452.84890999999885,
+    "max": 790.187
+  },
+  "schedule_lag_ms": {
+    "count": 18000,
+    "p50": 0.14385250005943817,
+    "p95": 225.45554159958095,
+    "p99": 443.8355883199207,
+    "max": 695.378306999828
+  },
+  "peak_rss_bytes": 381022208,
+  "mean_backlog_first_half": 21.158428390367554,
+  "mean_backlog_second_half": 22.02784810126582,
+  "initial_ready_ms": 2654.4404200000145,
+  "restart_ready_ms": 2872.0312479999848,
+  "restart_score_absolute_error": 0.0,
+  "stream_errors": [],
+  "environment": {
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "logical_cpus": 4,
+    "memory_bytes": 33658155008
+  },
+  "limitations": [
+    "SSE client receipt measured; browser rendering delay excluded.",
+    "This is generated load, not a detection efficacy evaluation."
+  ]
+}

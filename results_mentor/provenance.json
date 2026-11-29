@@ -1,0 +1,244 @@
+{
+  "scope": "Exports of archived experiments; regeneration does not retrain models.",
+  "verified_files_this_build": {
+    "benchmark": "historical_benchmark.csv",
+    "corrected_control": "paired_validation.csv",
+    "fusion": "matched_tgn_fusion.csv",
+    "flow": "focused_flow.csv",
+    "xgb_fusion": "matched_xgboost_tgn.csv",
+    "kev": "kev_annotation_proxy.csv"
+  },
+  "errors": {},
+  "studies": {
+    "benchmark": {
+      "title": "Historical five-seed LANL benchmark",
+      "description": "Archived authentication-only test results on the same LANL subset.",
+      "sources": [
+        "results_final_matrix/lanl/lanl_final_summary.csv",
+        "results_final_matrix/lanl/lanl_per_seed_all.csv",
+        "artifacts/runs_aws/graphsage-s42-b1000-7a7a427c51/manifest.json"
+      ],
+      "dataset_hash": "f087dcfa1e9a7a61f7378028e04f179186e9d9f574817353578632ace36c2d21",
+      "caveats": [
+        "Chronological, sampled LANL subset; not the full dataset or a live efficacy test.",
+        "The five seeds share the same split. Unlabelled events are not verified benign.",
+        "F1, precision and recall use a 1,000 alerts/million validation target, not an equal or guaranteed test alert rate. AP summarizes the full test ranking.",
+        "ROC AUC is not reported in the saved historical comparison."
+      ],
+      "alert_budget_per_million": 1000,
+      "sample_sizes": {
+        "training_events": 25000,
+        "validation_events": 100000,
+        "test_events": 100700,
+        "test_positives": 700
+      },
+      "paired_ap": [
+        {
+          "seed": 42,
+          "tgn_ap": 0.0125834204654416,
+          "graphsage_ap": 0.0320028720347122,
+          "gru_ap": 0.1544394297949411
+        },
+        {
+          "seed": 43,
+          "tgn_ap": 0.0723163183606202,
+          "graphsage_ap": 0.0311219331172763,
+          "gru_ap": 0.107950186382151
+        },
+        {
+          "seed": 44,
+          "tgn_ap": 0.3640479572530116,
+          "graphsage_ap": 0.0330557200395701,
+          "gru_ap": 0.1974471309602411
+        },
+        {
+          "seed": 45,
+          "tgn_ap": 0.0303511554725141,
+          "graphsage_ap": 0.0424449648620689,
+          "gru_ap": 0.1200409277036381
+        },
+        {
+          "seed": 46,
+          "tgn_ap": 0.0250966439968858,
+          "graphsage_ap": 0.0424292881744151,
+          "gru_ap": 0.1491208355071517
+        }
+      ],
+      "ap_wins_over_graphsage": 2,
+      "paired_seed_count": 5
+    },
+    "corrected_control": {
+      "title": "Corrected TGN features vs. reused-feature control",
+      "description": "Five-seed CPU pilot: recomputing sampled-link features versus reusing the observed link's features. These are validation AP results only.",
+      "verification_mode": "per_event",
+      "verification_note": "AP recalculated from all five seeds' archived prediction rows after checking artifact hashes, identical ordered validation and training identities, and the AP in each receipt. No model rerun.",
+      "sources": [
+        "results_tgn_jev_study/robustness_cpu/summary.json",
+        "results_tgn_jev_study/robustness_cpu/seed42/receipt.json",
+        "results_tgn_jev_study/robustness_cpu/seed43/receipt.json",
+        "results_tgn_jev_study/robustness_cpu/seed44/receipt.json",
+        "results_tgn_jev_study/robustness_cpu/seed45/receipt.json",
+        "results_tgn_jev_study/robustness_cpu/seed46/receipt.json",
+        "results_tgn_jev_study/robustness_cpu/seed42/training_ids.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed42/validation_predictions.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed43/training_ids.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed43/validation_predictions.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed44/training_ids.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed44/validation_predictions.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed45/training_ids.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed45/validation_predictions.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed46/training_ids.parquet",
+        "results_tgn_jev_study/robustness_cpu/seed46/validation_predictions.parquet"
+      ],
+      "caveats": [
+        "All five seeds reused the same retrospective case-control validation set.",
+        "One training epoch; no held-out test was accessed. These AP values are not directly comparable to the historical benchmark or the lab replay."
+      ],
+      "sample_sizes": {
+        "training_events": 3000,
+        "validation_events": 3064,
+        "validation_positives": 52,
+        "epochs": 1
+      },
+      "means": {
+        "reused_ap": 0.10520273112911471,
+        "recomputed_ap": 0.21433569575839634,
+        "delta_ap": 0.10913296462928163
+      }
+    },
+    "fusion": {
+      "title": "Matched TGN and pair-rarity ablation",
+      "summary": {
+        "scope": "Retrospective validation only; fixed 50:50 offline score-rank fusion",
+        "training_events": 3000,
+        "validation_events": 3064,
+        "validation_positives": 52,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "mean": {
+          "corrected_tgn_ap": 0.21433569575839634,
+          "pair_rarity_ap": 0.020783373301358914,
+          "hybrid_ap": 0.21759645463579552,
+          "hybrid_minus_tgn_ap": 0.003260758877399178
+        },
+        "improved_seeds": 5,
+        "tied_seeds": 0,
+        "worse_seeds": 0
+      },
+      "sources": [
+        "results_tgn_jev_study/mentor_fusion/PLAN-2026-11-24.md",
+        "results_tgn_jev_study/mentor_fusion/per_seed.csv",
+        "results_tgn_jev_study/mentor_fusion/provenance.json",
+        "scripts/run_mentor_fusion.py"
+      ],
+      "caveats": [
+        "A pre-specified 50:50 offline average of the corrected TGN and rarity ranks.",
+        "Ranking uses the complete validation score vector, not streaming inference.",
+        "Five seeds, one retrospective slice. No independent holdout or live claim."
+      ]
+    },
+    "flow": {
+      "sources": [
+        "docs/phase2/evidence/kaggle-task1-20261124/audited-inventory.json",
+        "docs/phase2/evidence/notebook-20261115/flow-report-seed42-complete/result-audit.json",
+        "docs/phase2/evidence/notebook-20261115/flow-report-s43-slice02/result-audit.json",
+        "docs/phase2/evidence/notebook-20261115/core-s44-slice01/evidence/result-audit.json",
+        "docs/phase2/evidence/kaggle-task1-20261124/core-s43-slice03/evidence/result-audit.json"
+      ],
+      "sample_sizes": {
+        "validation_events": 100052,
+        "validation_labeled_positives": 52,
+        "test_events": 250050,
+        "test_labeled_positives": 50,
+        "test_negative_labeled_events": 250000
+      },
+      "coverage": {
+        "verified_focused": 19,
+        "registered_focused": 55,
+        "verified_core": 15,
+        "registered_core": 35
+      },
+      "caveats": [
+        "Retrospective, enriched LANL flow study; seeds are not independent live deployments.",
+        "AP is threshold-free; precision, recall and F1 use the validation-selected target of 1,000 alerts per million. Actual test alert rates can differ.",
+        "Unmatched records are negative-labeled, not confirmed benign.",
+        "XGBoost uses supervised training labels; GraphSAGE was not evaluated in this matrix.",
+        "This is an incomplete five-seed matrix. It does not establish a flow benefit, model superiority or independently held-out detection quality."
+      ],
+      "validation_alert_target_per_million": 1000
+    },
+    "xgb_fusion": {
+      "schema": "fixed_xgb_tgn/v1",
+      "scope": "Single-seed retrospective enriched LANL flow benchmark",
+      "sample_sizes": {
+        "validation_events": 100052,
+        "validation_labeled_positives": 52,
+        "test_events": 250050,
+        "test_labeled_positives": 50,
+        "test_negative_labeled_events": 250000
+      },
+      "validation_alert_target_per_million": 1000,
+      "provenance": {
+        "archive_path": "artifacts/portable/flow-controls-s42-slice03-output-v1/latmove-output/snapshot-1795509142957390585-c0960f36accd.bin",
+        "archive_sha256": "c0960f36accd214ff0df33b3c42d37fcaeb500b5392528e222dc365c79e5a86b",
+        "audit_path": "docs/phase2/evidence/notebook-20261115/flow-report-seed42-complete/result-audit.json",
+        "audit_sha256": "9f4964f49aeedab3741d340707fe5fb504785cbc535374d03914a3ffb9527d91",
+        "plan_sha256": "1b882fb425ebee2ea37d0dd3aac04ac6d008bc0fc1d1613fc6a720302aaf21b4",
+        "implementation_sha256": "2f3923dff447d4262c5de6ff15b4787893f4d96e54adcbc21422c24688ab6165",
+        "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+        "complete_and_input_member_hashes": {
+          "evidence/results/lanl-flow/runs/xgboost_supervised-s42/complete.json": "6fd3af7234a240d4efeb832886dd29d0fcd1639635f9ee894eef3744ec4dfd9f",
+          "evidence/results/lanl-flow/runs/xgboost_supervised-s42/manifest.json": "698bbdc328f4af384a93775d66a5c3110898c0642dfe90ff8f44af12aeae420f",
+          "evidence/results/lanl-flow/runs/xgboost_supervised-s42/validation_scores.parquet": "1b9bccc29fc8bdec2fd2f3ac11322f90918a4063303e0560b7a9f3cc02068649",
+          "evidence/results/lanl-flow/runs/xgboost_supervised-s42/scores.parquet": "6f8211fa5f87010c347069ce7e78351e8860947a9dcfd464736cb2033196c88a",
+          "evidence/results/lanl-flow/runs/tgn-s42/complete.json": "8ac3115675b6174926705d34e363bbd1529e07768ecc6916e8643f9f1ca557b6",
+          "evidence/results/lanl-flow/runs/tgn-s42/manifest.json": "2899587f918fcd1d80617840fa244189141861840f74ab406215055eb261034f",
+          "evidence/results/lanl-flow/runs/tgn-s42/validation_scores.parquet": "492daaaad7cb09c2358410b3f398cea951b80a3986346560c88aeed5042134d2",
+          "evidence/results/lanl-flow/runs/tgn-s42/scores.parquet": "89af87e191651275a6c5cd91fceab51471ed367c0a4252c58e33f72fe68a8fa4"
+        },
+        "eligibility": "Pinned source, completion IDs and artifact members validated; exact chronological validation/test ID, time and label alignment confirmed.",
+        "constituent_metrics_verified_against_audit": true,
+        "numpy": "2.4.6",
+        "polars": "1.43.2",
+        "scikit_learn": "1.9.0",
+        "predictions_sha256": "e229e250972636d027e1d03b74cf0df902f155ec788fc94ffb71e8fac5799490",
+        "comparison_csv_sha256": "d479921e6ac413a87bd72bd812d3e9ffd566487c898a12d62e21de023548ac5a"
+      },
+      "caveats": [
+        "Fixed 50:50 mean of each model's right-continuous validation ECDF percentiles.",
+        "No new training. XGBoost uses supervised information and so does the hybrid.",
+        "The same retrospective test events are used for all three arms; not independent.",
+        "Average precision is threshold-free. Other metrics use each validation-frozen rule.",
+        "False alerts are unmatched to the available labels, not known benign events."
+      ],
+      "title": "Fixed XGBoost and TGN comparison",
+      "sources": [
+        "results_tgn_jev_study/xgb_tgn_fixed/PLAN-2026-11-24.md",
+        "results_tgn_jev_study/xgb_tgn_fixed/summary.json",
+        "results_tgn_jev_study/xgb_tgn_fixed/test_predictions.parquet"
+      ]
+    },
+    "kev": {
+      "title": "Kev annotation-membership pilot",
+      "sample_sizes": {
+        "train": 256,
+        "validation": 104,
+        "published_positives": 52
+      },
+      "caveats": [
+        "Head-only supervision on 256 examples; the pretrained backbone was frozen.",
+        "Balanced retrospective validation (52/104 published positives). This endpoint is not attack probability, or comparable to the TGN test."
+      ],
+      "sources": [
+        "results_tgn_jev_study/kev_pointer_rtx3050_seed42/metrics.json",
+        "results_tgn_jev_study/kev_pointer_rtx3050_seed42/validation_scores.csv",
+        "results_tgn_jev_study/kev_label_proxy/logistic_validation.parquet"
+      ]
+    }
+  }
+}

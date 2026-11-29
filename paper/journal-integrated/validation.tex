@@ -1,0 +1,55 @@
+\section{Testing repeatability and transfer}
+\label{sec:validation}
+\input{generated/validation-numbers.tex}
+
+\subsection{What did one more reviewable occurrence buy?}
+On the original confirmation workload, the fitted and native models differed by a median of one recovered transaction per block. Eight blocks favored the fitted model, two favored native, and two tied. Conditional on the ten discordant blocks, an exact two-sided sign test gives $p=0.1094$. An order-statistic interval for the median spans zero to two hits per block (coverage of at least 96.1\% under independent, identically distributed blocks). A common scheduling environment limits this inference. A positive total on that capture alone leaves uncertainty about repeatability.
+
+We reopened its sealed candidate ledger for an exploratory workload comparison. Each occurrence inspected cost one review, including a second visit to a route. Allowing up to two reviews of one route increased the fitted model's hits from 16 to 18 in the same 60 reviews, while reducing distinct routes reviewed, counted within blocks, from 60 to 54. Removing the per-route cap yielded 17 hits across 53 routes. The two-hit gain occurred in just two blocks. Native continuity returned seven, eight and eight hits under the three policies. A shortest-gap comparator ordered the same candidates by increasing positive elapsed time, breaking ties by candidate identifier. It recovered zero under each cap in this application workload.
+
+\subsection{Prospective replication with route and cadence varied separately}
+In the original confirmation, routes and timing changed together. We therefore recorded a new $2\times2$ experiment on the same eight services. Route sets A and B were the original development and confirmation triples. Both were known before this replication. We ran each with both fast and slow traffic, using the submission and relay-delay ranges in Section~\ref{sec:path-captures}. The signed requests followed the same application logic. Four cycles rotated the order of all four conditions so that each occupied each position once. Within a cycle, a common workload seed generated the offered jobs for all four three-block batches. Each batch started fresh services. Each cell contributed twelve blocks, 384 independently reconciled transactions and 60 pair reviews.
+
+Before collection we recorded hashes of the schedule, scoring code and model. We fixed the primary comparison (fitted versus native, one representative per route) and a secondary comparison allowing repeated occurrences under the fitted score. We sealed all rankings before evaluating recovery against the completion journal. This was a locally recorded protocol. The source package indexes the digests, and the workstation distribution includes the individual captures and both review ledgers.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Prospective same-workstation replication. Each cell contains 384 verified transactions. Each method received 60 reviews per cell. The first two methods admit one occurrence per route. The last admits repeats and charges one review for each pair.}
+\label{tab:crossed}
+\begin{tabularx}{\linewidth}{@{}XXrrr@{}}\toprule
+Routes & Cadence & Native hits & Fitted hits & Fitted, repeats allowed\\\midrule
+\ValidationCrossRows\midrule
+Both sets & Both cadences & \ValidationNative & \ValidationFitted & \ValidationUncapped\\\bottomrule
+\end{tabularx}
+\end{table}
+
+All four conditions favored the fitted model (Table~\ref{tab:crossed}). It delivered \ValidationFitted{} exact transactions in 240 reviews, versus \ValidationNative{} for native continuity. These counts correspond to 37.9\% versus 16.7\% review yield and 5.92\% versus 2.60\% recall among 1,536 verified transactions. Across the four collection cycles, the fitted model gained 16, 13, eight and 14 hits respectively. Admitting repeats added five exact hits while reducing distinct reviewed routes from 240 to 196 across blocks. The fixed design separates route set from cadence within this application. The same machine, service implementation, and clock supplied every condition.
+
+\subsection{Independent Windows records and corroboration of a sign-in}
+We screened two public OTRF Windows laboratory recordings with different operator scenarios, an interactive Remote Desktop session and an LDAP group query~\cite{otrf}. We joined nonzero logon GUIDs across successful sign-ins (event 4624), explicit-credential attempts (4648), and Kerberos service-ticket requests (4769). Joins to 4648 were restricted to the same reporting computer. We counted each successful sign-in once even if it matched several associated rows. These identifiers can corroborate a sign-in context across audit records~\cite{mslogon}.
+
+The recordings contained 5,489 and 619 records, with 18 and three successful sign-ins. In the first, one sign-in matched one explicit-credential attempt and two ticket records. In the second, no successful sign-in matched another audit type. Separately, restricting the source to network logons and resolving client IP addresses to unique hostnames with the capture's network records left four named directed sign-ins in the first capture and two in the second. Neither contained a strictly ordered, three-distinct-host pair within five minutes. The scenario annotations describe the recording as a whole. Treating three corroborating records for one sign-in as three steps would create a fictitious path.
+
+\subsection{Transfer to independently traced production calls}
+Alibaba's production microservice trace supplies parent-call relationships through trace identifiers and hierarchical RPC identifiers~\cite{alibaba}. This gives a direct test of pair reconstruction in another organization's service traffic. Authentication status, account identifiers and incident labels are unavailable. We kept completed caller-side remote procedure calls with positive recorded response time, distinct named endpoints and opaque event identifiers. Completion admitted a record through the scorer's success gate. Principal and authentication type were unknown. Call identifiers encoding parentage were withheld from the scorer.
+
+We took complete CSV records from the first MiB of compressed shards 0 and 12. The second shard, one hour later on the recorded clock, its prefix length and the three ranking rules were specified before its download. We checked for trace IDs shared between the two prefixes and found none. Each shard supplied ten 30-second blocks. We derived direct parentage from a trace ID and a hierarchical call key, requiring a single admitted row for each key within the observed prefix. Known parentage could still be ineligible for review. We required consistent endpoints, three distinct services and strictly increasing timestamps within the same block. Duplicate keys were excluded from exact matches. Shortest gap was an exploratory comparator on the first slice and was fixed before the second. All eligible reference pairs reached the candidate ledger on both slices (Table~\ref{tab:rpc}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Public production-call inventories. Unique links require one admitted child and one matching parent record. Eligible links also satisfy the directed-host, time and block constraints. Proposals count every candidate occurrence.}
+\label{tab:rpc}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+Slice & Raw rows & Calls & Unique links & Eligible links & Proposals\\\midrule
+\ValidationRpcRows\bottomrule
+\end{tabularx}
+\end{table}
+
+The relative ordering reversed across domains. On the first slice the fitted method retained 169 exact pairs as route representatives and on the second it retained 141. None reached the review cutoff. Shortest gap retained 363 and 280 exact representatives, with 41 and 32 reaching review (Figure~\ref{fig:transfer-yield}). Three and six additional reviewed shortest-gap pairs shared a plausible parent key but were excluded because that key was ambiguous. The result localizes the fitted model's failure beyond candidate generation. Both slices belong to one sampled production trace and lack account features. The comparison cannot isolate the contributions of missing principals, different timing and sampling.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{generated/transfer-yield.pdf}
+\caption{Exact matches at the same five-pair block budget. The controlled reference is a linked application transaction. The independent production reference is a direct parent call. Fractions give counts of exact matches and pair reviews, making the workload-specific reversal visible.}
+\label{fig:transfer-yield}
+\end{figure}

@@ -1,0 +1,16 @@
+{
+  "best_f1_model": "tgn_no_time",
+  "best_f1_mean": 0.05694384306068626,
+  "best_average_precision_model": "tgn_no_edge_features",
+  "best_average_precision_mean": 0.19862827668627847,
+  "lowest_false_alert_model": "rarity",
+  "lowest_false_alerts_per_million": 0.0,
+  "comparison_alert_budget_per_million": 1000,
+  "strongest_baseline_average_precision_model": "gru",
+  "strongest_baseline_average_precision_mean": 0.10653539550112556,
+  "tgn_average_precision_mean": 0.09118828301595151,
+  "tgn_average_precision_minus_best_baseline": -0.01534711248517405,
+  "tgn_average_precision_leader": false,
+  "tgn_average_precision_ci_separated": false,
+  "tgn_f1_advantage_statistically_separated": false
+}
