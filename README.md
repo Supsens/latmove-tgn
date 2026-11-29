@@ -1,5 +1,7 @@
 # Temporal Graph Neural Networks for Lateral Entry Attacks and Path Detection and Generalization to Unseen Attacks
 
+[Learn the theory and code in one week, with an optional second week](STUDY-ROADMAP.md). Printable workbooks: [Week 1](study-material/Tracepoint-Week-1.pdf) and [optional Week 2](study-material/Tracepoint-Week-2.pdf).
+
 **Major-project journal and prototype.** [Final PDF](delivery/journal/Tracepoint-Journal-Paper.pdf) · [editable LaTeX](delivery/journal/Tracepoint-Journal-LaTeX.zip) · [offline Windows workstation](delivery/journal/Tracepoint-Journal-Windows.zip) · [interactive results](delivery/journal/Tracepoint-Paths.html). The journal covers the prospective 48-block authentication experiment, the enterprise replay and the independent production-call transfer tests.
 
 **Current verified-path study · 28 November 2026.** [Read the paper](delivery/observed-edition/Tracepoint-Paper.pdf), [inspect scored transactions](delivery/observed-edition/Tracepoint-Paths.html) or [extract the Windows kit](delivery/Tracepoint-Observed-Paths.zip). The study tests exact event pairs on continuously recorded service traffic and revisits the original tagged LANL sign-ins using unthinned logs. [Walkthrough and local scoring](delivery/observed-edition/README.md).
