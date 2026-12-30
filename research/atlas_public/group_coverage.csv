@@ -1,0 +1,7 @@
+model,seed,test_events,test_alerts,chains,first_edge_alerted,first_edge_denominator,any_edge_alerted,all_members_alerted,all_alerted_strict_order,strict_order_denominator,multi_edge_all_alerted_strict_order,multi_edge_strict_order_denominator,strict_host_contiguous_denominator,strict_host_contiguous_all_members_alerted,missed_chains,macro_edge_overlap,median_hit_delay_seconds,delay_denominator,tagged_self_loops,tagged_directed,self_loop_hits,directed_hits
+auth,42,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0,8883,33417,0,0
+auth,43,90000,3,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0,8883,33417,0,0
+auth,44,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0,8883,33417,0,0
+joint,42,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0,8883,33417,0,0
+joint,43,90000,12,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0,8883,33417,4,0
+joint,44,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0,8883,33417,0,0

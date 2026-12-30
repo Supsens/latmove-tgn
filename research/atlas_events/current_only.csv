@@ -1,0 +1,4 @@
+model,ap,frozenReviews,frozenHits,top_size,top_tags
+neural_no_graph,0.0018976772430545014,0,0,26348,50
+logistic,0.0018976772430545014,0,0,26348,50
+xgb_current,0.0018976772430545014,0,0,26348,50

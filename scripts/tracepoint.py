@@ -18,6 +18,7 @@ from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -34,6 +35,8 @@ LEGACY = ROOT / "runtime" / "analyst" / "reviews.sqlite"
 STUDY = ROOT / "delivery" / "continuity-edition" / "Tracepoint-Study.html"
 OBSERVED_STUDY = ROOT / "delivery" / "observed-edition" / "Tracepoint-Paths.html"
 JOURNAL_STUDY = ROOT / "delivery" / "journal" / "Tracepoint-Paths.html"
+ATLAS_STUDY = ROOT / "delivery" / "atlas" / "Tracepoint-Atlas.html"
+STUDY_CSP = re.compile(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">')
 PORT = 8025  # Coexists with the previous-generation research workbench on 8024.
 # Digest of the canonical seed generated from the verified LANL parquet and flags.
 _SEED_SHA = "8599d3cd0b626aa87d7a8d18869dd88ced84f5b967d8e1de7520dcc403b89948"
@@ -53,6 +56,15 @@ def verify_shipped_evidence(path: Path) -> None:
 def journal_id(path: Path) -> str:
     location = os.path.normcase(os.fspath(path.resolve())).encode("utf-8")
     return hashlib.sha256(b"tracepoint/journal/v1:" + location).hexdigest()
+
+
+def atlas_available() -> bool:
+    """Older workstations and private pilots must work without the research file."""
+    try:
+        with ATLAS_STUDY.open(encoding="utf-8") as stream:
+            return STUDY_CSP.search(stream.read(8192)) is not None
+    except (OSError, UnicodeError):
+        return False
 
 
 def create_app(*, db_path: Path = DEFAULT_DB, seed_path: Path = SEED,
@@ -108,12 +120,17 @@ def create_app(*, db_path: Path = DEFAULT_DB, seed_path: Path = SEED,
 
     @app.get("/")
     def index():
+        if not pilot and atlas_available():
+            html = (UI / "index.html").read_text(encoding="utf-8")
+            return HTMLResponse(html.replace("<html ", '<html data-atlas="available" ', 1))
         return FileResponse(UI / "index.html", media_type="text/html")
 
     if not pilot:
         def study_page(path):
             if not path.is_file():
                 raise HTTPException(404, "Archived study unavailable")
+            html = path.read_text(encoding="utf-8")
+            match = STUDY_CSP.search(html)
             from fastapi.responses import HTMLResponse
 
             html = path.read_text(encoding="utf-8")
@@ -130,6 +147,10 @@ def create_app(*, db_path: Path = DEFAULT_DB, seed_path: Path = SEED,
         @app.get("/research/observed")
         def observed_study():
             return study_page(JOURNAL_STUDY if JOURNAL_STUDY.is_file() else OBSERVED_STUDY)
+
+        @app.get("/research/atlas")
+        def atlas_study():
+            return study_page(ATLAS_STUDY)
 
     @app.get("/api/ops/example-log")
     def example_log():
@@ -178,6 +199,14 @@ def _existing_instance(port: int, expected_db: Path, *, pilot: bool = False) -> 
 
 
 async def serve(port: int, db: Path, open_browser: bool, *, pilot_dir: Path | None = None,
+                pilot_consent: bool = False, atlas: bool = False) -> int:
+    url = f"http://127.0.0.1:{port}/"
+    if atlas:
+        if pilot_dir is not None:
+            raise ValueError("Atlas is unavailable in private pilot mode.")
+        if not atlas_available():
+            raise ValueError("Atlas is missing or incomplete. Extract the full Atlas package.")
+        url += "research/atlas"
                 pilot_consent: bool = False) -> int:
     url = f"http://127.0.0.1:{port}/"
     pilot = pilot_dir is not None
@@ -224,6 +253,7 @@ def main():
     parser.add_argument("--db", "--review-db", type=Path, default=DEFAULT_DB,
                         help="Use an independent operations journal (no legacy import).")
     parser.add_argument("--no-browser", action="store_true", help="Do not open a browser window.")
+    parser.add_argument("--atlas", action="store_true", help="Open Atlas in the demo workspace.")
     parser.add_argument("--pilot-dir", type=Path,
                         help="Absolute, approved private local directory for passive spool intake.")
     parser.add_argument("--accept-sanitized-input", action="store_true",
@@ -235,6 +265,8 @@ def main():
         parser.error("--port must be between 1 and 65535")
     if bool(args.pilot_dir) != args.accept_sanitized_input:
         parser.error("Pilot requires both --pilot-dir and --accept-sanitized-input")
+    if args.atlas and args.pilot_dir is not None:
+        parser.error("Atlas is unavailable in private pilot mode.")
     if os.environ.get("TRACEPOINT_REQUIRE_PILOT") == "1" and args.pilot_dir is None:
         parser.error("This launcher only opens an explicitly opted-in pilot workspace")
     if args.legacy_auth_shadow_replay is not None:
@@ -254,6 +286,7 @@ def main():
     try:
         return asyncio.run(serve(args.port, args.db, not args.no_browser,
                                  pilot_dir=args.pilot_dir,
+                                 pilot_consent=args.accept_sanitized_input, atlas=args.atlas))
                                  pilot_consent=args.accept_sanitized_input))
     except (OSError, ValueError) as exc:
         parser.exit(1, str(exc) + "\n")

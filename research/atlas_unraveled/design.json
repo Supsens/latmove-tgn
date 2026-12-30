@@ -1,0 +1,15 @@
+{
+  "status": "Follow-up to the frozen 10-file result. The original source plan and previous performance were known. The first two previously omitted files were inspected for format and missing annotations before this extension was fixed. No new model scores examined.",
+  "original_plan": "8a3cca9c3791177534a9e096da5e67bb9be549d11b6c797cf63d16fd461259ec",
+  "sources": "648bf79b446b25d27e902ab64b994e462e956a5bbdac3967482da2b6034e8988",
+  "training_receipt": "6ca8fc9747879c310fe77b095b654a13db372b3950776b5819738329068c5b29",
+  "fits": ["auth-42", "auth-43", "auth-44", "joint-42", "joint-43", "joint-44"],
+  "population": "All 14 canonical authentication text exports at the fixed publisher commit. Accepted or failed sshd authentication with an address, or Security-Auditing 4624/4625 with a usable explicit address or workstation. Require a usable stage and remove overlapping copies. No other sources.",
+  "reference": "Stage equal to Lateral Movement against all other usable stages. Exclude missing or conflicting stages from both scoring and history.",
+  "deduplication": "Within capture host use the original annotation-stripped canonical message fingerprint and occurrence index across exports. Quarantine stage disagreement.",
+  "history": "One cold chronological replay per capture host. Merge the roles of that host. Strictly earlier observations only, four incident messages per endpoint, all flow features zero. No re-ranking or refitting of cutoffs.",
+  "panels": ["all", "previous_10", "added_4", "explicit_distinct", "local", "unresolved", "unequal_tokens", "explicit_distinct_success", "explicit_distinct_failure", "SSH", "Windows"],
+  "cohorts": ["SSH-01", "SSH-02", "SSH-03", "SSH-04", "SSH-05", "SSH-06", "SSH-07", "SSH-08", "Windows-09", "Windows-10", "Windows-11", "Windows-12"],
+  "metrics": "All eligible events for primary AP and frozen alert counts. Also ROC AUC and best complete positive score tier. AP and AUC omitted when a class is absent. Secondary panels filter outputs only, without changing histories.",
+  "validation": "Reconcile subset inputs with the archived private normalized records and all six prior public rank bitmaps. Keep the earlier 10-file work unchanged."
+}

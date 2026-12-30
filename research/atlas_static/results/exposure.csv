@@ -1,0 +1,9 @@
+fixture,family,authentication,logon,test_attack_rows,training_background,training_attack,training_attack_names
+v1,DCOM,Kerberos,Network,113,378,71,WinRM
+v1,PassTheHash,NTLM,Network,109,407,139,PsExec|SMB
+v1,SSH,Negotiate,Network,110,392,0,
+v1,WMI,Kerberos,Network,114,378,71,WinRM
+v2,DCOM,Kerberos,Network,97,608,74,WinRM
+v2,PassTheHash,NTLM,Network,107,593,142,PsExec|SMB
+v2,SSH,Negotiate,Network,107,587,0,
+v2,WMI,Kerberos,Network,97,608,74,WinRM

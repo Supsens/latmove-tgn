@@ -1,0 +1,10 @@
+split,group,rows,source_overlap,destination_overlap,tagged_sources,tagged_destinations
+train,tagged,598,598,598,4,278
+train,untagged,100000,5,78134,4,278
+train,same_class,10849,1,10010,4,278
+validation,tagged,52,52,52,2,31
+validation,untagged,100000,2,32082,2,31
+validation,same_class,10095,1,5484,2,31
+test,tagged,50,50,50,2,39
+test,untagged,250000,6,77935,2,39
+test,same_class,26298,0,6911,2,39

@@ -1,0 +1,24 @@
+\section{Searching beyond the flagged logins}
+
+We removed the alert requirement and enumerated directed sequences of two to five attempts under the same time and host constraints. One variant also required consecutive records to share a known principal. We removed proper contiguous subpaths after applying each rule. We then ranked candidates by the geometric mean of the constituent scores, by the maximum TGN score, or by increasing mean inter-event gap. We broke ties by the SHA-256 digest of the ordered IDs. Each of the 12 family--seed cells per configuration contributed five path reviews. This exploratory analysis changes both search and review cost.
+
+\begin{tabulate}{Exact path hits in 60 reviews of maximal paths. Host uses endpoint and time constraints. Account also requires principal continuity. The last row is the expected count from uniform selection of five candidates per cell.}{tab:context}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{\term{AuthChain v1}} &\multicolumn{2}{c}{\term{AuthChain v2}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\term{Path ordering} & Host & Account & Host & Account\\\midrule
+\ContextRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Search with the host and time rules generated all 360 reference replays on each configuration before removing subpaths. After that step 330 and 321 survived. Requiring principal continuity left 357 on each. The rule excludes some longer extensions that would otherwise remove true sequences as subpaths. It also reduces the number of competitors. For a cell with $m$ exact references among $n$ candidates, a uniform five-item sample yields $5m/n$ expected hits. Summing over cells, the expected count rose from 10.79 to 29.75 in v1 and from 6.21 to 19.72 in v2.
+
+With the account rule, ranking by the highest TGN score recovered 32 and 20 paths. Those totals are close to the corresponding uniform expectations. Mean gap alone found 36 and 24. Equal path counts also conceal different amounts of work. The 60 maximum-score reviews in v1 contained 215 edge positions, versus 150 for shortest mean gap.
+
+\subhead{Why the apparent gains are fragile}
+All 240 distinct reference paths preserve the principal. No attack principal also appeared in the background principal pool of its test slice. Checking equality alone can therefore remove many unrelated candidates without excluding a single true sequence. The shortest-gap ordering also repeats the same decisions across all three seeds. Its 36 and 24 hits represent 12 and eight distinct paths.
+
+We next test two ways to relax these assumptions. We first ask whether a separate ranker can recover only the first two logins. We then alter the account field downstream of the event scorer to measure how much of the apparent recovery relies on simulated identity continuity (Section~\ref{sec:stress}).
+\clearpage

@@ -1,0 +1,34 @@
+{
+  "inputs": {
+    "results_final_delivery/multisite_paths/truth.parquet": "d52e9fba95ef17da112fca2ae525cabf9a4299a934f73aed510ea8d8a1a69d7f",
+    "results_final_delivery/multisite_paths/truth-receipt.json": "65fc3b69b79c5ac04942147b845eead41c61c46f3b7eebe89de3a12a03d84bf5",
+    "research/atlas_joint/results/receipt.json": "6ca8fc9747879c310fe77b095b654a13db372b3950776b5819738329068c5b29",
+    "results_final_delivery/cloud/raw/prep/synthetic-auth/manifest.json": "831b248179366f3d70ef0e7c79f3de6a0103a0b760e1bd9854d45a6106a3786e",
+    "results_final_delivery/cloud/raw/prep/synthetic-auth/train.parquet": "bf7c7120565eb570e996a31b02c99c7bf82044161288fb59b05ac223e45cb00d",
+    "results_final_delivery/cloud/raw/prep/synthetic-auth/validation.parquet": "92eae08b6d8bb10b48e97a01de7e81039f6c897f4795a7723b8588e127c0355a",
+    "results_final_delivery/cloud/raw/prep/synthetic-auth/test.parquet": "fea7b88340dd7605fe524139d3deb649137ce8bf43a950f0c3e4bc3f1e81481e",
+    ".build/unraveled-shadow-data/partial-standard-v1/intake.json": "1f1bec81d9c51d371775ef30e38ad3b6d6ceed76b1c176ea9da02c9feb0fc970",
+    ".build/multisite-rba-v1/receipt.json": "cfaafa92e87ab4ce7e8fa86420b722e9962fb9c521f8fed5aa98aecd85873820",
+    "research/atlas_joint/results/auth-42.npz": "d683c9bb45d0b90e02bd83bbc2eff45a303b97b88fa1ff41047e646d3d99f24c",
+    "research/atlas_joint/results/auth-43.npz": "b5ac8e9abba2853a35848e747b063e56ac05c028777725020316141469a4be89",
+    "research/atlas_joint/results/auth-44.npz": "5fb490492f032877edc99cf73bc15f03d6a7c577e5c22a120c0ead55758e4625",
+    "research/atlas_joint/results/joint-42.npz": "00fc435dbf57edbbd73057d9323027bcbe45859c181756538910b533c2f065c5",
+    "research/atlas_joint/results/joint-43.npz": "ce7548ed1ccfae029b3f9579a63a8ab3499b83cdd150241bd7695c6e82c5468d",
+    "research/atlas_joint/results/joint-44.npz": "f9088af3820f348c347d129b6f94660ba5f050c4c1048e4b2c9eaa6ef807acb9",
+    "research/atlas_joint/results/metrics.csv": "4d3f6f30aa113b6c3c75d6f358b3bdeaf9789f30da4bba0107fc64b47fc0579f",
+    "research/atlas_joint/results/test.parquet": "1bc2c1620cf78e92a9852b8692bdc6acc45e31e1df351a7862ff1b66635c4cce",
+    "research/atlas_joint/results/validation.parquet": "a7afe045e8ca64a07678d5e810920cd3f7a5007fdeb2f2e7b7804e8ede9f333d",
+    ".build/multisite-rba-v1/events.parquet": "d43888c8d16f188d19d8172eeacacaa6bc9c8657b2dc7a98a054b15247d57bee",
+    ".build/multisite-rba-v1/labels.parquet": "6ce6ed52152ec17519a800f14388f0b9c090fafe1b771711456e9418512d01ce",
+    ".build/unraveled-shadow-data/partial-standard-v1/events.parquet": "5bec762f94655882d71b2da0d901f9a0ea67307c7236f80133d8787ca47f6c43"
+  },
+  "outputs": {
+    "runs.csv": "474a86bf5f49abd4ed64cd3f0810a5ec4241bb2c0377a0c96377b42e6b2e958f",
+    "group_coverage.csv": "92f20eb4d25cf3bd9c2684d903ffdb89034b867d58a4253ee3f485b9fd89c939",
+    "transfer.json": "e669cfa7c8cc35cd8b78bb5255417599793349e039f3909121eaa83530003f0d",
+    "ranks.json.gz": "3c29a791f67e1eb4aac87de48f560662abf6afb073f2478894b677c91394b73c"
+  },
+  "torch": "2.11.0+cu128",
+  "numpy": "2.4.6",
+  "polars": "1.43.2"
+}

@@ -1,0 +1,142 @@
+{
+  "results": [
+    {
+      "AP": 0.824017208482288,
+      "APError": 0.0,
+      "alerts": 100,
+      "changed": 672,
+      "changedTags": 0,
+      "events": 100052,
+      "maxError": 5.960464477539063e-08,
+      "model": "auth-42",
+      "partition": "validation"
+    },
+    {
+      "AP": 0.7878477389406271,
+      "APError": 0.0,
+      "alerts": 100,
+      "changed": 688,
+      "changedTags": 0,
+      "events": 100052,
+      "maxError": 5.960464477539063e-08,
+      "model": "auth-43",
+      "partition": "validation"
+    },
+    {
+      "AP": 0.8353214819298622,
+      "APError": 1.1102230246251565e-16,
+      "alerts": 100,
+      "changed": 607,
+      "changedTags": 0,
+      "events": 100052,
+      "maxError": 8.940696716308594e-08,
+      "model": "auth-44",
+      "partition": "validation"
+    },
+    {
+      "AP": 0.8172031002656656,
+      "APError": 1.1102230246251565e-16,
+      "alerts": 100,
+      "changed": 653,
+      "changedTags": 0,
+      "events": 100052,
+      "maxError": 8.940696716308594e-08,
+      "model": "joint-42",
+      "partition": "validation"
+    },
+    {
+      "AP": 0.8070589573459501,
+      "APError": 0.0,
+      "alerts": 100,
+      "changed": 636,
+      "changedTags": 0,
+      "events": 100052,
+      "maxError": 1.1920928955078125e-07,
+      "model": "joint-43",
+      "partition": "validation"
+    },
+    {
+      "AP": 0.8299169631760276,
+      "APError": 0.0,
+      "alerts": 100,
+      "changed": 604,
+      "changedTags": 0,
+      "events": 100052,
+      "maxError": 4.470348358154297e-08,
+      "model": "joint-44",
+      "partition": "validation"
+    },
+    {
+      "AP": 0.643269334221896,
+      "APError": 1.1102230246251565e-16,
+      "alerts": 230,
+      "changed": 1706,
+      "changedTags": 0,
+      "events": 250050,
+      "maxError": 2.384185791015625e-07,
+      "model": "auth-42",
+      "partition": "test"
+    },
+    {
+      "AP": 0.6653734674735766,
+      "APError": 1.1102230246251565e-16,
+      "alerts": 206,
+      "changed": 1735,
+      "changedTags": 0,
+      "events": 250050,
+      "maxError": 1.1920928955078125e-07,
+      "model": "auth-43",
+      "partition": "test"
+    },
+    {
+      "AP": 0.6500881506182077,
+      "APError": 0.0,
+      "alerts": 237,
+      "changed": 1529,
+      "changedTags": 1,
+      "events": 250050,
+      "maxError": 1.7881393432617188e-07,
+      "model": "auth-44",
+      "partition": "test"
+    },
+    {
+      "AP": 0.653389981290524,
+      "APError": 2.220446049250313e-16,
+      "alerts": 230,
+      "changed": 1658,
+      "changedTags": 1,
+      "events": 250050,
+      "maxError": 2.086162567138672e-07,
+      "model": "joint-42",
+      "partition": "test"
+    },
+    {
+      "AP": 0.6629610818820766,
+      "APError": 0.0,
+      "alerts": 196,
+      "changed": 1533,
+      "changedTags": 0,
+      "events": 250050,
+      "maxError": 1.1920928955078125e-07,
+      "model": "joint-43",
+      "partition": "test"
+    },
+    {
+      "AP": 0.6448708821191624,
+      "APError": 2.220446049250313e-16,
+      "alerts": 226,
+      "changed": 1587,
+      "changedTags": 0,
+      "events": 250050,
+      "maxError": 1.1920928955078125e-07,
+      "model": "joint-44",
+      "partition": "test"
+    }
+  ],
+  "versions": {
+    "PROTOCOL.md": "bb1f2fc6d4dad00030eee5bb314116c8e55642791cd815369ca2984ff992aed5",
+    "network.py": "9e333ef85bdb47e0684dc95ec8cbfc7796c385af38dfca828d9316cfcd5cfcef",
+    "train.py": "d398d9c41272878b03a9f92fd26a372b64d9312b8174680fc4c2e99edfe39ebd"
+  },
+  "weightsMatched": 6
+}

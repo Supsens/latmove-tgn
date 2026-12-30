@@ -1,0 +1,36 @@
+\section{Separating historical inputs from review workload}
+\label{sec:estimand}
+
+\subhead{One login can play two roles}
+A record can receive a score, enter history (a \emph{write}), or do both. Let $W$ denote the IDs allowed to update history and let $Q$ denote the queries ranked for evaluation. A query at time $t$ sees only members of $W$ with earlier timestamps. A separate subset of queries contributes to the training loss. Keeping every annotation in $W$ can change later inputs even if the annotation field never enters the network.
+
+\begin{tabulate}{Continuous LANL comparisons. The sampled query set is the original enriched test sample. The census includes every recorded LogOn in the same test interval. C and D share all test inputs. Each fit uses the same sampled training targets.}{tab:arms}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clllr@{}}
+\toprule
+\term{Arm}&\term{Fit history}&\term{Replay history}&\term{Test queries}&\term{Tags}\\\midrule
+A & Sampled & Sampled & 250,050 sampled & 50\\
+B & Sampled & Census & 250,050 sampled & 50\\
+C & Sampled & Census & 66,599,593 census & 50\\
+D & Census & Census & 66,599,593 census & 50\\
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+A to B changes only history. B to C adds competitors without changing any shared score. C to D changes the histories available during fitting while preserving the 100,598 loss examples, initial weights, batch order and optimizer. We pair runs by seed, first with authentication alone, then with flows. A fixed cutoff isolates score changes. Recalibration also changes the decision rule.
+
+\subhead{What changing the denominator can explain}
+For each of the $P$ tagged events indexed by $i$, let $H_i$ and $U_i$ count tagged and unmatched scores at least as high as its own, including the entire tie. Noninterpolated average precision~\cite{ap} weights each group's precision by its recall increment, giving
+\begin{equation}
+ \mathrm{AP}=\frac{1}{P}\sum_{i=1}^P \frac{H_i}{H_i+U_i}.
+ \label{eq:ap}
+\end{equation}
+Adding unmatched rows at fixed scores can only increase or preserve $U_i$, so AP cannot increase. No analogous ordering holds when records enter earlier histories and change shared scores.
+
+Suppose that $m$ out of $N$ unmatched observations enter $Q$ uniformly without replacement. Conditional on frozen scores, the corresponding count $K_i$ has a hypergeometric distribution with parameters $(N,U_i,m)$, following the sampled-rank argument of Rendle~\cite{rendle,krichene}. Substituting $K_i$ for $U_i$ in Eq.~\ref{eq:ap} and taking expectations needs no independence between tags.
+
+Correcting for class prevalence~\cite{xie} by replacing $K_i$ with $NK_i/m$ restores the expected count. The ratio remains nonlinear. Convexity of $x\mapsto H_i/(H_i+x)$ gives
+\begin{equation}
+ \mathbb E\!\left[\frac{H_i}{H_i+NK_i/m}\right]\geq\frac{H_i}{H_i+U_i}.
+\end{equation}
+This expectation describes hypothetical uniform draws. It does not determine the result of a particular hash sample or correct a change in history.
+\clearpage

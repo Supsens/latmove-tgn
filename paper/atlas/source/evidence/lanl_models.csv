@@ -1,0 +1,8 @@
+id,name,threshold,operator,flow,scoreMeaning,ap,flowAlerts,delay,tp,fp,fn,tn,alerts,precision,recall,f1,fpr
+tgn,Base TGN,0.9728555083274841,>=,True,One minus the sigmoid of the learned link logit. Larger values indicate an atypical link.,0.0018706191257306616,1,,0,776,50,249224,776,0.0,0.0,0.0,0.003104
+attention,Attention TGN,0.779384970664978,>=,True,One minus the sigmoid of the learned link logit. Larger values indicate an atypical link.,0.016255331322821854,10,30,13,566,37,249434,579,0.022452504317789293,0.26,0.04133545310015898,0.002264
+tree,XGBoost,0.1409430205821991,>=,True,Positive-class output from a supervised fit to retained annotations.,0.6316677708218159,1,30,37,115,13,249885,152,0.24342105263157895,0.74,0.36633663366336633,0.00046
+isolation,Isolation Forest,0.9988270144535677,>=,True,Anomaly percentile against training scores.,0.0015035096400643014,55,,0,55,50,249945,55,0.0,0.0,0.0,0.00022
+gru,GRU,0.940664529800415,>=,True,One minus the sigmoid of the learned link logit. Larger values indicate an atypical link.,0.011733158478431505,0,0,6,284,44,249716,290,0.020689655172413793,0.12,0.03529411764705882,0.001136
+graph,Supervised TGNN,0.7659397125244141,>=,False,Sigmoid output of the class-weighted authentication model.,0.6337680614465149,0,64,34,212,16,249788,246,0.13821138211382114,0.68,0.22972972972972974,0.000848
+history,History tree,0.3867361843585968,>,False,Positive-class output from a supervised fit to retained annotations.,0.5002646551103161,0,30,33,213,17,249787,246,0.13414634146341464,0.66,0.22297297297297297,0.000852

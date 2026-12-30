@@ -1,0 +1,17 @@
+{
+  "status": "Supplement specified after the original ten-file retention results and the full fourteen-file transfer results were known, before scoring new history schedules.",
+  "site": "unraveled",
+  "target": "Lateral Movement stage",
+  "order": ["SSH-01","SSH-02","SSH-03","SSH-04","SSH-05","SSH-06","SSH-07","SSH-08","Windows-12","Windows-09","Windows-10","Windows-11"],
+  "events": [140,191,205,123,144,77,96,107,909,655,543,258],
+  "tags": [0,0,0,0,0,0,0,3,24,0,0,0],
+  "rates": [1,10],
+  "seeds": [42,43,44],
+  "draws": [1,2,3,4,5,6,7,8],
+  "policy": "Reuse the 9 prior single-host schedules exactly. Append 3 cold host clocks using the next randomization keys. The additional clocks contain no tags so all three schedules coincide there. Compare background-thinned histories retaining every tag with volume-matched uniform histories, unconditional uniform histories, full history, and graph-disabled scores. Score all 3448 eligible events with the same three frozen authentication-only fits and inclusive thresholds.",
+  "prior_score_prefixes": "3598f66abd73c115f1167d81594baa41b6c6ec4b678a57c39189ba4ff0198016",
+  "prior_schedule_prefixes": "98a657169269b6ffc78463b3aa4237f0280f5ad7eef4d554785acee8ad45af67",
+  "history_replay": "1ef532380b8effb54451b8f374fb40dc975672c0724343e508a7047cccb9b710",
+  "history_verifier": "f238a94aaca6b6cbde5d62d31fbf531ad18fc09825b16e64272bfb24dced017a",
+  "transfer_receipt": "1eda30ab4dc00802a78f468e3fa2d20fb30477e84773f5fb4ccd00b907a7f1d7"
+}

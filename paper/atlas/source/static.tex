@@ -1,0 +1,34 @@
+\section{Sensitivity to the static baseline and pair selection}
+\label{sec:folds}
+
+\subhead{Training negatives in the static graph}
+GraphSAGE learned to distinguish training links from artificial pairs. The original sampler chose the first permissible destination in sorted order. It used only seven destinations in each configuration. One supplied 1,823 of 3,103 negatives on v1 and 2,374 of 4,461 on v2. A further five and 73 negatives reversed an observed training link. A symmetric dot product gives the two directions identical scores.
+
+We repeated training with a seeded uniform draw from eligible destinations. Separately, we excluded both directions of observed training links. Each of the 24 fits set a fresh cutoff on validation. Other settings and the family-specific evaluation stayed fixed.
+
+\begin{tabulate}{GraphSAGE controls. Directed excludes observed training links in their original orientation. Symmetric also excludes their reverses. Path counts use 360 replays per row, with each background repeated across families.}{tab:static}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrr@{}}
+\toprule
+\term{Set}&\term{Selection}&\term{Exclusion}&\term{F1}&\term{FPR (\%)}&\term{Hits}&\term{Touched}&\term{Exact}\\\midrule
+\StaticRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Uniform selection raised F1 in both configurations with either exclusion rule. The three original exact returns on v1 repeat one reference. No static variant with uniform selection returned more than one complete reference.
+
+\subhead{Which held-out features account for the change?}
+\begin{tabulate}{TGN results by omitted authentication type, always paired with Network. Positive counts and size are per seed. Prior counts benign occurrences of the omitted pair before the first positive. The last column compares volume and omission hits.}{tab:pairs}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+\term{Set}&\term{Pair}&\term{Pos. / size}&\term{Prior}&\term{Volume F1}&\term{Omit F1}&$\Delta$&\term{Hits V / O}\\\midrule
+\PairRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+The Kerberos contrast changed sign between v1 and v2. Each direction held across all three fits despite training-positive counts differing by only four between the two arms. XGBoost flagged no omitted Kerberos or NTLM targets. Its familiar Negotiate examples in the original training set were all benign. Their removal produced its only omitted-pair hits.
+
+The six fresh full TGN checkpoints differ from the archived models in weights and cutoffs despite matching input order, feature statistics and architecture. A fresh v1 seed-42 CPU repeat was byte-identical. The source of the earlier discrepancy remains unresolved. We use only newly fitted models for the contrasts in Table~\ref{tab:holdout}.
+\clearpage

@@ -1,0 +1,64 @@
+\input{generated/sensitivity_restored}
+\section{Separating history from competition for review}
+\label{sec:restored}
+
+Restoring earlier logins reduced AP by 0.690, 0.680 and 0.728 for seeds 42--44 on the same 47,298 events. The fraction tagged stayed at $50/47{,}298$. A correction for prevalence alone would miss this change in ranking.
+
+\subhead{Two controlled comparisons}
+We selected the seven aligned eight-hour shifts containing test tags. Each prefix started with empty memory at the shift boundary and ended after its last tagged second. All sampled LogOns matched by ordinal and six observed fields. The added records lacked comparable flow features, so we used the three frozen authentication-only TGNNs at their validation cutoffs.
+
+First we replayed the sample alone. Next we processed every LogOn in each prefix and extracted scores at the sampled ordinals, changing history for fixed targets. Ranking the entire second replay then added competitors without changing scores on shared rows.
+
+\begin{tabulate}{Pooled prefix results. Hits count tagged alerts out of 50. The last column gives the median rank of a tag, assigning ties their last position. Rows within each seed use one inclusive cutoff.}{tab:stream}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+\term{Seed} & \term{History} & \term{Ranked} & \term{AP} & \term{Hits} & \term{Alerts} & \term{Unmatched} & \term{Rank}\\\midrule
+\StreamRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+\exhibit{sensitivity_scores}{Paired scores for all 50 tags in recording order. Rows identify fit seeds. The labels 26a and 26b distinguish shifts on day 26. Scores changed for every tag and fell for 37, 38 and 40, respectively.}{fig:stream}
+
+With restored history, 20, 25 and 20 tags fell below the cutoff and three, one and three crossed it upward. At seed 43, unmatched alerts rose from 128 to 683 on the same rows. Ranking all 12,550,270 LogOns raised that count to 182,013 while preserving the same 19 tagged alerts.
+\clearpage
+
+\subhead{How the four-message history changed}
+The restored stream filled every previously empty destination history. Across the 50 tagged events, destination messages occupied 194 of 200 slots, up from 63. Their median age fell from 991 to 169.5 seconds. The fixed divisor in the message average makes occupancy relevant even when the observed event types are unchanged.
+
+\begin{tabulate}{History at each tagged event. Age pools occupied slots. Empty counts tags with no prior record at that endpoint. Prior tag counts histories containing an earlier tag, checked after scoring. The network receives no tag indicators.}{tab:slots}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\term{Endpoint} & \term{History} & \term{Occupied} & \term{Empty} & \term{Median age (s)} & \term{Prior tag}\\\midrule
+\SlotRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Message identity, age and occupancy changed together. This comparison cannot attribute the score changes to one input alone. To check temporal ordering we rescored the first 4,096 restored events of each prefix after removing its suffix. We also shuffled the labels in each fixed sample. Both checks reproduced the corresponding original scores exactly.
+
+\subhead{Does one interval explain the decline?}
+AP fell at both steps in all 21 prefix-by-seed comparisons. Workloads varied. In the first day 26 prefix, seed 42 recovered 14 tags in 25 alerts on the sample. With restored history it recovered eight in 308 alerts, then eight in 74,026 when every LogOn entered the ranking.
+
+\begin{tabulate}{Inclusive bounds in seconds since the LANL time origin. Sample and All count LogOns. Each seed column gives tagged alerts / total alerts with all observed LogOns in history and in the queue.}{tab:intervals}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+\term{Start} & \term{End} & \term{Tags} & \term{Sample} & \term{All} & \term{Seed 42} & \term{Seed 43} & \term{Seed 44}\\\midrule
+\IntervalRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+We removed each prefix in turn and ranked the remaining scores again. Day 26 contributed 26 of 50 tags, so we also omitted both of its prefixes together. The order of the three AP values persisted in every comparison.
+
+\begin{tabulate}{AP after deletion with weights and histories fixed. The range covers seven single omissions per fit. The final columns omit both day 26 intervals together, leaving 24 tags.}{tab:deletions}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\term{Condition} & \term{Omit one prefix} & \term{Seed 42} & \term{Seed 43} & \term{Seed 44}\\\midrule
+\DeletionRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+These are descriptive checks within one exercise. Selecting intervals by tag times precludes estimating typical shift workload. The continuous 250,050-event test also has different bounds and initial histories. Its scores cannot serve as the sampled condition here.
+\clearpage

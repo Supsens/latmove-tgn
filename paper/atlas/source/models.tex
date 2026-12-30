@@ -1,0 +1,25 @@
+\section{Temporal graph models and controls}
+
+Each login is an edge from host $u_i$ to host $v_i$ with attributes $x_i$. All edges in a second $t$ form a group $G_t$ and read the same prior state $H_{t^-}$. A model-specific update $U$ then incorporates only observed interactions.
+\begin{equation}
+ s_i=F_\theta(u_i,v_i,x_i,H_{t^-}),\qquad H_t=U(H_{t^-},G_t).
+\end{equation}
+The recurrent model learns whether a link resembles observed traffic. The supervised model learns whether an event resembles a training annotation. Neither score is a calibrated probability of attack.
+
+\subhead{Recurrent TGN for link anomaly detection}
+Following the TGN framework~\cite{rossi}, the PyTorch implementation combines edge attributes, endpoint memories, an elapsed-time vector and mean neighbor memory. It concatenates the source and destination neighbor lists in that order and uses the last ten entries. The clock applies a learned cosine transform to $\log(1+\Delta t)$, with elapsed time since the more recent endpoint update and zero if either host is new. A rectified hidden layer yields a link logit $\ell_i$ and risk $1-\sigma(\ell_i)$.
+
+Binary cross-entropy contrasts observed links with substitutions drawn from earlier hosts, excluding the source, true destination and previously seen directed pairs. Substitutions retain the observed edge features, which may disagree with the substituted endpoint. They carry no attack label. A gated recurrent unit (GRU) updates both endpoints from a projected message, averaging simultaneous updates per host. The family experiments used 32 hidden units, Adam at 0.01 and ten epochs. Comparison models include a per-source GRU and a static GraphSAGE link predictor~\cite{sage} with two PyTorch Geometric aggregation layers~\cite{pyg}. The static model symmetrizes the training graph and scores endpoint embeddings by scaled dot product.
+
+\subhead{Four-message classifier for LANL}
+For a host $v$, let $\mathcal N^-_4(v,t)$ contain its four latest strictly earlier events. With a shared two-layer, 32-unit rectified message encoder $\phi$ and signed endpoint role $d_{jv}$, we use
+\begin{equation}
+ h_v(t)=\tfrac14\sum_{j\in\mathcal N^-_4(v,t)}
+ \phi\!\left(x_j,d_{jv},\log(1+t-t_j)/\log(86401)\right).
+\end{equation}
+There is no recursive aggregation of older messages. The role takes values $+1$ for a source, $-1$ for a destination and zero for a self-loop. A fixed divisor preserves information about missing neighbors. A 32-unit hidden layer combines $h_u,h_v$ with current features. A scalar output followed by a sigmoid gives the risk score. Hosts index history without learned embeddings. We omit account names.
+
+At each seed (42--44), we paired two fits. Each used 31 input fields. The first 27 encode authentication and logon types, failure and self-loops. Four additional channels carry $\log(1+\text{count})/5$, $\log(1+\text{bytes})/15$ and TCP and UDP fractions in the 30-minute flow history. The control zeros those channels in both current events and past messages. Each pair shared initialization and minibatch permutations. We built histories chronologically before shuffling training examples. Both fits used eight epochs, batches of 512, AdamW at 0.001, weight decay 0.01 and weighted binary cross-entropy with positive weight $\sqrt{n_-/n_+}$.
+
+The model orders earlier ties by category codes, failure, self-loop, role and finally event ID. At the four-message limit, that last rule can change which flow summaries survive. Unknown categories have reserved positions. We assume event-time arrival order.
+\clearpage

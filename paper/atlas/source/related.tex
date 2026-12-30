@@ -1,0 +1,19 @@
+\section{Related work}
+
+\subhead{From link prediction to event classification}
+Bowman et al.~\cite{bowman} rank anomalous authentication links from network representations. Euler~\cite{euler} models how weighted graph snapshots evolve. Merging logins on the same pair makes a link a useful unit for detecting unusual connectivity, but discards the order of individual records within a snapshot. The time-aware subgraph classifier of Zhou et al.~\cite{zhou} instead centers the prediction on a particular authentication. We preserve that event-level unit and restrict historical messages to strictly earlier seconds.
+
+Jbeil~\cite{jbeil} evaluates inductive link prediction with graph entities held out. An unfamiliar endpoint and a withheld attack family pose distinct tests. A later login from a familiar host may be part of either a familiar or a new attack. LARES~\cite{lares} models hosts independently of identity, selects possible sources and then inspects their outgoing links. Our source control measures a simpler effect, the recurrence of a known host. A replication of Jbeil~\cite{replication} also identified a released evaluation routine comparing observed links with sampled alternatives. The replication could not establish which split produced the original results. We use artificial links during training alone and evaluate against annotations on observed events.
+
+\subhead{How the observed stream shapes performance}
+Argus~\cite{argus} combines authentication activity and network-flow statistics. He et al.~\cite{he} incorporate authentication, flow and source indicators in a continuous-time model. Our narrower comparison asks which logins have a completed flow available to the scorer. We examine both the effect of fitting with four flow features and the effect of removing those features after training.
+
+Bian et al.~\cite[Sec.~III]{bian} balance the training sample after extracting authentication features because removing logins first can damage graph structure. We quantify that effect for a model with a four-message history, where adding one record can displace another. We also separate the resulting score changes from the effects of ranking against fewer competitors.
+
+Wang et al.~\cite{wang} document sensitivity to preprocessing and threshold selection across graph intrusion detectors. Larroche~\cite{larroche} shows how changes in labeling and evaluation populations alter results on enterprise benchmarks, including Los Alamos. In simulation, Al-Ghanimi~\cite{identity} finds that an identity-based control can outperform a TGN. We use a prior-source lookup to check recurrence, then isolate history from workload by changing only one at a time for a fixed set of tagged events.
+
+\subhead{Which part of an incident counts as recovered?}
+Using Los Alamos National Laboratory (LANL) data, Zhao and Hassan~\cite[Sec.~4, EG4]{gids} found that adding edge features to Argus raised average precision from 0.014 to 0.105 while the fraction of campaign groups with a detected event fell from 71.9\% to 64.9\%. This illustrates why a ranking over events need not preserve coverage across campaigns. Even a hit in every group would leave the sequence of actions unresolved.
+
+Hopper~\cite{hopper} infers login paths and initiating users from enterprise evidence. HADES~\cite{hades} uses logon sessions to trace activity across machines after an authentication anomaly. MotifTrace~\cite{motif} assembles ranked paths across attack stages and evaluates reconstructed edges. We require the entire ordered list of event identifiers for an exact match. This strict endpoint penalizes a missing step or an extra step even when the returned fragment could help an investigator. We therefore report partial overlap and consecutive pairs as well. Differences in reference labels, timing and review cost preclude a numerical ranking of these systems against ours.
+\clearpage

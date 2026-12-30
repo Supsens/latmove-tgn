@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "data": [
+      "artifacts/portable/flow-20261115-v3/dataset/portable-flow-inputs.bin",
+      "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08"
+    ],
+    "scores": [
+      "artifacts/portable/flow-controls-s42-slice03-output-v1/latmove-output/snapshot-1795509142957390585-c0960f36accd.bin",
+      "c0960f36accd214ff0df33b3c42d37fcaeb500b5392528e222dc365c79e5a86b"
+    ],
+    "validation": [
+      "results_final_delivery/supervised_temporal_shadow_v1/lanl_validation.parquet",
+      "63e12ba1a7b72cfd7466a09b9e750bfac59fe26baeb080ef1149bc663fac1ebf"
+    ],
+    "test": [
+      "results_final_delivery/supervised_temporal_shadow_v1/lanl_test.parquet",
+      "577ee0e800cab7bd8d9d64d1d84a95abd54babeef1240246a7186764552e27af"
+    ],
+    "rules": [
+      "results_final_delivery/supervised_temporal_shadow_v1/rules.json",
+      "0348c7da2db5324db71c245a2eb87966878e56c7d7093ffb78d068288ee3c50b"
+    ],
+    "historical": [
+      "results_final_matrix/lanl/lanl_per_seed_all.csv",
+      "5b878c41c3911a9da2fc5846845e3b8fea22b34064600426daea02ac94184e7e"
+    ],
+    "static": [
+      "artifacts/runs_aws/graphsage-s42-b1000-7a7a427c51/manifest.json",
+      "63d0f516c5f3ba7435c9dc0715cd95c381a39a47f28aa3f00a3cdfd454774c78"
+    ]
+  },
+  "outputs": {
+    "audit.json": "e36c3f77e0133548335f9da51b9816aa360a82d552ef7ff8b28735dd3c7c413c",
+    "models.csv": "f6b23897372458ebf7b05ce42010c93e4e6b9f8fcca6867c20bb95e2543ab385",
+    "coverage.csv": "f227ffa8ed4e6a6a0eb426ced1657aced534a1f070e286daea8b98a2f8c6f86c",
+    "historical.csv": "847baeaa6df914eb4d6ea104b2c04b7b2a8d20ee90c67e166568ce95ddbd7db7",
+    "historical_means.csv": "b21bef3fe61e79c6919bac2e744e229024b3228ce685fdf435994b2f35ec7fbe"
+  }
+}

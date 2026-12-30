@@ -1,0 +1,34 @@
+\section{What if authorized work has the same structure?}
+\label{sec:assignment}
+
+The sparse experiment removes 116 sequences and every candidate using their events. A high retrieval rate in the smaller queue can have two explanations. The model could learn more informative scores from a quieter history, or its proposals could simply face fewer competitors. We use the same draws to measure these effects separately.
+
+\subhead{A control with identical observations}
+Keep each dense log and its ranking intact. Within each of the four scenario names, assign credit to one of the 30 reference paths uniformly and independently. Treat the others as authorized lookalikes. This hypothetical assignment supplies no new incident labels. It asks how far exact boundary recovery can carry an investigator when authorization is invisible.
+
+\lead{Bound.} Suppose a fixed list of 20 proposals matches $k_f$ distinct references of name $f$. Conditional on this list, with no feedback on the assignment, the number $X$ of credited matches satisfies
+\begin{equation}
+ \mathbb E[X]=\frac{\sum_f k_f}{30}\leq\frac{2}{3},
+ \qquad
+ \Pr(X=0)=\prod_f(1-k_f/30).
+ \label{eq:authorization}
+\end{equation}
+Each family contributes an independent Bernoulli variable with success probability $k_f/30$. Consequently $\Pr(X\geq 1)\leq\mathbb E[X]$. Even knowing every boundary and family cannot improve either upper bound. Choosing 20 complete references from one family attains both. Expected recall of the four credited targets equals $\sum_f k_f/120$, the original structural recall. This result depends on exchangeability. Evidence of authorization could break it.
+
+\begin{tabulate}{Matches in 20 reviews, averaged over the same 50 draws per configuration. The first pair integrates over every assignment. The last four columns follow the four actual choices used to construct each sparse timeline. The assignment is hypothetical throughout.}{tab:exchange}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{\term{Fixed list}}&\multicolumn{4}{c}{\term{One assignment per draw}}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+\term{Set}&\term{Rule}&$\mathbb E[X]$&Zero (\%)&Original&Filter&Refresh&Replay\\\midrule
+\ExchangeRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+\subhead{Separating competition from changes in scores}
+We first counted only the chosen targets in the original list. We then removed every proposal containing a discarded event, filled the 20 slots in the original order and kept all scores fixed. Next we refreshed the linkage features, retaining dense TGN scores. Only the final step replayed the TGN on the reduced stream.
+
+For Linkage with risk, filtering raised the mean by 2.41 matches on v1 and 1.61 on v2. Replaying the TGN last changed it by $+0.007$ and $-0.140$. Most of the gain along this particular route came from removing competitors using simulator membership. That information would be unavailable when investigating an unlabelled stream.
+\clearpage

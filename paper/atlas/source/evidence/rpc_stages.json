@@ -1,0 +1,66 @@
+{
+  "0": {
+    "native": {
+      "eligible": 1345,
+      "proposed": 1345,
+      "represented": 168,
+      "reviewed": 6,
+      "excluded_at_proposal": 0,
+      "excluded_at_route_representation": 1177,
+      "excluded_at_budget": 162,
+      "all_route_representatives": 676
+    },
+    "calibrated": {
+      "eligible": 1345,
+      "proposed": 1345,
+      "represented": 169,
+      "reviewed": 0,
+      "excluded_at_proposal": 0,
+      "excluded_at_route_representation": 1176,
+      "excluded_at_budget": 169,
+      "all_route_representatives": 676
+    },
+    "shortest_gap": {
+      "eligible": 1345,
+      "proposed": 1345,
+      "represented": 363,
+      "reviewed": 41,
+      "excluded_at_proposal": 0,
+      "excluded_at_route_representation": 982,
+      "excluded_at_budget": 322,
+      "all_route_representatives": 676
+    }
+  },
+  "12": {
+    "native": {
+      "eligible": 958,
+      "proposed": 958,
+      "represented": 127,
+      "reviewed": 3,
+      "excluded_at_proposal": 0,
+      "excluded_at_route_representation": 831,
+      "excluded_at_budget": 124,
+      "all_route_representatives": 632
+    },
+    "calibrated": {
+      "eligible": 958,
+      "proposed": 958,
+      "represented": 141,
+      "reviewed": 0,
+      "excluded_at_proposal": 0,
+      "excluded_at_route_representation": 817,
+      "excluded_at_budget": 141,
+      "all_route_representatives": 632
+    },
+    "shortest_gap": {
+      "eligible": 958,
+      "proposed": 958,
+      "represented": 280,
+      "reviewed": 32,
+      "excluded_at_proposal": 0,
+      "excluded_at_route_representation": 678,
+      "excluded_at_budget": 248,
+      "all_route_representatives": 632
+    }
+  }
+}

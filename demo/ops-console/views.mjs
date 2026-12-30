@@ -54,6 +54,9 @@ function activityBody(rows) {
 }
 function overview(state) {
   const w=state.workspace;
+  const atlas=w.mode!=='pilot' && globalThis.document?.documentElement?.dataset?.atlas==='available';
+  return `${heading('Operations overview','Investigate alerts and authentication activity across your workspace.',actionsFor(state))}
+    ${atlas?`<section class="guide-entry" aria-labelledby="atlas-title"><div class="guide-symbol" aria-hidden="true">${icon('layers',26)}</div><div><h2 id="atlas-title">Tracepoint Atlas</h2><p>Compare model alerts with the recorded steps of held-out attack simulations.</p></div><a class="button" href="/research/atlas">Open Atlas ${icon('arrow',16)}</a></section>`:''}
   return `${heading('Operations overview','Investigate alerts and authentication activity across your workspace.',actionsFor(state))}
     ${w.mode!=='pilot'&&w.origin==='LANL replay'?`<section class="guide-entry" aria-labelledby="observed-title"><div class="guide-symbol" aria-hidden="true">${icon('layers',26)}</div><div><h2 id="observed-title">Verified authentication paths</h2><p>Follow two recorded service calls from the event log to the review queue.</p></div><a class="button" href="/research/observed">Inspect verified paths ${icon('arrow',16)}</a></section>`:''}
     ${investigationEntry(w)}

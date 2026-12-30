@@ -1,0 +1,4 @@
+{"kind":"auth","time":0,"source":"backup","destination":"store-a","auth":"NTLM","logon":"Network","success":true}
+{"kind":"auth","time":3600,"source":"backup","destination":"store-b","auth":"NTLM","logon":"Network","success":true}
+{"kind":"auth","time":7200,"source":"backup","destination":"store-c","auth":"NTLM","logon":"Network","success":true}
+{"kind":"auth","time":10800,"source":"backup","destination":"store-d","auth":"NTLM","logon":"Network","success":true}

@@ -1,0 +1,741 @@
+{
+  "schema": 1,
+  "model": {
+    "name": "sampled",
+    "operator": ">=",
+    "threshold": 0.717845618724823,
+    "checkpointSHA256": "00fc435dbf57edbbd73057d9323027bcbe45859c181756538910b533c2f065c5",
+    "bundleSHA256": "02686dcbe291193cf910e07f24bb2c9d72b7555a4ccfe5f84270690ba0a1b095",
+    "continuousSHA256": null
+  },
+  "summary": {
+    "signIns": 12,
+    "flows": 3,
+    "alerts": 0,
+    "emptyHistory": 2,
+    "unknownTypes": 0
+  },
+  "scoreOrder": [
+    "local-0009",
+    "local-0003",
+    "local-0004",
+    "local-0013",
+    "local-0001",
+    "local-0008",
+    "local-0014",
+    "local-0006",
+    "local-0011",
+    "local-0010",
+    "local-0005",
+    "local-0015"
+  ],
+  "events": {
+    "local-0003": {
+      "time": 0,
+      "source": "H0001",
+      "destination": "H0001",
+      "auth": "negotiate",
+      "logon": "interactive",
+      "success": true,
+      "history": {
+        "source": [],
+        "destination": []
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 0.007908391339257286,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.007908391339257286,
+          "change": 0.0,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 0.007908391339257286,
+          "change": 0.0,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 0.007908391339257286,
+          "change": 0.0,
+          "alert": false
+        }
+      }
+    },
+    "local-0004": {
+      "time": 110,
+      "source": "H0002",
+      "destination": "H0002",
+      "auth": "negotiate",
+      "logon": "unlock",
+      "success": true,
+      "history": {
+        "source": [],
+        "destination": []
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 0.005385849784920709,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.005385849784920709,
+          "change": 0.0,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 0.005385849784920709,
+          "change": 0.0,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 0.005385849784920709,
+          "change": 0.0,
+          "alert": false
+        }
+      }
+    },
+    "local-0001": {
+      "time": 120,
+      "source": "H0001",
+      "destination": "H0002",
+      "auth": "kerberos",
+      "logon": "network",
+      "success": true,
+      "history": {
+        "source": [
+          {
+            "id": "local-0003",
+            "role": 0,
+            "age": 120
+          }
+        ],
+        "destination": [
+          {
+            "id": "local-0004",
+            "role": 0,
+            "age": 10
+          }
+        ]
+      },
+      "flows": {
+        "count": 1,
+        "bytes": 4096,
+        "tcp": 1.0,
+        "udp": 0.0,
+        "recentFlows": [
+          "local-0002"
+        ]
+      },
+      "score": 0.0010572169888623665,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.02383272132074851,
+          "change": 0.022775504331886142,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 0.00540200193814749,
+          "change": 0.004344784949285124,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 0.0014922801235381722,
+          "change": 0.00043506313467580574,
+          "alert": false
+        }
+      }
+    },
+    "local-0009": {
+      "time": 120,
+      "source": "H0005",
+      "destination": "H0002",
+      "auth": "negotiate",
+      "logon": "network",
+      "success": true,
+      "history": {
+        "source": [],
+        "destination": [
+          {
+            "id": "local-0004",
+            "role": 0,
+            "age": 10
+          }
+        ]
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 0.025977890688953332,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.025977890688953332,
+          "change": 0.0,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 0.0686972539584231,
+          "change": 0.042719363269469776,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 0.025977890688953332,
+          "change": 0.0,
+          "alert": false
+        }
+      }
+    },
+    "local-0006": {
+      "time": 165,
+      "source": "H0002",
+      "destination": "H0004",
+      "auth": "kerberos",
+      "logon": "batch",
+      "success": false,
+      "history": {
+        "source": [
+          {
+            "id": "local-0004",
+            "role": 0,
+            "age": 55
+          },
+          {
+            "id": "local-0001",
+            "role": -1,
+            "age": 45
+          },
+          {
+            "id": "local-0009",
+            "role": -1,
+            "age": 45
+          }
+        ],
+        "destination": []
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 1.7590862477455366e-06,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.020245159226969164,
+          "change": 0.02024340014072142,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 1.7590862477455366e-06,
+          "change": 0.0,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 1.1439604340093902e-06,
+          "change": -6.151258137361464e-07,
+          "alert": false
+        }
+      }
+    },
+    "local-0005": {
+      "time": 190,
+      "source": "H0002",
+      "destination": "H0003",
+      "auth": "kerberos",
+      "logon": "network",
+      "success": true,
+      "history": {
+        "source": [
+          {
+            "id": "local-0004",
+            "role": 0,
+            "age": 80
+          },
+          {
+            "id": "local-0001",
+            "role": -1,
+            "age": 70
+          },
+          {
+            "id": "local-0009",
+            "role": -1,
+            "age": 70
+          },
+          {
+            "id": "local-0006",
+            "role": 1,
+            "age": 25
+          }
+        ],
+        "destination": []
+      },
+      "flows": {
+        "count": 1,
+        "bytes": 550,
+        "tcp": 0.0,
+        "udp": 1.0,
+        "recentFlows": [
+          "local-0007"
+        ]
+      },
+      "score": 3.322170900301383e-08,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.028814502077175463,
+          "change": 0.02881446885546646,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 3.322170900301383e-08,
+          "change": 0.0,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 9.406629192249702e-08,
+          "change": 6.084458291948319e-08,
+          "alert": false
+        }
+      }
+    },
+    "local-0011": {
+      "time": 220,
+      "source": "H0004",
+      "destination": "H0004",
+      "auth": "negotiate",
+      "logon": "service",
+      "success": true,
+      "history": {
+        "source": [
+          {
+            "id": "local-0006",
+            "role": -1,
+            "age": 55
+          }
+        ],
+        "destination": [
+          {
+            "id": "local-0006",
+            "role": -1,
+            "age": 55
+          }
+        ]
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 6.382105596198482e-07,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.00028872974268111376,
+          "change": 0.0002880915321214939,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 9.175786957761635e-06,
+          "change": 8.537576398141788e-06,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 6.382105596198482e-07,
+          "change": 0.0,
+          "alert": false
+        }
+      }
+    },
+    "local-0008": {
+      "time": 370,
+      "source": "H0003",
+      "destination": "H0004",
+      "auth": "kerberos",
+      "logon": "network",
+      "success": true,
+      "history": {
+        "source": [
+          {
+            "id": "local-0005",
+            "role": -1,
+            "age": 180
+          }
+        ],
+        "destination": [
+          {
+            "id": "local-0006",
+            "role": -1,
+            "age": 205
+          },
+          {
+            "id": "local-0011",
+            "role": 0,
+            "age": 150
+          }
+        ]
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 3.149999463539489e-06,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.008352768362526339,
+          "change": 0.0083496183630628,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 0.0002043724128769199,
+          "change": 0.0002012224134133804,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 0.0003032178738072485,
+          "change": 0.00030006787434370903,
+          "alert": false
+        }
+      }
+    },
+    "local-0010": {
+      "time": 450,
+      "source": "H0004",
+      "destination": "H0006",
+      "auth": "kerberos",
+      "logon": "network",
+      "success": true,
+      "history": {
+        "source": [
+          {
+            "id": "local-0006",
+            "role": -1,
+            "age": 285
+          },
+          {
+            "id": "local-0011",
+            "role": 0,
+            "age": 230
+          },
+          {
+            "id": "local-0008",
+            "role": -1,
+            "age": 80
+          }
+        ],
+        "destination": []
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 1.2229878683168724e-07,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.1155780057088513,
+          "change": 0.11557788341006446,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 1.2229878683168724e-07,
+          "change": 0.0,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 1.2229878683168724e-07,
+          "change": 0.0,
+          "alert": false
+        }
+      }
+    },
+    "local-0013": {
+      "time": 550,
+      "source": "H0006",
+      "destination": "H0007",
+      "auth": "negotiate",
+      "logon": "network",
+      "success": true,
+      "history": {
+        "source": [
+          {
+            "id": "local-0010",
+            "role": -1,
+            "age": 100
+          }
+        ],
+        "destination": []
+      },
+      "flows": {
+        "count": 1,
+        "bytes": 1024,
+        "tcp": 0.0,
+        "udp": 1.0,
+        "recentFlows": [
+          "local-0012"
+        ]
+      },
+      "score": 0.0010701606471582366,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.01573802585488862,
+          "change": 0.014667865207730384,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 0.0010701606471582366,
+          "change": 0.0,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 0.004665793616511354,
+          "change": 0.0035956329693531174,
+          "alert": false
+        }
+      }
+    },
+    "local-0014": {
+      "time": 780,
+      "source": "H0007",
+      "destination": "H0001",
+      "auth": "negotiate",
+      "logon": "service",
+      "success": true,
+      "history": {
+        "source": [
+          {
+            "id": "local-0013",
+            "role": -1,
+            "age": 230
+          }
+        ],
+        "destination": [
+          {
+            "id": "local-0003",
+            "role": 0,
+            "age": 780
+          },
+          {
+            "id": "local-0001",
+            "role": 1,
+            "age": 660
+          }
+        ]
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 2.1686246717446306e-06,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.005790303737702311,
+          "change": 0.0057881351130305665,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 1.5764014620700606e-05,
+          "change": 1.3595389948955975e-05,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 0.00014175048002074744,
+          "change": 0.0001395818553490028,
+          "alert": false
+        }
+      }
+    },
+    "local-0015": {
+      "time": 3200,
+      "source": "H0007",
+      "destination": "H0002",
+      "auth": "kerberos",
+      "logon": "batch",
+      "success": true,
+      "history": {
+        "source": [
+          {
+            "id": "local-0013",
+            "role": -1,
+            "age": 2650
+          },
+          {
+            "id": "local-0014",
+            "role": 1,
+            "age": 2420
+          }
+        ],
+        "destination": [
+          {
+            "id": "local-0001",
+            "role": -1,
+            "age": 3080
+          },
+          {
+            "id": "local-0009",
+            "role": -1,
+            "age": 3080
+          },
+          {
+            "id": "local-0006",
+            "role": 1,
+            "age": 3035
+          },
+          {
+            "id": "local-0005",
+            "role": 1,
+            "age": 3010
+          }
+        ]
+      },
+      "flows": {
+        "count": 0,
+        "bytes": 0,
+        "tcp": 0.0,
+        "udp": 0.0,
+        "recentFlows": []
+      },
+      "score": 2.0275386756368734e-09,
+      "alert": false,
+      "masks": {
+        "noSource": {
+          "score": 0.001245052595221046,
+          "change": 0.0012450505676823704,
+          "alert": false
+        },
+        "noDestination": {
+          "score": 2.45068196251328e-06,
+          "change": 2.448654423837643e-06,
+          "alert": false
+        },
+        "noFlow": {
+          "score": 7.827456670051756e-07,
+          "change": 7.807181283295387e-07,
+          "alert": false
+        }
+      }
+    }
+  },
+  "queue": {
+    "status": "complete",
+    "scope": "all",
+    "method": "linkage",
+    "intercept": -7.2968954189530635,
+    "budget": {
+      "reads": 12
+    },
+    "candidates": 28,
+    "reads": 11,
+    "items": [
+      {
+        "rank": 1,
+        "alerts": 0,
+        "steps": [
+          "local-0001",
+          "local-0005",
+          "local-0008",
+          "local-0010"
+        ],
+        "seconds": 330,
+        "features": {
+          "log_gap": 4.6185420209931936,
+          "log_relay_competition": 0.23104906018664842,
+          "log_extensions": 0.6931471805599453,
+          "same_types": 1.0,
+          "log_type_extensions": 0.0
+        },
+        "contributions": {
+          "log_gap": 1.3020301273195312,
+          "log_relay_competition": 0.361896914155327,
+          "log_extensions": 0.07941641324564935,
+          "same_types": 4.8614293760803875,
+          "log_type_extensions": 2.502799994606745
+        },
+        "margin": 1.8106774064545768
+      },
+      {
+        "rank": 2,
+        "alerts": 0,
+        "steps": [
+          "local-0001",
+          "local-0005",
+          "local-0008",
+          "local-0010",
+          "local-0013"
+        ],
+        "seconds": 430,
+        "features": {
+          "log_gap": 4.61768664495521,
+          "log_relay_competition": 0.17328679513998632,
+          "log_extensions": 0.0,
+          "same_types": 0.75,
+          "log_type_extensions": 0.0
+        },
+        "contributions": {
+          "log_gap": 1.303087870905586,
+          "log_relay_competition": 0.46998518585811044,
+          "log_extensions": 1.1469165763476177,
+          "same_types": 1.8476036389121897,
+          "log_type_extensions": 2.502799994606745
+        },
+        "margin": -0.02650215232281461
+      },
+      {
+        "rank": 3,
+        "alerts": 0,
+        "steps": [
+          "local-0008",
+          "local-0010"
+        ],
+        "seconds": 80,
+        "features": {
+          "log_gap": 4.394449154672439,
+          "log_relay_competition": 0.0,
+          "log_extensions": 1.0986122886681098,
+          "same_types": 1.0,
+          "log_type_extensions": 0.6931471805599453
+        },
+        "contributions": {
+          "log_gap": 1.5791395873766634,
+          "log_relay_competition": 0.7942500009664608,
+          "log_extensions": -0.5450311516827203,
+          "same_types": 4.8614293760803875,
+          "log_type_extensions": -0.7954406434890094
+        },
+        "margin": -1.4025482497012813
+      }
+    ]
+  }
+}

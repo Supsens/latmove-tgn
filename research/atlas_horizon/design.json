@@ -1,0 +1,14 @@
+{
+  "status": "Local extraction specification recorded before the full release pass. The prior 30-day sample, number and timing of paired annotations, and two engineering blocks of authentication data were known.",
+  "source": "https://csr.lanl.gov/data/cyber1/",
+  "auth": "eee54f2ee202756f25e403b7b896ec1d4c6152f1ab65fc1b5beb3a3187faf53d",
+  "redteam": "e8ffba5383035389b0de67ccbe8ec61ba10d3cb4467e754cb9f5188b3d7a4aff",
+  "reference": "6ca8fc9747879c310fe77b095b654a13db372b3950776b5819738329068c5b29",
+  "parser": "86a5b0b57051e79bde6108cbdb5afb3334c44631881a1a8c972267d61ff8e980",
+  "tag_topology": "fe2de0411a1e73ba34a2b46b45f5ff2f472966ca07a25d8d55385486ab93dd3d",
+  "selection": "Keep every LogOn through physical gzip EOF with all account types, outcomes, packages and self-loops. Preserve the published event order. Nonself means distinct source and destination tokens. Ordinals start at zero over LogOn records.",
+  "split": "Seconds since release origin. The feature dictionaries use t < 115200 only. Calibration uses [115200,147600). The evaluation period starts at 147600 and continues through EOF. Report the part before 30 days and the remaining tail separately. A day is floor(t/86400).",
+  "labels": "Deduplicate and match annotations by time, stripped source user and ordered host pair. Keep unambiguous events as targets. Retain all unmatched and ambiguous events as observations. Never use annotations for temporal boundaries, code selection, feature membership or history writes.",
+  "known_30_day_counts": [101469323,47686891,66599593],
+  "known_tags": {"published":749,"keys":715,"matched":700,"missing":14,"ambiguous_keys":1,"ambiguous_rows":2}
+}

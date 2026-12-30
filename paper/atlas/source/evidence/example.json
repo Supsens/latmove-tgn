@@ -1,0 +1,141 @@
+{
+  "passive": {
+    "file": "delivery/observed-edition/evidence/capture-confirm/passive.jsonl",
+    "source_sha256": "08a91241270dee7822e29da5d0498e5e6e6bbc1512adf0151b2d9b6963644ca6",
+    "rows": [
+      {
+        "authentication_type": "HMAC-SHA256",
+        "block_id": 0,
+        "destination_host": "catalog",
+        "event_id": "78e67c0d3e5a4629af8fb33a7d18208d",
+        "outcome": "success",
+        "principal": "employee-1",
+        "source_host": "fulfillment",
+        "timestamp_ns": 1795838822307213700
+      },
+      {
+        "authentication_type": "HMAC-SHA256",
+        "block_id": 0,
+        "destination_host": "catalog",
+        "event_id": "f401fc0eac2840a1b1b0534d7a00db38",
+        "outcome": "success",
+        "principal": "employee-2",
+        "source_host": "fulfillment",
+        "timestamp_ns": 1795838822580118200
+      },
+      {
+        "authentication_type": "HMAC-SHA256",
+        "block_id": 0,
+        "destination_host": "orders",
+        "event_id": "3cc49d4d4bc64559873cc6f19dd6003f",
+        "outcome": "success",
+        "principal": "svc-catalog",
+        "source_host": "catalog",
+        "timestamp_ns": 1795838822648567500
+      }
+    ]
+  },
+  "receipts": {
+    "file": "delivery/observed-edition/evidence/capture-confirm/receipts.jsonl",
+    "source_sha256": "f84b6e9ab1818d8c1ab1bdc4e22a01b99c8ecbb3e0afb82e108ba6c6c6886c75",
+    "rows": [
+      {
+        "block_id": 0,
+        "completed_ns": 1795838822581100000,
+        "destination_host": "catalog",
+        "event_id": "f401fc0eac2840a1b1b0534d7a00db38",
+        "operation": "single",
+        "ordinal": 0,
+        "principal": "employee-2",
+        "request_id": "186899db37d744b6bd4c086c933dfe12",
+        "source_host": "fulfillment",
+        "started_ns": 1795838822578120200,
+        "status": 200,
+        "transaction_id": "9adebb2b6bfa4516871a5c9366fe3382"
+      },
+      {
+        "block_id": 0,
+        "completed_ns": 1795838822649504300,
+        "destination_host": "orders",
+        "event_id": "3cc49d4d4bc64559873cc6f19dd6003f",
+        "operation": "business",
+        "ordinal": 1,
+        "principal": "svc-catalog",
+        "request_id": "f0c7f88753184ef6ba57afd06301729b",
+        "source_host": "catalog",
+        "started_ns": 1795838822646201100,
+        "status": 200,
+        "transaction_id": "e824c2922e254a4f88fd374932dae169"
+      },
+      {
+        "block_id": 0,
+        "completed_ns": 1795838822650514700,
+        "destination_host": "catalog",
+        "event_id": "78e67c0d3e5a4629af8fb33a7d18208d",
+        "operation": "business",
+        "ordinal": 0,
+        "principal": "employee-1",
+        "request_id": "6284f79383204cb88f37168252df5358",
+        "source_host": "fulfillment",
+        "started_ns": 1795838822306317300,
+        "status": 200,
+        "transaction_id": "e824c2922e254a4f88fd374932dae169"
+      }
+    ]
+  },
+  "candidates": {
+    "file": "delivery/observed-edition/evidence/study-confirm/candidates.csv",
+    "source_sha256": "78bb98031a0f9ac6722f48bd5e798259a019097de4c951a0e253f2c96dc175f7",
+    "rows": [
+      {
+        "block_id": "0",
+        "arm": "calibrated",
+        "candidate_id": "b2358ec26f7dd6269c2d3d72f50f8e23a65c204e9b433afbd9e79e7e3f812957",
+        "first_event_id": "f401fc0eac2840a1b1b0534d7a00db38",
+        "terminal_event_id": "3cc49d4d4bc64559873cc6f19dd6003f",
+        "source_host": "fulfillment",
+        "relay_host": "catalog",
+        "destination_host": "orders",
+        "gap_ns": "68449300",
+        "account_equal": "0",
+        "frozen_score": "0.0009231819421984255",
+        "model_score": "0.9125524537491583"
+      },
+      {
+        "block_id": "0",
+        "arm": "calibrated",
+        "candidate_id": "f1b532ce5a196167633d6073cb4d4e9087d1d8feaa954cea4d771834256db8a7",
+        "first_event_id": "78e67c0d3e5a4629af8fb33a7d18208d",
+        "terminal_event_id": "3cc49d4d4bc64559873cc6f19dd6003f",
+        "source_host": "fulfillment",
+        "relay_host": "catalog",
+        "destination_host": "orders",
+        "gap_ns": "341353800",
+        "account_equal": "0",
+        "frozen_score": "0.0009231819421984255",
+        "model_score": "0.44825092120650845"
+      }
+    ]
+  },
+  "queues": {
+    "file": "delivery/observed-edition/evidence/study-confirm/queues.csv",
+    "source_sha256": "64155df8d3e28b9642adeff06cb9537ac9fd5e27d11aa1a7b791204f31322005",
+    "rows": [
+      {
+        "block_id": "0",
+        "arm": "calibrated",
+        "candidate_id": "b2358ec26f7dd6269c2d3d72f50f8e23a65c204e9b433afbd9e79e7e3f812957",
+        "first_event_id": "f401fc0eac2840a1b1b0534d7a00db38",
+        "terminal_event_id": "3cc49d4d4bc64559873cc6f19dd6003f",
+        "source_host": "fulfillment",
+        "relay_host": "catalog",
+        "destination_host": "orders",
+        "gap_ns": "68449300",
+        "account_equal": "0",
+        "frozen_score": "0.0009231819421984255",
+        "model_score": "0.9125524537491583",
+        "rank": "5"
+      }
+    ]
+  }
+}

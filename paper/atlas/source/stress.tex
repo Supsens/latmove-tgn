@@ -1,0 +1,35 @@
+\input{generated/sensitivity_stress}
+\section{How much does account continuity matter?}
+\label{sec:stress}
+
+Each reference path in Table~\ref{tab:context} uses one account that never appears in background traffic. We changed only the account aliases used for linking. Hosts, times, event scores and ordered reference IDs stayed fixed.
+
+\subhead{Sharing an account and changing it en route}
+For each of 32 assignments per configuration, we mapped the 12 reference accounts to 12 of the 80 background accounts. In a paired copy, 15 of 30 paths per family switched to a second set of 12 accounts from edge two onward. SHA-256 ordering by configuration and draw determined mappings and subsets. Labels served only to construct and evaluate the changes.
+
+We applied the original time and host constraints to all attempts, including failures. Before pruning contiguous subpaths, we required equal accounts, allowed one change or ignored accounts. The one-change rule matches the constructed perturbation.
+
+\begin{tabulate}{Mean counts at five reviews per family. Built and Kept count exact references out of 120 before and after pruning. Pool counts all survivors. The last columns show exact hits in 20 reviews by shortest mean gap, maximum or geometric mean TGN score, and uniform selection in expectation.}{tab:alias}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrrrr@{}}
+\toprule
+\term{Set} & \term{Aliases} & \term{Rule} & \term{Built} & \term{Kept} & \term{Pool} & \term{Gap} & \term{Peak} & \term{Geom.} & \term{Uniform}\\\midrule
+\AliasRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Sharing accounts alone barely changed gap-based retrieval. When half the paths switched, equality excluded 60 references before ranking. Allowing one change made all 120 eligible but increased the v2 pool from 342 to 911 candidates on average.
+
+\begin{tabulate}{Paired exact hits when half the references change accounts. Equal and Relaxed give totals under each rule. Kept and Lost partition the original hits. New hits split by whether the reference account stayed constant or changed. Counts average over assignments and, for TGN scores, three fits.}{tab:alias-pairs}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+\term{Set} & \term{Ranking} & \term{Equal} & \term{Kept} & \term{Lost} & \term{New stable} & \term{New switched} & \term{Relaxed}\\\midrule
+\TransitionRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Under gap ranking in v1, relaxing equality gained 6.25 hits and lost 1.375. In v2 it gained 1.375 and lost 2.594. Losses can occur during pruning or ranking. All assignments reuse the same 120 paths per configuration and cannot estimate the frequency of real account changes.
+
+When every path switched, equality excluded all exact references. Gap ranking still found a true adjacent pair on 11 paths in v1 and 6.875 in v2 on average.
+\clearpage

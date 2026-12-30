@@ -1,0 +1,24 @@
+\section{Why does the sampled graph look predictive?}
+\label{sec:retention}
+
+Both tagged test sources had appeared in earlier training tags. A lookup of training-tag sources retrieved all 50 tags in just 61 sampled alerts. Within the sampled test, 49 of 50 tagged logins had an earlier tag among their four source messages. So did just 163 of 250,000 unmatched logins. The model never reads labels. The rule that preserves tagged records nevertheless leaves a strong trace in its inputs.
+
+\subhead{Let a login receive a score without updating memory}
+We held the 250,050 queries and the three authentication models fixed. We prevented selected events from entering later histories and refilled vacated slots from the next earlier eligible records. Removing just 50 test writes changed the histories of 183 queries. It eliminated every tagged alert, with the same unmatched alerts at each original cutoff. Removing the 650 earlier tags instead had little effect.
+
+\begin{tabulate}{Frozen retrieval under selective history updates. The first column names records excluded from later histories, with Original denoting no exclusion. Each control deletes as many unmatched events per partition as there are tags. Hits and unmatched alerts are means across all draws and fits.}{tab:write-deletions}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\term{Excluded writes}&\term{Draws}&\term{AP 42}&\term{AP 43}&\term{AP 44}&\term{Hits}&\term{Unmatched}\\\midrule
+\HistoryDeletionRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+The second control matches successful remote NTLM Network logins within each eight-hour shift. Neither control approximates deletion at the same sources. None of 26,298 eligible unmatched test logins in that class came from a tagged test source. These deletions rarely affected any tagged history.
+
+\exhibit{source_ages}{All 50 tags, ordered by time. Top, median age of the four source messages before and after preventing test tags from entering history. Bottom, risk after replacing only source ages in the original inputs. The dashed line is the frozen validation cutoff. Markers coincide when the intervention changes nothing.}{fig:ages}
+
+For each tag all eight slots remained occupied. In a post hoc substitution we replaced just the four source ages, preserving the message attributes and roles at each position. This change alone removed all 34, 37 and 34 tagged alerts. Replacing destination ages alone preserved them. These hybrids measure the model's response to time inputs. They need not represent realizable network histories. Appendix~\ref{sec:age} reports the crossed inputs and scale sensitivity.
+\clearpage

@@ -1,0 +1,28 @@
+{
+  "status": "Local design written 12 December 2026 before any continuous LANL result was available. Prior external scores and findings on the original frozen fits, including history sensitivity, were known. No independent registration or untouched target holdout.",
+  "known": "The original LANL validation cutoffs found no tag on Unraveled or RBA and very few on Synthetic Enterprise. RBA has three tags. Unraveled has no eligible tag with a verified distinct source address. A synthetic current-field pattern concentrates positives. The original AP differed widely by target. The direction of a new within-site comparison is left open.",
+  "question": "Under the same full external histories, how do LANL training histories affect external event ranking and alert burden?",
+  "primary": "For each target separately compare intact minus thin average precision for the three seed-paired authentication-only fits. Record each sign and difference, the mean difference and the observed range. Average precision is the mean precision at each tag's complete descending score tier.",
+  "secondary": "Report the same AP contrasts for joint fits. Report ROC AUC with half credit for ties, event recall, F1, unmatched-alert rate among references, workload and hits for every fit, and paired gains and losses of tagged and unmatched alerts. No pooled performance, significance test, site-specific threshold, retraining, refitting, or model choice.",
+  "models": "Use the original six thin weights from atlas_joint and the six intact weights from the completed atlas_continuous run. Use the same LANL training vocabulary, graph, message cap, seeds and four zero flow inputs everywhere on the external streams. All targets use complete available earlier event histories with no same-second access. Model fields are timestamp, source and destination equality keys, authentication, logon type and success. Labels never enter the model.",
+  "cutoffs": "Each fit takes its own census rule on the same 47686891 preceding LANL validation rows with continuous histories. Rank 47686, inclusive only if its entire tie fits, otherwise strict. Use neither original nor sampled cutoffs in the new comparison. The thin-only parity run uses the old original cutoffs solely to check the earlier outputs.",
+  "sites": {
+    "synthetic": {"events": 90000, "tags": 42300, "warm": 90000, "clocks": 1, "target": "Publisher malicious sign-in", "scope": "Synthetic Enterprise days 16 through 30. All earlier days in the same clock supply history."},
+    "unraveled": {"events": 3448, "tags": 27, "warm": 0, "clocks": 12, "target": "Lateral Movement stage", "scope": "All 14 authentication text exports in atlas_unraveled. Cold per-host clocks, roles merged, no cross-host order."},
+    "rba": {"events": 200001, "tags": 3, "warm": 0, "clocks": 1, "target": "Account takeover", "scope": "RBA first 200000 rows plus the tied second. One service clock, no attack-IP proxy."}
+  },
+  "seeds": [42,43,44],
+  "variants": ["auth","joint"],
+  "arms": ["thin","intact"],
+  "checks": "Before reporting new fits require original rank, tie and decision bitmaps on Synthetic Enterprise and RBA. Require complete earlier 14-file Unraveled score tuple agreement including frequencies. Record digests of original score vectors for bitwise parity. Keep original and full-transfer results separate.",
+  "pins": {
+    "research/atlas_joint/results/receipt.json": "6ca8fc9747879c310fe77b095b654a13db372b3950776b5819738329068c5b29",
+    "research/atlas_public/receipt.json": "2765a4295e1f5fb3decd20dcf2db5cf81ed2fda5e8c5ab62c1741775e614faba",
+    "research/atlas_public/score.py": "eb239de5b0c4ad833ee391720bb5e9466db06f35fed8158490634843cde5213f",
+    "research/atlas_unraveled/results/receipt.json": "1eda30ab4dc00802a78f468e3fa2d20fb30477e84773f5fb4ccd00b907a7f1d7",
+    "research/atlas_unraveled/fetch.py": "0af2811b24b0596e216342db5b5259e1d3bcc730d3afdea4284434645230b33a",
+    "research/atlas_unraveled/normalize.py": "4244ba63430dd5a4c8f572bcfd42dfe874f5852202b663236d7efa31942aeb85",
+    "research/atlas_unraveled/score.py": "e7ad42414b0a42085497fb87c36922d487a0493999e99846e5164412a1fd328a",
+    "research/atlas_continuous/PROTOCOL.md": "bb1f2fc6d4dad00030eee5bb314116c8e55642791cd815369ca2984ff992aed5"
+  }
+}

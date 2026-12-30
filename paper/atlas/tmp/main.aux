@@ -1,0 +1,95 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{bowman}
+\citation{zhou}
+\citation{hopper}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces A held-out DCOM incident in AuthChain v2, seed 42. Five successful Kerberos events span 826 seconds. Only the third and fourth form a returned path. The cutoff is 0.6853. Event times are relative to the first step.}}{1}{figure.1}\protected@file@percent }
+\newlabel{fig:case}{{1}{1}{A held-out DCOM incident in AuthChain v2, seed 42. Five successful Kerberos events span 826 seconds. Only the third and fourth form a returned path. The cutoff is 0.6853. Event times are relative to the first step}{figure.1}{}}
+\citation{lanl}
+\citation{larroche}
+\citation{saito}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Data and evaluation design}{2}{section.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Enriched LANL authentication partitions. Day ranges are half-open. Unmatched observations have no matching tag and may include unrecorded malicious activity.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:part}{{1}{2}{Enriched LANL authentication partitions. Day ranges are half-open. Unmatched observations have no matching tag and may include unrecorded malicious activity}{table.1}{}}
+\citation{rossi}
+\citation{sage}
+\citation{pyg}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Temporal graph models and controls}{3}{section.3}\protected@file@percent }
+\citation{chen}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Enterprise event detection with network context}{4}{section.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Paired refits on the prepared LANL test. Auth masks four flow channels. Joint uses them. TP counts tags out of 50. FP counts unmatched alerts out of 250,000. Every fit first flagged a tagged row 64 seconds after the first test tag.}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:joint}{{2}{4}{Paired refits on the prepared LANL test. Auth masks four flow channels. Joint uses them. TP counts tags out of 50. FP counts unmatched alerts out of 250,000. Every fit first flagged a tagged row 64 seconds after the first test tag}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Archived seed-42 controls on the same LANL events. Cutoffs follow the same validation budget. A dash denotes undefined time to a first hit.}}{4}{table.3}\protected@file@percent }
+\newlabel{tab:lanl}{{3}{4}{Archived seed-42 controls on the same LANL events. Cutoffs follow the same validation budget. A dash denotes undefined time to a first hit}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Can a flagged login be traced one step back?}{5}{section.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Ranks of the 50 red-team tags for the three joint fits. Diamonds mark tags with an eligible predecessor in the restored shift prefix. The vertical line marks 100 reviews. Rankings use sampled history throughout.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:ranks}{{2}{5}{Ranks of the 50 red-team tags for the three joint fits. Diamonds mark tags with an eligible predecessor in the restored shift prefix. The vertical line marks 100 reviews. Rankings use sampled history throughout}{figure.2}{}}
+\citation{synthetic}
+\citation{unraveled}
+\citation{rba}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Transfer to three public authentication datasets}{6}{section.6}\protected@file@percent }
+\newlabel{sec:external}{{6}{6}{Transfer to three public authentication datasets}{section.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces External test results. AP is the mean of three seed-specific rankings within each source. Each pair gives true alerts / all alerts at the original LANL cutoff. An empty queue has no precision estimate.}}{6}{table.4}\protected@file@percent }
+\newlabel{tab:public}{{4}{6}{External test results. AP is the mean of three seed-specific rankings within each source. Each pair gives true alerts / all alerts at the original LANL cutoff. An empty queue has no precision estimate}{table.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Generalization to held-out attack families}{7}{section.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Event detection and path recovery for held-out families. Event metrics pool replay counts within each configuration. Delay is the median from reference start to the first alert on a true edge, conditional on detection. The last three counts each have denominator 360.}}{7}{table.5}\protected@file@percent }
+\newlabel{tab:family}{{5}{7}{Event detection and path recovery for held-out families. Event metrics pool replay counts within each configuration. Delay is the median from reference start to the first alert on a true edge, conditional on detection. The last three counts each have denominator 360}{table.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Where complete paths disappear}{8}{section.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces TGN outcomes for each excluded family, out of 90 path replays per row. A correct pair requires two consecutive true events to appear consecutively in one prediction. None of the eight groups had a complete prediction.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:families}{{3}{8}{TGN outcomes for each excluded family, out of 90 path replays per row. A correct pair requires two consecutive true events to appear consecutively in one prediction. None of the eight groups had a complete prediction}{figure.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}What if only one step needs to score highly?}{9}{section.9}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Exact path hits in 60 reviews of maximal paths. Host uses endpoint and time constraints. Account also requires principal continuity. The last row is the expected count from uniform selection of five candidates per cell.}}{9}{table.6}\protected@file@percent }
+\newlabel{tab:context}{{6}{9}{Exact path hits in 60 reviews of maximal paths. Host uses endpoint and time constraints. Account also requires principal continuity. The last row is the expected count from uniform selection of five candidates per cell}{table.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Can a separate model recover the first two steps?}{10}{section.10}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Exact simulated prefixes in 16 shifts. The columns give pooled hits at $k$ reviews per shift and one occurrence per route. AP averages the 16 candidate rankings before route selection.}}{10}{table.7}\protected@file@percent }
+\newlabel{tab:synth}{{7}{10}{Exact simulated prefixes in 16 shifts. The columns give pooled hits at $k$ reviews per shift and one occurrence per route. AP averages the 16 candidate rankings before route selection}{table.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Continuity minus agreement in exact hits, paired within each draw. At five reviews, continuity won two shifts and lost six. At 25 it won 15 and tied once. The same 16 shifts underlie every row.}}{10}{figure.4}\protected@file@percent }
+\newlabel{fig:draws}{{4}{10}{Continuity minus agreement in exact hits, paired within each draw. At five reviews, continuity won two shifts and lost six. At 25 it won 15 and tied once. The same 16 shifts underlie every row}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Tracepoint as an investigation tool}{11}{section.11}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Two real LANL records at the same joint-model cutoff of 0.71785. Each masking column recomputes the score from the fixed weights. No flow removes the four flow features from the current edge and earlier messages.}}{11}{table.8}\protected@file@percent }
+\newlabel{tab:examples}{{8}{11}{Two real LANL records at the same joint-model cutoff of 0.71785. Each masking column recomputes the score from the fixed weights. No flow removes the four flow features from the current edge and earlier messages}{table.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {12}Discussion}{12}{section.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {13}Conclusion}{12}{section.13}\protected@file@percent }
+\bibcite{bowman}{1}
+\bibcite{zhou}{2}
+\bibcite{hopper}{3}
+\bibcite{lanl}{4}
+\bibcite{larroche}{5}
+\bibcite{saito}{6}
+\bibcite{rossi}{7}
+\bibcite{sage}{8}
+\bibcite{pyg}{9}
+\bibcite{chen}{10}
+\bibcite{synthetic}{11}
+\bibcite{unraveled}{12}
+\bibcite{rba}{13}
+\bibcite{dapper}{14}
+\bibcite{traceweaver}{15}
+\bibcite{alibaba}{16}
+\citation{dapper}
+\citation{traceweaver}
+\@writefile{toc}{\contentsline {section}{\numberline {A}How much linkage can a reviewer recover?}{14}{appendix.A}\protected@file@percent }
+\newlabel{sec:linkage}{{A}{14}{How much linkage can a reviewer recover?}{appendix.A}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces An actual collision from the first confirmation block. The caller's receipts link the earlier fulfillment request to the outgoing call. A higher score admits the unrelated request instead. Abbreviated event IDs distinguish occurrences on this same route.}}{14}{figure.5}\protected@file@percent }
+\newlabel{fig:example}{{5}{14}{An actual collision from the first confirmation block. The caller's receipts link the earlier fulfillment request to the outgoing call. A higher score admits the unrelated request instead. Abbreviated event IDs distinguish occurrences on this same route}{figure.5}{}}
+\newlabel{eq:loss}{{5}{14}{}{equation.5}{}}
+\newlabel{eq:bound}{{6}{14}{}{equation.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Controlled transactions and frozen models}{15}{appendix.B}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Logistic coefficients per development standard deviation. Counts use successful non-self events strictly inside the gap. The relative gap divides elapsed time by the median of up to eight preceding positive relay intervals. Missing history gives zero.}}{15}{table.9}\protected@file@percent }
+\newlabel{tab:coef}{{9}{15}{Logistic coefficients per development standard deviation. Counts use successful non-self events strictly inside the gap. The relative gap divides elapsed time by the median of up to eight preceding positive relay intervals. Missing history gives zero}{table.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}What improved the five-pair queue?}{16}{appendix.C}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Receipt-verified pairs in 60 reviews per condition (384 references each). The last row combines only the four replication cells. All models see the same proposals. Gap orders by shortest positive elapsed time.}}{16}{table.10}\protected@file@percent }
+\newlabel{tab:crossed}{{10}{16}{Receipt-verified pairs in 60 reviews per condition (384 references each). The last row combines only the four replication cells. All models see the same proposals. Gap orders by shortest positive elapsed time}{table.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Exact matches across the 48 replication blocks at one occurrence per route. The right panel magnifies the paired difference between the two logistic models. Each step in budget adds 48 reviews.}}{16}{figure.6}\protected@file@percent }
+\newlabel{fig:budget}{{6}{16}{Exact matches across the 48 replication blocks at one occurrence per route. The right panel magnifies the paired difference between the two logistic models. Each step in budget adds 48 reviews}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}The cost of one occurrence per route}{17}{appendix.D}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Effect of allowing repeated routes on the 48 replication blocks. Each occurrence consumes one review. Distinct routes are counted within blocks and summed. The ceiling in Eq.~\eqref  {eq:bound} assumes perfect knowledge of which generated pairs match.}}{17}{table.11}\protected@file@percent }
+\newlabel{tab:cap}{{11}{17}{Effect of allowing repeated routes on the 48 replication blocks. Each occurrence consumes one review. Distinct routes are counted within blocks and summed. The ceiling in Eq.~\eqref {eq:bound} assumes perfect knowledge of which generated pairs match}{table.11}{}}
+\citation{alibaba}
+\@writefile{toc}{\contentsline {section}{\numberline {E}External transfer to production calls}{18}{appendix.E}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Direct parent links in production calls at five reviews per block. Retained counts verified pairs surviving route selection. Hits are out of 50 reviews per slice. Ranges vary only the order within tied scores.}}{18}{table.12}\protected@file@percent }
+\newlabel{tab:transfer}{{12}{18}{Direct parent links in production calls at five reviews per block. Retained counts verified pairs surviving route selection. Hits are out of 50 reviews per slice. Ranges vary only the order within tied scores}{table.12}{}}
+\gdef \@abspage@last{18}

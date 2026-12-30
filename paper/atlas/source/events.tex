@@ -1,0 +1,20 @@
+\section{Can a flagged login be traced one step back?}
+\label{sec:events}
+
+\subhead{A control for recurring sources}
+The 50 LANL test tags came from two computers, both tagged during training. After inspecting this concentration, we tested a binary rule that flags every event from any of the four sources with a training tag. On the chronological sample, it recovered all 52 validation tags in 59 alerts and all 50 test tags in 61 alerts. Its test AP was $50/61=0.8197$. All 61 alerts tied, so a reviewer opening 25 could find as few as 14 or as many as 25 tags.
+
+This rule ignores prior activity at scoring time. It therefore isolates a change in the competing population within the intervals of Section~\ref{sec:restored}. The rule retrieved the same 50 tags among 55 alerts on retained rows and 892 on all recorded logins. The corresponding AP fell from 0.9091 to 0.0561. The host rule still ranked the tags above most other events in these intervals. There is no tagged test case on which to measure its behavior at a new source.
+
+\subhead{What the current login can distinguish}
+Three archived classifiers used only authentication type, logon type, outcome and self-loop status. A neural classifier without history, logistic regression and XGBoost each placed all 50 tags in the highest-scoring group of 26,348 tied events. Their AP was $50/26{,}348=0.00190$. None admitted this group at its validation cutoff. The strong result for the source rule and the poor results for current attributes come from the same sampled test.
+
+\subhead{Possible predecessors in the restored records}
+For each tagged $B\!\to\!C$ login, we looked for a successful $A\!\to\!B$ login in a strictly earlier second of the same shift, requiring three distinct hosts. No tag had an eligible predecessor in the sampled records. Restoring activity produced 42 possible assignments for ten tagged terminals. One source accounted for all ten and the other source for the remaining 40.
+
+\exhibit{ranks}{Ranks of all 50 tags under the joint fits on the continuous sampled test. Diamonds mark terminals with an eligible predecessor in the restored records. The vertical line marks 100 reviews. Restored records establish eligibility only.}{fig:ranks}
+
+Each of the six fits in Table~\ref{tab:joint} flagged the same two of the ten eligible terminals. Both occurred on day 29, on the same directed pair. Their nearest eligible predecessor was the same event, more than four hours earlier. Seven of the ten nearest predecessors were over two hours away. Limiting the gap to five minutes left just two terminals, with gaps of two and four seconds. All six fits missed both.
+
+The contrast illustrates two limits of endpoint matching. Events before the shift boundary are invisible under this rule, and any number of unrelated activities can intervene within a shift. The LANL annotations cannot establish whether a possible predecessor belongs to the same action. Exact path recall on these records is undefined.
+\clearpage

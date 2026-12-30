@@ -1,0 +1,9 @@
+{
+  "scope": "Exploratory, after the primary scores were inspected. Tagged targets only.",
+  "primary_ledger": "e171917388ea951212928de59a0a2e963df8f1ac601e0dafba9249aea9008232",
+  "outputs": {
+    "inputs.json.gz": "419d68d8069402b67b41215b613b2944e259863f51d728174f7ffc86db689c95",
+    "contrasts.csv": "8973c38e44254c652002a1576aae9bd7a91637b13aa34e2947e1a7fa7679b7ae",
+    "summary.csv": "d391ca7c1c9879c1e3d0302f09c5f97a09680f4a94084a59b7db0d1dff7bbcc7"
+  }
+}

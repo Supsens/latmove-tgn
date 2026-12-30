@@ -1,0 +1,192 @@
+{
+  "partitions": {
+    "train": "c91ef36b9c0f95b6c3bf572ade49680b128c795da72fa617f266092c321d4c88",
+    "validation": "5d43aeb0c0d662801f90f0c47612faae3b0a638e30a2225cd7d893078354df7c",
+    "test": "644cf132276de2179da515ea50f0e4dd4cae530d8cc042c76aec47878ad88132"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 8,
+  "torch": "2.11.0+cu128",
+  "flow": [
+    "feature_flow_count_1800s",
+    "feature_flow_bytes_1800s",
+    "feature_flow_tcp_fraction_1800s",
+    "feature_flow_udp_fraction_1800s"
+  ],
+  "auth": [
+    "?",
+    "kerberos",
+    "microsoft_authentication_pack",
+    "microsoft_authentication_packa",
+    "microsoft_authentication_packag",
+    "microsoft_authentication_package",
+    "microsoft_authentication_package_",
+    "microsoft_authentication_package_v",
+    "microsoft_authentication_package_v1",
+    "microsoft_authentication_package_v1_",
+    "microsoft_authentication_package_v1_0",
+    "negotiate",
+    "ntlm"
+  ],
+  "logon": [
+    "?",
+    "batch",
+    "cachedinteractive",
+    "interactive",
+    "network",
+    "networkcleartext",
+    "newcredentials",
+    "remoteinteractive",
+    "service",
+    "unlock"
+  ],
+  "models": {
+    "auth-42": {
+      "loss": [
+        0.26586847583128564,
+        0.04025169077823467,
+        0.020989945528954675,
+        0.017996196240312155,
+        0.015654204195179523,
+        0.015832140808429738,
+        0.014433746951855854,
+        0.014078880808158029
+      ],
+      "rule": {
+        "configured_budget_per_million": 1000,
+        "validation_event_count": 100052,
+        "target_alert_count": 100,
+        "achieved_alert_count": 100,
+        "achieved_validation_alerts_per_million": 999.4802702594651,
+        "threshold": 0.7447295784950256,
+        "threshold_semantics": "inclusive"
+      },
+      "sha256": "d683c9bb45d0b90e02bd83bbc2eff45a303b97b88fa1ff41047e646d3d99f24c"
+    },
+    "joint-42": {
+      "loss": [
+        0.2650786107436201,
+        0.03889973384047062,
+        0.021031722590667507,
+        0.01784169164892705,
+        0.015152740587771378,
+        0.015030371692488331,
+        0.01372322805762657,
+        0.01316722805786013
+      ],
+      "rule": {
+        "configured_budget_per_million": 1000,
+        "validation_event_count": 100052,
+        "target_alert_count": 100,
+        "achieved_alert_count": 100,
+        "achieved_validation_alerts_per_million": 999.4802702594651,
+        "threshold": 0.717845618724823,
+        "threshold_semantics": "inclusive"
+      },
+      "sha256": "00fc435dbf57edbbd73057d9323027bcbe45859c181756538910b533c2f065c5"
+    },
+    "auth-43": {
+      "loss": [
+        0.296736378899713,
+        0.06442933620616499,
+        0.02613103940623616,
+        0.021755986724904613,
+        0.018126257779494965,
+        0.017400011209355803,
+        0.016198462313795053,
+        0.015336582423236118
+      ],
+      "rule": {
+        "configured_budget_per_million": 1000,
+        "validation_event_count": 100052,
+        "target_alert_count": 100,
+        "achieved_alert_count": 100,
+        "achieved_validation_alerts_per_million": 999.4802702594651,
+        "threshold": 0.5411739945411682,
+        "threshold_semantics": "inclusive"
+      },
+      "sha256": "b5ac8e9abba2853a35848e747b063e56ac05c028777725020316141469a4be89"
+    },
+    "joint-43": {
+      "loss": [
+        0.28838816780895665,
+        0.03520290603975158,
+        0.021021912081789638,
+        0.018741319198397624,
+        0.01563007760249145,
+        0.015268516679928552,
+        0.01419916242104274,
+        0.01349812738876601
+      ],
+      "rule": {
+        "configured_budget_per_million": 1000,
+        "validation_event_count": 100052,
+        "target_alert_count": 100,
+        "achieved_alert_count": 100,
+        "achieved_validation_alerts_per_million": 999.4802702594651,
+        "threshold": 0.5119993090629578,
+        "threshold_semantics": "inclusive"
+      },
+      "sha256": "ce7548ed1ccfae029b3f9579a63a8ab3499b83cdd150241bd7695c6e82c5468d"
+    },
+    "auth-44": {
+      "loss": [
+        0.23743112134014557,
+        0.02426751174599862,
+        0.018009368736104994,
+        0.017063039245834407,
+        0.015612785817324308,
+        0.01509912066717771,
+        0.01429577789072436,
+        0.014515672930144673
+      ],
+      "rule": {
+        "configured_budget_per_million": 1000,
+        "validation_event_count": 100052,
+        "target_alert_count": 100,
+        "achieved_alert_count": 100,
+        "achieved_validation_alerts_per_million": 999.4802702594651,
+        "threshold": 0.6024258136749268,
+        "threshold_semantics": "inclusive"
+      },
+      "sha256": "5fb490492f032877edc99cf73bc15f03d6a7c577e5c22a120c0ead55758e4625"
+    },
+    "joint-44": {
+      "loss": [
+        0.235963587360636,
+        0.022967202559105504,
+        0.01760122904328636,
+        0.016587107683708933,
+        0.015235487964297493,
+        0.014538850113665073,
+        0.013559955274132783,
+        0.013557664569611433
+      ],
+      "rule": {
+        "configured_budget_per_million": 1000,
+        "validation_event_count": 100052,
+        "target_alert_count": 100,
+        "achieved_alert_count": 100,
+        "achieved_validation_alerts_per_million": 999.4802702594651,
+        "threshold": 0.6040828227996826,
+        "threshold_semantics": "inclusive"
+      },
+      "sha256": "f9088af3820f348c347d129b6f94660ba5f050c4c1048e4b2c9eaa6ef807acb9"
+    }
+  },
+  "outputs": {
+    "auth-42.npz": "d683c9bb45d0b90e02bd83bbc2eff45a303b97b88fa1ff41047e646d3d99f24c",
+    "auth-43.npz": "b5ac8e9abba2853a35848e747b063e56ac05c028777725020316141469a4be89",
+    "auth-44.npz": "5fb490492f032877edc99cf73bc15f03d6a7c577e5c22a120c0ead55758e4625",
+    "joint-42.npz": "00fc435dbf57edbbd73057d9323027bcbe45859c181756538910b533c2f065c5",
+    "joint-43.npz": "ce7548ed1ccfae029b3f9579a63a8ab3499b83cdd150241bd7695c6e82c5468d",
+    "joint-44.npz": "f9088af3820f348c347d129b6f94660ba5f050c4c1048e4b2c9eaa6ef807acb9",
+    "metrics.csv": "4d3f6f30aa113b6c3c75d6f358b3bdeaf9789f30da4bba0107fc64b47fc0579f",
+    "test.parquet": "1bc2c1620cf78e92a9852b8692bdc6acc45e31e1df351a7862ff1b66635c4cce",
+    "validation.parquet": "a7afe045e8ca64a07678d5e810920cd3f7a5007fdeb2f2e7b7804e8ede9f333d"
+  }
+}

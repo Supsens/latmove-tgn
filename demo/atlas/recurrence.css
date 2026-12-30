@@ -1,0 +1,42 @@
+.age-test{scroll-margin-top:1rem}
+.age-test .row{flex-wrap:wrap}
+.age-results{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem;margin:1.1rem 0}
+.age-results>div{min-width:0}
+.age-key,.age-row{display:grid;grid-template-columns:1fr 5.5rem 4.9rem;gap:.36rem .88rem;font-size:.9rem;align-items:center}
+.age-key,.age-caption{color:var(--muted);font-weight:530;font-size:.83rem;padding-bottom:.66rem;border-bottom:1px solid var(--line)}
+.age-row{padding:.48rem 0}
+.age-row span:nth-child(2),.age-row b{font:490 .89rem var(--mono)}
+.age-key span:nth-child(n+2),.age-row span:nth-child(2),.age-row b{text-align:right}
+.age-row i{grid-column:1/4;background:#e6ecee;display:block;height:.34rem;border-radius:2px;position:relative}
+.age-row i b{display:block;background:#71868b;height:100%;border-radius:inherit}
+.age-row i b.a-flag{background:#007464}
+.age-row i u{position:absolute;top:-.19rem;bottom:-.19rem;border-left:2px solid #203842}
+.age-caption,.age-slot{display:grid;align-items:center;grid-template-columns:3.2rem 1fr 5.4rem 5.4rem;gap:.68rem}
+.age-caption span{grid-column:1/3}
+.age-caption b,.age-caption strong,.age-slot span:nth-child(n+3){text-align:right;font-weight:500}
+.age-caption b{color:var(--green)}
+.age-caption strong{color:#9b5200}
+.age-slot{font-size:.86rem;min-height:3.2rem}
+.age-slot div{height:max(1px,.1rem);background:#dae2e5;position:relative}
+.age-slot div>*{position:absolute}
+.age-slot i{background:#51666d;height:2px}
+.age-slot b,.age-slot strong{top:50%;width:.7rem;height:.7rem;border-radius:50%;background:#00846b;transform:translate(-50%,-50%);box-shadow:0 0 0 1px white}
+.age-slot strong{background:#c57318;width:.48rem;height:.48rem}
+.age-slot span:nth-child(n+3){font:480 .84rem var(--mono)}
+.age-test .age-results p,.age-test details p{margin-top:.78rem;font-size:.88rem;color:var(--muted)}
+.age-group+.age-group{border-top:1px solid #cfdddf}
+.age-test details .scroll{margin-top:.8rem}
+@media(max-width:1000px){
+  .age-results{grid-template-columns:1fr;gap:1.5rem}
+  .age-slot{min-height:2.6rem}
+}
+@media(max-width:670px){
+  .age-test .controls{flex-wrap:wrap;gap:.44rem}
+  .age-test .controls .pick select{font-size:.9rem}
+  .age-test h2{font-size:1.12rem}
+  .age-key,.age-row{grid-template-columns:minmax(0,1fr) 4.16rem 3.75rem;gap:.46rem;font-size:.81rem}
+  .age-row b,.age-row span:nth-child(2){font-size:.79rem}
+  .age-caption,.age-slot{grid-template-columns:2.5rem minmax(0,1fr) 4.3rem 4.3rem;gap:.42rem;font-size:.79rem}
+  .age-slot span:nth-child(n+3){font-size:.74rem}
+  .age-test .age-results p,.age-test details p{font-size:.84rem}
+}

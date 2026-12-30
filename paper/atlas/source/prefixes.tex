@@ -1,0 +1,23 @@
+\section{Ranking the first two steps of a successful route}
+
+For each fully successful AuthChain v2 incident we used the first two event IDs as the reference. This endpoint excludes failed routes and interior pairs. The start of a simulated internal route need not coincide with initial access.
+
+For each successful terminal we kept up to 32 successful incoming events at its source, requiring three distinct hosts, a positive gap of at most 24 hours and the same shift. We preferred shorter gaps, then a stable ID hash. The highest-scoring occurrence represented each route. A review consumed one such pair.
+\subhead{Holding the candidate set fixed}
+We trained four nested XGBoost classifiers on 9,235 pairs (102 positive) before second 115,200 of development seed 2026. Each used 60 depth-three trees, learning rate 0.07 and seed 42. The first used elapsed time, prior edge rarity and both history-tree event scores. The second added both TGNN scores. The third added indicators of availability and agreement for principal, authentication type and logon type. The fourth, called \emph{continuity}, added recent arrivals and departures for those accounts and whether the first event coincided with the latest matching arrival at the relay. The lookback was 30 minutes.
+
+The six training scenarios excluded DCOM, PassTheHash, SSH and WMI. These four families supplied the test incidents from second 147,600 onward in each of 16 draws (seeds 2036--2051, 6,000 background events, background chain parameter 0.40). Earlier event models trained separately on LANL and simulated data supplied fixed scores. Only the pair classifiers have the stated family exclusion. Each draw contributed one review shift.
+
+\begin{tabulate}{Exact simulated prefixes in 16 shifts. The columns give pooled hits at $k$ reviews per shift and one occurrence per route. AP averages the 16 candidate rankings before route selection.}{tab:synth}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\term{Cumulative features} & \term{AP} & \term{1} & \term{5} & \term{10} & \term{25} & \term{50}\\\midrule
+\SyntheticRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+\exhibit{draws}{Continuity minus agreement in exact hits, paired within each draw. At five reviews, continuity won two shifts and lost six. At 25 it won 15 and tied once. The same 16 shifts underlie every row.}{fig:draws}
+
+All 1,556 reference pairs entered the inventory. At $k=5$, adding graph scores raised retrieval from 22 to 35 hits in 80 reviews. The graph addition improved 11 of 16 shifts, tied three and hurt two. Leaving out any one draw yielded a gain of 10--14 hits over 75 reviews. Agreement yielded 46, giving 57.5\% yield but only 2.96\% recall. Even a perfect ranker had 80 slots. Continuity had the highest AP yet trailed agreement by seven hits at five reviews. Its advantage appeared deeper in the rankings.
+\clearpage

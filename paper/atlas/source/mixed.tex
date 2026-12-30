@@ -1,0 +1,53 @@
+\section{Ranking complete paths in one mixed stream}
+\label{sec:mixed}
+
+In an investigation, the analyst cannot select a queue by the true attack family. We therefore replayed the four withheld families together, including each background event once. These mixed test streams contained 1,003 and 1,255 attempts. Using each archived TGN's post-validation state and cutoff, we found that every reference still lacked at least one alert. We then asked whether risk could help order the paths if it no longer controlled which steps entered the search.
+
+\subhead{Candidate boundaries and training}
+We enumerated all directed paths of two to five attempts, with distinct hosts and strictly increasing times separated by at most 1,800 seconds. We kept failed attempts and proper subpaths. All 120 references were among the 2,130 and 2,648 proposals. Ranking considers activity on either side of a sequence, so review takes place \emph{after} the interval closes.
+
+For a path $p$, we calculated the mean log gap, the mean log count of other arrivals and departures at each relay during that gap, and the log count of legal one-step extensions at either end. We count possible sixth edges for this feature even though no proposal can contain six. Counts and gaps use $\log(1+x)$. We added the fraction of adjacent events sharing authentication and logon types, and the log count of extensions preserving those types. We call this five-variable model \emph{Linkage}. A nested fit added maximum TGN risk and mean log risk, flooring scores at $10^{-12}$ before taking logs.
+
+The main comparison omits account information. Two controls add the fraction of adjacent steps sharing an account and the log count of account-preserving extensions. The timing control uses the first three features alone. The type-boundary rule favors consistent types with no matching extension, then other consistent paths, breaking ties by shortest mean gap.
+
+We fitted ridge logistic models with an unpenalized intercept, balanced class weights, $C=1$ and development standardization. The labels identified the 60 complete validation sequences among 862 and 1,697 proposals. The event model had finished fitting before these sequences. We ordered equal margins by a hash of times, directed endpoints and sign-in categories.
+
+\begin{tabulate}{Exact matches on each original mixed stream. The first budget allows 20 paths. Reads gives the mean cost in step inspections. The second stops before a path would exceed 80 reads, charging repeated events again. Triples give seeds 42--44. A single number denotes agreement.}{tab:mixed}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{\term{v1}}&\multicolumn{3}{c}{\term{v2}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\term{Rule}&20 paths&Reads&80 reads&20 paths&Reads&80 reads\\\midrule
+\MixedRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Shortest gap spent 16 and eight of its 20 slots on fragments of longer references. Linkage with TGN risk spent none. Of its 94 exact matches across the six runs, 71 contained no alert. Removing risk matched or improved the count at 20 reviews on these two streams. Restricting both proposals and targets to successful two- or three-edge sequences left 39 references among 1,178 proposals and 52 among 1,434. Linkage with TGN then returned 13/13/12 and 14/13/12 at 20 reviews, versus 12 and 14 without risk. This check changes the task.
+\clearpage
+
+\section{Replication on new simulated timelines}
+\label{sec:replication}
+
+We froze all weights, scales, cutoffs and tie rules before simulating 50 new seven-hour suffixes per configuration. Each followed the original development history and contained 120 reference paths. A paired sparse version kept the same background and one uniformly chosen path per family. We replayed each TGN on both versions. The planned primary contrast adds TGN risk to Linkage at 20 path reviews. The 80-read budget is secondary.
+
+\begin{tabulate}{Mean exact matches over 50 new suffixes per configuration. A budget of 20 counts paths, and 80 counts step reads. Boundary prefers sequences with consistent sign-in types and no matching extension, then other consistent sequences, then the rest, in increasing mean gap order within tiers. The last column gives the paired gain from TGN risk.}{tab:replication}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\term{Set}&\term{Paths}&\term{Budget}&\term{Gap}&\term{Peak}&\term{Boundary}&\term{Linkage}&\term{+ TGN}&$\Delta$\\\midrule
+\ReplicationRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+\exhibit{repeat}{Change in exact matches after adding TGN risk. Dots use 20 path reviews and diamonds use 80 step reads. We averaged three fits per draw, then resampled the 50 paired draws 20,000 times for each percentile interval. W, T and L count draws with a gain, a tie or a loss. Marginal 95\% intervals condition on the simulator, histories and fits.}{fig:repeat}
+
+\subhead{When does the TGN help?}
+TGN risk added 0.37 and 1.09 exact matches in 20 dense reviews, bringing recall to 14.1\% and 12.3\% of 120. Peak risk alone retrieved 2.07 and 1.42. Only 11 of 150 dense fit--suffix pairs on v1 and three on v2 contained any fully alerted reference.
+
+No sparse run alerted on every step of a reference. Linkage with risk recovered 87.3\% and 50.7\% of the four references, with yields of 17.5\% and 10.1\% per slot. Its mean gains fell below 0.10. Both sparse intervals at 80 reads included zero. On v2, 11 of 150 sparse runs returned no exact match, including all fits on one draw.
+
+Some background sequences crossed the hour-41 boundary. A post hoc check on the 32 and 29 dense suffixes without such sequences gave gains of 0.53 and 0.98 at 20 reviews. The draws share a host vocabulary and generator.
+\clearpage

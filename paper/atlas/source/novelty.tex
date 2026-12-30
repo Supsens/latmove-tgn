@@ -1,0 +1,24 @@
+\section{What was unseen during development?}
+\label{sec:novel}
+
+All 165 simulated hosts occurred in training. The four withheld scenario names were new, but every tagged test event used a familiar combination of authentication and logon types. A training attack shared the type combination for 336 of 446 positive events on v1 and 301 of 408 on v2. A test of family names therefore leaves much of the observation model unchanged.
+
+\subhead{Withholding an observable combination}
+We ran three additional folds on the mixed test streams. Each removed all development occurrences of one authentication type paired with the Network logon type. We removed benign occurrences too, while retaining both marginal categories. A volume control removed the same number of Network events each hour by a fixed hash, ignoring labels. It preserves the hourly number of observations but can change class frequencies, host exposure and path continuity. Each model learned a new validation cutoff.
+
+We scored the entire mixed stream in time order and evaluated the events of the selected pair. Kerberos covered DCOM and WMI, NTLM covered PassTheHash, and Negotiate covered SSH. The three disjoint subsets cover all 120 sequences, with 446/681 and 408/803 events positive. In the v1 Kerberos fold XGBoost ranked positives at AP 0.816 after omission (227/303 positive), yet raised no alerts. We count a detected path if any of its steps raises an alert. Detection delay is conditional on that event.
+
+\begin{tabulate}{Results on the targeted events. Full uses a fresh fit with intact development data. Volume and Omitted each combine three detectors and thresholds per seed. AP averages the nine fold-by-seed rankings. Event F1 and FPR pool counts. Hits, true adjacent pairs and exact returns count path replays out of 360.}{tab:holdout}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrrrr@{}}
+\toprule
+\term{Set}&\term{Model}&\term{Training}&\term{AP}&\term{F1}&\term{FPR (\%)}&\term{Hits}&\term{Delay (s)}&\term{Pair}&\term{Exact}\\\midrule
+\HoldoutRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Compared with the volume control, the TGN lost 110 detections and gained 39 on v1, a net loss of 71. On v2 it lost 49 and gained 52. Across fits it detected at least one step of 67 and 71 distinct omitted-pair references. Only 16 and 15 triggered alerts in every fit. Neither model returned a complete reference in either removal condition. Each Full TGN row contains one exact return. These fresh CPU fits differ from the archived checkpoints used in the next section. Appendix~\ref{sec:folds} documents the discrepancy.
+
+All six first encounters with an omitted combination were benign. The first positive followed 3--13 earlier benign observations with that combination. Our experiment tests absence during development with subsequent online exposure. It cannot measure detection of a malicious first encounter.
+\clearpage

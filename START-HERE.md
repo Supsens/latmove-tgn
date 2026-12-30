@@ -1,3 +1,19 @@
+# Tracepoint Atlas | Team 05
+
+[Project checklist and open decisions](astra_6.3_plan.md)
+
+**Temporal Graph Neural Network for Detecting Multi-Stage Lateral Movement and Generalizing to Unseen Network Attacks**
+
+1. Open [Tracepoint Atlas](delivery/atlas/Tracepoint-Atlas.html) in a current desktop browser. On Windows you can also double-click `Start-Atlas.cmd`. Choose **Walkthrough** for a guided replay.
+2. Read the [paper](delivery/atlas/Tracepoint.pdf) or get the [editable source](delivery/atlas/Tracepoint-LaTeX.zip). The enterprise evaluation measures retrieval of annotated logins. The family experiments measure reconstruction of simulated incident sequences.
+3. Use [the demonstration guide](delivery/atlas/README.md) to explain the models and their limits. The [review kit](delivery/atlas/Tracepoint-Atlas-Review.zip) includes portable checks. The [test record](delivery/atlas/QA.md) describes what was verified.
+4. For the additional analyst journal, extract [the Windows workstation](delivery/atlas/Tracepoint-Atlas-Windows.zip) and open `OPEN-ATLAS.cmd`. These versions and all archived studies can coexist.
+
+## Other material
+
+New to the project? Start with the [one-week study roadmap and optional second week](STUDY-ROADMAP.md). It pairs each concept with the code, an exercise, and a question to practise for your presentation. Printable workbooks: [Week 1](study-material/Tracepoint-Week-1.pdf) and [optional Week 2](study-material/Tracepoint-Week-2.pdf).
+
+## Earlier journal paper
 # Final major project | Team 05
 
 New to the project? Start with the [one-week study roadmap and optional second week](STUDY-ROADMAP.md). It pairs each concept with the code, an exercise, and a question to practise for your presentation. Printable workbooks: [Week 1](study-material/Tracepoint-Week-1.pdf) and [optional Week 2](study-material/Tracepoint-Week-2.pdf).

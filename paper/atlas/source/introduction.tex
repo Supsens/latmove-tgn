@@ -1,0 +1,15 @@
+\lead{Abstract}
+Sampling a login stream changes both the history seen by a temporal graph model and the number of events competing for review. We separate these effects on 50 Los Alamos red-team annotations in seven intervals selected by tag times. Across three frozen fits of a supervised graph model, restoring earlier logins while scoring the same 47,298 events reduced average precision from 0.734--0.749 to 0.016--0.069. Applying the original cutoffs to all 12,550,270 recorded logins produced 182,032--235,938 alerts, including 19--20 of the 50 tags. In the original 250,050-event test, no tagged login had a matching completed flow on its own edge or in its recent neighborhood. To test reconstruction, we withheld four attack families from training and validation in two simulations. Each simulation contained 120 test paths replayed across three fits. A recurrent temporal graph network (TGN) flagged at least one step in 107 and 64 of 360 replays, respectively. Every path lacked at least one required alert, ruling out exact reconstruction from alerts. Searching all events under an account continuity rule recovered 36 and 24 exact matches in 60 reviews per simulation by shortest mean gap, compared with 32 and 20 by maximum TGN score. These retrospective results separate the effects of history, alert selection and path ranking.
+
+\vspace{3pt}
+\noindent{\small\term{Keywords}\quad Lateral movement, temporal graphs, authentication, network flows\par}
+
+\section{Introduction}
+In Figure~\ref{fig:case}, the first login triggers an immediate alert. The next falls below the cutoff. Two later alerts join into a fragment and the last login goes unflagged. The incident counts as detected even though the returned fragment begins more than seven minutes after the first step.
+
+\exhibit{case}{A five-step DCOM incident withheld from training in AuthChain v2, seed 42. All five Kerberos attempts succeed. At a cutoff of 0.6853, only events three and four form a returned path. Times are relative to the first event.}{fig:case}
+
+We ask two questions about the information lost between observation and review. How much of a detector's apparent accuracy depends on which earlier logins survive sampling? Once a detector raises an alert, which steps of a multi-host sequence remain recoverable?
+
+An enterprise log lets us replay the same tagged events with different histories. It lacks verified links between those events. We therefore test exact reconstruction separately, using simulated sequences with known event identifiers. We distinguish missed alerts from losses in search and ranking, then test how account changes affect retrieval.
+\clearpage

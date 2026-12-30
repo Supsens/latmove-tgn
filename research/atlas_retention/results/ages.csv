@@ -1,0 +1,9 @@
+arm,endpoint,messages,min_seconds,median_seconds,max_seconds
+full,source,186,13,1605.0,603697
+full,destination,23,30,1055.0,1213407
+tagged,source,0,,,
+tagged,destination,0,,,
+pretest,source,174,13,1444.0,448527
+pretest,destination,22,30,1005.0,66617
+test_only,source,162,173669,941571.0,1190642
+test_only,destination,1,1213407,1213407.0,1213407

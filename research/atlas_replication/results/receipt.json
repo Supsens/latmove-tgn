@@ -1,0 +1,14 @@
+{
+  "outputs": {
+    "coverage.csv": "ff49d590f0d21ca0115a9ca45e1c6f4056bb1059bdf3812a15f7f57f11f3d898",
+    "fits.csv": "125f29a1caff6d8dc3c2ccebcd352c0a5fb2e45bef999a5bbab16faf37169483",
+    "ledger.json.gz": "9602ab5ca9d2936e931a0117f476cca43e32631372ae873c5eb30a0611144223",
+    "means.csv": "eb96bfaec907b334f1fef613f9c2dd861bd6fe3d7954f5045053ad3edc753ca2",
+    "paired.csv": "609907c717657602d171346e5bd09c2dae55395da9ec944bcd4e408a2a8c066e"
+  },
+  "protocol": "5814443b9aab96e33c3b7494fe6e5a09616b8e43064bedd0b2f3d6126dca264b",
+  "sources": {
+    "analyze.py": "44c19aa28f6a27507df5c7edb263a63374d551ab48c0441f82b86be9687c9fda",
+    "replay.py": "a7edc407750e7fbc4d95cddf259f045ce06dd1d7303162a4dc5a7693f9459e7e"
+  }
+}

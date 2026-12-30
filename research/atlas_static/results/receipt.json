@@ -1,0 +1,26 @@
+{
+  "outputs": {
+    "cells.csv": "69057769c3ea916163512390676415ea54946df8c29a00b206530656d6a4ea42",
+    "exposure.csv": "8296b8f48121371047d1fd19961300cf17940cb6ab2759e14e09c65803906c0f",
+    "generator.csv": "493ed619984be8d1e2c360c7609aea29ba27bbc85fcde0b4db744e96bfd0848e",
+    "ledger.json.gz": "6b963c964a12f5d63d6626d5b31ef7999c10ab61d30932a74395fa01fabbd54f",
+    "models.csv": "7c87802d5928a52ee3f0ab0b37bd7e0bec7fa84fef53819046bbc3ff667ae5a7",
+    "negatives.csv": "cf3477625ac1fa2b1159911a67564be7bf56db57d3e0600c1f94d48b224f752c",
+    "seeds.csv": "6e7ed4efcf913f96abb7a77507a4c0fb36b590a984764af9ce7d3895c061ea04"
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "torch": "2.11.0+cu128",
+    "torch-geometric": "2.8.0.post1"
+  },
+  "python": "3.11.15",
+  "sources": {
+    "research/atlas_families/replay.py": "004cb8c10a4e7e13230242a4255eda647573e2ab92bf003f331497e60590ad23",
+    "research/atlas_families/results/v1.json.gz": "7473646e1dbb14499805dcbc83b5d238088e162ec4e04b467934e79a646a069b",
+    "research/atlas_families/results/v2.json.gz": "1bfbbebcfa842bfa74c2df34c2dbe0a68b990e49edc8010d58c01bee8fa0d2a9",
+    "research/atlas_static/replay.py": "1d992ac888e2ffd06e045b2622847afe8a3b71c6a01c687d782303d12b2bc8ec",
+    "research/atlas_static/verify.py": "1522a24ac7c72b6b8ffa4068b6d3a520dbeeb5d752dc0070562f111680db9009",
+    "src/latmove_tgn/datasets/authchain.py": "1c4fe74bc31179f6a15d13af144a1e50143ce9321f62f57091ed31eefdbbe40b",
+    "src/latmove_tgn/models/graphsage.py": "15330d15b70aafc23cc06c42a86dde68f515124715a0ba8c91b5fdebf369bce8"
+  }
+}
