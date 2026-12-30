@@ -1,0 +1,15 @@
+{
+  "t_min": 64487,
+  "t_max": 2599977,
+  "assumed_test_fraction_of_clock": 0.15,
+  "test_seconds": 380323.5,
+  "test_days": 4.401892361111111,
+  "tp": 79,
+  "fp": 5820,
+  "alerts": 5899,
+  "fp_per_day": 1322.1586360032973,
+  "tp_per_day": 17.946826846092865,
+  "alerts_per_day": 1340.10546284939,
+  "fpr": 0.009590097482846578,
+  "note": "Clock fraction 0.15 follows the benign 70/15/15 split. Exact test t-span was not stored in slice_meta.json."
+}

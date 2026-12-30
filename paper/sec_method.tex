@@ -1,0 +1,148 @@
+\section{Method}
+\label{sec:method}
+
+Fig.~\ref{fig:arch} shows the pipeline: streamed logs become time-stamped edges,
+a compact TGN maintains one memory vector per host and scores each new edge, a
+calibrated threshold turns scores into alerts, and a time-respecting walk turns
+alerts into a path that the console renders with a short textual explanation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/architecture.png}
+\caption{End-to-end architecture. Authentication and flow records are streamed
+into a continuous-time graph; the compact TGN updates per-host GRU memories and
+emits an edge-realism score and a supervised maliciousness score, fused into one
+risk value; thresholded edges are stitched into a foothold-to-target path and
+explained in the analyst console.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Harmonic time encoding}
+Elapsed time is encoded, rather than binned, with a fixed harmonic (Bochner-style)
+basis in the spirit of TGAT~\cite{xu2020tgat}. For a gap $\Delta\ge0$,
+\begin{equation}
+\phi(\Delta)=\cos\!\big(\Delta\,\mathbf{w}\big),\qquad
+w_k=10^{-9k/(d_T-1)},\ k=0,\dots,d_T{-}1,
+\end{equation}
+with $d_T=16$. The frequencies are geometrically spaced so that the components
+span periods from one second to roughly $10^{9}$ seconds. Sub-minute bursts and
+multi-day dormancy are therefore both representable in the same fixed-width
+vector, and no learned parameters are spent on the clock.
+
+\subsection{Per-host memory}
+Each host $u$ carries a state $\mathbf{s}_u\in\mathbb{R}^{d_M}$ ($d_M=64$), a last
+activity timestamp $\tau_u$, and the identity of its most recent counterparty
+$\nu_u$. All three are buffers, not parameters: they are state, and they are reset
+between runs. On event $(u,v,t,\mathbf{x})$ we build a message for each endpoint
+from both memories, the endpoint's own idle gap, and the edge features:
+\begin{align}
+\mathbf{m}_u &= \mathrm{MLP}_{\text{msg}}\big([\,\mathbf{s}_u\,\|\,\mathbf{s}_v\,\|\,\phi(t-\tau_u)\,\|\,\mathbf{x}\,]\big),\\
+\mathbf{m}_v &= \mathrm{MLP}_{\text{msg}}\big([\,\mathbf{s}_v\,\|\,\mathbf{s}_u\,\|\,\phi(t-\tau_v)\,\|\,\mathbf{x}\,]\big),
+\end{align}
+and update both states with a shared GRU cell~\cite{cho2014gru}:
+\begin{equation}
+\mathbf{s}_u \leftarrow \mathrm{GRU}(\mathbf{m}_u,\mathbf{s}_u),\qquad
+\mathbf{s}_v \leftarrow \mathrm{GRU}(\mathbf{m}_v,\mathbf{s}_v),
+\end{equation}
+followed by $\tau_u,\tau_v\leftarrow t$, $\nu_u\leftarrow v$, and
+$\nu_v\leftarrow u$. Because the same GRU is applied to every host, the model is
+inductive over hosts in the sense that an unseen host simply starts from a zero
+memory; it is not inductive over the node-index space, since the memory table is
+allocated for a fixed host vocabulary.
+
+\subsection{Last-neighbor embedding and dual heads}
+A full TGN samples $k$ temporal neighbors and attends over them. We deliberately
+use a \emph{last-neighbor} shortcut: the embedding of a host mixes its own memory
+with the memory of its single most recent counterparty,
+\begin{equation}
+\mathbf{z}_u=\mathrm{ReLU}\!\big(W[\,\mathbf{s}_u\,\|\,\mathbf{s}_{\nu_u}\,]+\mathbf{b}\big).
+\end{equation}
+This is a one-hop, one-neighbor approximation of temporal attention. It costs two
+table lookups instead of a sampler, which is what makes the model small enough to
+train and replay on a single commodity GPU, and it is an explicit accuracy
+trade-off that we revisit in Section~\ref{sec:future}.
+
+The pair representation concatenates both embeddings, the time since the
+\emph{less recently active} endpoint was last seen, and the edge features:
+\begin{equation}
+\mathbf{h}=[\,\mathbf{z}_u\,\|\,\mathbf{z}_v\,\|\,\phi\big(t-\min(\tau_u,\tau_v)\big)\,\|\,\mathbf{x}\,].
+\end{equation}
+Two independent heads read $\mathbf{h}$. The \emph{realism} head produces
+$a=g_{\text{edge}}(\mathbf{h})$, trained as a link predictor, so
+$1-\sigma(a)$ behaves as an unsupervised surprise signal: how unlike a plausible
+next interaction is this edge? The \emph{maliciousness} head produces
+$b=g_{\text{mal}}(\mathbf{h})$, trained on red-team labels. The two are fused into
+one risk value,
+\begin{equation}
+r=0.45\,\big(1-\sigma(a)\big)+0.55\,\sigma(b),
+\label{eq:risk}
+\end{equation}
+so that a novel-but-unlabeled pattern can still surface, while labeled campaign
+behaviour dominates when the supervised head is confident. The weights were fixed
+once on validation data and never tuned per experiment. The whole encoder,
+including both heads, has approximately $66.5$k learnable parameters.
+
+\subsection{Training objective}
+For a batch of true events we sample a corrupted destination
+$v'\sim\mathrm{Uniform}(V)$ per event and minimize
+\begin{equation}
+\begin{split}
+\mathcal{L}=\;&\underbrace{\mathrm{BCE}\big(a^{+},1\big)+\mathrm{BCE}\big(a^{-},0\big)}_{\text{link realism}}\\[-1pt]
+&+\underbrace{\mathrm{BCE}_{w}\big(b^{+},y\big)}_{\text{supervised}},
+\end{split}
+\end{equation}
+where $a^{-}$ is the realism logit of the corrupted edge and $\mathrm{BCE}_w$
+weights positive examples by $12$ to counter imbalance. Memory is updated
+\emph{after} scoring and outside the autograd graph. This is a further
+simplification of TGN, which back-propagates through a raw message store; it
+means our memory acts as a learned-but-detached summary of history. It also
+guarantees, structurally, that no event is ever scored using its own effect on
+memory.
+
+\subsection{Calibration and operating point}
+Thresholds are chosen on the \emph{validation} split only. We scan 80 score
+quantiles between $0.5$ and $0.999$ and keep the one maximizing F1 subject to a
+false-positive-rate cap of $5\%$, then apply that fixed threshold to the test
+split. All test-set metrics therefore come from a decision rule that never saw
+test data. Before scoring validation or test, the model replays all earlier events
+through the memory update with gradients disabled, so at inference the memories
+reflect the true history without any parameter update from the evaluated window.
+
+\subsection{Time-respecting path reconstruction}
+When an event's risk crosses the threshold, we reconstruct a chain rather than
+report the event alone. Let $\theta$ be the threshold, $W$ the window
+($3600$\,s offline, $7200$\,s in the live console), and $s$ the seed event. We
+collect all edges with $r\ge\theta$ inside $[t_s-W,\,t_s+W]$, then walk outward
+under a strict monotonicity constraint, as summarized in
+Fig.~\ref{fig:pathalgo}.
+
+\begin{figure}[t]
+\small
+\setlength{\tabcolsep}{0pt}
+\begin{tabular}{@{}l@{}}
+\hline
+\textbf{Reconstruct}$(s,\theta,W,K)$ \\
+\hline
+$E \leftarrow \{e : r_e \ge \theta,\ |t_e - t_s| \le W\}$ \\
+$P \leftarrow [\,s\,]$;\quad $h \leftarrow u_s$ \\
+\textbf{backward:} \textbf{while} $|P|<K$ \\
+\quad pick latest $e\in E$ with $v_e=h$, $t_e<\min_{p\in P} t_p$ \\
+\quad \textbf{if} none \textbf{then break}; prepend $e$; $h\leftarrow u_e$ \\
+$h \leftarrow v_s$ \\
+\textbf{forward:} \textbf{while} $|P|<K$ \\
+\quad pick earliest $e\in E$ with $u_e=h$, $t_e>\max_{p\in P} t_p$ \\
+\quad \textbf{if} none \textbf{then break}; append $e$; $h\leftarrow v_e$ \\
+\textbf{return} $P$ sorted by $t$, de-duplicated \\
+\hline
+\end{tabular}
+\caption{Time-respecting path reconstruction. The backward walk searches for the
+foothold that reached the seed's source; the forward walk follows the campaign
+onward from the seed's destination. Strict inequalities on $t$ make cycles
+impossible, so the walk terminates in at most $K$ hops ($K=6$).}
+\label{fig:pathalgo}
+\end{figure}
+
+The output is an ordered host chain, a per-hop risk list, and the elapsed time
+from the first to the last hop, which the console renders left-to-right and
+converts into a one-paragraph English summary naming the foothold, the hops, the
+protocol mix, and the detection delay.

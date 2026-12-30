@@ -1,0 +1,15 @@
+{
+  "n_events": 4046546,
+  "n_nodes": 14007,
+  "n_malicious": 706,
+  "malicious_train": 353,
+  "malicious_val": 141,
+  "malicious_test": 212,
+  "n_train": 2832441,
+  "n_val": 607017,
+  "n_test": 607088,
+  "auth_kept": 3022554,
+  "flow_kept": 1023992,
+  "t_min": 64487,
+  "t_max": 2599977
+}

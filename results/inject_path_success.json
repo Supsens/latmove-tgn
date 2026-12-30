@@ -1,0 +1,506 @@
+{
+  "slice": "local demo (9954 nodes). Do not mix with Kaggle table.",
+  "n_trials": 20,
+  "hops": 5,
+  "mean_hop_recall": 0.95,
+  "fraction_full_chain_recovered": 0.9,
+  "mean_injected_risk": 0.4414861409878358,
+  "mean_decoy_risk": 0.030256830957227983,
+  "trials": [
+    {
+      "trial": 0,
+      "mean_injected_risk": 0.4548527002334595,
+      "mean_decoy_risk": 0.012792648250979255,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C12055",
+        "C3401",
+        "C61",
+        "C11321",
+        "C723"
+      ],
+      "recovered": [
+        "C17693",
+        "C12055",
+        "C3401",
+        "C61",
+        "C11321",
+        "C723"
+      ]
+    },
+    {
+      "trial": 1,
+      "mean_injected_risk": 0.45616707801818845,
+      "mean_decoy_risk": 0.0039726053872072955,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C15315",
+        "C4891",
+        "C12238",
+        "C906",
+        "C163"
+      ],
+      "recovered": [
+        "C17693",
+        "C15315",
+        "C4891",
+        "C12238",
+        "C906",
+        "C163"
+      ]
+    },
+    {
+      "trial": 2,
+      "mean_injected_risk": 0.45465179085731505,
+      "mean_decoy_risk": 0.004043109226586239,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C3258",
+        "C2697",
+        "C17981",
+        "C12659",
+        "C14087"
+      ],
+      "recovered": [
+        "C17693",
+        "C3258",
+        "C2697",
+        "C17981",
+        "C12659",
+        "C14087"
+      ]
+    },
+    {
+      "trial": 3,
+      "mean_injected_risk": 0.452101868391037,
+      "mean_decoy_risk": 0.014363100237960679,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C5250",
+        "C15372",
+        "C13767",
+        "C11250",
+        "C2816"
+      ],
+      "recovered": [
+        "C17693",
+        "C5250",
+        "C15372",
+        "C13767",
+        "C11250",
+        "C2816"
+      ]
+    },
+    {
+      "trial": 4,
+      "mean_injected_risk": 0.4509293258190155,
+      "mean_decoy_risk": 0.028191662463086686,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C15937",
+        "C14490",
+        "C4820",
+        "C5",
+        "C7290"
+      ],
+      "recovered": [
+        "C17693",
+        "C15937",
+        "C14490",
+        "C4820",
+        "C5",
+        "C7290"
+      ]
+    },
+    {
+      "trial": 5,
+      "mean_injected_risk": 0.45141600966453554,
+      "mean_decoy_risk": 0.013855753352800093,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C9884",
+        "C4998",
+        "C3978",
+        "C9883",
+        "C14734"
+      ],
+      "recovered": [
+        "C17693",
+        "C9884",
+        "C4998",
+        "C3978",
+        "C9883",
+        "C14734"
+      ]
+    },
+    {
+      "trial": 6,
+      "mean_injected_risk": 0.4222296416759491,
+      "mean_decoy_risk": 0.02326405553362747,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C17602",
+        "C13470",
+        "C9721",
+        "C10664",
+        "C2762"
+      ],
+      "recovered": [
+        "C17693",
+        "C17602",
+        "C13470",
+        "C9721",
+        "C10664",
+        "C2762"
+      ]
+    },
+    {
+      "trial": 7,
+      "mean_injected_risk": 0.4488257348537445,
+      "mean_decoy_risk": 0.01446317773671808,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C1174",
+        "C21085",
+        "C6981",
+        "C4133",
+        "C8501"
+      ],
+      "recovered": [
+        "C17693",
+        "C1174",
+        "C21085",
+        "C6981",
+        "C4133",
+        "C8501"
+      ]
+    },
+    {
+      "trial": 8,
+      "mean_injected_risk": 0.4510883271694183,
+      "mean_decoy_risk": 0.03250744663969272,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C389",
+        "C9270",
+        "C7588",
+        "C12632",
+        "C10065"
+      ],
+      "recovered": [
+        "C17693",
+        "C389",
+        "C9270",
+        "C7588",
+        "C12632",
+        "C10065"
+      ]
+    },
+    {
+      "trial": 9,
+      "mean_injected_risk": 0.4500422179698944,
+      "mean_decoy_risk": 0.049672357308827485,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C27105",
+        "C15686",
+        "C17111",
+        "C2852",
+        "C7339"
+      ],
+      "recovered": [
+        "C17693",
+        "C27105",
+        "C15686",
+        "C17111",
+        "C2852",
+        "C7339"
+      ]
+    },
+    {
+      "trial": 10,
+      "mean_injected_risk": 0.4537065148353577,
+      "mean_decoy_risk": 0.033555199513534716,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C13881",
+        "C3440",
+        "C8840",
+        "C3929",
+        "C2418"
+      ],
+      "recovered": [
+        "C17693",
+        "C13881",
+        "C3440",
+        "C8840",
+        "C3929",
+        "C2418"
+      ]
+    },
+    {
+      "trial": 11,
+      "mean_injected_risk": 0.4569862842559814,
+      "mean_decoy_risk": 0.04550054843411999,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C2079",
+        "C5156",
+        "C12818",
+        "C12554",
+        "C5323"
+      ],
+      "recovered": [
+        "C17693",
+        "C2079",
+        "C5156",
+        "C12818",
+        "C12554",
+        "C5323"
+      ]
+    },
+    {
+      "trial": 12,
+      "mean_injected_risk": 0.4542860686779022,
+      "mean_decoy_risk": 0.041895349938977235,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C11922",
+        "C6240",
+        "C13202",
+        "C430",
+        "C739"
+      ],
+      "recovered": [
+        "C17693",
+        "C11922",
+        "C6240",
+        "C13202",
+        "C430",
+        "C739"
+      ]
+    },
+    {
+      "trial": 13,
+      "mean_injected_risk": 0.3891169250011444,
+      "mean_decoy_risk": 0.02680584796869425,
+      "hop_recall": 0.4,
+      "chain_recovered": false,
+      "path_len": 3,
+      "n_hops_out": 2,
+      "gold": [
+        "C17693",
+        "C623",
+        "C5961",
+        "C1251",
+        "C11163",
+        "C1492"
+      ],
+      "recovered": [
+        "C17693",
+        "C623",
+        "C5961"
+      ]
+    },
+    {
+      "trial": 14,
+      "mean_injected_risk": 0.35448306603357194,
+      "mean_decoy_risk": 0.02773106383731374,
+      "hop_recall": 0.6,
+      "chain_recovered": false,
+      "path_len": 4,
+      "n_hops_out": 3,
+      "gold": [
+        "C17693",
+        "C12675",
+        "C12369",
+        "C11151",
+        "C539",
+        "C8221"
+      ],
+      "recovered": [
+        "C17693",
+        "C12675",
+        "C12369",
+        "C11151"
+      ]
+    },
+    {
+      "trial": 15,
+      "mean_injected_risk": 0.4534429669380188,
+      "mean_decoy_risk": 0.03935258915561235,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C35",
+        "C3826",
+        "C14501",
+        "C4981",
+        "C14083"
+      ],
+      "recovered": [
+        "C17693",
+        "C35",
+        "C3826",
+        "C14501",
+        "C4981",
+        "C14083"
+      ]
+    },
+    {
+      "trial": 16,
+      "mean_injected_risk": 0.45268990397453307,
+      "mean_decoy_risk": 0.04187981030217998,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C12870",
+        "C13985",
+        "C2339",
+        "C7932",
+        "C13467"
+      ],
+      "recovered": [
+        "C17693",
+        "C12870",
+        "C13985",
+        "C2339",
+        "C7932",
+        "C13467"
+      ]
+    },
+    {
+      "trial": 17,
+      "mean_injected_risk": 0.44741654992103574,
+      "mean_decoy_risk": 0.012978513734378794,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C122",
+        "C14585",
+        "C7898",
+        "C12911",
+        "C12625"
+      ],
+      "recovered": [
+        "C17693",
+        "C122",
+        "C14585",
+        "C7898",
+        "C12911",
+        "C12625"
+      ]
+    },
+    {
+      "trial": 18,
+      "mean_injected_risk": 0.4504187822341919,
+      "mean_decoy_risk": 0.041798960524397445,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C3995",
+        "C17759",
+        "C1685",
+        "C8966",
+        "C8843"
+      ],
+      "recovered": [
+        "C17693",
+        "C3995",
+        "C17759",
+        "C1685",
+        "C8966",
+        "C8843"
+      ]
+    },
+    {
+      "trial": 19,
+      "mean_injected_risk": 0.42487106323242185,
+      "mean_decoy_risk": 0.09651281959786502,
+      "hop_recall": 1.0,
+      "chain_recovered": true,
+      "path_len": 6,
+      "n_hops_out": 5,
+      "gold": [
+        "C17693",
+        "C9270",
+        "C5458",
+        "C1754",
+        "C3365",
+        "C435"
+      ],
+      "recovered": [
+        "C17693",
+        "C9270",
+        "C5458",
+        "C1754",
+        "C3365",
+        "C435"
+      ]
+    }
+  ]
+}

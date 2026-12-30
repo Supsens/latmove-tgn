@@ -1,0 +1,5 @@
+model,precision,recall,f1,fpr,roc_auc,pr_auc,detection_delay,source
+TGN,,0.373,0.026,0.0096,0.832,0.028,494,kaggle-fair-slice
+XGBoost,,0.009,0.004,0.0012,0.820,0.001,72485,kaggle-fair-slice
+IsolationForest,,0.000,0.000,0.0186,0.388,0.000,745301,kaggle-fair-slice
+GraphSAGE,,0.057,0.004,0.0103,0.877,0.002,451,kaggle-fair-slice

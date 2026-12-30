@@ -1,0 +1,132 @@
+\section{Threat Model and Problem Formulation}
+\label{sec:problem}
+
+\subsection{Threat model}
+We assume an adversary who has already obtained one valid credential and one
+foothold host inside the perimeter; how the foothold was obtained (phishing,
+password reuse, an exposed service) is out of scope. From there the adversary
+pursues \emph{lateral movement}: authenticating from controlled hosts to new
+hosts, harvesting further credentials, and pivoting toward a high-value target.
+The adversary is assumed to use legitimate protocols and legitimate (stolen)
+credentials, so every individual event it generates is syntactically valid and
+would pass a signature-based check. The adversary is not assumed to have
+compromised the logging pipeline: we trust the authentication and flow logs to be
+a faithful, ordered record of what happened.
+
+The defender sees only that log stream, in order, and must decide for each new
+event whether it belongs to a campaign. Two consequences shape the design. First,
+the defender may not look into the future: any feature, threshold, or
+normalization computed from events after time $t$ is inadmissible for scoring an
+event at $t$. Second, the defender's budget is bounded by human attention, so a
+detector is useful only if it is evaluated at an operating point a security
+operations centre could actually staff.
+
+\subsection{Formulation}
+We model the enterprise as a continuous-time dynamic graph
+$\mathcal{G}=\{(u_i,v_i,t_i,\mathbf{x}_i)\}_{i=1}^{N}$, where hosts are nodes,
+$t_1\le t_2\le\dots\le t_N$, and the $i$-th interaction is a directed edge from
+source $u_i$ to destination $v_i$ at time $t_i$ carrying a feature vector
+$\mathbf{x}_i\in\mathbb{R}^{6}$. There is no static adjacency matrix: an edge is
+an \emph{event}, and the graph is the ordered stream of events.
+
+The primary task is \emph{edge-level detection}. For each event $i$ we must emit a
+risk score $r_i\in[0,1]$ using only $\{(u_j,v_j,t_j,\mathbf{x}_j): j<i\}$ and the
+current event, such that events belonging to the red-team campaign rank above
+benign events. Because the positive class is a $3.5\times10^{-4}$ fraction of the
+test stream, we treat this as a \emph{ranking} problem and report the area under
+the precision--recall curve (PR-AUC, equivalently average precision) as the
+headline metric, with a single calibrated threshold used only for the
+operating-point analysis.
+
+The secondary task is \emph{path reconstruction}. Given a triggering event and the
+recent high-risk edges around it, produce an ordered, time-respecting sequence of
+hops $h_1\to h_2\to\dots\to h_k$ with $t(h_1)<t(h_2)<\dots<t(h_k)$ that plausibly
+represents the campaign from foothold to current target. This is what an analyst
+consumes; a ranked list of individual events is not.
+
+\section{Dataset and Preprocessing}
+\label{sec:data}
+
+\subsection{Source data}
+We use the Los Alamos National Laboratory (LANL) Comprehensive Multi-Source
+Cyber-Security Events dataset~\cite{kent2015cyberdata}: 58 days of de-identified
+logs from LANL's internal network, comprising roughly $1.65$ billion events over
+$12{,}425$ users and $17{,}684$ computers, together with a $\texttt{redteam.txt}$
+file listing the authentication events belonging to a real red-team exercise
+(around $749$ labeled events, of which we recover $706$ inside our time window).
+We ingest two streams: $\texttt{auth.txt.gz}$ ($7.6$\,GB compressed
+authentication records) and $\texttt{flows.txt.gz}$ ($1.08$\,GB network flow
+records). Labels are the exact $(\text{time},\text{source},\text{destination})$
+triples in $\texttt{redteam.txt}$; every other event is treated as benign, which
+is the standard---and optimistic---assumption for this dataset.
+
+\subsection{Slice construction}
+Training on $1.65$ billion events is unnecessary and, on commodity hardware,
+infeasible. We therefore build a \emph{focused slice} by streaming both
+compressed files once, without decompressing them to disk. Let $F$ be the set of
+hosts that appear in $\texttt{redteam.txt}$. An event is a candidate only if at
+least one endpoint lies in $F$ and the endpoints differ; self-loops are dropped.
+Every red-team event in the window is kept. Benign candidates are then subsampled
+in two stages:
+
+\begin{enumerate}\itemsep2pt
+\item \textbf{Hash stride.} A benign event is kept only if
+$\mathrm{hash}(t,u,v)\bmod s = 0$, with $s=6$ for authentications inside a window
+around any red-team timestamp and $s=90$ elsewhere ($s=5$ and $s=70$
+respectively for flows). Hashing the triple makes the decision deterministic and
+independent of arrival order, so the sampling is reproducible and does not
+correlate with time within a stride class.
+\item \textbf{Reservoir gate.} Surviving benign events pass a reservoir-style
+acceptance test that admits the first $c$ events outright and thereafter accepts
+with probability $c/(n{+}1)$, where $n$ is the number already admitted
+($c=4\times10^{5}$ for authentications, $1.5\times10^{5}$ for flows). For flows,
+a rejected event replaces a uniformly chosen retained event rather than being
+discarded, which prevents the late part of the time range from being starved.
+\end{enumerate}
+
+The resulting slice contains $4{,}046{,}546$ events over $14{,}007$ hosts
+($3{,}022{,}554$ authentications and $1{,}023{,}992$ flows) spanning
+$t\in[64{,}487,\,2{,}599{,}977]$ seconds ($\approx\!30$ days), with $706$
+red-team events. Denser sampling near attack windows makes the positive class
+learnable at all; it also means our absolute base rate is a design choice, which
+we state rather than hide.
+
+\subsection{Edge features}
+Each event carries six features. Flow edges use
+\begin{equation*}
+\begin{split}
+\mathbf{x}=\big[\,&\textsc{kind},\ \log(1{+}\text{bytes}),\ \log(1{+}\text{dur.}),\\
+&\text{proto}/256,\ 1,\ \mathbb{1}[\text{well-known port}]\,\big],
+\end{split}
+\end{equation*}
+where the last
+indicator covers ports $\{22,53,80,88,139,443,445,3389\}$. Authentication edges
+populate only two of the six slots---the kind indicator and a success flag---and
+zero the rest, because the LANL auth schema carries no byte, duration, protocol,
+or port information. This asymmetry is a real limitation of the current
+implementation and, as we argue in Section~\ref{sec:future}, the single most
+promising place to add signal: logon type, authentication type, orientation, and
+recent failure counts are all present in the raw records and currently unused.
+
+\subsection{Splits and a leakage artifact we removed}
+\label{sec:leak}
+Splits are strictly chronological. Benign events are cut at the $70/15/15$
+quantiles of time into train, validation, and test. Because a chronological cut
+would place almost all red-team events in a single split, malicious events are cut
+separately at $0.50$ and $0.70$ of the malicious sequence, giving $353$ train,
+$141$ validation, and $212$ test positives. Every model sees the same splits:
+$n_{\text{train}}=2{,}832{,}441$, $n_{\text{val}}=607{,}017$,
+$n_{\text{test}}=607{,}088$. The test base rate is
+$212/607{,}088=0.035\%$.
+
+An earlier version of our baseline feature table included a global inter-arrival
+feature $\Delta t_i=t_i-t_{i-1}$ computed over the concatenated file. This is a
+leak, not a feature: because red-team events were written contiguously, the global
+gap encodes \emph{position in the file} and therefore the label. It inflated the
+tree-based baselines to an F1 above $0.9$, a result we discarded. We replaced it
+with a per-host idle time, $\log(1+\text{idle}(u,t))$, where
+$\text{idle}(u,t)=t-\text{last}(u)$ is measured only from that host's own prior
+activity and is therefore computable online. All numbers reported in this paper
+use the corrected features; we mention the artifact explicitly because it is easy
+to reproduce accidentally and it produces exactly the kind of implausibly good
+result that rare-event benchmarks should invite scepticism about.

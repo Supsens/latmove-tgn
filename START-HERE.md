@@ -14,6 +14,11 @@
 New to the project? Start with the [one-week study roadmap and optional second week](STUDY-ROADMAP.md). It pairs each concept with the code, an exercise, and a question to practise for your presentation. Printable workbooks: [Week 1](study-material/Tracepoint-Week-1.pdf) and [optional Week 2](study-material/Tracepoint-Week-2.pdf).
 
 ## Earlier journal paper
+# Final major project | Team 05
+
+New to the project? Start with the [one-week study roadmap and optional second week](STUDY-ROADMAP.md). It pairs each concept with the code, an exercise, and a question to practise for your presentation. Printable workbooks: [Week 1](study-material/Tracepoint-Week-1.pdf) and [optional Week 2](study-material/Tracepoint-Week-2.pdf).
+
+## Major-project journal paper
 
 [Read the journal paper](delivery/journal/Tracepoint-Journal-Paper.pdf), [edit its LaTeX source](delivery/journal/Tracepoint-Journal-LaTeX.zip), or [extract the final Windows prototype](delivery/journal/Tracepoint-Journal-Windows.zip) and open **OPEN-TRACEPOINT.cmd**. Choose **Inspect verified paths** to compare controlled and external results. The [standalone study viewer](delivery/journal/Tracepoint-Paths.html) also opens directly in a browser.
 
