@@ -1,0 +1,30 @@
+{
+  "dataset": "AIT-LDS v2.1 fox; instrumented testbed, simulated activity",
+  "source": "https://zenodo.org/records/19483937",
+  "zip_bytes": 688586900,
+  "range_bytes": 2378409,
+  "auth_log_files": 24,
+  "paired_auth_log_files": 1,
+  "counts": {
+    "all_lines": 572,
+    "labeled_all_lines": 12,
+    "eligible": 1
+  },
+  "scored": 1,
+  "positives": 0,
+  "member_hashes": [
+    {
+      "name_sha256": "7f1b9e6ac01a50f24ac2c7c57277ee16b3535c2bdf38b57698f8906242630d33",
+      "log_sha256": "ded3e39860960ed9dd3be998fcf634976eb49dea3d10ac627f2bf22320d100f7",
+      "label_sha256": "401d07d93d75219ac7dc4e77c1373a1c1381cb13d2194007452f37e1da8383cc"
+    }
+  ],
+  "threshold_flags": {
+    "graph": 0,
+    "neural_no_graph": 0,
+    "logistic": 0,
+    "xgb_current": 0,
+    "xgb_history": 0
+  },
+  "classification_metrics": null
+}

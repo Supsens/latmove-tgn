@@ -1,0 +1,15 @@
+{
+  "models": [
+    "rarity",
+    "isolation_forest",
+    "xgboost_supervised"
+  ],
+  "seeds": [
+    42
+  ],
+  "reason": "independent static controls do not wait for the neural grid",
+  "source": "archived source; original run_dataset implementation and defaults",
+  "supervision": "XGBoost supervised; rarity and Isolation Forest unsupervised",
+  "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+  "deadline_unix": 1795062196.421403
+}

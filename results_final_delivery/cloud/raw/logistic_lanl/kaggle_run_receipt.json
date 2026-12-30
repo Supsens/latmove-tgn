@@ -1,0 +1,15 @@
+{
+  "provider": "Kaggle",
+  "kernel": "supsen/latmove-logistic-lanl-s42-20261124",
+  "configured_accelerator": "None (CPU)",
+  "attached_private_dataset_versions": [
+    "supsen/latmove-flow-inputs-20261115/3",
+    "supsen/latmove-flow-branches-20261121/5"
+  ],
+  "input_mount": "/kaggle/input/datasets/supsen/latmove-flow-inputs-20261115/portable-flow-inputs.bin",
+  "worker_platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python_version": "3.13.18",
+  "kernel_run_type": "Batch",
+  "elapsed_seconds": 10.568246126174927,
+  "summary_sha256": "f5904fe5ed25a4daeff5a6ccac342cdb7bd322f71ee3d267ddb2116b7068e84d"
+}

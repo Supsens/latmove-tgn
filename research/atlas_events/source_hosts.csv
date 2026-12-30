@@ -1,0 +1,13 @@
+split,source,events,tagged
+train,C17693,579,578
+train,C18025,3,3
+train,C19932,10,7
+train,C22409,11,10
+validation,C17693,50,50
+validation,C18025,0,0
+validation,C19932,4,2
+validation,C22409,5,0
+test,C17693,40,40
+test,C18025,0,0
+test,C19932,16,10
+test,C22409,5,0

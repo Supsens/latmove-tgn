@@ -1,0 +1,26 @@
+{
+  "observed_date": "2026-11-24",
+  "provider": "kaggle",
+  "dataset": "supsen/latmove-flow-branches-20261121/3",
+  "visibility": "private",
+  "status": "ready",
+  "package": "artifacts/portable/flow-branches-v5",
+  "manifest_sha256": "681af2101cb279170b9f610166034c064003f0fecbc2d53565fa3b7baccda30f",
+  "primary": {
+    "kernel": "supsen/latmove-flow-controls-s42-20261121/1",
+    "snapshot_sha256": "8276c5e3448ad38dd76340446fba90b6a62b60bb9ab732d948e35aa018a70543",
+    "bytes": 173867545,
+    "verified_members": 228,
+    "research_returncode": 75,
+    "state": "interrupted controls stage; completed seed-42 core outputs retained"
+  },
+  "static": {
+    "kernel": "supsen/latmove-flow-static-s42-20261115/1",
+    "snapshot_sha256": "6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5",
+    "bytes": 85542415,
+    "verified_members": 160,
+    "research_returncode": 0
+  },
+  "uploaded_files": 5,
+  "acceptance": "Hosted consumers verify this exact manifest, both snapshot archives and their shared source/data/environment identity before reuse."
+}

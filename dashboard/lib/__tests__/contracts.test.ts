@@ -4,7 +4,9 @@ import {
   comparisonRowSchema,
   eventRecordSchema,
   pathRecordSchema,
+  riskTrailSchema,
   runInfoSchema,
+  scenarioRunInfoSchema,
 } from "@/lib/contracts";
 
 describe("artifact contracts", () => {
@@ -78,5 +80,47 @@ describe("artifact contracts", () => {
       ],
     })).toThrow(/connected/);
     expect(() => comparisonRowSchema.parse({ model_name: "tgn" })).toThrow();
+  });
+
+  it("accepts scenario runs and chronological taint trails", () => {
+    expect(
+      scenarioRunInfoSchema.parse({
+        run_id: "star_tgn-s42-holdWMI-b50000-abc",
+        dataset: "authchain",
+        scenario_digest: "abc123",
+        model_name: "star_tgn",
+        seed: 42,
+        held_out_technique: "WMI",
+        alert_budget_per_million: 50000,
+        has_risk_trail: true,
+        test_event_count: 2,
+        test_path_count: 1,
+        alert_count: 1,
+        path_count: 0,
+      }).held_out_technique,
+    ).toBe("WMI");
+    expect(
+      riskTrailSchema.parse({
+        supported: true,
+        events: [
+          { event_id: "a", timestamp: 1, source: "A", destination: "B", score: 0.9, source_risk: 0, destination_risk: 0, novelty: 1 },
+          { event_id: "b", timestamp: 2, source: "B", destination: "C", score: 0.8, source_risk: 0, destination_risk: 0.5, novelty: 1 },
+        ],
+        hosts: { C: { risk: 0.5, updated_at: 2 } },
+      }).events.length,
+    ).toBe(2);
+    expect(() =>
+      riskTrailSchema.parse({ supported: false, events: [{ event_id: "a", timestamp: 1, source: "A", destination: "B", score: 0.5, source_risk: 0, destination_risk: 0, novelty: 0 }], hosts: {} }),
+    ).toThrow(/empty/);
+    expect(() =>
+      riskTrailSchema.parse({
+        supported: true,
+        events: [
+          { event_id: "b", timestamp: 2, source: "B", destination: "C", score: 0.8, source_risk: 0, destination_risk: 0, novelty: 0 },
+          { event_id: "a", timestamp: 1, source: "A", destination: "B", score: 0.9, source_risk: 0, destination_risk: 0, novelty: 0 },
+        ],
+        hosts: {},
+      }),
+    ).toThrow(/chronological/);
   });
 });

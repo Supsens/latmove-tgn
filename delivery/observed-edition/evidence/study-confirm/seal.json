@@ -1,0 +1,28 @@
+{
+  "format": "observed-auth-v1",
+  "events_sha256": "08a91241270dee7822e29da5d0498e5e6e6bbc1512adf0151b2d9b6963644ca6",
+  "model_sha256": "dfff71f740bee21b42f9c5dc75eb95ec91c1e4486470bfd3986783296989aa6c",
+  "candidates_sha256": "78bb98031a0f9ac6722f48bd5e798259a019097de4c951a0e253f2c96dc175f7",
+  "queues_sha256": "64155df8d3e28b9642adeff06cb9537ac9fd5e27d11aa1a7b791204f31322005",
+  "blocks": {
+    "0": 128,
+    "1": 128,
+    "2": 128,
+    "3": 128,
+    "4": 128,
+    "5": 128,
+    "6": 128,
+    "7": 128,
+    "8": 128,
+    "9": 128,
+    "10": 128,
+    "11": 128
+  },
+  "arms": [
+    "legacy",
+    "native",
+    "agreement",
+    "calibrated"
+  ],
+  "calibrated_sha256": "ef4f3c479bc06d5b5713481335cb6b4ddde1ed398392f5517b9c305ed2226113"
+}

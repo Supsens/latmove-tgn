@@ -1,0 +1,17 @@
+{
+  "state": "complete",
+  "started_at": 1794376414.1496818,
+  "finished_at": 1794378232.9443216,
+  "returncode": 0,
+  "command": [
+    "/opt/phase2/venv/bin/python",
+    "-m",
+    "cloud.phase2.measure_stream",
+    "/opt/phase2/evidence/trained-bundle",
+    "/opt/phase2/evidence/load-session01",
+    "--seconds",
+    "1800",
+    "--rate",
+    "10"
+  ]
+}

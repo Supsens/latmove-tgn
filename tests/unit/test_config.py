@@ -45,7 +45,7 @@ def test_dev_config_uses_research_seeds_and_fixture() -> None:
     assert config.experiment.models == ("rarity", "tgn")
     assert config.dataset.name == "fixture"
     assert config.subset.end_time_seconds == 41
-    assert config.feature_version == "causal-case-control-v2"
+    assert config.feature_version == "causal-case-control-v3"
     assert config.path.min_hops == 2
     assert config.path.max_hops == 5
 
@@ -69,5 +69,8 @@ def test_paper_config_contains_full_comparison() -> None:
     assert config.experiment.device == "auto"
     assert config.subset.end_time_seconds == 2_560_648
     assert config.subset.benign_stride == 30
+    assert config.subset.max_train_events == 25_000
     assert config.subset.max_validation_events == 100_000
-    assert config.feature_version == "causal-case-control-v2"
+    assert config.subset.max_test_events == 100_000
+    assert config.experiment.max_epochs == 10
+    assert config.feature_version == "causal-case-control-v3"

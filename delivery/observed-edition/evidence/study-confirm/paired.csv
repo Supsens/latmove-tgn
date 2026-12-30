@@ -1,0 +1,13 @@
+baseline,comparison,budget,blocks_won,blocks_tied,blocks_lost,common_hits,net_hits
+legacy,native,1,1,11,0,0,1
+legacy,native,5,5,6,1,0,5
+legacy,native,10,6,5,1,0,8
+native,agreement,1,0,11,1,0,-1
+native,agreement,5,0,6,6,0,-7
+native,agreement,10,0,4,8,0,-12
+legacy,agreement,1,0,12,0,0,0
+legacy,agreement,5,0,10,2,0,-2
+legacy,agreement,10,0,8,4,0,-4
+native,calibrated,1,5,6,1,0,4
+native,calibrated,5,8,2,2,0,9
+native,calibrated,10,7,4,1,2,9

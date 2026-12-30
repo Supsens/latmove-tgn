@@ -1,0 +1,33 @@
+{
+  "training_zip_sha256": "a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489",
+  "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+  "seeds": [
+    42
+  ],
+  "expected_runs": [
+    "tgn_attn-s42",
+    "gru-s42",
+    "tgn_gru_mean-s42",
+    "star_tgn_hybrid-s42",
+    "star_tgn_hybrid_no_risk-s42",
+    "star_tgn_hybrid_no_path-s42",
+    "star_tgn_hybrid_no_sequence-s42"
+  ],
+  "stages": [
+    [
+      42,
+      "core",
+      [
+        "tgn_attn",
+        "gru"
+      ]
+    ]
+  ],
+  "legacy_models_deferred": [
+    "star_tgn",
+    "star_tgn_v2",
+    "graphsage",
+    "official_tgn"
+  ],
+  "ordering_reason": "saved experts allow core comparison before unfinished baseline search"
+}

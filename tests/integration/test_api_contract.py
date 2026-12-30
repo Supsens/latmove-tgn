@@ -364,3 +364,146 @@ def test_event_stream_emits_saved_events_then_completes(tmp_path: Path) -> None:
     assert "data: " in body
     assert "event: done" in body
     assert '"complete": true' in body
+
+
+def test_demo_attack_is_detected_by_rarity(tmp_path: Path) -> None:
+    client, _ = client_with_run(tmp_path)
+    client.post("/api/v1/demo/reset")
+    client.post("/api/v1/demo/attack")
+    latest = []
+    for _ in range(3):
+        latest.append(client.post("/api/v1/demo/tick").json()["latest"])
+    assert all(event["is_attack"] and event["is_alert"] for event in latest)
+    state = client.get("/api/v1/demo/state").json()
+    assert state["detected"] is True
+    assert state["metrics"]["recall"] == 1.0
+
+
+def client_with_scenario_run(tmp_path: Path):
+    run_id = "star_tgn-s42-holdWMI-b50000-test123456"
+    run_dir = tmp_path / "scenario-runs" / run_id
+    run_dir.mkdir(parents=True)
+    (run_dir / "manifest.json").write_text(
+        json.dumps(
+            {
+                "run_id": run_id,
+                "dataset": "authchain",
+                "scenario_digest": "abc123",
+                "model_name": "star_tgn",
+                "seed": 42,
+                "held_out_technique": "WMI",
+                "alert_budget_per_million": 50000,
+                "has_risk_trail": True,
+                "test_event_count": 2,
+                "test_path_count": 1,
+                "alert_count": 1,
+                "path_count": 0,
+            }
+        ),
+        encoding="utf-8",
+    )
+    (run_dir / "result.json").write_text(
+        json.dumps({"run_id": run_id, "model_name": "star_tgn", "seed": 42}),
+        encoding="utf-8",
+    )
+    (run_dir / "risk_trail.json").write_text(
+        json.dumps(
+            {
+                "supported": True,
+                "events": [
+                    {
+                        "event_id": "ac-0000001",
+                        "timestamp": 147601,
+                        "source": "WS-001",
+                        "destination": "SRV-01",
+                        "score": 0.9,
+                        "source_risk": 0.0,
+                        "destination_risk": 0.0,
+                        "novelty": 1.0,
+                    },
+                    {
+                        "event_id": "ac-0000002",
+                        "timestamp": 147700,
+                        "source": "SRV-01",
+                        "destination": "DC-01",
+                        "score": 0.95,
+                        "source_risk": 0.0,
+                        "destination_risk": 0.8,
+                        "novelty": 1.0,
+                    },
+                ],
+                "hosts": {"DC-01": {"risk": 0.8, "updated_at": 147700}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    scenario_results = tmp_path / "scenario-results"
+    scenario_results.mkdir()
+    (scenario_results / "metrics.csv").write_text(
+        "run_id,model_name,unseen_technique_recall\n"
+        f"{run_id},star_tgn,0.5\n",
+        encoding="utf-8",
+    )
+    config = load_config(Path("configs/dev.yaml"))
+    dataset = config.dataset.model_copy(
+        update={"processed_dir": tmp_path / "processed"}
+    )
+    config = config.model_copy(update={"dataset": dataset})
+    preprocess_lanl(config)
+    run_root = tmp_path / "runs"
+    run_experiment(config, "rarity", 42, 100_000, run_root)
+    results = tmp_path / "results"
+    build_results(run_root, results)
+    app = create_app(
+        run_root=run_root,
+        results_dir=results,
+        scenario_run_root=tmp_path / "scenario-runs",
+        scenario_results_dir=scenario_results,
+    )
+    return TestClient(app), run_id
+
+
+def test_scenario_runs_result_and_risk_trail_follow_contract(
+    tmp_path: Path,
+) -> None:
+    client, run_id = client_with_scenario_run(tmp_path)
+    runs = client.get("/api/v1/scenario/runs")
+    assert runs.status_code == 200
+    assert runs.json()[0]["run_id"] == run_id
+    assert runs.json()[0]["held_out_technique"] == "WMI"
+    assert runs.json()[0]["has_risk_trail"] is True
+    result = client.get(f"/api/v1/scenario/runs/{run_id}/result")
+    assert result.status_code == 200
+    assert result.json()["model_name"] == "star_tgn"
+    trail = client.get(f"/api/v1/scenario/runs/{run_id}/risk-trail")
+    assert trail.status_code == 200
+    payload = trail.json()
+    assert payload["supported"] is True
+    assert [event["event_id"] for event in payload["events"]] == [
+        "ac-0000001",
+        "ac-0000002",
+    ]
+    assert payload["hosts"]["DC-01"]["risk"] == 0.8
+    summary = client.get(
+        "/api/v1/scenario/summary", params={"name": "metrics.csv"}
+    )
+    assert summary.status_code == 200
+    assert summary.json()[0]["run_id"] == run_id
+
+
+def test_scenario_api_missing_artifacts_are_not_server_errors(
+    tmp_path: Path,
+) -> None:
+    client, _ = client_with_scenario_run(tmp_path)
+    assert client.get("/api/v1/scenario/runs/missing/result").status_code == 404
+    assert client.get("/api/v1/scenario/runs/missing/risk-trail").status_code == 404
+    assert (
+        client.get("/api/v1/scenario/summary", params={"name": "absent.csv"}).status_code
+        == 404
+    )
+    assert (
+        client.get(
+            "/api/v1/scenario/summary", params={"name": "../manifest.json"}
+        ).status_code
+        == 400
+    )

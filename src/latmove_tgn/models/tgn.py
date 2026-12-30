@@ -13,6 +13,8 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 
 from latmove_tgn.contracts import EventBatch
+from latmove_tgn.features.causal_features import FeatureVocabulary
+from latmove_tgn.features.counterfactual_auth import AuthTrainingHistory
 from latmove_tgn.features.message_encoder import MessageEncoder
 from latmove_tgn.models.base import ModelBatch
 from latmove_tgn.training.checkpoint import (
@@ -103,6 +105,7 @@ class TGNScorer:
         epochs: int = 20,
         learning_rate: float = 0.01,
         neighbor_limit: int = 10,
+        negative_count: int = 1,
         use_time_encoding: bool = True,
         use_memory: bool = True,
         use_edge_features: bool = True,
@@ -113,6 +116,7 @@ class TGNScorer:
             or epochs <= 0
             or learning_rate <= 0
             or neighbor_limit <= 0
+            or negative_count <= 0
         ):
             raise ValueError("TGN dimensions, epochs, rate, and neighbour limit must be positive")
         self.seed = seed
@@ -120,6 +124,7 @@ class TGNScorer:
         self.epochs = epochs
         self.learning_rate = learning_rate
         self.neighbor_limit = neighbor_limit
+        self.negative_count = negative_count
         self.use_time_encoding = use_time_encoding
         self.use_memory = use_memory
         self.use_edge_features = use_edge_features
@@ -307,6 +312,28 @@ class TGNScorer:
         )
 
     def fit(self, batches: Sequence[ModelBatch]) -> None:
+        self._fit_links(batches)
+
+    def fit_auth_comparison(
+        self,
+        batches: Sequence[ModelBatch],
+        vocabulary: FeatureVocabulary,
+        feature_mean: NDArray[np.float64],
+        feature_std: NDArray[np.float64],
+        *,
+        recompute: bool,
+    ) -> None:
+        """Fit one auth-only control arm with common same-timestamp exclusions."""
+        self._fit_links(batches, vocabulary, (feature_mean, feature_std), recompute=recompute)
+
+    def _fit_links(
+        self,
+        batches: Sequence[ModelBatch],
+        vocabulary: FeatureVocabulary | None = None,
+        scaling: tuple[NDArray[np.float64], NDArray[np.float64]] | None = None,
+        *,
+        recompute: bool = False,
+    ) -> None:
         self._build(batches)
         network = self._require_network()
         optimizer = torch.optim.Adam(network.parameters(), lr=self.learning_rate)
@@ -314,6 +341,7 @@ class TGNScorer:
         for epoch in range(self.epochs):
             self.reset_state()
             sampler = TemporalNegativeSampler(self.seed + epoch)
+            history = AuthTrainingHistory(vocabulary) if recompute and vocabulary else None
             losses: list[float] = []
             pending_losses: list[Tensor] = []
             optimizer.zero_grad()
@@ -326,25 +354,34 @@ class TGNScorer:
                 )
                 negative_destinations: list[str] = []
                 negative_rows: list[int] = []
+                observed_edges = (
+                    {(event.source_host, event.destination_host) for event in batch.events.events}
+                    if vocabulary is not None else set()
+                )
                 for row_index, event in enumerate(batch.events.events):
                     try:
-                        negative = sampler.sample(
+                        negatives = sampler.sample(
                             event.source_host,
                             event.destination_host,
-                            1,
-                        )[0]
+                            self.negative_count,
+                        )
                     except ValueError:
                         continue
-                    negative_destinations.append(negative)
-                    negative_rows.append(row_index)
+                    for negative in negatives:
+                        if (event.source_host, negative) in observed_edges:
+                            continue
+                        negative_destinations.append(negative)
+                        negative_rows.append(row_index)
                 if negative_rows:
                     negative_events = tuple(
                         batch.events.events[index] for index in negative_rows
                     )
-                    negative_batch = ModelBatch(
-                        EventBatch(negative_events),
-                        batch.features[negative_rows],
-                    )
+                    event_batch = EventBatch(negative_events)
+                    features = batch.features[negative_rows]
+                    if history is not None and scaling is not None:
+                        mean, std = scaling
+                        features = (history.features(event_batch, negative_destinations) - mean) / std
+                    negative_batch = ModelBatch(event_batch, features)
                     negative_logits = self._normal_logits(
                         negative_batch,
                         negative_destinations,
@@ -356,6 +393,8 @@ class TGNScorer:
                 losses.append(float(loss.detach()))
                 pending_losses.append(loss)
                 self._observe_training(batch)
+                if history is not None:
+                    history.observe(batch.events)
                 sampler.observe_edges(
                     (event.source_host, event.destination_host)
                     for event in batch.events.events
@@ -517,6 +556,7 @@ class TGNScorer:
                 "epochs": self.epochs,
                 "learning_rate": self.learning_rate,
                 "neighbor_limit": self.neighbor_limit,
+                "negative_count": self.negative_count,
                 "use_time_encoding": self.use_time_encoding,
                 "use_memory": self.use_memory,
                 "use_edge_features": self.use_edge_features,
@@ -543,6 +583,7 @@ class TGNScorer:
             epochs=cast(int, payload["epochs"]),
             learning_rate=cast(float, payload["learning_rate"]),
             neighbor_limit=cast(int, payload["neighbor_limit"]),
+            negative_count=cast(int, payload.get("negative_count", 1)),
             use_time_encoding=cast(bool, payload["use_time_encoding"]),
             use_memory=cast(bool, payload["use_memory"]),
             use_edge_features=cast(bool, payload["use_edge_features"]),

@@ -1,0 +1,146 @@
+[{"stream_name":"stderr","time":7.826556025,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.826609905,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.8266143249999995,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.826616835,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.404918556,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.404953056,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.404957806,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.404961526,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.302143212,"data":"{'branch_dataset': 'supsen/latmove-flow-core-s44-snapshots-20261124/1', 'manifest_sha256': '0209c5895b814c0b17848f11b55a29af8d42ef18b2d3cda2f75c1afaa745f61c', 'pointer_path': '/kaggle/input/datasets/supsen/latmove-flow-core-s44-snapshots-20261124/core-s44-4ef74785d976-latest.json', 'pointer': {'format': 'portable-flow-pointer-v1', 'file': 'snapshot-1795519299080959092-4ef74785d976.bin', 'sha256': '4ef74785d976cd625dd6fcb2be95b63768ba9f90eee438057e3c46745499db32', 'identity': {'input_sha256': '7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08', 'training_source_sha256': 'a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489', 'dataset_hash': '57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f', 'device': 'cpu', 'requirements_sha256': 'ccb04e85cf0bcd3a76690d6087f5f09cc707053128c16100e2e5b416e2fe2566', 'constraints_sha256': '56594e0a6ba7c275e0bc5348bfa1f88866a246fe50210af86442e11ffbd591f1', 'research_protocol_sha256': 'f79a43a88157cc63c3f9c78822031eb6c1f1189636f13d0f1488855b53424107', 'runtime_amendment_sha256': 'a1e57f10087f3907d6c32b679b3c31a4047d724346df348da873d07b7e3859b4', 'python': '3.12.3'}, 'created_unix': 1795519288.131145, 'file_count': 311}, 'additional_pointers': [{'format': 'portable-flow-pointer-v1', 'file': 'snapshot-1795061778034218837-6b31d56c6855.bin', 'sha256': '6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5', 'identity': {'input_sha256': '7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08', 'training_source_sha256': 'a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489', 'dataset_hash': '57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f', 'device': 'cpu', 'requirements_sha256': 'ccb04e85cf0bcd3a76690d6087f5f09cc707053128c16100e2e5b416e2fe2566', 'constraints_sha256': '56594e0a6ba7c275e0bc5348bfa1f88866a246fe50210af86442e11ffbd591f1', 'research_protocol_sha256': 'f79a43a88157cc63c3f9c78822031eb6c1f1189636f13d0f1488855b53424107', 'runtime_amendment_sha256': 'a1e57f10087f3907d6c32b679b3c31a4047d724346df348da873d07b7e3859b4', 'python': '3.12.3'}, 'created_unix': 1795061772.9726584, 'file_count': 160}]}\n"}
+,{"stream_name":"stdout","time":11.771511942,"data":"{'input': '/kaggle/input/datasets/supsen/latmove-flow-inputs-20261115/portable-flow-inputs.bin', 'job': 'core', 'seeds': '44', 'minutes': 180, 'device': 'cpu'}\n"}
+,{"stream_name":"stdout","time":22.464715438,"data":"Committed snapshot: snapshot-1795525145587886584-6e9ae4017ac4.bin\n"}
+,{"stream_name":"stdout","time":22.666597034,"data":"Committed snapshot: snapshot-1795525145587886584-6e9ae4017ac4.bin\n"}
+,{"stream_name":"stdout","time":24.362316115,"data":"Running: /usr/bin/python3 -m pip install --no-cache-dir --target /tmp/latmove-session-1795525135689682712/bootstrap-tools uv==0.9.5\n"}
+,{"stream_name":"stdout","time":24.56451117,"data":"Running: /usr/bin/python3 -m pip install --no-cache-dir --target /tmp/latmove-session-1795525135689682712/bootstrap-tools uv==0.9.5\n"}
+,{"stream_name":"stdout","time":30.363479501,"data":"Running: /usr/bin/python3 -m uv venv --python 3.12.3 --seed /tmp/latmove-session-1795525135689682712/venv\n"}
+,{"stream_name":"stdout","time":30.565582697,"data":"Running: /usr/bin/python3 -m uv venv --python 3.12.3 --seed /tmp/latmove-session-1795525135689682712/venv\n"}
+,{"stream_name":"stdout","time":32.3644611,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pip install torch==2.15.0+cpu --no-cache-dir -c /tmp/latmove-session-1795525135689682712/controller/runtime/portable/constraints.txt --index-url https://download.pytorch.org/whl/cpu\n"}
+,{"stream_name":"stdout","time":32.566617556,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pip install torch==2.15.0+cpu --no-cache-dir -c /tmp/latmove-session-1795525135689682712/controller/runtime/portable/constraints.txt --index-url https://download.pytorch.org/whl/cpu\n"}
+,{"stream_name":"stdout","time":60.367358921,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pip install --no-cache-dir -c /tmp/latmove-session-1795525135689682712/controller/runtime/portable/constraints.txt -r /tmp/latmove-session-1795525135689682712/controller/runtime/portable/requirements.txt\n"}
+,{"stream_name":"stdout","time":60.571377797,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pip install --no-cache-dir -c /tmp/latmove-session-1795525135689682712/controller/runtime/portable/constraints.txt -r /tmp/latmove-session-1795525135689682712/controller/runtime/portable/requirements.txt\n"}
+,{"stream_name":"stdout","time":104.371153641,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pip check\n"}
+,{"stream_name":"stdout","time":104.575390516,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pip check\n"}
+,{"stream_name":"stdout","time":106.372135246,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pip freeze\n"}
+,{"stream_name":"stdout","time":106.574251603,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pip freeze\n"}
+,{"stream_name":"stdout","time":108.373097621,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -c import json,platform,torch; print(json.dumps({'python':platform.python_version(),'torch':torch.__version__,'platform':platform.platform()}))\n"}
+,{"stream_name":"stdout","time":108.575496228,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -c import json,platform,torch; print(json.dumps({'python':platform.python_version(),'torch':torch.__version__,'platform':platform.platform()}))\n"}
+,{"stream_name":"stdout","time":110.374117437,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m ruff check --select E9,F63,F7,F82 runtime/portable tests/phase2/test_portable.py cloud/phase2/flow_continue.py cloud/phase2/flow_sync.py tests/phase2/test_flow_resume.py\n"}
+,{"stream_name":"stdout","time":110.576243674,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m ruff check --select E9,F63,F7,F82 runtime/portable tests/phase2/test_portable.py cloud/phase2/flow_continue.py cloud/phase2/flow_sync.py tests/phase2/test_flow_resume.py\n"}
+,{"stream_name":"stdout","time":112.375187182,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pytest tests/phase2 -q --junitxml /tmp/latmove-session-1795525135689682712/evidence/pytest.xml\n"}
+,{"stream_name":"stdout","time":112.577678419,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -m pytest tests/phase2 -q --junitxml /tmp/latmove-session-1795525135689682712/evidence/pytest.xml\n"}
+,{"stream_name":"stdout","time":124.377094567,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python /tmp/latmove-session-1795525135689682712/controller/runtime/portable/verify_archived.py --source /tmp/latmove-session-1795525135689682712/training --report /tmp/latmove-session-1795525135689682712/evidence/archived-pytest.xml\n"}
+,{"stream_name":"stdout","time":124.579153814,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python /tmp/latmove-session-1795525135689682712/controller/runtime/portable/verify_archived.py --source /tmp/latmove-session-1795525135689682712/training --report /tmp/latmove-session-1795525135689682712/evidence/archived-pytest.xml\n"}
+,{"stream_name":"stdout","time":132.37861235,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python /tmp/latmove-session-1795525135689682712/controller/cloud/phase2/flow_continue.py --source /tmp/latmove-session-1795525135689682712/training --dataset /tmp/latmove-session-1795525135689682712/inputs/dataset --cache /tmp/latmove-session-1795525135689682712/state/cache --evidence /tmp/latmove-session-1795525135689682712/state/evidence --seeds 44 --stages core --audit-only\n"}
+,{"stream_name":"stdout","time":132.580897917,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python /tmp/latmove-session-1795525135689682712/controller/cloud/phase2/flow_continue.py --source /tmp/latmove-session-1795525135689682712/training --dataset /tmp/latmove-session-1795525135689682712/inputs/dataset --cache /tmp/latmove-session-1795525135689682712/state/cache --evidence /tmp/latmove-session-1795525135689682712/state/evidence --seeds 44 --stages core --audit-only\n"}
+,{"stream_name":"stdout","time":332.372845968,"data":"Committed snapshot: snapshot-1795525455341257635-7d46d9586d91.bin\n"}
+,{"stream_name":"stdout","time":332.576229307,"data":"Committed snapshot: snapshot-1795525455341257635-7d46d9586d91.bin\n"}
+,{"stream_name":"stdout","time":378.399399543,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -c from pathlib import Path; from latmove_tgn.streaming.bundle import InferenceBundle; b=InferenceBundle(Path('/tmp/latmove-session-1795525135689682712/inputs/serving')); print(b.bundle_hash)\n"}
+,{"stream_name":"stdout","time":378.611709998,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python -c from pathlib import Path; from latmove_tgn.streaming.bundle import InferenceBundle; b=InferenceBundle(Path('/tmp/latmove-session-1795525135689682712/inputs/serving')); print(b.bundle_hash)\n"}
+,{"stream_name":"stdout","time":382.400606411,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python /tmp/latmove-session-1795525135689682712/controller/cloud/phase2/flow_continue.py --source /tmp/latmove-session-1795525135689682712/training --dataset /tmp/latmove-session-1795525135689682712/inputs/dataset --cache /tmp/latmove-session-1795525135689682712/state/cache --evidence /tmp/latmove-session-1795525135689682712/state/evidence --seeds 44 --stages core\n"}
+,{"stream_name":"stdout","time":382.603066761,"data":"Running: /tmp/latmove-session-1795525135689682712/venv/bin/python /tmp/latmove-session-1795525135689682712/controller/cloud/phase2/flow_continue.py --source /tmp/latmove-session-1795525135689682712/training --dataset /tmp/latmove-session-1795525135689682712/inputs/dataset --cache /tmp/latmove-session-1795525135689682712/state/cache --evidence /tmp/latmove-session-1795525135689682712/state/evidence --seeds 44 --stages core\n"}
+,{"stream_name":"stdout","time":641.397624077,"data":"Committed snapshot: snapshot-1795525764004180378-d65c67d59e0f.bin\n"}
+,{"stream_name":"stdout","time":641.601477088,"data":"Committed snapshot: snapshot-1795525764004180378-d65c67d59e0f.bin\n"}
+,{"stream_name":"stdout","time":949.698148508,"data":"Committed snapshot: snapshot-1795526072463755984-305065e4df61.bin\n"}
+,{"stream_name":"stdout","time":949.904093402,"data":"Committed snapshot: snapshot-1795526072463755984-305065e4df61.bin\n"}
+,{"stream_name":"stdout","time":1259.32303599,"data":"Committed snapshot: snapshot-1795526381781531560-23b3c4eb08ef.bin\n"}
+,{"stream_name":"stdout","time":1259.530664196,"data":"Committed snapshot: snapshot-1795526381781531560-23b3c4eb08ef.bin\n"}
+,{"stream_name":"stdout","time":1567.802859011,"data":"Committed snapshot: snapshot-1795526690338097323-f0616631a351.bin\n"}
+,{"stream_name":"stdout","time":1568.006224985,"data":"Committed snapshot: snapshot-1795526690338097323-f0616631a351.bin\n"}
+,{"stream_name":"stdout","time":1876.359464067,"data":"Committed snapshot: snapshot-1795526999111063421-7d8660943aba.bin\n"}
+,{"stream_name":"stdout","time":1876.563660901,"data":"Committed snapshot: snapshot-1795526999111063421-7d8660943aba.bin\n"}
+,{"stream_name":"stdout","time":2185.28487797,"data":"Committed snapshot: snapshot-1795527307755181175-81fe1c7e916e.bin\n"}
+,{"stream_name":"stdout","time":2185.490805629,"data":"Committed snapshot: snapshot-1795527307755181175-81fe1c7e916e.bin\n"}
+,{"stream_name":"stdout","time":2495.269771649,"data":"Committed snapshot: snapshot-1795527617743705132-c7210d64bec8.bin\n"}
+,{"stream_name":"stdout","time":2495.474198455,"data":"Committed snapshot: snapshot-1795527617743705132-c7210d64bec8.bin\n"}
+,{"stream_name":"stdout","time":2804.255024438,"data":"Committed snapshot: snapshot-1795527926928133324-22e581ae41ca.bin\n"}
+,{"stream_name":"stdout","time":2804.459450127,"data":"Committed snapshot: snapshot-1795527926928133324-22e581ae41ca.bin\n"}
+,{"stream_name":"stdout","time":3113.72148365,"data":"Committed snapshot: snapshot-1795528236224097975-9ea82d02b11e.bin\n"}
+,{"stream_name":"stdout","time":3113.927329517,"data":"Committed snapshot: snapshot-1795528236224097975-9ea82d02b11e.bin\n"}
+,{"stream_name":"stdout","time":3424.177461167,"data":"Committed snapshot: snapshot-1795528546728986343-d26d7d079ed6.bin\n"}
+,{"stream_name":"stdout","time":3424.382238465,"data":"Committed snapshot: snapshot-1795528546728986343-d26d7d079ed6.bin\n"}
+,{"stream_name":"stdout","time":3733.501580769,"data":"Committed snapshot: snapshot-1795528856158091296-7c934b7e8585.bin\n"}
+,{"stream_name":"stdout","time":3733.706628793,"data":"Committed snapshot: snapshot-1795528856158091296-7c934b7e8585.bin\n"}
+,{"stream_name":"stdout","time":4042.856801618,"data":"Committed snapshot: snapshot-1795529165502951983-2fa2cdbd5107.bin\n"}
+,{"stream_name":"stdout","time":4043.060991494,"data":"Committed snapshot: snapshot-1795529165502951983-2fa2cdbd5107.bin\n"}
+,{"stream_name":"stdout","time":4353.138375461,"data":"Committed snapshot: snapshot-1795529475491893569-f50085d521fe.bin\n"}
+,{"stream_name":"stdout","time":4353.342723501,"data":"Committed snapshot: snapshot-1795529475491893569-f50085d521fe.bin\n"}
+,{"stream_name":"stdout","time":4663.256267305,"data":"Committed snapshot: snapshot-1795529785782786303-8c7dbfd89d01.bin\n"}
+,{"stream_name":"stdout","time":4663.460447585,"data":"Committed snapshot: snapshot-1795529785782786303-8c7dbfd89d01.bin\n"}
+,{"stream_name":"stdout","time":4973.374963394,"data":"Committed snapshot: snapshot-1795530095891503139-962a11597b73.bin\n"}
+,{"stream_name":"stdout","time":4973.579717052,"data":"Committed snapshot: snapshot-1795530095891503139-962a11597b73.bin\n"}
+,{"stream_name":"stdout","time":5285.812272081,"data":"Committed snapshot: snapshot-1795530407623517413-2b0f28340ff5.bin\n"}
+,{"stream_name":"stdout","time":5286.018913614,"data":"Committed snapshot: snapshot-1795530407623517413-2b0f28340ff5.bin\n"}
+,{"stream_name":"stdout","time":5596.316944026,"data":"Committed snapshot: snapshot-1795530718822707040-99b59c0a7d97.bin\n"}
+,{"stream_name":"stdout","time":5596.521755241,"data":"Committed snapshot: snapshot-1795530718822707040-99b59c0a7d97.bin\n"}
+,{"stream_name":"stdout","time":5907.658191735,"data":"Committed snapshot: snapshot-1795531029656567885-91bbf2237ba0.bin\n"}
+,{"stream_name":"stdout","time":5907.864972922,"data":"Committed snapshot: snapshot-1795531029656567885-91bbf2237ba0.bin\n"}
+,{"stream_name":"stdout","time":6218.629488857,"data":"Committed snapshot: snapshot-1795531341112514774-2888f8bccc82.bin\n"}
+,{"stream_name":"stdout","time":6218.836058336,"data":"Committed snapshot: snapshot-1795531341112514774-2888f8bccc82.bin\n"}
+,{"stream_name":"stdout","time":6529.73320941,"data":"Committed snapshot: snapshot-1795531652129360765-3148b83f021f.bin\n"}
+,{"stream_name":"stdout","time":6529.93774055,"data":"Committed snapshot: snapshot-1795531652129360765-3148b83f021f.bin\n"}
+,{"stream_name":"stdout","time":6841.142333585,"data":"Committed snapshot: snapshot-1795531963248290407-271593ed07bf.bin\n"}
+,{"stream_name":"stdout","time":6841.348795963,"data":"Committed snapshot: snapshot-1795531963248290407-271593ed07bf.bin\n"}
+,{"stream_name":"stdout","time":7153.06398805,"data":"Committed snapshot: snapshot-1795532275225808460-2288063ab0af.bin\n"}
+,{"stream_name":"stdout","time":7153.268573661,"data":"Committed snapshot: snapshot-1795532275225808460-2288063ab0af.bin\n"}
+,{"stream_name":"stdout","time":7464.816448406,"data":"Committed snapshot: snapshot-1795532587221498218-d52c6e841e00.bin\n"}
+,{"stream_name":"stdout","time":7465.023096216,"data":"Committed snapshot: snapshot-1795532587221498218-d52c6e841e00.bin\n"}
+,{"stream_name":"stdout","time":7766.51902896,"data":"Committed snapshot: snapshot-1795532888418165106-44ae61561fc7.bin\n"}
+,{"stream_name":"stdout","time":7766.521962278,"data":"{\n"}
+,{"stream_name":"stdout","time":7766.521990148,"data":"  \"state\": \"complete\",\n"}
+,{"stream_name":"stdout","time":7766.521996178,"data":"  \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":7766.522000968,"data":"  \"job\": \"core\",\n"}
+,{"stream_name":"stdout","time":7766.522027888,"data":"  \"provider\": \"kaggle\",\n"}
+,{"stream_name":"stdout","time":7766.522032598,"data":"  \"started_unix\": 1795525135.890811,\n"}
+,{"stream_name":"stdout","time":7766.522037048,"data":"  \"finished_unix\": 1795532876.7257378,\n"}
+,{"stream_name":"stdout","time":7766.522040888,"data":"  \"error\": null,\n"}
+,{"stream_name":"stdout","time":7766.522045088,"data":"  \"input_sha256\": \"7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08\",\n"}
+,{"stream_name":"stdout","time":7766.522049698,"data":"  \"gpu_requested\": false,\n"}
+,{"stream_name":"stdout","time":7766.522054108,"data":"  \"scope\": \"requested stages/seeds\",\n"}
+,{"stream_name":"stdout","time":7766.522058708,"data":"  \"seeds\": [\n"}
+,{"stream_name":"stdout","time":7766.522063168,"data":"    44\n"}
+,{"stream_name":"stdout","time":7766.522067538,"data":"  ],\n"}
+,{"stream_name":"stdout","time":7766.522071928,"data":"  \"minutes\": 180\n"}
+,{"stream_name":"stdout","time":7766.522076138,"data":"}\n"}
+,{"stream_name":"stdout","time":7766.641607195,"data":"Committed snapshot: snapshot-1795532888418165106-44ae61561fc7.bin\n"}
+,{"stream_name":"stdout","time":7766.641637945,"data":"{\n"}
+,{"stream_name":"stdout","time":7766.641643435,"data":"  \"state\": \"complete\",\n"}
+,{"stream_name":"stdout","time":7766.641647665,"data":"  \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":7766.641652665,"data":"  \"job\": \"core\",\n"}
+,{"stream_name":"stdout","time":7766.641657385,"data":"  \"provider\": \"kaggle\",\n"}
+,{"stream_name":"stdout","time":7766.641661935,"data":"  \"started_unix\": 1795525135.890811,\n"}
+,{"stream_name":"stdout","time":7766.641666615,"data":"  \"finished_unix\": 1795532876.7257378,\n"}
+,{"stream_name":"stdout","time":7766.641683865,"data":"  \"error\": null,\n"}
+,{"stream_name":"stdout","time":7766.641688075,"data":"  \"input_sha256\": \"7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08\",\n"}
+,{"stream_name":"stdout","time":7766.641691055,"data":"  \"gpu_requested\": false,\n"}
+,{"stream_name":"stdout","time":7766.641693875,"data":"  \"scope\": \"requested stages/seeds\",\n"}
+,{"stream_name":"stdout","time":7766.641697345,"data":"  \"seeds\": [\n"}
+,{"stream_name":"stdout","time":7766.641700485,"data":"    44\n"}
+,{"stream_name":"stdout","time":7766.641703515,"data":"  ],\n"}
+,{"stream_name":"stdout","time":7766.641706405,"data":"  \"minutes\": 180\n"}
+,{"stream_name":"stdout","time":7766.641710125,"data":"}\n"}
+,{"stream_name":"stdout","time":7766.641713345,"data":"{\n"}
+,{"stream_name":"stdout","time":7766.641716005,"data":"  \"state\": \"complete\",\n"}
+,{"stream_name":"stdout","time":7766.641720285,"data":"  \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":7766.641723205,"data":"  \"job\": \"core\",\n"}
+,{"stream_name":"stdout","time":7766.641726335,"data":"  \"provider\": \"kaggle\",\n"}
+,{"stream_name":"stdout","time":7766.641729215,"data":"  \"started_unix\": 1795525135.890811,\n"}
+,{"stream_name":"stdout","time":7766.641732265,"data":"  \"finished_unix\": 1795532876.7257378,\n"}
+,{"stream_name":"stdout","time":7766.641735285,"data":"  \"error\": null,\n"}
+,{"stream_name":"stdout","time":7766.641738575,"data":"  \"input_sha256\": \"7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08\",\n"}
+,{"stream_name":"stdout","time":7766.641741865,"data":"  \"gpu_requested\": false,\n"}
+,{"stream_name":"stdout","time":7766.641744945,"data":"  \"scope\": \"requested stages/seeds\",\n"}
+,{"stream_name":"stdout","time":7766.641747835,"data":"  \"seeds\": [\n"}
+,{"stream_name":"stdout","time":7766.641750915,"data":"    44\n"}
+,{"stream_name":"stdout","time":7766.641753525,"data":"  ],\n"}
+,{"stream_name":"stdout","time":7766.641756455,"data":"  \"minutes\": 180\n"}
+,{"stream_name":"stdout","time":7766.641759305,"data":"}\n"}
+,{"stream_name":"stdout","time":7766.641762065,"data":"{'supervisor_returncode': 0, 'complete': True}\n"}
+,{"stream_name":"stderr","time":7770.494295648,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7770.494335278,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7770.716417636,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7770.716445895,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7771.53373153,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":7771.602148566,"data":"[NbConvertApp] Writing 19588 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":7774.064486461,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7774.625698625,"data":"[NbConvertApp] Writing 314768 bytes to __results__.html\n"}
+]

@@ -1,0 +1,108 @@
+{
+  "scope": "Independent simulated authentication study; not production generalization",
+  "missing_primary_arms": [
+    "kev_released",
+    "kev_frozen_lanl"
+  ],
+  "all_primary_present": false,
+  "input_file_hashes": [
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_tgn_jev_study\\external_public\\PROTOCOL.md",
+      "sha256": "6de0c60a8a8fda294962dc1242e568204c32f7c2b2f2a5e0781b44bde1e17a89"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\prep\\synthetic-auth\\manifest.json",
+      "sha256": "831b248179366f3d70ef0e7c79f3de6a0103a0b760e1bd9854d45a6106a3786e"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\prep\\synthetic-auth\\validation.parquet",
+      "sha256": "92eae08b6d8bb10b48e97a01de7e81039f6c897f4795a7723b8588e127c0355a"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\prep\\synthetic-auth\\test.parquet",
+      "sha256": "fea7b88340dd7605fe524139d3deb649137ce8bf43a950f0c3e4bc3f1e81481e"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\logistic\\validation_predictions.parquet",
+      "sha256": "db84839b835518b73fead4d9402f2441a0411453dc936166ee4428687dda131f"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\logistic\\test_predictions.parquet",
+      "sha256": "29324c1a6dcce068690f64b59671e58c262abafcdf2a20df5cb81ba7ed7b019d"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\xgboost_supervised\\validation_predictions.parquet",
+      "sha256": "a92ac2d07c451ab0c99584e91479d6adbf80963e39cf03ef2c2c829377760280"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\xgboost_supervised\\test_predictions.parquet",
+      "sha256": "413f1a0512aa595438135d3456b706fbb1aaead8fd16d8906349c3757b09101f"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\rarity\\validation_predictions.parquet",
+      "sha256": "811b07c64ddc477a78b863924076c031a267af4ff585910ae824cd4d13b476c9"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\rarity\\test_predictions.parquet",
+      "sha256": "9eab3c1c248801fa102e2816ed46dbe07810d8253162a1c9566e66ecd73b9681"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\isolation_forest\\validation_predictions.parquet",
+      "sha256": "66ea60fee8b0d636b8d44c804f0f9eda05a0ede0b68b8103df621e95485d12ed"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\isolation_forest\\test_predictions.parquet",
+      "sha256": "167ce5e0f62df3bf2faaecc52f4f4cf951ab7ef0295e17736fe2f71b4e97cac2"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\logistic_frozen_lanl\\validation_predictions.parquet",
+      "sha256": "1786a92ad8ccb375075eb14209d4bf827883f0311fd4ef1bbb2294cc93829c76"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\classical\\arms\\logistic_frozen_lanl\\test_predictions.parquet",
+      "sha256": "f17ca417741911a09b822869db733bca3c66828171068e4ecff9aaded6108d0a"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\graph\\arms\\static_graphsage\\validation_predictions.parquet",
+      "sha256": "abb0e71b5b094287bd6df0be4e7091f76a1a33a20cb940e1df1b0090caa5af54"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\graph\\arms\\static_graphsage\\test_predictions.parquet",
+      "sha256": "dc0db5bd8a7ddfa65e71843727a3a8e4ea7b44618588a02ee79dfe0b6f06d099"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\graph\\arms\\tgn\\validation_predictions.parquet",
+      "sha256": "8cd2d4cd571f6ecb67bc50d55aa05d92d372e78e8f652d838d72fb828c3a6b58"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\graph\\arms\\tgn\\test_predictions.parquet",
+      "sha256": "cf02407b88334eeef5df0ac16332283351a8ac0a7484263cffd9f634169799e5"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\ablation\\arms\\tgn_no_time\\validation_predictions.parquet",
+      "sha256": "f559f03026b5c4f57f62647597c9096f04d66549d4eca6afcae95a5b36e9163c"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\ablation\\arms\\tgn_no_time\\test_predictions.parquet",
+      "sha256": "25c22b1bf55482b46fbe8c4a4bdf81a3e321f9eb8518ecad54204ad0152a5062"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\ablation\\arms\\tgn_no_memory\\validation_predictions.parquet",
+      "sha256": "16ac553f25233f2a1109a5b09d1c990c87298bc75a2ba868bbd6a960fbadf541"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\ablation\\arms\\tgn_no_memory\\test_predictions.parquet",
+      "sha256": "bd7aa1ccaa667f869a6df3f725c019ba879c321c89286d4faf553e8420699baf"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\ablation\\arms\\tgn_no_edge_features\\validation_predictions.parquet",
+      "sha256": "130d6a69e45fd27cb5ce075c545d4a46a83d226b9df5ad6a964cff37f699b0c1"
+    },
+    {
+      "file": "C:\\Users\\nitro\\OneDrive\\Desktop\\MajorProject\\results_final_delivery\\cloud\\raw\\ablation\\arms\\tgn_no_edge_features\\test_predictions.parquet",
+      "sha256": "3e793f3b42798c4c0db19c3522e9dfdd305722b01f4598df5e918c64874a4a67"
+    }
+  ],
+  "code_sha256": "e96f3edf93da1097897483500ae0c5f85fc1a09f5bcea66a2ca51e4707e15dd6",
+  "comparison_sha256": "8b869e616db3719ccd1bf37ef1c7d13dc14f076dfeed4e52d68cc18352b3071b"
+}

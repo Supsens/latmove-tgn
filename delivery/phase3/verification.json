@@ -1,0 +1,33 @@
+{
+  "capsule_extracted_refit_sha256": "cb0128c3d37b4ef3f24ece8e67df5f80da777521180aa76c4e8db473e4bdd73e",
+  "clean_extract_receipts": {
+    "LaTeX": "05c5cfd48492a06b8b17216f35130bad75dd102c8a43de2de84d22b3808dafb4",
+    "Windows app": "6ea07b7c76e177d3cb3c59e5fd5746314abca26135767afd5a3c106077a3e17e"
+  },
+  "full_suite": {
+    "errors": 0,
+    "failures": 0,
+    "junit_xml_sha256": "bf18be341b410f0b7822e8d08bddfe0ae0c9bf84c0c46c2a388b2d5c10fea4a8",
+    "passed": 569,
+    "seconds": 381.513,
+    "skipped": 16,
+    "tests": 585
+  },
+  "independent_results_builds": 2,
+  "limits": [
+    "No prospective field pilot",
+    "No new independent whole-site replication",
+    "Test skips are not passes",
+    "Accelerated spool drain is not a paced 30-minute latency study"
+  ],
+  "manuscript_pages": 44,
+  "matching_paper_evidence_files": 7,
+  "matching_result_companions": 60,
+  "os": "Windows-10-10.0.26200-SP0",
+  "portable_hashes_checked": 7844,
+  "research_manifest_sha256": "5786e2a50a242ec07f730610ad9cdd2389d6438b91c54b81820e136332d306fb",
+  "schema": "tracepoint-project-submission/1",
+  "spool_backlog_reconciled": 18000,
+  "verification_scope": "Separate clean Windows and paper builds recorded by their artifact-bound receipts; here additionally re-fit the sealed capsule on extraction and compared complete manifests in two distinct rebuilt results trees.",
+  "verified_on_local_date": "2026-11-25"
+}

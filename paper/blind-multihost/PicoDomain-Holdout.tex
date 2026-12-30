@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{booktabs,tabularx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{teal}{HTML}{155D61}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\pagestyle{empty}
+\newcommand{\subhead}[1]{\vspace{2pt}\noindent{\large\sffamily\bfseries\color{teal} #1}\par}
+\begin{document}
+\color{ink}
+{\small\sffamily\bfseries\color{teal} TRACEPOINT\hfill RESEARCH SUPPLEMENT \enspace / \enspace NOVEMBER 2026}\par
+\vspace{3pt}\hrule height 0.7pt\vspace{11pt}
+{\LARGE\sffamily\bfseries Blind path detection at a held-out site}\par
+{\large PicoDomain: one executed path, four hosts, three pivots}\par
+
+Neither the temporal graph neural network (TGNN) nor the TGNN--XGBoost stack beat the
+history-feature XGBoost baseline. All three missed the first hop and the full three-hop
+path. Only the network-flow replay contained observations compatible with all three hops.
+
+\subhead{Independent reference and holdout}
+PicoDomain is a public Windows laboratory capture, not a production breach.
+The operator's day-two record documents three consecutive successful pivots:
+\textsf{HR-WIN7-1} to \textsf{HR-WIN7-2}, then \textsf{RND-WIN10-1}, then
+\textsf{RND-WIN10-2}. Each hop was matched by directed endpoints and its recorded
+action-to-callback interval, expanded by the publisher's one-minute clock uncertainty
+on each side. The reference is this day-two segment, not the entire intrusion.
+Weights, stacking and thresholds came from LANL and a separate enterprise simulation;
+PicoDomain was excluded from fitting and calibration. The three-day stream was replayed
+from an empty history, and alert lists were saved before matching to the reference.
+
+\subhead{Detection and analyst workload}
+At the frozen source thresholds, all three models produced \textbf{zero event alerts and zero
+path proposals} in both views (first hop 0/1; full path 0/1). The table shows the
+separate retrospective 1\% event-review budget, rounded up. Each hit denominator is
+the same one path; the two views are not independent trials.
+
+\vspace{3pt}
+{\small\setlength{\tabcolsep}{4.0pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{} l X r r r r @{}}
+\toprule
+\textbf{Evidence} & \textbf{Detector} & \textbf{Events reviewed} & \textbf{Paths reviewed} & \textbf{First hop} & \textbf{Full path}\\
+\midrule
+Target auth. & XGBoost & 17 & 16 & 0/1 & 0/1\\
+             & TGNN & 17 & 10 & 0/1 & 0/1\\
+             & TGNN--XGBoost & 17 & 13 & 0/1 & 0/1\\
+\addlinespace[3pt]
+TCP flows & XGBoost & 36 & 0 & 0/1 & 0/1\\
+          & TGNN & 36 & 0 & 0/1 & 0/1\\
+          & TGNN--XGBoost & 36 & 0 & 0/1 & 0/1\\
+\bottomrule
+\end{tabularx}}
+
+\subhead{What the misses mean}
+\textbf{Authentication:} 1,678 direct NTLM records with explicit outcomes across six hosts.
+The numbers of compatible records at the three hops were 2, 0 and 0. Both first-hop
+records coincided with a recurring traffic pattern. The operator did not label individual
+Zeek records; even an endpoint/time match would not prove attacker attribution.
+Exact recovery from this view was impossible.
+
+\textbf{Transport sensitivity:} 3,517 normally completed internal TCP connections across
+seven hosts, all ports, with 2, 2 and 1 compatible observations respectively. A completed
+connection is not a login. No model put the first hop in the review queue, and the
+selected flows yielded no qualifying path. This single held-out case establishes a miss,
+not equivalence between methods or a population generalization rate.
+
+\vfill
+{\footnotesize\color{teal}\hrule height 0.4pt\vspace{4pt}
+\textbf{Sources:} C. Laprade, B. Bowman and H. H. Huang,
+\href{https://arxiv.org/abs/2008.09192}{\emph{PicoDomain: A Compact High-Fidelity Cybersecurity Dataset}} (2020), \S VI.A.
+\href{https://github.com/iHeartGraph/PicoDomain/tree/4581111701c78bdad42275b1b37e4e0a45ef368f}{Pinned public release};
+\emph{Red Activity} rows 19--20, 36--37 and 39--40.
+Path proposals require distinct hosts, time-ordered selected hops and at most 24 h between hops.}
+\end{document}

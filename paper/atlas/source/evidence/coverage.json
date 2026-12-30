@@ -1,0 +1,19 @@
+{
+  "tagged_terminals": 50,
+  "raw_reconciled_terminals": 50,
+  "eligible_tagged_terminals": 50,
+  "sampled_covered_terminals": 0,
+  "continuous_covered_terminals": 10,
+  "shift_intervals": 7,
+  "unique_raw_logons_in_intervals": 12550270,
+  "reconciled_sampled_logons": 47298,
+  "raw_sha256": "eee54f2ee202756f25e403b7b896ec1d4c6152f1ab65fc1b5beb3a3187faf53d",
+  "redteam_sha256": "e8ffba5383035389b0de67ccbe8ec61ba10d3cb4467e754cb9f5188b3d7a4aff",
+  "sample_test_member_sha256": "644cf132276de2179da515ea50f0e4dd4cae530d8cc042c76aec47878ad88132",
+  "prior_tag_coverage_sha256": "cfd86748cf906f62659f6eb7470f995a7ac8fa5c0d8551797423003d12ffccb9",
+  "raw_gzip_bytes": 7626505167,
+  "source": "https://lanl.ma.ic.ac.uk/data/cyber1/",
+  "doi": "10.17021/1179829",
+  "definition": "Each inclusive interval starts at the archived eight-hour shift boundary and stops at its last tagged second. All LogOn rows are included. Directed successful A to B then B to C requires three different hosts and strictly increasing seconds. Every original sampled LogOn in these intervals is reconciled by zero-based LogOn ordinal and all normalized fields.",
+  "interpretation": "Label-directed structural availability. The publisher supplies a terminal event tag and does not identify its predecessor. Counts do not measure verified paths, precision, or ranking recall."
+}

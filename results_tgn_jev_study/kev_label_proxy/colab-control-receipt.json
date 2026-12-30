@@ -1,0 +1,12 @@
+{
+  "checked_on": "2026-11-24",
+  "notebook": "https://colab.research.google.com/drive/1MCDMwoGj-2MPkMTeMzMcGZZo9H2csVHq",
+  "runtime": "Google Colab CPU",
+  "scope": "published-annotation membership proxy",
+  "train": 256,
+  "validation": 104,
+  "ap": 0.9655520105355557,
+  "scikit_learn": "1.6.1",
+  "python": "3.13.18",
+  "sha256": "10cca93824765b9a284ce4d583bdd8080496c3c3d5a3b58ab32e6e1df8fda579"
+}

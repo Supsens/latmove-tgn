@@ -1,0 +1,6 @@
+{
+  "commands": [
+    "tail -60 /var/log/phase2-paper-bootstrap.log",
+    "cat /opt/phase2/evidence/paper/compile3.log /opt/phase2/evidence/paper/pdfinfo.txt /opt/phase2/evidence/paper-status.json 2>/dev/null || true"
+  ]
+}

@@ -1,0 +1,37 @@
+.endpoint>.row,.endpoint .controls{flex-wrap:wrap;gap:.6rem}
+.endpoint-readout,.endpoint-mix,.endpoint-labels,.endpoint-labels span{display:flex;align-items:center}
+.endpoint-readout{margin-top:1.1rem;flex-wrap:wrap;gap:1.45rem;border-block:1px solid var(--line);padding:.7rem 0}
+.endpoint-readout span{font-size:.9rem;color:var(--muted)}
+.endpoint-readout b{font-size:1.3rem;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:.1rem}
+.endpoint-mix{height:.8rem;margin:1.25rem 0 .6rem;overflow:hidden;border-radius:3px}
+.endpoint-mix i,.endpoint-labels i{height:100%;background:#007863}
+.endpoint-mix i:nth-child(2),.endpoint-labels span:nth-child(2) i{background:#c26d31}
+.endpoint-mix i:nth-child(3),.endpoint-labels span:nth-child(3) i{background:#66768f}
+.endpoint-labels{gap:.5rem 1.2rem;flex-wrap:wrap;font-size:.85rem}
+.endpoint-labels span{gap:.35rem}
+.endpoint-labels i{height:.67rem;width:.67rem;border-radius:2px}
+.endpoint details{margin-top:1rem}
+@media(max-width:630px){
+  .endpoint .controls,.endpoint .pick,.endpoint select{width:100%}
+  .endpoint-readout{gap:.35rem 1rem}
+  .endpoint-readout b{font-size:1.14rem}
+  .endpoint-labels{font-size:.78rem}
+}
+.input-comparison .row{flex-wrap:wrap;gap:.75rem}
+.input-comparison{scroll-margin:1rem}
+.input-comparison .cmp-note{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-top:1rem;font-size:.88rem;color:var(--muted)}
+.cmp-note b{color:var(--ink)}
+.cmp-note i,.cmp-paths i{display:inline-block;background:#bd5814;vertical-align:middle;height:8px;width:8px;margin-right:.36rem;border-radius:50%}
+.cmp-paths i{background:none}
+.cmp-paths .cmp-alert{background:#fff1df;color:#863a09;font-weight:600}
+.cmp-alert i{background:#bd5814}
+.cmp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.input-comparison details{margin-top:1rem}
+.input-comparison+section{scroll-margin:1rem}
+.input-comparison .pick{max-width:100%}
+.cmp-paths td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-paths tr>*:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 #e3e8ed}
+@media(max-width:600px){
+  .input-comparison .pick,.input-comparison select{width:100%}
+  .input-comparison .cmp-note{font-size:.81rem;gap:.5rem .65rem}
+}

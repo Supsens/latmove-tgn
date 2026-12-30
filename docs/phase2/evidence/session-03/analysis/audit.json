@@ -1,0 +1,462 @@
+[
+  {
+    "run_id": "tgn-s42",
+    "complete_sha256": "feaab70fbc62b745cc2a47b02805a6f858221461e38fc34899b6c187102e09c8",
+    "artifact_hashes": {
+      "validation_scores.parquet": "f33bef07c024f1a9ebbd1805d4591f6f9476a95e91b1872f622de7ae388c0f3e",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "73100c976bed836165c8fa956481a461a219f1d2d4401c6944777eb9288967fc",
+      "alerts.parquet": "53596f858d5e9001e9f17105be78b5192719043552057324780b186ff070c31d",
+      "event_metrics.json": "fe2ca1d148aa51db2298b052353f7906865f7a7c34faf5575d042c0e14de2e2c",
+      "scores.parquet": "50ff9e7ac74bf783daedff5bf946130734fcfb7d6482557de914488f73063d4d",
+      "manifest.json": "4f92f1f3749f566006bb452a3038a1b66b622d347d5d36756881ff1c22ad4c2e",
+      "checkpoint/model.pt": "8eadf34f84f98a0d78f643dfa86ba211301bfa989a36f3c3a3d056603ba5eb77"
+    },
+    "expert_identity": "10c75b2a1ae6fd984c71cd547406273acf0a4f5350a30b9fe10a4f5e49c61b77",
+    "parameter_fingerprint": "efd13cc764a14bcd305b84fb2818812e31d243c83b22c14f4f860ab9bd63a303",
+    "invocation": "loaded-completed",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn-s43",
+    "complete_sha256": "ab8745b9f33a206fbdf6382478c0c93873807753497fe29b684d4058f64152eb",
+    "artifact_hashes": {
+      "validation_scores.parquet": "50009a2c22c99b7230d7a31da7cef89e52c43a3d58e3fbdaab90d5326de6f44b",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "1615b846e812e3de6a24ff2a8c46e92ecd432ab725f81e28f3626c9b765d70f5",
+      "alerts.parquet": "f124e61c9c21e40c302262b44ca0c04298e840bf309d4ae818039d08661e63c0",
+      "event_metrics.json": "028997e50506415f15f85e08d2b6d0430bbf7aa43682bce53e35ec880cd8efbd",
+      "scores.parquet": "d588a70cc370f03e68dac612346135203754813dee215d217e77fb00a706cd48",
+      "manifest.json": "932b9ca90f51148bef5ebdb47f33d658fa77029860620137b8c3d4e2aaa93f14",
+      "checkpoint/model.pt": "e9dce7c1a498bf0fa2880e143e6ce58e77c181a21730948a0cbdf14791fda9a1"
+    },
+    "expert_identity": "9c43fa4d05f1efeae43d091dc48f5a7ab3c390c4203a7834a48cdbabfd42f041",
+    "parameter_fingerprint": "1736d85cee0da490b9873e5f8411a2542a8496743fe43190d8ce2df1976f4f6c",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn-s44",
+    "complete_sha256": "695adbdc9bf368a465a96ecef14321ac0fdb55d74cf6b663de28d833c8f07046",
+    "artifact_hashes": {
+      "validation_scores.parquet": "f366b38a95255be37836a6c4af49e8fbd87343eedffd5c86734530b7fe18e4de",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "bbde93275988c9c50a6d22c1e814935cccf63bc262da915e3b4754f87bda0002",
+      "event_metrics.json": "c0ac8baa41018c5b302333245970c3e3cd1372f611b08c37197a2b03c4742067",
+      "scores.parquet": "fe2fe3c998c6a5ac9b4476ed0e4514e50d28195768f757872aafb2e47de85829",
+      "manifest.json": "302d80c749eb1df1d44458c02dc509817399ecfc04509848b32f57a3589a7962",
+      "checkpoint/model.pt": "1dd8eb866f6617dd7c9448a02a02b30c720b18470e06a97b6e2d37afc3114701"
+    },
+    "expert_identity": "466e21b489f7566a432f503a77171d3f9ce5167669cdcaa80e705631554263a3",
+    "parameter_fingerprint": "d228f816149972322729d45a151d7b625efab320289eea3947c3a699383807a0",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn-s45",
+    "complete_sha256": "dd1b7f1fabdc1a447086465d3076bd20a54467553f559bbb4d4888c396be3340",
+    "artifact_hashes": {
+      "validation_scores.parquet": "2fb3bb660a5d72323d55d94f0d598a6410f0b584f1c484685dce09ad18b70a76",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "80052bfed8ed2d26d9fe31783605c0d972698558a939b6e2f9c30e028095f4d4",
+      "alerts.parquet": "01ca1fdfde3e093f0001ef6870c62df10f69f362ae34cfc58fd1f7093b2c02cb",
+      "event_metrics.json": "df3aec71d94143c9dabebb59d676426292b32711a873616567e98c5ef7be28f4",
+      "scores.parquet": "5e1efd13ac101ab16df1148c6b41be2b3c0ac95f45e66ea5b3826c2da04d32ca",
+      "manifest.json": "48c5bc9105bb2396af253b0eaab12063219258a5be4d74d188ebc2981acb391b",
+      "checkpoint/model.pt": "88b1e0b79209e62cc927e64addb5ef849fb98a619603f6d1a39de72edc1647e4"
+    },
+    "expert_identity": "59b8458fb1936553bc9fbf5662aa340a5ff75b59b40b6aa647dd7198fda6b8e6",
+    "parameter_fingerprint": "1ae658c8748b3254e0e52936b18bd4c701722c8aa6c7baef32047f1f60d39821",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn-s46",
+    "complete_sha256": "40a0f4d983e0007442728410ea65aac6f794c6e837d5147053951d539d89a69d",
+    "artifact_hashes": {
+      "validation_scores.parquet": "8210507e74b9851fd06162e03a7ab885703de9127a5f5a372c98570674c23a89",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4e6814b557531147b59503cd2db8ff0ff75dbcc2292bc55cbdea04197eef4b1e",
+      "alerts.parquet": "9bd24d0933685e72c36a2acf03d55a956ea0e8079a32ceaccda4b62c9a3275bf",
+      "event_metrics.json": "f328d755600d0d445a3757fec86e7e807602a872876c877687063cd4e7edbf76",
+      "scores.parquet": "b1204488ad020537716afd36b97131cb1655e86ca9bc99dfa06f63ba017e8660",
+      "manifest.json": "855c3012dfc45b7eb7d706b3d49b97f76a0ae64b15ab0d983daebe5d7d92e5c3",
+      "checkpoint/model.pt": "79b1caa230f6d9c443302d4d0e157c79ce39c5bf732992c7917118bb91f661bd"
+    },
+    "expert_identity": "57b49250284e081c0032fc39b30ab0a288060330dd0d67e4484156c8d6cd8f95",
+    "parameter_fingerprint": "2f42b5262b81101963b8e233937df1d4f33152f06db57320d13ef4c46c104c82",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_memory-s42",
+    "complete_sha256": "54c27b2af1b9e07665b24c59b140456a3f66fdc78bc5b15124e02e35796a7b99",
+    "artifact_hashes": {
+      "validation_scores.parquet": "d536ecceaa4a88e1b8d3a156a9136b4ad10f21d527fa86f09adb66d01abef907",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "6f6f3333f3fe863f7a75fd0a696152732600a1e7cfa65c61e4d38d566bcecb1b",
+      "alerts.parquet": "4a28ffc0dda9118b3a549bcc842aebf431e86bcbe5a78829e86f9551b7c0098c",
+      "event_metrics.json": "57031a802edbe64aece33031432da6aa96d19e5212c018f3b65cc2fdd8678144",
+      "scores.parquet": "4bc60ff65fda39e8aa02ca86bc25a5bea2761b5cb55481414b4f4233fefbfedb",
+      "manifest.json": "18154eb1ac13bc44167c86f0441cef7af264b130892ddffc63b0a8008a8050ac",
+      "checkpoint/model.pt": "3c3fd1eace06118bad28ad1af542e979ae17408cda38d0675bd2054e09a7a12e"
+    },
+    "expert_identity": "a054cd8ba7e587f2a272ba14ce7e9a1038e32a533977c7bcd7396cc8877bd2d3",
+    "parameter_fingerprint": "94899be3432e52472c667dddf1b56f96a308d2ff9011d38a54354054a0f9097a",
+    "invocation": "loaded-completed",
+    "flags": {
+      "memory": false,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_memory-s43",
+    "complete_sha256": "3b78e09bf20c6709969a6a507a190be0e04926b863f246111c5453b536997b85",
+    "artifact_hashes": {
+      "validation_scores.parquet": "a8cac61c1d161dc86aa8ece2e9937c9526ef18f23a02a7bb7af194c0e5ac12f7",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "c1663cee24d58e42f913d45c2f641008b3c9a766f897ef4311d87fbf53d2a52d",
+      "alerts.parquet": "b6d99571bd6b22e299f4061dff48931130d24746976d9f53b6b7ce54d6d6922b",
+      "event_metrics.json": "8a19910960777ac1efa475b0c76676efa29082e4017bf8dad4f807730269ce44",
+      "scores.parquet": "cd3e19f6b5ecbc2ee16b50542404e8b65a734e1132a9ccc2e6678abe7bb1c844",
+      "manifest.json": "1b7ac95d1de7125cc501372b0bdf2fc5b58c949b0f4fff9092b78112e79c2d7e",
+      "checkpoint/model.pt": "ea844716570c8c7b923cc7d22ba3745766ff782a711c3b4e33e6e126b3ca493d"
+    },
+    "expert_identity": "22318c81e79bd4e2219673f74796300500e19ec19e7b24cc6d7be1473cc13b76",
+    "parameter_fingerprint": "4f87039faa8950105b2fa1484ef9b4e8154727d55ed6faba75d23326254a00cc",
+    "invocation": "fresh",
+    "flags": {
+      "memory": false,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_memory-s44",
+    "complete_sha256": "eb337fdc925a82e331ba1dddbe1b7f9804ed9c6f698b1ff1d3d2ad2069a1b8ef",
+    "artifact_hashes": {
+      "validation_scores.parquet": "32bfeb4e02e9ef3c8b65b88b5cb6b2b6e80a8050184a7c39266dd5d97f43b726",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "1a3bd42b8b495ba37834ca5774c6add1a9ae63d5dda3cbb00cdc4be6aaafe6bb",
+      "alerts.parquet": "db1137d3968027b436088bac600b0cc7edadeb901159357efa1cd35b3dfa3925",
+      "event_metrics.json": "b3f4dc8a8816dd23c1e18f60757681944608cc649d8bfaf0b6d4e1a4a867b67d",
+      "scores.parquet": "60ba457ff606e62287c6e0702712d2052c539089f9a37ceae322f9416eafaad8",
+      "manifest.json": "ff02c5da8905af06ee5b14da1a6db476e240e1f901c9dab5d988f46c5154dda1",
+      "checkpoint/model.pt": "e6e917fd171f22cff025f0635eb98cce50f20553b69b374e8dc2f3b61a256747"
+    },
+    "expert_identity": "07b399b7e4e4e80af932eeda00338e62f96ca6df7c4fe2150664bb9f8133a3ac",
+    "parameter_fingerprint": "3c489b2690b838792bbf2438613e4eecded340dde4cb3fcdf7eac977201fbf44",
+    "invocation": "fresh",
+    "flags": {
+      "memory": false,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_memory-s45",
+    "complete_sha256": "53d2c85898be3dd2a0b8995b2e61cfbd4e1691aa75e4426a6154724eed5c7ec6",
+    "artifact_hashes": {
+      "validation_scores.parquet": "29e4fcbef7532c253b21c31479cf8f293c502cfae6c8b7cb8bed0cc18398aa66",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "90e00f61a001dd9f3f4292b1ae26da1110503a9cc1391236a0bb92b3adfac16a",
+      "alerts.parquet": "1eba11c1d0b85305160087af4f64839d2bd5f87237b84d1e6eb095e9ce76ffa3",
+      "event_metrics.json": "28d1a51a73118cf08f3d39b7b90496e8237e042a9afb6780a293b72c4652539e",
+      "scores.parquet": "5704a730214024794997bf136916e73788af4f13a83e89d2c085920b7ec0f19e",
+      "manifest.json": "1647e7f8a0832af493941e2566a516e3672599aab5075a200bc4d7d136545ebb",
+      "checkpoint/model.pt": "212e5bdaa56ee0a2398876ff8fca478feed12b71c7b6c8b9ee6ce2751e8c09ec"
+    },
+    "expert_identity": "dd769e40151d6c07a9e4c86a62c71b4291239c7f46738b080dade7d803255820",
+    "parameter_fingerprint": "88cf42b1cf945a381bd3996eef766948598244102a4983e4fb97622cdafb8f13",
+    "invocation": "fresh",
+    "flags": {
+      "memory": false,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_memory-s46",
+    "complete_sha256": "cbbe78948ed6bd58fcbd2dd43d5e73acd01ecf60d0b885f5df5a8fe085751365",
+    "artifact_hashes": {
+      "validation_scores.parquet": "75aee65100bb74b4160c26319d9c74fa80fd11fb86f9586c26812d93de781669",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "e146db6b85661d1f5d0d83338fd0154685143ceca24c4d4e8b434640e9a31022",
+      "alerts.parquet": "71f179c0315227f52f1619408413b456a723b0d317f9d769472c9e798cbd07e4",
+      "event_metrics.json": "1d38e57f6fc81bcd553846df1bb78d2e208abdf65b9130ccb2fff65c3ffddc7b",
+      "scores.parquet": "87fb60f32e625f1d41e3bcfea221d9fd287050e2f025c872538eb3c632f65f26",
+      "manifest.json": "62ef18317105326880f4c4ce7658123270d2e161594a83b7e7f116f6b94ec76e",
+      "checkpoint/model.pt": "41aac92b2f1279b8d6c96c04f19c0ca8f03138751a386c1e0232021acd724636"
+    },
+    "expert_identity": "a540630370644376868d6c992ecf0e778f40e6206a52a4c8deb209475efacf15",
+    "parameter_fingerprint": "5eeb6bca7a0230b59011c267bf39dc843a3a3f803e42cce4fd8fa6069d2d6f5d",
+    "invocation": "fresh",
+    "flags": {
+      "memory": false,
+      "time_encoding": true,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_time-s42",
+    "complete_sha256": "d3fa524b398cd3b3797644c0c374346cab86e3b3cb37823ab5606e8a5152d9e5",
+    "artifact_hashes": {
+      "validation_scores.parquet": "702cbc136498b22d7a997cdc1413d67e3ab149efba89ed895765a764d0ae0782",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "82edcba41040a0946d3d6e5b31e6071378643bdb34bef7eecc9c9d298ea1dcce",
+      "event_metrics.json": "3d213a5ce71e7ef292ec78e824b5a0407d0836f9b322966bfff5e28aef867397",
+      "scores.parquet": "369e0d32395d8c9c5ee7e8d215ca87403e4cf9d2b5366e409f51d6a1048e3023",
+      "manifest.json": "52f3562574a33a2aec9c8ea9b91c195a06bfbbd8510e101295074a910930e4e7",
+      "checkpoint/model.pt": "58e4f25e7bf90069b00a42c866f819ed900d1456d4a18d01b9999c7a222f95e3"
+    },
+    "expert_identity": "666b7d2278fd7cf57c2340afa2a722b06321ad8b38fb6db0e92e3932789d3d0d",
+    "parameter_fingerprint": "f44c3ae919e0d2cb419f0da42432356e9feb6f7d09921944b446afe80ff27001",
+    "invocation": "loaded-completed",
+    "flags": {
+      "memory": true,
+      "time_encoding": false,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_time-s43",
+    "complete_sha256": "84dad4c648d37e41c765b108e58ece3bd6b76d390b87e05b995e8b6fddf7e755",
+    "artifact_hashes": {
+      "validation_scores.parquet": "8f910796a8318b5ca3695f5761d5042359c32e8ed3a1c2b581f30946fb8d4a78",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "7c51ddca72ff6745cedd57c1f04bfb12980ca96b6ac211f6daefff0ff4cc271b",
+      "event_metrics.json": "9bea8b12042cf970c774504faca4230f7d3b8756f0a287bef67111070fa98adc",
+      "scores.parquet": "a450f8ecb62e249e2836463abc2a415e3b97aad7eb4989561f306cec1aac43a0",
+      "manifest.json": "f388e4f70968eea599446d984ede5be15bde04329892ab7e6f5fce3ddd4d4849",
+      "checkpoint/model.pt": "191d08ce95f7f9e9715c3b1cb2ed52ef9633f562562cd0cb7d5bdb49ba1fbac2"
+    },
+    "expert_identity": "6657890a66403a74ecf4120e1eb51e6cc1b9891110384546d164002b9c67dd08",
+    "parameter_fingerprint": "7c41fbdf0a5aeeff022f661928c24dc5ba6749a1e513ccb8c490b0d1c0e62b76",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": false,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_time-s44",
+    "complete_sha256": "cbcd3225e20f51fb56650e90afb8ae9dacfc56e09264e029d051784cac60b677",
+    "artifact_hashes": {
+      "validation_scores.parquet": "699f30f6fdaf47e13cdd7caf9f55b27bd7c44c97655b463b3d926d7cc46f2a86",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "968a5c14f63af1c5ff77988aaa48e76831785c0328d0696d1091e25c6723618a",
+      "alerts.parquet": "90d94764e587de0c4bacdfba1ae47f1c5af2ae9d6534d02c2b74808a1797a922",
+      "event_metrics.json": "6ced5ab33bcaaf3de07939a0c352855f533bb655ea923c6a06ed75ec405fe94f",
+      "scores.parquet": "06e67e990adbd52e79922d2bd275b76de9c337fda076a8894a092ec3ede14878",
+      "manifest.json": "62d62707b7ae52e2445e039f3a0e74491f9c7f0cf11e8b1629cdc09bd7b9f04d",
+      "checkpoint/model.pt": "11e4fcc66e229c2ca5e3a0e571cb7d0d5837e8162c0cc81fcb32c0c604d3e115"
+    },
+    "expert_identity": "eb2d09d1b31b6689b953831018c7bb46e006707f78e0022a840bc3579bc22db0",
+    "parameter_fingerprint": "1d6d95bdbcefdb073279875fd7c2e47cd624455d9f7f9844fdd01420bb8f7147",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": false,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_time-s45",
+    "complete_sha256": "5d37f9c3c52b933373ee5244c1085644b3f792271fd5aa8eda71e59e44cac8e5",
+    "artifact_hashes": {
+      "validation_scores.parquet": "57a5e89654556de73317899924bc716297a4cb67cb253b998ffe7c71c001a39c",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "140a67a32062e22b6c6e1a830532c2bde5e56d842d831575e47a40e8417a6bbb",
+      "alerts.parquet": "30f7cdac3bd494ca0d464e4133b95e8dceddb64109b6fc4d6642f0dcfe10e6a9",
+      "event_metrics.json": "6dcfd376df7da29881b8802be0329e83a5eaf58877e58000e77ba168d632a779",
+      "scores.parquet": "536d2fed71fa1609e04ab880fc98a9d19036b9f98ab3d88605445304edd69fd5",
+      "manifest.json": "74ef93a4eef849b91541346a0c3fb8cdebd0ddafa942c6c06119cf0a075539cb",
+      "checkpoint/model.pt": "5dc6eac7c1c1cee27acab78188fbc165f5acade0a7d47b99112667c2d6f82181"
+    },
+    "expert_identity": "63cb891a286e182c4064fafa2ca68cc555258b4f2b0274fbe65fe26cdbdca424",
+    "parameter_fingerprint": "c204dff4160c2b6c61b7d439f52bb60badd286b20b347704b9cae9c0127b8daf",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": false,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_time-s46",
+    "complete_sha256": "5b6128b16eb5da3529dc0bbfebac643def34b2712a75a68280bb68c2db57d07e",
+    "artifact_hashes": {
+      "validation_scores.parquet": "05ee72ef743a950eb1c85e20095c34f315b757d937778cb63790dfd7e4c9dabb",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "49404e4678a0b6fc39aa1e06cde326e7980ce1f4740936931990a1a537d1c166",
+      "event_metrics.json": "90fe8f52f14ef7848e7c00e138fc1e0365be07defaef80670914bc1c0aac8036",
+      "scores.parquet": "efd3df9820f0844dc2e17c78ecf6cc0a9ce9a0f320dfd56a556e708b18974105",
+      "manifest.json": "2930918fcdc80e618fee79982cdaedf36840da32226fbfa2e0d930ee76455886",
+      "checkpoint/model.pt": "27f9c2560e3d8dad1223f60821d54115023376eecc0cd437a0ded7ff0dda2eaf"
+    },
+    "expert_identity": "1d2ab1b5d567c69bcde27d0e6401e45ab287ec80c4923d896b27bf4412cfaa87",
+    "parameter_fingerprint": "199adc1c8b6ca8a36f4f07a9427cbf87d53f976842cb40416af80fb0c402c88d",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": false,
+      "edge_features": true
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_edge_features-s42",
+    "complete_sha256": "49d81c4097373c5c1987f705c9052ccaacd50b92061c3bccc5a56c92abf20930",
+    "artifact_hashes": {
+      "validation_scores.parquet": "7e3dbc06605182287f80cd3823f40251137c417b7d55f5f22989552abf4c35f4",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "febc9ba47e94a830b58ca2491388565d43b31f2be4e190300e3586afa7620bb0",
+      "event_metrics.json": "2348ec304e4ff4d0fb3a897548cc0ed9b72004d2b08f6c803c9db427d058dec9",
+      "scores.parquet": "35f327374c7ad891c256d255a5766419afb1abaee02b1ed8ab7de2d17abf2cd8",
+      "manifest.json": "e2fe916a15772000cc30006dbf500f8e4f3676643a46a4584217a208748d50c1",
+      "checkpoint/model.pt": "a951db35843acef8d8c6e43bb5be5f45bc475b9e93c185d0d10a76b161a8bea9"
+    },
+    "expert_identity": "fa91b31b640c67f13ef53d7b6de2a79cb8d2ffd9ef9fc4f126fe97485bfed892",
+    "parameter_fingerprint": "ddd68ed76de5164f1e169cd62f2dda34d862d4f3e10f130fa02a028536b2eca1",
+    "invocation": "loaded-completed",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": false
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_edge_features-s43",
+    "complete_sha256": "281c46c8ad109463b0b72a186ddeaef3d16788cecb2d9c4463e24343f1afac05",
+    "artifact_hashes": {
+      "validation_scores.parquet": "c53788ed7e1db1197fdee66055ba99ef4ece5fefbb38231389cfaee2d81d3598",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "01d263ece6067a8c5ba9bafdce813a383c07750816147047469da7d18bac9219",
+      "event_metrics.json": "c2565a128785bb1d251b1c2676b6f562a63444788ed1b39bcdb9da437cc70a8b",
+      "scores.parquet": "f9f44b23273e21403e1ed60b7d2fc83e2f33d226e0eccb08cfd784740d934e19",
+      "manifest.json": "b9c3a86f15e60f36abc3972f645da3217152753a818bca7257e934e26ba44ade",
+      "checkpoint/model.pt": "f248c9af40b4d60fa0b2cb31a95cb5420e6890cd49032c65d65595fc99807057"
+    },
+    "expert_identity": "04913929ba3d4cbf10116fde7251888b21befc8951bb5c15b167c1923bf3e856",
+    "parameter_fingerprint": "5707d26f1ba60048dc0f4329e4470821775692ca3999c4a833ec6f7be9d08358",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": false
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_edge_features-s44",
+    "complete_sha256": "83888534a22adf6118553ff3ab3edae33707f4be611b69e22e3d130be1452ff5",
+    "artifact_hashes": {
+      "validation_scores.parquet": "96284d7c965a57da97379b527adc0a8d10e4ecd74c0b71c2685bfd7514e0dbb8",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "99713c8cda5df4e7ffc645f2fab51b220edf52987326907693df4c623f3d3a8f",
+      "event_metrics.json": "646da9e3591e1939c968d466f9e1c9f8f67844778c524239ad790cb702e08149",
+      "scores.parquet": "d9068cf6200dcd84e8d66b23fab8a6aa6eb53fdbf790b3d06a5aef4bad876e60",
+      "manifest.json": "3e954f0652e3e7fd9015e83cf530d8ead473d74e171414c4aaae69d5bf7e3265",
+      "checkpoint/model.pt": "69c7bd7d1f932cb453462e23a22f49f1a774df3a69d3cfe53c7fb5a844a95e00"
+    },
+    "expert_identity": "32cf175b25e2c377f0a304373b4a67c1b1e00dfaffad49b86a048504f6585ae6",
+    "parameter_fingerprint": "628e2ab096b4ad235f987a9d9f9e8095939c86f80877ec4199bd05ce0818b50d",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": false
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_edge_features-s45",
+    "complete_sha256": "b0e0b2de50bb4fdc30cdba454051de826301ea683cc311c0d1230f8d070cf899",
+    "artifact_hashes": {
+      "validation_scores.parquet": "979ad3f76dc0398010c03e50c8e805b51a0e3936d9e91c6fa74629db879fd9f7",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "5e44124c1e1f87f7a9cd97ec73df4c053f7672822d48a305943d565f970b3bd6",
+      "event_metrics.json": "f90260229c9f2eefd61690d2cc77d5a3bd377ae5d6be392614e45b4f85fd5dd6",
+      "scores.parquet": "2e63186990fe88dd15d4dd775eaeaf961e6e70bc3432a2344bdc0aafff134c46",
+      "manifest.json": "916ba4eb080e9c3d91e5fda9264ef419494f24cc5d146e7b1bd5676fd68a7056",
+      "checkpoint/model.pt": "f80146330235e42a57368df3291ecec903eda207b8b2dbfcc92dc7856787374e"
+    },
+    "expert_identity": "ba2caada394560d78898f6688613e3c96b6810d7a2a869b7e2277190564fd14b",
+    "parameter_fingerprint": "1d7dde70cf9d88805790b6f7c934913d34fbff95593886e9a80d5380a9f69df2",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": false
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  },
+  {
+    "run_id": "tgn_no_edge_features-s46",
+    "complete_sha256": "ca0b43e63b540adbdf305f9da937eb819adae9bbe4255c6b3b76ca0a3f975ca6",
+    "artifact_hashes": {
+      "validation_scores.parquet": "894bd4acffd9e38485f34b9176c11a16790dbcc7253b0c82f3b444b95d92a1d4",
+      "path_metrics.json": "d438c3f50b6cfb0da29650f36a9a42b28b817fe429c6b9c3253e9baf73fdc2d1",
+      "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerts.parquet": "c813d59fd7861d85bbfe73404ea46b1f1bca1c979727aef616e7d32c4f78e51d",
+      "event_metrics.json": "6d4dfc1caa4e10137a5fca8c0da0e602c7b6868adfc3c37b997b149ce6603faf",
+      "scores.parquet": "9d8d0dab880e8310d2fdeaef81c641a2069dc6ef2cb611e1b5f91df38755dcb8",
+      "manifest.json": "d29d499686f591b1eda8d6b19c1813cb5121ba189bbb2203c7049689ea4b29f6",
+      "checkpoint/model.pt": "75c24dc9a87977b878038dedda91b769c46695ae65f9b4568c23d3eab646c360"
+    },
+    "expert_identity": "e4029400a82376091ee19e0d01995df088ee11a14b550fc605ba53877f050360",
+    "parameter_fingerprint": "aab9a10dfd4ef377ba942366a3b7061c55bf111f6426647ca6f799180a311549",
+    "invocation": "fresh",
+    "flags": {
+      "memory": true,
+      "time_encoding": true,
+      "edge_features": false
+    },
+    "scope": "source identity/frozen checkpoint verification; not optimizer-log audit"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "run_count": 368,
+  "paired_comparisons": 56,
+  "bootstrap_repetitions": 2000,
+  "lanl_block_seconds": 86400,
+  "synthetic_block_seconds": 3600,
+  "prediction_hashes_checked": true,
+  "metrics_regenerated": true,
+  "incomplete_pairs": 46,
+  "limitations": [
+    "Training duration from resumed/cache-loaded invocations is not total training time.",
+    "Reported runtime includes replay and artifact export; RSS is process memory at completion, not peak memory.",
+    "Path uncertainty is scenario-resampled for detection, true-edge coverage and exact recovery; no LANL path truth is invented.",
+    "Multiple comparisons are exploratory; percentile intervals are not multiplicity-adjusted."
+  ]
+}

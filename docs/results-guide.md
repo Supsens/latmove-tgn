@@ -1,5 +1,27 @@
 # Results and Paper-Writing Guide
 
+Copy numbers only from a validated `results/` package after
+`.\run_project.ps1`. Do not copy the live demo F1 from http://127.0.0.1:3000
+into the paper. That screen is a controlled attack you trigger. The paper uses
+LANL.
+
+## What this paper can claim
+
+The official LANL authentication file is not fully scored. `configs/paper.yaml`
+selects a **deterministic case-control subset**: every matched red-team login
+plus benign rows on a fixed stride, capped at 25,000 train, 100,000
+validation, and 100,000 test events, inside a fixed time horizon. Say that in
+the dataset section.
+
+**Primary metric: average precision (AP).** The test set is extremely
+imbalanced. F1, precision, and recall are secondary and are tied to a frozen
+alert budget (10, 100, or 1,000 alerts per million validation events). Low F1
+is a valid finding when the budget is tight. Do not rewrite F1 to look better.
+
+Quote mean ± standard deviation (and CIs from `tables/comparison.csv`) across
+seeds 42, 43, and 44. If CIs overlap, say the difference is not
+confidence-separated.
+
 ## Start from validated output
 
 Before copying any number:

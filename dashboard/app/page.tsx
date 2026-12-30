@@ -1,5 +1,5 @@
-import { DashboardShell } from "@/components/DashboardShell";
+import { DemoConsole } from "@/components/DemoConsole";
 
 export default function HomePage() {
-  return <DashboardShell />;
+  return <DemoConsole />;
 }

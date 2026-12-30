@@ -1,0 +1,11 @@
+{
+  "scope": "byte integrity of online reports; no local model or statistical execution",
+  "source_manifest_sha256": "67ec5b5a32107cbf3a4f97d79613faa963dcb8d9700658e247134e6d47741c9e",
+  "verified_files": 8,
+  "files": {
+    "artifact-manifest.json": "67ec5b5a32107cbf3a4f97d79613faa963dcb8d9700658e247134e6d47741c9e",
+    "monitor.json": "337b38df06eac8f60ed56ca215a8bb554add7907a41392012adf7ebde238446d",
+    "receipt.json": "12cb1eabd3cfba73ea0f6684d3e9490737631363b0355d1927dbd63df0848703",
+    "service.log": "67973ea53271855c5363667411dbc10520c07c9a5c42f4f8b6a45814467574d5"
+  }
+}

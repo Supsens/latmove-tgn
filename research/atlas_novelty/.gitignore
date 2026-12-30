@@ -1,0 +1,2 @@
+# Local per-fit staging records are consolidated into results/ledger.json.gz.
+/.fits/

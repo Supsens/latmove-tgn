@@ -67,10 +67,18 @@ def validate_results(output_dir: Path) -> ResultsValidationReport:
             errors.append("results artifact_hashes must be a string map")
         else:
             hashes = cast(dict[str, str], raw_hashes)
+            # The AuthChain experiment is reported in its own results
+            # directory with a separate manifest, so the LANL package
+            # inventory skips that subtree instead of flagging it.
             actual = {
                 path.relative_to(output_dir).as_posix()
                 for path in output_dir.rglob("*")
-                if path.is_file() and path != manifest_path
+                if path.is_file()
+                and path != manifest_path
+                and path.relative_to(output_dir).as_posix() != "scenario"
+                and not path.relative_to(output_dir).as_posix().startswith(
+                    "scenario/"
+                )
             }
             expected = set(hashes)
             missing_hashes = sorted(actual - expected)

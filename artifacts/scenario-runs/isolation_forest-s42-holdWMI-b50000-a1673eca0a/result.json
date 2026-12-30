@@ -1,0 +1,22 @@
+{
+  "run_id": "isolation_forest-s42-holdWMI-b50000-a1673eca0a",
+  "model_name": "isolation_forest",
+  "seed": 42,
+  "held_out_technique": "WMI",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.9515962924819773,
+  "test_event_count": 671,
+  "test_path_count": 30,
+  "alert_count": 48,
+  "path_count": 1,
+  "average_precision": 0.16567733762897696,
+  "precision": 0.10416666666666667,
+  "recall": 0.043859649122807015,
+  "f1": 0.0617283950617284,
+  "false_alerts_per_million": 77199.28186714542,
+  "scenario_detection_rate": 0.03333333333333333,
+  "true_edge_coverage": 0.008771929824561403,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.03333333333333333,
+  "first_alert_delay_seconds": 223.0
+}

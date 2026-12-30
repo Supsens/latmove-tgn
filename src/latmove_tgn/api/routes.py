@@ -6,8 +6,15 @@ from collections.abc import Iterator
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import StreamingResponse
 
-from latmove_tgn.api.repository import ArtifactRepository
-from latmove_tgn.api.schemas import EventRecord, PathRecord, RunInfo, RunSummary
+from latmove_tgn.api.repository import ArtifactRepository, ScenarioRepository
+from latmove_tgn.api.schemas import (
+    EventRecord,
+    PathRecord,
+    RiskTrail,
+    RunInfo,
+    RunSummary,
+    ScenarioRunInfo,
+)
 from latmove_tgn.training.device import cuda_device_name, resolve_torch_device
 
 DEFAULT_EVENT_LIMIT = 2_000
@@ -116,5 +123,44 @@ def create_router(repository: ArtifactRepository) -> APIRouter:
             return repository.comparison()
         except FileNotFoundError as error:
             raise HTTPException(status_code=404, detail="results not built") from error
+
+    return router
+
+
+def create_scenario_router(repository: ScenarioRepository) -> APIRouter:
+    """Read-only routes over held-out-technique scenario artifacts."""
+
+    router = APIRouter()
+
+    @router.get("/api/v1/scenario/runs", response_model=list[ScenarioRunInfo])
+    def scenario_runs() -> list[ScenarioRunInfo]:
+        return repository.list_runs()
+
+    @router.get("/api/v1/scenario/runs/{run_id}/result")
+    def scenario_result(run_id: str) -> dict[str, object]:
+        try:
+            return repository.result(run_id)
+        except FileNotFoundError as error:
+            raise HTTPException(status_code=404, detail="run not found") from error
+
+    @router.get(
+        "/api/v1/scenario/runs/{run_id}/risk-trail", response_model=RiskTrail
+    )
+    def scenario_risk_trail(run_id: str) -> RiskTrail:
+        try:
+            return repository.risk_trail(run_id)
+        except FileNotFoundError as error:
+            raise HTTPException(
+                status_code=404, detail="risk trail not available"
+            ) from error
+
+    @router.get("/api/v1/scenario/summary")
+    def scenario_summary(name: str = Query(default="metrics.csv")) -> list[dict[str, str]]:
+        try:
+            return repository.summary(name)
+        except FileNotFoundError as error:
+            raise HTTPException(status_code=404, detail="summary not built") from error
+        except ValueError as error:
+            raise HTTPException(status_code=400, detail=str(error)) from error
 
     return router

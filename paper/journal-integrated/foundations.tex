@@ -1,0 +1,69 @@
+\section{Authentication events, lateral entry, and ordered evidence}
+\label{sec:foundation}
+
+We study a defender who receives time-stamped observations from internal systems and has a finite budget for reviewing them. Three predictions have different evidentiary requirements. An event score orders individual authentications by their similarity to annotated activity. An entry prediction identifies the first annotated internal transition of a specified incident. A complete path prediction identifies every transition of that incident in directed order. Even a perfectly ranked isolated event cannot establish which earlier login brought an actor to its source. Conversely, a correctly identified start can be useful to a reviewer when the rest of the route falls outside sensor coverage. Throughout the study, lateral entry refers to this internal starting point. The observations provide no general way to date the original compromise of the organization.
+
+Prior work motivates distinct approaches to these questions. Bowman et al. learn graph structure from enterprise activity to identify unusual authentication links \cite{bowman}. Hopper reconstructs candidate login paths, infers causal users, and applies path-level detection to enterprise logs \cite{hopper}. Both approaches use relations among hosts, but link surprise and attribution along a path have different targets. Our path evaluation asks whether a sequence supported by the observations agrees with an independently specified reference at a fixed review budget. A link at a shared host supplies a candidate continuation. Multiple accounts, automated tasks and concurrent administrators can all explain that same continuation. We retain the distinction between evidence compatibility and attribution throughout the analysis.
+
+\subsection{What information reaches the scorer?}
+
+Write an event as $(s,u,v,t,x)$, where $s$ identifies the source environment, $u$ and $v$ are host identifiers scoped to it, $t$ is the replay clock, and $x$ contains recorded event attributes. Let $G_t$ contain observations sharing a replay time within the environment. We score every member of $G_t$ from the same earlier history $H_{t^-}$ and then advance state using the observed group. Consequently, arbitrary file order cannot turn simultaneous observations into predictive history. This convention controls temporal leakage during replay. A retrospective record can contain an outcome learned later than its nominal clock, so these experiments do not measure on-arrival detection delay.
+
+The historical recurrent temporal graph network (TGN) follows the memory-based framework of Rossi et al. \cite{rossi}. It learns to distinguish observed links from links formed with sampled destinations. A sampled link is an optimization target whose benign or malicious status is unknown. The registered authentication-only comparison crossed the intact implementation and three ablations (memory, time encoding, and edge features removed separately) with five training seeds. Validation selected the configuration before final fitting. Mean test average precision (AP) was 0.00140 for the intact model, 0.00070 without memory, 0.00616 without time encoding, and 0.01852 without edge features. All three family-wise intervals for the paired ablation-minus-base contrast included zero. For example, at the primary validation cutoff the intact model retrieved two annotations in each of seeds 42 and 43, alongside 19,701 and 382 unmatched events, respectively. The unstable workload limits conclusions from the ordering of the mean scores alone.
+
+The supervised temporal graph neural network (TGNN) used downstream has a different training target and state representation. For each endpoint it retrieves up to four strictly earlier incident records. Each record contributes its attributes, direction relative to that endpoint, and log elapsed time. A shared two-layer message transformation processes the records. The model pools messages separately for source and destination and combines both summaries with current attributes in its prediction head. Missing history slots are zero-filled. Host pseudonyms index the neighborhoods without entering trainable host embeddings. The classifier receives neither usernames nor annotation flags as predictive inputs. This design can process a previously unseen host, although its available history may initially be empty.
+
+The single-source supervised graph and its no-neighbor neural control used seed 42, eight epochs, batches of 512, and AdamW with learning rate 0.001. The positive training weight scaled with the square root of class imbalance. Current-only logistic regression and boosted trees test how much information the present record carries alone. The history-tree control uses XGBoost \cite{chen} on summaries drawn from the available history. The comparison therefore holds historical availability approximately fixed while allowing representations to differ. A separate tree uses the broader feature set and training protocol of the earlier project. This last comparison matters for model choice even though it cannot isolate a neural architecture effect.
+
+\subsection{Chronological event retrieval on prepared LANL data}
+
+The LANL release links authentication telemetry with a subset of red-team actions \cite{kent}. We evaluated a prepared, enriched stream that retained matched annotations and sampled unmatched events within chronological partitions. Training covered days $[0,14)$ with 598 matches in 100,598 events, validation covered $[14,21)$ with 52 in 100,052, and test covered $[21,30)$ with 50 in 250,050. Sampling changes how many earlier neighbors remain available as well as the prevalence. Vocabulary and numerical scaling used the training partition. Prior project analyses had already inspected LANL test behavior, making these retrospective comparisons on a fixed later period. The unmatched population includes events whose true status is unknown.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Event retrieval on the same 250,050 LANL test events. Each method carried its own validation cutoff forward. Matches are out of 50 annotations. The current-only controls had identical displayed results.}
+\label{tab:foundation-lanl}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Model & AP & Reviewed & Matched \\
+\midrule
+Current-only neural, logistic, or tree & 0.0019 & 0 & 0 \\
+History-summary tree & 0.5003 & 246 & 33 \\
+Supervised TGNN & 0.6338 & 246 & 34 \\
+Broader historical tree & 0.6317 & 152 & 37 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+AP measures precision across increments of recall in the entire ranking. The review endpoint instead uses a cutoff selected to admit at most 1,000 events per million on validation, up to 100 events in this split. A tie group exceeding the remaining allowance may be excluded in full. Applying the frozen rule to a later score distribution gives a realized workload that can exceed the validation rate. Table~\ref{tab:foundation-lanl} shows why both endpoints matter. The graph improved AP by 0.1335 over the matched history tree, yet their queues differed by only one in the count of annotations found. The broader tree retrieved 37 of 50 matches while directing 115 unmatched events to review. The corresponding graph queue contained 212 unmatched events. The two trees answer separate questions about historical information and the strongest available practical comparator.
+
+Transfer also depended on the annotation target. In a separate fit combining LANL with simulator training, the graph score averaged seeds 42--44. On a synthesized single-service risk-based authentication cohort, three takeover annotations occurred in 200,001 events. Graph AP was 0.000064 against 0.000057 for the history tree. Neither frozen threshold retrieved a takeover. On the Guzu fixture, which supplied 13 marked events among 31 from one campaign, the corresponding APs were 0.2682 and 0.4000, and both queues were empty. A takeover at one service, a simulated campaign event and a directed internal transition have different denominators and meanings. Pooling them would obscure both the reversals in ranking and the lack of realized retrieval.
+
+\section{Held-out technique families and recovery of complete routes}
+\label{sec:foundation-path}
+
+The AuthChain experiments used two versions of a project simulator with event-linked route references. In each fixture, the evaluated families were DCOM, PassTheHash, SSH and WMI. Each held-out family contributed 30 test routes evaluated at five model seeds, giving 120 unique references and 600 route replays per fixture and method. The families describe generator scenarios. Seed repetition measures sensitivity of a model on the same references, and withholding a scenario within one generator leaves substantial structure shared between development and test. The operating threshold for this historical family experiment targeted 50,000 validation reviews per million events, a different workload from the LANL comparison.
+
+\begin{table}[htbp]
+\centering\small
+\caption{AuthChain family holdouts. AP averages 20 family--seed cells per fixture. The last two columns count exact event-ID routes for the two sequence models. The index covers five seeds, and saved predicted paths permit direct checks for three.}
+\label{tab:foundation-family}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Model & v1 AP & v2 AP & v1 indexed & v2 indexed \\
+\midrule
+Pair rarity & 0.2044 & 0.1450 & --- & --- \\
+Scenario XGBoost & 0.3023 & 0.2295 & --- & --- \\
+GRU & 0.3625 & 0.2143 & 0/600 & 0/600 \\
+TGN & 0.3635 & 0.2111 & 0/600 & 2/600 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A graph advantage did not persist across fixtures (Table~\ref{tab:foundation-family}). On v1 the graph and the recurrent sequence baseline had almost the same AP. On v2 the scenario tree ranked highest among the reported arms. The historical hybrid arm is omitted because its retained precision--recall curves conflict with its indexed scores. The two indexed complete TGN hits in v2 occurred in the DCOM and PassTheHash families. Neither has a saved predicted sequence for direct checking. In the three seeds permitting direct inspection, each of TGN and GRU recovered zero of 360 route replays per fixture. A model can alert on a true edge or return the correct initial pair while missing a subsequent edge, or include every host but join the wrong event instances. Exact recovery requires matching the ordered event identities supplied by the fixture.
+
+PicoDomain provides an independently published laboratory campaign. Its documented four-host route is specified by three directed host pairs and bounded action intervals \cite{pico}. The intervals provide timing and direction but no attacker-attributed session IDs. The first directed hop had a compatible successful authentication. The following two had none. Authentication therefore supplied zero complete observable routes out of one. Completed TCP connections provided compatible transport evidence for all three hops in order. These two views share the same reference. Counting them as separate incidents would exaggerate the independent evidence for generalization. A retrospective timing check found two successful authentications somewhere in the network in each of the three action windows. Only the first window matched the required endpoints. Moving the same windows back one day yielded no matches in either modality. Sparse control windows cannot estimate a false-positive rate.
+
+To localize losses before ranking, the retrospective diagnostic generated candidate paths from eligible observations without reading their scores or labels. Candidates remained within a site, visited distinct hosts, advanced strictly in time, and contained two to six hops with at most 24 hours between consecutive observations. The generator retained up to 32 continuations per ending event and path length, preferring shorter elapsed spans. Four ranking arms then scored the same inventory using the weakest constituent event score. At most five distinct host routes per eight-hour shift proceeded to review. On PicoDomain the bounded candidate search discarded the complete TCP route before ranking, although it retained a compatible two-hop prefix. End-to-end complete recovery was 0/1 in each view. Only the transport view had a nonzero denominator for recovery conditional on ordered observability.
+
+On the AuthChain v2 future block, 19 of 120 references had a failed final transition, leaving 101 completed routes. Every completed reference appeared in the generated inventory. After choosing a single representative sequence per host route, rarity and TGNN retained 99 exact references each, and the history tree and graph--tree stack retained 98 each. Each arm reviewed five routes in the single test shift and recovered 0/101 complete references. Here the losses occurred mainly at review selection, whereas the public trace failed earlier. A separate prefix classifier trained on six development families from generator seed 2026 before second 115,200 and evaluated on four other families from seed 2027 at or after second 147,600. Adding frozen TGNN scores to the same tree head raised AP from 0.2831 to 0.4147 over 2,946 candidate pairs and exact prefix retrieval from 0/101 to 4/101 at five reviews. The exclusion applied to path-head training. The encoders had separate pretraining histories, and these four recovered starts supply evidence only for the first two event IDs in this simulator.

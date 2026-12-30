@@ -4,159 +4,159 @@ This directory is generated from validated immutable run artifacts by `scripts/b
 
 ## Exact source identity
 
-Configuration fingerprint: `09a27df681fcecb6be7a4e8f0f0ce0492ee127069c664331cfd49114aac674e2`
+Configuration fingerprint: `dcf9060931035d78ea69a45b42a8cf3368dffce1f010c5aa7f22bcb29126ce9c`
 
 Configuration source: `configs/paper.yaml`
 
 Immutable source runs:
 
-- `graphsage-s42-b10-423c70d8ab`
-- `graphsage-s42-b100-583f7a6b78`
-- `graphsage-s42-b1000-fa580d82c2`
-- `graphsage-s43-b10-9b3f4cb9d0`
-- `graphsage-s43-b100-da29ed1050`
-- `graphsage-s43-b1000-83b0f136cb`
-- `graphsage-s44-b10-7beacbedf1`
-- `graphsage-s44-b100-c19ce2b38b`
-- `graphsage-s44-b1000-0d35df8b2a`
-- `gru-s42-b10-4a60583932`
-- `gru-s42-b100-994d947e5c`
-- `gru-s42-b1000-a1bcaf13fa`
-- `gru-s43-b10-5968274bdf`
-- `gru-s43-b100-17dfae69b3`
-- `gru-s43-b1000-1798027880`
-- `gru-s44-b10-ab88093229`
-- `gru-s44-b100-f01769be03`
-- `gru-s44-b1000-c59b27a7cf`
-- `isolation_forest-s42-b10-121d125357`
-- `isolation_forest-s42-b100-f538e11f72`
-- `isolation_forest-s42-b1000-0806d05741`
-- `isolation_forest-s43-b10-6c7a7e0c9b`
-- `isolation_forest-s43-b100-bca3ff05ae`
-- `isolation_forest-s43-b1000-0bee6a1ae5`
-- `isolation_forest-s44-b10-3912b2726b`
-- `isolation_forest-s44-b100-892dde2c33`
-- `isolation_forest-s44-b1000-1a59d77610`
-- `rarity-s42-b10-7cb86286d8`
-- `rarity-s42-b100-dba6a37f94`
-- `rarity-s42-b1000-9a231467dc`
-- `rarity-s43-b10-5ce0ae5279`
-- `rarity-s43-b100-78eef878f1`
-- `rarity-s43-b1000-18b83f10dc`
-- `rarity-s44-b10-9f15f4c1c4`
-- `rarity-s44-b100-b561c9811b`
-- `rarity-s44-b1000-ca0b539122`
-- `tgn-s42-b10-1d698e4a64`
-- `tgn-s42-b100-6d8f5e159d`
-- `tgn-s42-b1000-62e96c296f`
-- `tgn-s43-b10-dacabdb33f`
-- `tgn-s43-b100-38ad8070bf`
-- `tgn-s43-b1000-4da266a2a3`
-- `tgn-s44-b10-855906099f`
-- `tgn-s44-b100-991c50d1d1`
-- `tgn-s44-b1000-c890ff74b3`
-- `tgn_no_edge_features-s42-b10-5502a8f00e`
-- `tgn_no_edge_features-s42-b100-9cb3db50b2`
-- `tgn_no_edge_features-s42-b1000-6e99dce91f`
-- `tgn_no_edge_features-s43-b10-6aa414c05e`
-- `tgn_no_edge_features-s43-b100-c2349a70e3`
-- `tgn_no_edge_features-s43-b1000-e1c00ad278`
-- `tgn_no_edge_features-s44-b10-b58fc41957`
-- `tgn_no_edge_features-s44-b100-c2336ae572`
-- `tgn_no_edge_features-s44-b1000-3efcb5a615`
-- `tgn_no_memory-s42-b10-e983e70087`
-- `tgn_no_memory-s42-b100-74b6fd34f2`
-- `tgn_no_memory-s42-b1000-92fec3b634`
-- `tgn_no_memory-s43-b10-a349e8dadf`
-- `tgn_no_memory-s43-b100-e2e01da236`
-- `tgn_no_memory-s43-b1000-3ba3e76283`
-- `tgn_no_memory-s44-b10-bcb6922093`
-- `tgn_no_memory-s44-b100-e1c1c90fd9`
-- `tgn_no_memory-s44-b1000-ecafee5cc7`
-- `tgn_no_time-s42-b10-d8b169156a`
-- `tgn_no_time-s42-b100-a67d69995a`
-- `tgn_no_time-s42-b1000-cef4febf50`
-- `tgn_no_time-s43-b10-93f519425d`
-- `tgn_no_time-s43-b100-41c3984edc`
-- `tgn_no_time-s43-b1000-a4935da0bf`
-- `tgn_no_time-s44-b10-85b938193c`
-- `tgn_no_time-s44-b100-bb4e492042`
-- `tgn_no_time-s44-b1000-1b5fc7e0bd`
+- `graphsage-s42-b10-2fdee99d1c`
+- `graphsage-s42-b100-baf62ea9e2`
+- `graphsage-s42-b1000-a13c2d4b87`
+- `graphsage-s43-b10-2fa077513c`
+- `graphsage-s43-b100-aebc92ec8c`
+- `graphsage-s43-b1000-e3cc870269`
+- `graphsage-s44-b10-1a6b967951`
+- `graphsage-s44-b100-33a721d9f2`
+- `graphsage-s44-b1000-cde6ca92f3`
+- `gru-s42-b10-f5f7211f31`
+- `gru-s42-b100-b5d6a25938`
+- `gru-s42-b1000-23b5742119`
+- `gru-s43-b10-32738da1c8`
+- `gru-s43-b100-26bb826302`
+- `gru-s43-b1000-39634112e7`
+- `gru-s44-b10-e3f2b7f52d`
+- `gru-s44-b100-3ef08519d8`
+- `gru-s44-b1000-35279d7dda`
+- `isolation_forest-s42-b10-b389589ed7`
+- `isolation_forest-s42-b100-e1297d4c36`
+- `isolation_forest-s42-b1000-6745c03468`
+- `isolation_forest-s43-b10-0692e9b0b1`
+- `isolation_forest-s43-b100-d16ba6663e`
+- `isolation_forest-s43-b1000-3dd34cb28b`
+- `isolation_forest-s44-b10-6c83f4bdfa`
+- `isolation_forest-s44-b100-2624a617cd`
+- `isolation_forest-s44-b1000-07a7b16bef`
+- `rarity-s42-b10-1d110d830e`
+- `rarity-s42-b100-e10ecebabf`
+- `rarity-s42-b1000-dcb126e944`
+- `rarity-s43-b10-e8d59570ed`
+- `rarity-s43-b100-d4ff5b1ecf`
+- `rarity-s43-b1000-f5de1308ca`
+- `rarity-s44-b10-59bdfc2bdc`
+- `rarity-s44-b100-28742437e6`
+- `rarity-s44-b1000-24a04c666b`
+- `tgn-s42-b10-9da5ca1846`
+- `tgn-s42-b100-03c97e7e48`
+- `tgn-s42-b1000-8ae961708f`
+- `tgn-s43-b10-cb8ddb2d66`
+- `tgn-s43-b100-ea05c980c0`
+- `tgn-s43-b1000-3466f8ccb5`
+- `tgn-s44-b10-7c3cc54c38`
+- `tgn-s44-b100-c57ac58a12`
+- `tgn-s44-b1000-404f8848cc`
+- `tgn_no_edge_features-s42-b10-2b913cb7da`
+- `tgn_no_edge_features-s42-b100-5ddb0844d6`
+- `tgn_no_edge_features-s42-b1000-8df23fc90b`
+- `tgn_no_edge_features-s43-b10-6132d74d9c`
+- `tgn_no_edge_features-s43-b100-24fb8119ca`
+- `tgn_no_edge_features-s43-b1000-1a7617d0a4`
+- `tgn_no_edge_features-s44-b10-6aa2561b72`
+- `tgn_no_edge_features-s44-b100-8948258795`
+- `tgn_no_edge_features-s44-b1000-7ca61b693c`
+- `tgn_no_memory-s42-b10-7496abedcf`
+- `tgn_no_memory-s42-b100-7ff3ab85c5`
+- `tgn_no_memory-s42-b1000-4946f8c37d`
+- `tgn_no_memory-s43-b10-8dd7bcb151`
+- `tgn_no_memory-s43-b100-4f146991d9`
+- `tgn_no_memory-s43-b1000-66f135babd`
+- `tgn_no_memory-s44-b10-5c3de5d482`
+- `tgn_no_memory-s44-b100-496165298c`
+- `tgn_no_memory-s44-b1000-232ae25564`
+- `tgn_no_time-s42-b10-109b4c0ed2`
+- `tgn_no_time-s42-b100-6be008d2b1`
+- `tgn_no_time-s42-b1000-c372cbe29e`
+- `tgn_no_time-s43-b10-1b5c1f8a49`
+- `tgn_no_time-s43-b100-896095b436`
+- `tgn_no_time-s43-b1000-6456cd0c43`
+- `tgn_no_time-s44-b10-ca4b825732`
+- `tgn_no_time-s44-b100-1bf2801299`
+- `tgn_no_time-s44-b1000-f1ef762afb`
 
 ## Alert-target provenance
 
-- `graphsage-s42-b10-423c70d8ab`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `graphsage-s42-b100-583f7a6b78`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `graphsage-s42-b1000-fa580d82c2`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 26 (260.0 per million).
-- `graphsage-s43-b10-9b3f4cb9d0`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `graphsage-s43-b100-da29ed1050`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `graphsage-s43-b1000-83b0f136cb`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 25 (250.0 per million).
-- `graphsage-s44-b10-7beacbedf1`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `graphsage-s44-b100-c19ce2b38b`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `graphsage-s44-b1000-0d35df8b2a`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 44 (440.0 per million).
-- `gru-s42-b10-4a60583932`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `gru-s42-b100-994d947e5c`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `gru-s42-b1000-a1bcaf13fa`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 95 (950.0 per million).
-- `gru-s43-b10-5968274bdf`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `gru-s43-b100-17dfae69b3`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `gru-s43-b1000-1798027880`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `gru-s44-b10-ab88093229`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `gru-s44-b100-f01769be03`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 9 (90.0 per million).
-- `gru-s44-b1000-c59b27a7cf`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 9 (90.0 per million).
-- `isolation_forest-s42-b10-121d125357`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `isolation_forest-s42-b100-f538e11f72`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `isolation_forest-s42-b1000-0806d05741`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `isolation_forest-s43-b10-6c7a7e0c9b`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `isolation_forest-s43-b100-bca3ff05ae`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `isolation_forest-s43-b1000-0bee6a1ae5`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `isolation_forest-s44-b10-3912b2726b`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `isolation_forest-s44-b100-892dde2c33`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `isolation_forest-s44-b1000-1a59d77610`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 99 (990.0 per million).
-- `rarity-s42-b10-7cb86286d8`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `rarity-s42-b100-dba6a37f94`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `rarity-s42-b1000-9a231467dc`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `rarity-s43-b10-5ce0ae5279`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `rarity-s43-b100-78eef878f1`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `rarity-s43-b1000-18b83f10dc`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `rarity-s44-b10-9f15f4c1c4`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `rarity-s44-b100-b561c9811b`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `rarity-s44-b1000-ca0b539122`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn-s42-b10-1d698e4a64`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn-s42-b100-6d8f5e159d`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn-s42-b1000-62e96c296f`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn-s43-b10-dacabdb33f`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `tgn-s43-b100-38ad8070bf`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `tgn-s43-b1000-4da266a2a3`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn-s44-b10-855906099f`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn-s44-b100-991c50d1d1`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn-s44-b1000-c890ff74b3`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn_no_edge_features-s42-b10-5502a8f00e`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `tgn_no_edge_features-s42-b100-9cb3db50b2`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `tgn_no_edge_features-s42-b1000-6e99dce91f`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn_no_edge_features-s43-b10-6aa414c05e`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `tgn_no_edge_features-s43-b100-c2349a70e3`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `tgn_no_edge_features-s43-b1000-e1c00ad278`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn_no_edge_features-s44-b10-b58fc41957`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `tgn_no_edge_features-s44-b100-c2336ae572`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `tgn_no_edge_features-s44-b1000-3efcb5a615`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn_no_memory-s42-b10-e983e70087`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn_no_memory-s42-b100-74b6fd34f2`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `tgn_no_memory-s42-b1000-92fec3b634`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn_no_memory-s43-b10-a349e8dadf`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `tgn_no_memory-s43-b100-e2e01da236`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `tgn_no_memory-s43-b1000-3ba3e76283`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn_no_memory-s44-b10-bcb6922093`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `tgn_no_memory-s44-b100-e1c1c90fd9`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `tgn_no_memory-s44-b1000-ecafee5cc7`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn_no_time-s42-b10-d8b169156a`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
-- `tgn_no_time-s42-b100-a67d69995a`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
-- `tgn_no_time-s42-b1000-cef4febf50`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn_no_time-s43-b10-93f519425d`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn_no_time-s43-b100-41c3984edc`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn_no_time-s43-b1000-a4935da0bf`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
-- `tgn_no_time-s44-b10-85b938193c`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn_no_time-s44-b100-bb4e492042`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
-- `tgn_no_time-s44-b1000-1b5fc7e0bd`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `graphsage-s42-b10-2fdee99d1c`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `graphsage-s42-b100-baf62ea9e2`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `graphsage-s42-b1000-a13c2d4b87`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 26 (260.0 per million).
+- `graphsage-s43-b10-2fa077513c`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `graphsage-s43-b100-aebc92ec8c`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `graphsage-s43-b1000-e3cc870269`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 25 (250.0 per million).
+- `graphsage-s44-b10-1a6b967951`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `graphsage-s44-b100-33a721d9f2`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `graphsage-s44-b1000-cde6ca92f3`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 44 (440.0 per million).
+- `gru-s42-b10-f5f7211f31`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `gru-s42-b100-b5d6a25938`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `gru-s42-b1000-23b5742119`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `gru-s43-b10-32738da1c8`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `gru-s43-b100-26bb826302`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 9 (90.0 per million).
+- `gru-s43-b1000-39634112e7`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 82 (820.0 per million).
+- `gru-s44-b10-e3f2b7f52d`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `gru-s44-b100-3ef08519d8`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `gru-s44-b1000-35279d7dda`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 62 (620.0 per million).
+- `isolation_forest-s42-b10-b389589ed7`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `isolation_forest-s42-b100-e1297d4c36`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `isolation_forest-s42-b1000-6745c03468`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `isolation_forest-s43-b10-0692e9b0b1`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `isolation_forest-s43-b100-d16ba6663e`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `isolation_forest-s43-b1000-3dd34cb28b`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `isolation_forest-s44-b10-6c83f4bdfa`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `isolation_forest-s44-b100-2624a617cd`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `isolation_forest-s44-b1000-07a7b16bef`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 99 (990.0 per million).
+- `rarity-s42-b10-1d110d830e`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `rarity-s42-b100-e10ecebabf`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `rarity-s42-b1000-dcb126e944`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `rarity-s43-b10-e8d59570ed`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `rarity-s43-b100-d4ff5b1ecf`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `rarity-s43-b1000-f5de1308ca`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `rarity-s44-b10-59bdfc2bdc`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `rarity-s44-b100-28742437e6`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `rarity-s44-b1000-24a04c666b`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `tgn-s42-b10-9da5ca1846`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `tgn-s42-b100-03c97e7e48`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `tgn-s42-b1000-8ae961708f`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `tgn-s43-b10-cb8ddb2d66`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn-s43-b100-ea05c980c0`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn-s43-b1000-3466f8ccb5`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn-s44-b10-7c3cc54c38`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `tgn-s44-b100-c57ac58a12`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 0 (0.0 per million).
+- `tgn-s44-b1000-404f8848cc`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_edge_features-s42-b10-2b913cb7da`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_edge_features-s42-b100-5ddb0844d6`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_edge_features-s42-b1000-8df23fc90b`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_edge_features-s43-b10-6132d74d9c`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_edge_features-s43-b100-24fb8119ca`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_edge_features-s43-b1000-1a7617d0a4`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_edge_features-s44-b10-6aa2561b72`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_edge_features-s44-b100-8948258795`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_edge_features-s44-b1000-7ca61b693c`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_memory-s42-b10-7496abedcf`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_memory-s42-b100-7ff3ab85c5`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_memory-s42-b1000-4946f8c37d`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_memory-s43-b10-8dd7bcb151`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_memory-s43-b100-4f146991d9`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_memory-s43-b1000-66f135babd`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_memory-s44-b10-5c3de5d482`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_memory-s44-b100-496165298c`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_memory-s44-b1000-232ae25564`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_time-s42-b10-109b4c0ed2`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_time-s42-b100-6be008d2b1`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_time-s42-b1000-c372cbe29e`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_time-s43-b10-1b5c1f8a49`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_time-s43-b100-896095b436`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_time-s43-b1000-6456cd0c43`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
+- `tgn_no_time-s44-b10-ca4b825732`: configured target 10 per million (1 of 100000 validation events); achieved validation alerts 1 (10.0 per million).
+- `tgn_no_time-s44-b100-1bf2801299`: configured target 100 per million (10 of 100000 validation events); achieved validation alerts 10 (100.0 per million).
+- `tgn_no_time-s44-b1000-f1ef762afb`: configured target 1000 per million (100 of 100000 validation events); achieved validation alerts 100 (1000.0 per million).
 
 ## Red-team reconciliation
 

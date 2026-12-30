@@ -166,6 +166,14 @@ def test_results_validation_requires_exact_hash_inventory_and_detects_tampering(
         tampered
     ).errors
 
+    separate = tmp_path / "separate-results"
+    shutil.copytree(original, separate)
+    (separate / "scenario").mkdir()
+    (separate / "scenario" / "metrics.csv").write_text(
+        "run_id\nstar_tgn-s42\n", encoding="utf-8"
+    )
+    assert validate_results(separate).passed
+
 
 def test_results_manifest_and_readme_capture_reproducibility_scope(
     tmp_path: Path,
@@ -185,7 +193,7 @@ def test_results_manifest_and_readme_capture_reproducibility_scope(
     assert manifest["run_set"]["models"] == ["rarity"]
     assert manifest["run_set"]["seeds"] == [42, 43, 44]
     assert manifest["dataset_identity"][0]["feature_version"] == (
-        "causal-case-control-v2"
+        "causal-case-control-v3"
     )
     assert manifest["dataset_identity"][0]["dataset_hash"] == (
         manifest["dataset_hashes"][0]

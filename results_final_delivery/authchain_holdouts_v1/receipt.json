@@ -1,0 +1,65 @@
+{
+  "indexed_cells": 200,
+  "limits": "Controlled in-project fixtures; reused streams/seeds, not real incidents or independent sites. Mean exact recovery requires an ordered path match. Metrics are archived: PR curves additionally reintegrated for 96 cells; 72 corroborated the index and 24 STAR-TGN cells disagreed. Both full STAR-TGN arm means are withheld. Other index-only values are not rescored predictions, training or a new holdout.",
+  "output_sha256": {
+    "comparison.csv": "6f5c5a6851aba3e8e572fb888e92078abc6744f0d3d7365d4ac8e3eb17b680e5"
+  },
+  "pr_curves_checked": 96,
+  "schema": "authchain-historical/v1",
+  "sources": {
+    "v1": {
+      "cell_index_sha256": "180473ff7517921a4540328b3a4094507dc2a6ad9c0235748e972af7689d189b",
+      "corroborating_primitive_file_set_sha256": "20348100da18cc2d04f6b4cc1f2df51f2ed767e7c4103c7ca8d4dc27b641e509",
+      "dataset_sha256": "60a71ed526c4fafc9f4b1690375ee52301151a2643094a7e777e60fab77e6c08",
+      "test_event_positive_path_counts": {
+        "DCOM": [
+          670,
+          113,
+          30
+        ],
+        "PassTheHash": [
+          666,
+          109,
+          30
+        ],
+        "SSH": [
+          667,
+          110,
+          30
+        ],
+        "WMI": [
+          671,
+          114,
+          30
+        ]
+      }
+    },
+    "v2": {
+      "cell_index_sha256": "3c6f991758a30c45908f64f8c129baab8dd1b670d27398eae21fbdaa49bc6561",
+      "corroborating_primitive_file_set_sha256": "ba4ad1377af391f774e2d2282963b4ce4b6388b115b34a9c37a21bbbc2226a54",
+      "dataset_sha256": "17f6c6355a931d1433556d12bc667c11959c1e8e384a147f9a8e9c24cf1a8825",
+      "test_event_positive_path_counts": {
+        "DCOM": [
+          944,
+          97,
+          30
+        ],
+        "PassTheHash": [
+          954,
+          107,
+          30
+        ],
+        "SSH": [
+          954,
+          107,
+          30
+        ],
+        "WMI": [
+          944,
+          97,
+          30
+        ]
+      }
+    }
+  }
+}

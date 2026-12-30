@@ -1,0 +1,134 @@
+{
+  "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2021MicroservicesTraces/MSCallGraph/MSCallGraph_0.tar.gz",
+  "prefix_sha256": "1048a22c4982e63789eeb826c6ac74e851e1417bc955254f83088ac4a0455b7f",
+  "source_rows": 37705,
+  "admitted_rows": 4593,
+  "reference_counts": {
+    "admitted_call_keys": 4456,
+    "absent_or_nonunique_parent": 2839,
+    "unique_publisher_links": 1537,
+    "duplicate_child_key_or_root": 80,
+    "timestamp_tie": 63,
+    "return_to_source": 107,
+    "reversed_time": 12,
+    "different_relay": 10,
+    "eligible_unique_links": 1345
+  },
+  "model_seal": {
+    "format": "observed-auth-v1",
+    "events_sha256": "fc773b4b65acac47df9a7663082ce32fbbe8838f8001f37b45d140485f69a447",
+    "model_sha256": "dfff71f740bee21b42f9c5dc75eb95ec91c1e4486470bfd3986783296989aa6c",
+    "candidates_sha256": "2c732fee8d38dd51e9edd8d6d90784ae7337e94f16c17aae4db11e8090ea9490",
+    "queues_sha256": "7ba1aa35a4358654e548c2a962ff58d7b255c86ca272d34cc8b664a737922082",
+    "blocks": {
+      "0": 337,
+      "1": 327,
+      "2": 376,
+      "3": 319,
+      "4": 504,
+      "5": 367,
+      "6": 686,
+      "7": 740,
+      "8": 514,
+      "9": 423
+    },
+    "arms": [
+      "legacy",
+      "native",
+      "agreement",
+      "calibrated"
+    ],
+    "calibrated_sha256": "ef4f3c479bc06d5b5713481335cb6b4ddde1ed398392f5517b9c305ed2226113"
+  },
+  "unique_proposals": 41889,
+  "proposed_reference_links": 1345,
+  "review": {
+    "native": {
+      "ambiguous_same_parent_keys": 0,
+      "reviews": 50,
+      "hits": 6,
+      "hits_by_block": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "calibrated": {
+      "ambiguous_same_parent_keys": 0,
+      "reviews": 50,
+      "hits": 0,
+      "hits_by_block": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "shortest_gap": {
+      "ambiguous_same_parent_keys": 3,
+      "reviews": 50,
+      "hits": 41,
+      "hits_by_block": [
+        4,
+        5,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  }
+}

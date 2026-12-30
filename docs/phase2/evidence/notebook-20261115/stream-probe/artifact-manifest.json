@@ -1,0 +1,15 @@
+{
+  "provider": "kaggle",
+  "input_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+  "files": {
+    "decisions.json": "070e01aa10f0fc701d0ec2eda8cb73801d44ad5c29949572f0bb3fe3135508c7",
+    "monitor.json": "227a657a51feb5cea28e39f06a210de1e916585a7037f90db77461c802b32391",
+    "receipt.json": "d35c0f2bcb2d1b419d3d1bfd9abcae0dd0499bc0708a1a689b4cc7804d527f84",
+    "reference.sqlite": "df9d12d68fc4b53492e94fe999e56e7667c03d035e67a0e277ab0e60f436d6dd",
+    "reference.sqlite.owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "service.log": "08d1f332c36502aa782ef640b80c72f31ed5c540406923b993e22f72fb828f3a",
+    "stream.sqlite": "ad6e57d6d4355a06099ad827da103ae9159974d5c46758923b792cdaf4e15a3f",
+    "stream.sqlite.owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "generated load; five-minute notebook engineering pilot"
+}

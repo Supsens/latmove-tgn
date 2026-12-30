@@ -1,0 +1,63 @@
+{
+  "run_id": "tgn-s42-holdDCOM-b50000-baaa05c438",
+  "dataset": "authchain",
+  "scenario_path": "data/scenarios/authchain/authchain.csv",
+  "scenario_digest": "60a71ed526c4fafc9f4b1690375ee52301151a2643094a7e777e60fab77e6c08",
+  "train_end": 115200,
+  "validation_end": 147600,
+  "known_techniques": [
+    "RDP",
+    "SMB",
+    "WinRM",
+    "PsExec",
+    "ScheduledTask",
+    "ServiceInstall"
+  ],
+  "held_out_technique": "DCOM",
+  "model_name": "tgn",
+  "seed": 42,
+  "alert_budget_per_million": 50000,
+  "alert_threshold_rule": {
+    "configured_budget_per_million": 50000,
+    "validation_event_count": 971,
+    "target_alert_count": 48,
+    "achieved_alert_count": 48,
+    "achieved_validation_alerts_per_million": 49433.5736354274,
+    "threshold": 0.7770463228225708,
+    "threshold_semantics": "inclusive"
+  },
+  "train_event_count": 3103,
+  "validation_event_count": 971,
+  "test_event_count": 670,
+  "standardize_features": true,
+  "has_risk_trail": false,
+  "test_path_count": 30,
+  "alert_count": 23,
+  "path_count": 0,
+  "feature_mean": [
+    0.18756042539477924,
+    4734.408636803094,
+    4214.5410892684495,
+    0.7396068320979697,
+    1.5117628101836933,
+    0.07633115293691667,
+    1.8688366097325169,
+    3.0267483080889463,
+    0.0,
+    0.0837898807605543,
+    5566.010957138254
+  ],
+  "feature_std": [
+    0.4572754269802364,
+    6242.930505933657,
+    8945.266254488124,
+    0.8690626227127287,
+    1.3985537229904053,
+    0.11086819010650363,
+    0.8194415971567964,
+    1.2059552372698743,
+    1.0,
+    0.2770724393415751,
+    16192.440084247113
+  ]
+}

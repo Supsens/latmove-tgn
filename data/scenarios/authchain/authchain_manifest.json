@@ -1,0 +1,43 @@
+{
+  "attack_event_count": 1077,
+  "benign_event_count": 4000,
+  "end_time": 172800,
+  "event_count": 5077,
+  "known_techniques": [
+    "RDP",
+    "SMB",
+    "WinRM",
+    "PsExec",
+    "ScheduledTask",
+    "ServiceInstall"
+  ],
+  "max_hops": 5,
+  "min_hops": 2,
+  "name": "AuthChain",
+  "path_count": 300,
+  "scenarios_per_technique": 30,
+  "seed": 2026,
+  "sha256": "60a71ed526c4fafc9f4b1690375ee52301151a2643094a7e777e60fab77e6c08",
+  "technique_counts": {
+    "DCOM": 113,
+    "PassTheHash": 109,
+    "PsExec": 109,
+    "RDP": 103,
+    "SMB": 97,
+    "SSH": 110,
+    "ScheduledTask": 115,
+    "ServiceInstall": 101,
+    "WMI": 114,
+    "WinRM": 106,
+    "benign": 4000
+  },
+  "train_end": 115200,
+  "unseen_techniques": [
+    "WMI",
+    "DCOM",
+    "PassTheHash",
+    "SSH"
+  ],
+  "validation_end": 147600,
+  "version": "1.0.0"
+}

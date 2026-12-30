@@ -9,10 +9,14 @@ import polars as pl
 
 from latmove_tgn.api.schemas import (
     EventRecord,
+    HostRisk,
     PathEdgeRecord,
     PathRecord,
+    RiskTrail,
+    RiskTrailEvent,
     RunInfo,
     RunSummary,
+    ScenarioRunInfo,
 )
 from latmove_tgn.evaluation.run_repository import validate_run
 from latmove_tgn.reporting.validate import validate_results
@@ -220,5 +224,145 @@ class ArtifactRepository:
         path = self.results_dir / "tables" / "comparison.csv"
         if not path.is_file():
             raise FileNotFoundError(path)
+        with path.open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+
+class ScenarioRepository:
+    """Read-only access to held-out-technique scenario runs and summaries."""
+
+    _manifest_keys = (
+        "run_id",
+        "scenario_digest",
+        "model_name",
+        "seed",
+        "held_out_technique",
+        "alert_budget_per_million",
+        "test_event_count",
+        "test_path_count",
+        "alert_count",
+        "path_count",
+    )
+
+    def __init__(self, run_root: Path, results_dir: Path) -> None:
+        self.run_root = run_root.resolve()
+        self.results_dir = results_dir.resolve()
+
+    def _run_dir(self, run_id: str) -> Path:
+        if not run_id or Path(run_id).name != run_id:
+            raise FileNotFoundError(run_id)
+        candidate = self.run_root / run_id
+        manifest_path = candidate / "manifest.json"
+        if not candidate.is_dir() or not manifest_path.is_file():
+            raise FileNotFoundError(run_id)
+        return candidate
+
+    @classmethod
+    def _run_info(cls, manifest: dict[str, object]) -> ScenarioRunInfo:
+        missing = [key for key in cls._manifest_keys if key not in manifest]
+        if missing:
+            raise ValueError(f"scenario manifest is missing keys: {missing}")
+        return ScenarioRunInfo(
+            run_id=str(manifest["run_id"]),
+            dataset=str(manifest.get("dataset", "authchain")),
+            scenario_digest=str(manifest["scenario_digest"]),
+            model_name=str(manifest["model_name"]),
+            seed=_int(manifest["seed"], "seed"),
+            held_out_technique=str(manifest["held_out_technique"]),
+            alert_budget_per_million=_int(
+                manifest["alert_budget_per_million"], "alert_budget_per_million"
+            ),
+            has_risk_trail=bool(manifest.get("has_risk_trail", False)),
+            test_event_count=_int(manifest["test_event_count"], "test_event_count"),
+            test_path_count=_int(manifest["test_path_count"], "test_path_count"),
+            alert_count=_int(manifest["alert_count"], "alert_count"),
+            path_count=_int(manifest["path_count"], "path_count"),
+        )
+
+    def list_runs(self) -> list[ScenarioRunInfo]:
+        if not self.run_root.is_dir():
+            return []
+        runs = []
+        for path in sorted(self.run_root.iterdir()):
+            if not path.is_dir():
+                continue
+            manifest_path = path / "manifest.json"
+            if not manifest_path.is_file():
+                continue
+            try:
+                runs.append(self._run_info(_json_object(manifest_path)))
+            except ValueError:
+                # Legacy-schema or incomplete run directories are not
+                # comparable under the current contract; direct reads of
+                # one such run stay strict in result()/risk_trail().
+                continue
+        return runs
+
+    def result(self, run_id: str) -> dict[str, object]:
+        run_dir = self._run_dir(run_id)
+        payload_path = run_dir / "result.json"
+        if not payload_path.is_file():
+            raise FileNotFoundError(run_id)
+        return _json_object(payload_path)
+
+    def risk_trail(self, run_id: str) -> RiskTrail:
+        run_dir = self._run_dir(run_id)
+        payload_path = run_dir / "risk_trail.json"
+        if not payload_path.is_file():
+            raise FileNotFoundError(run_id)
+        payload = json.loads(payload_path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("risk_trail.json must contain an object")
+        raw_events = payload.get("events", [])
+        if not isinstance(raw_events, list):
+            raise ValueError("risk_trail.json events must contain a list")
+        parsed_events = []
+        for raw_event in raw_events:
+            if not isinstance(raw_event, dict):
+                raise ValueError("risk trail event must be an object")
+            event = cast(dict[str, object], raw_event)
+            parsed_events.append(
+                RiskTrailEvent(
+                    event_id=str(event["event_id"]),
+                    timestamp=_int(event["timestamp"], "timestamp"),
+                    source=str(event["source"]),
+                    destination=str(event["destination"]),
+                    score=_float(event["score"], "score"),
+                    source_risk=_float(event["source_risk"], "source_risk"),
+                    destination_risk=_float(
+                        event["destination_risk"], "destination_risk"
+                    ),
+                    novelty=_float(event["novelty"], "novelty"),
+                )
+            )
+        return RiskTrail(
+            supported=bool(payload.get("supported", False)),
+            events=tuple(parsed_events),
+            hosts={
+                str(host): HostRisk(
+                    risk=_float(
+                        cast(dict[str, object], record).get("risk", 0.0), "risk"
+                    ),
+                    updated_at=(
+                        None
+                        if cast(dict[str, object], record).get("updated_at") is None
+                        else _int(
+                            cast(dict[str, object], record).get("updated_at"),
+                            "updated_at",
+                        )
+                    ),
+                )
+                for host, record in cast(
+                    dict[str, object], payload.get("hosts", {})
+                ).items()
+            },
+        )
+
+    def summary(self, name: str) -> list[dict[str, str]]:
+        if not name.endswith(".csv") or Path(name).name != name or "/" in name:
+            raise ValueError(f"invalid scenario summary name: {name!r}")
+        path = self.results_dir / name
+        if not path.is_file():
+            raise FileNotFoundError(name)
         with path.open(encoding="utf-8", newline="") as handle:
             return list(csv.DictReader(handle))

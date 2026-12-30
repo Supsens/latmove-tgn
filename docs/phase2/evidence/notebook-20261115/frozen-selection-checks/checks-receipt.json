@@ -1,0 +1,22 @@
+{
+  "provider": "kaggle",
+  "status": "passed",
+  "scope": "standalone generator syntax, generated notebook syntax, fatal lint and frozen-selection integrity tests; no research/model execution",
+  "source_files": {
+    "scripts/prepare_portable_notebook.py": "8bf87ce11ed2a5de4c7b0eba89f24b60340beec2e277c5e2f2ea3062034ff133",
+    "tests/phase2/test_notebook_selections.py": "9f4ad76f482d0010401a2c185fcb8ee4eb2fed2306ebee6691fb0959d1f248ed",
+    "prepared-notebook.ipynb": "7b59a380f003d91dfa80ca6bf87294ede8782f73a8618e5033f3997cc3e81f38"
+  },
+  "files": {
+    "pytest.log": "1b731995a6e41a844a586fca24ecc5959a8514fb6f7bd49580a8f7eb0614b46e",
+    "pytest.xml": "83ee7b9f078c5ba64128e0ab36bbfe80afb016aaf2a0f0b1cdf899988f61a734",
+    "prepared-notebook.ipynb": "7b59a380f003d91dfa80ca6bf87294ede8782f73a8618e5033f3997cc3e81f38",
+    "lint.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "scripts/prepare_portable_notebook.py": "8bf87ce11ed2a5de4c7b0eba89f24b60340beec2e277c5e2f2ea3062034ff133",
+    "tests/phase2/test_notebook_selections.py": "9f4ad76f482d0010401a2c185fcb8ee4eb2fed2306ebee6691fb0959d1f248ed",
+    "tests/phase2/.pytest_cache/CACHEDIR.TAG": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+    "tests/phase2/.pytest_cache/README.md": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+    "tests/phase2/.pytest_cache/.gitignore": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+    "tests/phase2/.pytest_cache/v/cache/nodeids": "da8a91f2b97e17f651847f23e381b5261029e38089aebefc7e903e0eb7e2bd3e"
+  }
+}

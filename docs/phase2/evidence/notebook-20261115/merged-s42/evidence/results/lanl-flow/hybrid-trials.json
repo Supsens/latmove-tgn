@@ -1,0 +1,30 @@
+[
+  {
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.001
+    },
+    "validation_ap": 0.015004997654310872
+  },
+  {
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.003
+    },
+    "validation_ap": 0.012197711593873973
+  },
+  {
+    "configuration": {
+      "hidden_dim": 64,
+      "learning_rate": 0.001
+    },
+    "validation_ap": 0.014466958021756906
+  },
+  {
+    "configuration": {
+      "hidden_dim": 64,
+      "learning_rate": 0.003
+    },
+    "validation_ap": 0.011601518873845322
+  }
+]

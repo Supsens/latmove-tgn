@@ -1,0 +1,34 @@
+\section{Event scores on the sampled LANL stream}
+\label{sec:lanl}
+
+\subhead{Training with completed flows}
+Each supervised TGNN fit admitted 100 validation events. Adding flows changed test AP by $+0.0101$, $-0.0024$ and $-0.0052$ at seeds 42--44 (Table~\ref{tab:joint}). Mean AP moved from 0.6529 to 0.6537. At a fixed 100 reviews of the test ranking, all three authentication controls recovered 34 tags. The joint fits recovered 34, 33 and 34. The differences concern repeat fits on the same records.
+
+\begin{tabulate}{Paired refits on the prepared LANL test. Auth masks four flow channels. Joint uses them. TP counts tags out of 50. FP counts unmatched alerts out of 250,000. Every fit first flagged a tagged row 64 seconds after the first test tag.}{tab:joint}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+\term{Seed} & \term{Input} & \term{AP} & \term{TP} & \term{FP} & \term{Prec.} & \term{Recall} & \term{F1} & \term{FPR (\%)}\\\midrule
+\JointRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+\subhead{Removing flows from a trained model}
+Of the 250,050 test logins, 1,477 had a direct match and another 7,237 had a match only in a prior message. \emph{None of the 50 tags had either form of exposure.} The joint fit could assign a different score to a tag through its learned parameters, even though all flow inputs to that prediction were zero.
+
+We reloaded each joint fit and zeroed all four flow channels for current and prior events without changing its weights or cutoff. Exactly 8,714 scores changed in each fit, all on unmatched events. One, three and one alert decisions changed, respectively. The corresponding AP values were 0.6535, 0.6620 and 0.6450. A tagged login can move in rank even when only its competitors change score.
+
+\subhead{Other scorers on the same events}
+A separate seed-42 experiment used 11 authentication inputs, a flow-availability flag and seven measures per window (presence, counts, bytes, packets, duration and TCP and UDP fractions). XGBoost~\cite{chen} used training labels. Isolation Forest ranked anomalies by training-score percentile. The recurrent models learned links.
+
+\begin{tabulate}{Archived seed-42 controls on the same LANL events. Cutoffs follow the same validation budget. A dash denotes undefined time to a first hit.}{tab:lanl}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\term{Scorer} & \term{AP} & \term{TP} & \term{FP} & \term{F1} & \term{FPR (\%)} & \term{Delay (s)}\\\midrule
+\ControlRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+XGBoost retrieved 37 tags in 152 alerts. The joint fits had higher AP but retrieved at most 36 tags in 196--230 alerts. The base TGN returned 776 unmatched alerts and no tags. The differences in features and objectives prevent isolating architecture alone.
+\clearpage

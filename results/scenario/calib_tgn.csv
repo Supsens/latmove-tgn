@@ -1,0 +1,5 @@
+run_id,model_name,seed,held_out_technique,alert_budget_per_million,threshold,test_event_count,test_path_count,alert_count,path_count,average_precision,precision,recall,f1,false_alerts_per_million,scenario_detection_rate,true_edge_coverage,exact_path_recovery,unseen_technique_recall,first_alert_delay_seconds
+tgn-s42-holdWMI-b50000-552d8159c9,tgn,42,WMI,50000,0.4928082823753357,671,30,0,0,0.16989567809239942,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,
+tgn-s42-holdDCOM-b50000-4cecd4b68f,tgn,42,DCOM,50000,0.4928082823753357,670,30,0,0,0.16865671641791044,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,
+tgn-s42-holdPassTheHash-b50000-ea2e81964e,tgn,42,PassTheHash,50000,0.4928082823753357,666,30,0,0,0.16366366366366367,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,
+tgn-s42-holdSSH-b50000-cbf2dac493,tgn,42,SSH,50000,0.4928082823753357,667,30,0,0,0.16491754122938532,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,

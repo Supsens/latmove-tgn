@@ -1,0 +1,77 @@
+{
+  "method": "Sum of precision after each entire tied score group times its recall increment",
+  "scope": "Post-lock descriptive check only; no fitting or selection",
+  "primary_arm": "kev_released",
+  "observations": 47517,
+  "incidents": 45393,
+  "positives": 8723,
+  "prevalence": 0.19216619302535634,
+  "input_sha256": "4b984289651506682d97748bb0269857729e38a620efc47ee05b32863fcf0314",
+  "predictions_sha256": "91279b618f0350f073b33844a5f9fc2598efcfc72871cf98a3935f63ce2262df",
+  "baseline_predictions_sha256": "be368fa03fe5553dc7f855523c86e1b417d824e94dbcfba0427febd2f38e108a",
+  "comparison_sha256": "bffede789ec81f1ad8f7e38703ed6233cf779496c3bb548db72d5bd973da252e",
+  "arms": {
+    "logistic": {
+      "recomputed_ap": 0.3195631764302531,
+      "published_ap": 0.31956317643025317,
+      "abs_difference": 5.551115123125783e-17,
+      "score_thresholds": 3201
+    },
+    "static_xgb": {
+      "recomputed_ap": 0.2913679897929811,
+      "published_ap": 0.2913679897929812,
+      "abs_difference": 5.551115123125783e-17,
+      "score_thresholds": 1147
+    },
+    "history_xgb": {
+      "recomputed_ap": 0.28319644332253735,
+      "published_ap": 0.28319644332253735,
+      "abs_difference": 0.0,
+      "score_thresholds": 1332
+    },
+    "static_mlp": {
+      "recomputed_ap": 0.29973838801217834,
+      "published_ap": 0.29973838801217834,
+      "abs_difference": 0.0,
+      "score_thresholds": 3179
+    },
+    "temporal_gnn": {
+      "recomputed_ap": 0.2846220073798593,
+      "published_ap": 0.28462200737985927,
+      "abs_difference": 5.551115123125783e-17,
+      "score_thresholds": 4878
+    },
+    "kev_released": {
+      "recomputed_ap": 0.22040190188465417,
+      "published_ap": 0.2204019018846542,
+      "abs_difference": 2.7755575615628914e-17,
+      "score_thresholds": 3624
+    },
+    "kev_lanl_head": {
+      "recomputed_ap": 0.30437103656534314,
+      "published_ap": 0.30437103656534314,
+      "abs_difference": 0.0,
+      "score_thresholds": 3622
+    },
+    "kev_guide_readout": {
+      "recomputed_ap": 0.34079202612972415,
+      "published_ap": 0.3407920261297241,
+      "abs_difference": 5.551115123125783e-17,
+      "score_thresholds": 3629
+    },
+    "exact_logistic": {
+      "recomputed_ap": 0.34886575923300495,
+      "published_ap": 0.34886575923300495,
+      "abs_difference": 0.0,
+      "score_thresholds": 2310
+    },
+    "kev_plus_exact": {
+      "recomputed_ap": 0.34913209650683813,
+      "published_ap": 0.34913209650683813,
+      "abs_difference": 0.0,
+      "score_thresholds": 3629
+    }
+  },
+  "absolute_tolerance": 1e-12,
+  "max_abs_difference": 5.551115123125783e-17
+}

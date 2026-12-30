@@ -1,0 +1,15 @@
+{"kind":"auth","time":120,"source":"node-a","destination":"node-b","auth":"Kerberos","logon":"Network","success":true}
+{"kind":"flow","end":115,"source":"node-a","destination":"node-b","protocol":"TCP","bytes":4096}
+{"kind":"auth","time":0,"source":"node-a","destination":"node-a","auth":"Negotiate","logon":"Interactive","success":true}
+{"kind":"auth","time":110,"source":"node-b","destination":"node-b","auth":"Negotiate","logon":"Unlock","success":true}
+{"kind":"auth","time":190,"source":"node-b","destination":"node-c","auth":"Kerberos","logon":"Network","success":true}
+{"kind":"auth","time":165,"source":"node-b","destination":"node-d","auth":"Kerberos","logon":"Batch","success":false}
+{"kind":"flow","end":185,"source":"node-b","destination":"node-c","protocol":"17","bytes":550}
+{"kind":"auth","time":370,"source":"node-c","destination":"node-d","auth":"kerberos","logon":" Network ","success":true}
+{"kind":"auth","time":120,"source":"node-e","destination":"node-b","auth":"Negotiate","logon":"Network","success":true}
+{"kind":"auth","time":450,"source":"node-d","destination":"node-f","auth":"Kerberos","logon":"Network","success":true}
+{"kind":"auth","time":220,"source":"node-d","destination":"node-d","auth":"Negotiate","logon":"Service","success":true}
+{"kind":"flow","end":510,"source":"node-f","destination":"node-g","protocol":"udp","bytes":1024}
+{"kind":"auth","time":550,"source":"node-f","destination":"node-g","auth":"Negotiate","logon":"Network","success":true}
+{"kind":"auth","time":780,"source":"node-g","destination":"node-a","auth":"Negotiate","logon":"Service","success":true}
+{"kind":"auth","time":3200,"source":"node-g","destination":"node-b","auth":"Kerberos","logon":"Batch","success":true}

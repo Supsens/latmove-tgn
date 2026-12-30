@@ -34,8 +34,10 @@ from latmove_tgn.evaluation.thresholds import (
     apply_alert_threshold,
     select_threshold_for_alert_budget,
 )
+from latmove_tgn.features.scaling import SCALING_VERSION, feature_statistics, standardize
 from latmove_tgn.models.base import EventScorer, ModelBatch, replay_batches
 from latmove_tgn.models.feature_models import IsolationForestScorer
+from latmove_tgn.models.hyperparams import load_model_hyperparams
 from latmove_tgn.models.registry import create_model
 from latmove_tgn.paths.builder import build_paths
 from latmove_tgn.training.device import resolve_torch_device
@@ -132,7 +134,8 @@ def execute_protocol(
     clean_train = _without_labels(train_batches)
     clean_validation = _without_labels(validation_batches)
     clean_test = _without_labels(test_batches)
-    scorer.fit(clean_train)
+    fit_batches = train_batches if getattr(scorer, "uses_labels", False) else clean_train
+    scorer.fit(fit_batches)
     if isinstance(scorer, IsolationForestScorer):
         scorer.calibrate(clean_validation)
     scorer.reset_state()
@@ -222,6 +225,7 @@ def _run_id(
         "config": config.model_dump(mode="json"),
         "dataset_hash": dataset_hash,
         "model": model_name,
+        "model_hyperparams": load_model_hyperparams(model_name).identity(),
         "seed": seed,
         "alert_budget": alert_budget_per_million,
         "git_revision": git_revision(Path.cwd()),
@@ -326,6 +330,10 @@ def run_experiment(
             "test",
             feature_columns,
         )
+        feature_mean, feature_std = feature_statistics(train_batches)
+        train_batches = standardize(train_batches, feature_mean, feature_std)
+        validation_batches = standardize(validation_batches, feature_mean, feature_std)
+        test_batches = standardize(test_batches, feature_mean, feature_std)
         scorer = create_model(model_name, seed, config)
         protocol = execute_protocol(
             scorer,
@@ -482,6 +490,9 @@ def run_experiment(
             "redteam_label_rows": dataset_manifest["redteam_label_rows"],
             "redteam_join": dataset_manifest["redteam_join"],
             "feature_version": config.feature_version,
+            "feature_scaling": SCALING_VERSION,
+            "feature_mean": [float(value) for value in feature_mean],
+            "feature_std": [float(value) for value in feature_std],
             **threshold_payload,
             "alert_budget_per_million": alert_budget_per_million,
             "seed": seed,
@@ -664,6 +675,9 @@ def _derive_budget_run(
             "redteam_label_rows": dataset_manifest["redteam_label_rows"],
             "redteam_join": dataset_manifest["redteam_join"],
             "feature_version": config.feature_version,
+            "feature_scaling": source_manifest.get("feature_scaling"),
+            "feature_mean": source_manifest.get("feature_mean"),
+            "feature_std": source_manifest.get("feature_std"),
             **threshold_payload,
             "alert_budget_per_million": alert_budget_per_million,
             "seed": source.seed,

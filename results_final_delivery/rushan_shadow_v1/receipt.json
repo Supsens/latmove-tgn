@@ -1,0 +1,37 @@
+{
+  "files": {
+    "scenario1_benign": {
+      "git_blob": "760e4ca8dac0896f8a61f6bcf96b9f714d2df61b",
+      "sha256": "49bcb4d8a0475a0f7c63c2fd5666fb68ecc5b24fd691e1b201e353cfbd473289",
+      "url": "https://raw.githubusercontent.com/rushan-2024/AI-Driven_Network_Traffic_Analysis_and_Intrusion_Detection_System/c61909095db9d8dca7bb09157cccfc170e86f2fb/data/samples/scenario1_benign_auth.csv"
+    },
+    "scenario2_port_scan": {
+      "git_blob": "450aea7b2b20c081e084769c3cfe52473006fdb6",
+      "sha256": "3f70728c5057a1f2de883048e49398f96404ca7f4fb032e6f894ff29db9c8ba8",
+      "url": "https://raw.githubusercontent.com/rushan-2024/AI-Driven_Network_Traffic_Analysis_and_Intrusion_Detection_System/c61909095db9d8dca7bb09157cccfc170e86f2fb/data/samples/scenario2_port_scan_auth.csv"
+    },
+    "scenario3_dos": {
+      "git_blob": "fc0845c0c50bcef34d27d0e6150c8d1d084e78b4",
+      "sha256": "159ec07cf693a9c7c573a59c86424afac11adc3802464b3ca3432b93eb2ae247",
+      "url": "https://raw.githubusercontent.com/rushan-2024/AI-Driven_Network_Traffic_Analysis_and_Intrusion_Detection_System/c61909095db9d8dca7bb09157cccfc170e86f2fb/data/samples/scenario3_dos_auth.csv"
+    },
+    "scenario4_auth_failures": {
+      "git_blob": "d8bc7262a293f2586c3873e6bc6895e01131e078",
+      "sha256": "496b71af2dab00a239ac78bcde6ae438f71ccde170b232b37c74e1ae9f062d1c",
+      "url": "https://raw.githubusercontent.com/rushan-2024/AI-Driven_Network_Traffic_Analysis_and_Intrusion_Detection_System/c61909095db9d8dca7bb09157cccfc170e86f2fb/data/samples/scenario4_auth_failures_auth.csv"
+    },
+    "scenario5_ambiguous": {
+      "git_blob": "f2195a13c6e1e20474bc0af9554baaa2ec030f9d",
+      "sha256": "5e64eefe3b3cbe2d5931aa944371a9f9232f85277e468cc0237ca2290e4f1ea5",
+      "url": "https://raw.githubusercontent.com/rushan-2024/AI-Driven_Network_Traffic_Analysis_and_Intrusion_Detection_System/c61909095db9d8dca7bb09157cccfc170e86f2fb/data/samples/scenario5_ambiguous_auth.csv"
+    }
+  },
+  "label": "Publisher malicious/benign authentication; generated, not field path labels.",
+  "mapping": "All auth rows. Actual service as authentication_type; Network logon; whole UTC seconds. Login outcome is an observation. No attack type or username as model input.",
+  "outputs": {
+    "comparison.csv": "33d60f06404d18c23099bc43756a564db44dee539d4890ae1c463974e2956981",
+    "predictions.parquet": "d40d028e9beaa64976178d87a137eeec591773ac77827e346d73479cf084e35e"
+  },
+  "reset": "Cold state per scenario; no target training.",
+  "source_commit": "c61909095db9d8dca7bb09157cccfc170e86f2fb"
+}

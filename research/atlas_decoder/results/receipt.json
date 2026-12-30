@@ -1,0 +1,30 @@
+{
+  "outputs": {
+    "coefficients.csv": "b679fab76b2e3e79b8e1dae480c0e92b677c649a803ccbbc0057425165b77dda",
+    "diagnostics.csv": "51b68f70c8de9d19e3f5f5eea8bafa80491f86ff71a6186149fd6ab2a4d1388c",
+    "events.csv": "0505d30894aebe1ade6c74223557bf720145499d89320eb550e5d4271bc7d298",
+    "ledger.json.gz": "f72f2c90d239531d47e148e5dfc79ce5ae27a8af9b8998b54c873f74d5cb268e",
+    "queues.csv": "f6bace98f7d362ec47212ff996271271574c8add8aae013dba0f6ded4afdc897",
+    "summary.csv": "3403adfaeb231921a6e170c89da6961595b6c8f8e46c706d7dd8430196f7bce5",
+    "view.json": "d531946e97dc7372d4f4555f4086c81fbf6fc74606d4bbe2094424ce8f6458b1"
+  },
+  "python": "3.11.15",
+  "sources": {
+    "research/atlas_decoder/DESIGN.md": "650fdf858d52be23944d49fe45f74d00066eb5e7f15ea32eddf1e28307a0cb8b",
+    "research/atlas_decoder/decoder.py": "dd28665a526a4ddf9068f85f6877395f63fedf7f3c1ddad3b47e148b2978728c",
+    "research/atlas_decoder/replay.py": "1571a031f71feb0fb03bb0cc6452e1257729ddc33cd42af6afd2481651d7fc69",
+    "research/atlas_decoder/report.py": "8d33341d40d7200b7d878dfe8059ba45e7781b20d631408e913b1a3fc7d1a0e8",
+    "src/latmove_tgn/datasets/scenario_adapter.py": "74772e7d906475371d955decff02ade9303e2bbdf6d9ae104f40be5916b77126",
+    "src/latmove_tgn/datasets/scenario_pipeline.py": "b422809973f1e7f36115347e540f90451d0c0516284e9bdd25bbd758e940bd64",
+    "src/latmove_tgn/evaluation/thresholds.py": "c17e9538208729b3b863c109a646aac38d2d1dc015004535a16c64700f041f93",
+    "src/latmove_tgn/features/causal_features.py": "43d0666925f41fd9a2a619f54df87548c20f99a8e0ac31d9cc508a72c1604b66",
+    "src/latmove_tgn/models/base.py": "0b11289ba8d61bd4692736eb67d46e84420d40c09cd29ac18ca04118e6761c6b",
+    "src/latmove_tgn/models/tgn.py": "3c0a130cca0e7e5333096cea57682ae327d62eb8f3bc0bc2fe444024b2cde536"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.17.1",
+    "torch": "2.11.0+cu128"
+  }
+}

@@ -1,0 +1,5 @@
+dataset,grade,model,path_id,length,order_prefix,generated_prefix,ranked_prefix,reviewed_prefix,best_exact_shift_rank,generated_one_to_one,ranked_one_to_one,reviewed_one_to_one,first_start_one_to_one
+picodomain,public_host_time_auth,pair_rarity,PicoDomain-2019-07-20-pivots,3,1,1,0,0,,False,False,False,False
+picodomain,public_host_time_auth,history_xgb,PicoDomain-2019-07-20-pivots,3,1,1,0,0,,False,False,False,False
+picodomain,public_host_time_auth,tgnn,PicoDomain-2019-07-20-pivots,3,1,1,0,0,,False,False,False,False
+picodomain,public_host_time_auth,tgnn_xgb_stack,PicoDomain-2019-07-20-pivots,3,1,1,0,0,,False,False,False,False

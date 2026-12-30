@@ -1,0 +1,5 @@
+study,contrast,left,right,status,left_AP,right_AP,delta_AP,days_positive,days_equal,days_negative,days_undefined,descriptive_p2_5,descriptive_p97_5,defined_draws,undefined_draws
+lanl,primary_add_tgn_to_lr,meta_lr_tgn,meta_lr,defined,0.010404410855732104,0.01034960799077093,5.4802864961173495e-05,5,0,1,3,7.7925559277184e-06,0.00010895113752599097,499,1
+lanl,secondary_add_tgn_to_lr_xgb,meta_lr_xgb_tgn,meta_lr_xgb,defined,0.4630173478854846,0.4494203232370714,0.013597024648413225,4,0,2,3,0.002168567008601341,0.0328962985231283,499,1
+external,primary_add_tgn_to_lr,meta_lr_tgn,meta_lr,defined,0.7855187239299174,0.7914795025386511,-0.0059607786087336745,9,0,6,0,-0.008936044356590678,-0.0015245641547214513,500,0
+external,secondary_add_tgn_to_lr_xgb,meta_lr_xgb_tgn,meta_lr_xgb,defined,0.9624477517953227,0.962459811197003,-1.2059401680253323e-05,2,0,13,0,-1.5384898006201576e-05,-7.884640070721097e-06,500,0

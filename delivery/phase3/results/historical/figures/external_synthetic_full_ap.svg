@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="922" viewBox="0 0 876 922" role="img" aria-labelledby="title description" data-prevalence="0.47" data-source-table="external_synthetic/full_test.csv">
+  <title id="title">Full external authentication test: average precision</title>
+  <desc id="description">90,000 events; 42,300 authored positives. Constant-score AP: 0.4700. XGBoost (supervised): 0.9629041153376633; Logistic (frozen LANL): 0.829206191200146; Fixed XGBoost + TGN: 0.8187157957501132; Logistic (in-domain): 0.7915196901326927; Pair rarity: 0.7906912917563951; Static GraphSAGE: 0.7656495655232395; GRU: 0.7558515101930174; STAR-TGN without risk: 0.7537101817837262; STAR-TGN hybrid: 0.7536815693222899; STAR-TGN without path: 0.7497248597540763; TGN without edge features: 0.6868345023763854; Isolation Forest: 0.5193003077215035; TGN + GRU mean: 0.4915612169144722; Base TGN: 0.48270559084832204; TGN without time: 0.4507482506939055; TGN without memory: 0.4381800678634081; STAR-TGN without sequence: 0.3951040311382378; Attention TGN: 0.3951040311382378. Frozen logistic transfers from LANL; in-domain logistic is fitted to synthetic data. The blend includes supervised XGBoost. One simulation is not a production network.</desc>
+  <rect x="0" y="0" width="876" height="922" fill="#ffffff" />
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="28" font-size="12" fill="#086660" font-weight="bold" letter-spacing="1.3">PUBLIC SIMULATION</text>
+    <text x="32" y="66" font-size="32" fill="#172932" font-weight="bold">Full external authentication test</text>
+    <text x="33" y="94" font-size="18" fill="#465963">90,000 events  ·  42,300 authored positives</text>
+    <line x1="33" y1="121" x2="61" y2="121" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <text x="70" y="126" font-size="15" fill="#8b4910">Constant-score AP = prevalence (0.4700)</text>
+    <text x="32" y="161" font-size="15" fill="#465963" font-weight="bold">Model</text>
+    <text x="295" y="161" font-size="15" fill="#465963" font-weight="bold">Average precision (0–1)</text>
+    <text x="844" y="161" font-size="15" fill="#465963" text-anchor="end" font-weight="bold">AP</text>
+    <line x1="295.0" y1="174" x2="295.0" y2="772" stroke="#dae2e2" stroke-width="1" />
+    <text x="295.0" y="794" font-size="14" fill="#465963" text-anchor="middle">0</text>
+    <line x1="413.25" y1="174" x2="413.25" y2="772" stroke="#dae2e2" stroke-width="1" />
+    <text x="413.25" y="794" font-size="14" fill="#465963" text-anchor="middle">0.25</text>
+    <line x1="531.5" y1="174" x2="531.5" y2="772" stroke="#dae2e2" stroke-width="1" />
+    <text x="531.5" y="794" font-size="14" fill="#465963" text-anchor="middle">0.5</text>
+    <line x1="649.75" y1="174" x2="649.75" y2="772" stroke="#dae2e2" stroke-width="1" />
+    <text x="649.75" y="794" font-size="14" fill="#465963" text-anchor="middle">0.75</text>
+    <line x1="768.0" y1="174" x2="768.0" y2="772" stroke="#dae2e2" stroke-width="1" />
+    <text x="768.0" y="794" font-size="14" fill="#465963" text-anchor="middle">1</text>
+    <line x1="517.31000" y1="174" x2="517.31000" y2="772" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <g data-model="xgboost_supervised" data-ap="0.9629041153376633">
+      <text x="32" y="193" font-size="16" fill="#172932">XGBoost (supervised)</text>
+      <line x1="295" y1="188" x2="750.45365" y2="188" stroke="#086660" stroke-width="3" />
+      <circle cx="750.45365" cy="188" r="4.7" fill="#086660" />
+      <text x="844" y="193" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.9629</text>
+    </g>
+    <g data-model="logistic_frozen_lanl" data-ap="0.829206191200146">
+      <text x="32" y="226" font-size="16" fill="#172932">Logistic (frozen LANL)</text>
+      <line x1="295" y1="221" x2="687.21453" y2="221" stroke="#086660" stroke-width="3" />
+      <circle cx="687.21453" cy="221" r="4.7" fill="#086660" />
+      <text x="844" y="226" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.8292</text>
+    </g>
+    <g data-model="fixed_xgb_tgn" data-ap="0.8187157957501132">
+      <text x="32" y="259" font-size="16" fill="#172932">Fixed XGBoost + TGN</text>
+      <line x1="295" y1="254" x2="682.25257" y2="254" stroke="#086660" stroke-width="3" />
+      <circle cx="682.25257" cy="254" r="4.7" fill="#086660" />
+      <text x="844" y="259" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.8187</text>
+    </g>
+    <g data-model="logistic" data-ap="0.7915196901326927">
+      <text x="32" y="292" font-size="16" fill="#172932">Logistic (in-domain)</text>
+      <line x1="295" y1="287" x2="669.38881" y2="287" stroke="#086660" stroke-width="3" />
+      <circle cx="669.38881" cy="287" r="4.7" fill="#086660" />
+      <text x="844" y="292" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7915</text>
+    </g>
+    <g data-model="rarity" data-ap="0.7906912917563951">
+      <text x="32" y="325" font-size="16" fill="#172932">Pair rarity</text>
+      <line x1="295" y1="320" x2="668.99698" y2="320" stroke="#086660" stroke-width="3" />
+      <circle cx="668.99698" cy="320" r="4.7" fill="#086660" />
+      <text x="844" y="325" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7907</text>
+    </g>
+    <g data-model="static_graphsage" data-ap="0.7656495655232395">
+      <text x="32" y="358" font-size="16" fill="#172932">Static GraphSAGE</text>
+      <line x1="295" y1="353" x2="657.15224" y2="353" stroke="#086660" stroke-width="3" />
+      <circle cx="657.15224" cy="353" r="4.7" fill="#086660" />
+      <text x="844" y="358" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7656</text>
+    </g>
+    <g data-model="gru" data-ap="0.7558515101930174">
+      <text x="32" y="391" font-size="16" fill="#172932">GRU</text>
+      <line x1="295" y1="386" x2="652.51776" y2="386" stroke="#086660" stroke-width="3" />
+      <circle cx="652.51776" cy="386" r="4.7" fill="#086660" />
+      <text x="844" y="391" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7559</text>
+    </g>
+    <g data-model="star_tgn_hybrid_no_risk" data-ap="0.7537101817837262">
+      <text x="32" y="424" font-size="16" fill="#172932">STAR-TGN without risk</text>
+      <line x1="295" y1="419" x2="651.50492" y2="419" stroke="#086660" stroke-width="3" />
+      <circle cx="651.50492" cy="419" r="4.7" fill="#086660" />
+      <text x="844" y="424" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7537</text>
+    </g>
+    <g data-model="star_tgn_hybrid" data-ap="0.7536815693222899">
+      <text x="32" y="457" font-size="16" fill="#172932">STAR-TGN hybrid</text>
+      <line x1="295" y1="452" x2="651.49138" y2="452" stroke="#086660" stroke-width="3" />
+      <circle cx="651.49138" cy="452" r="4.7" fill="#086660" />
+      <text x="844" y="457" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7537</text>
+    </g>
+    <g data-model="star_tgn_hybrid_no_path" data-ap="0.7497248597540763">
+      <text x="32" y="490" font-size="16" fill="#172932">STAR-TGN without path</text>
+      <line x1="295" y1="485" x2="649.61986" y2="485" stroke="#086660" stroke-width="3" />
+      <circle cx="649.61986" cy="485" r="4.7" fill="#086660" />
+      <text x="844" y="490" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7497</text>
+    </g>
+    <g data-model="tgn_no_edge_features" data-ap="0.6868345023763854">
+      <text x="32" y="523" font-size="16" fill="#172932">TGN without edge features</text>
+      <line x1="295" y1="518" x2="619.87272" y2="518" stroke="#086660" stroke-width="3" />
+      <circle cx="619.87272" cy="518" r="4.7" fill="#086660" />
+      <text x="844" y="523" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.6868</text>
+    </g>
+    <g data-model="isolation_forest" data-ap="0.5193003077215035">
+      <text x="32" y="556" font-size="16" fill="#172932">Isolation Forest</text>
+      <line x1="295" y1="551" x2="540.62905" y2="551" stroke="#086660" stroke-width="3" />
+      <circle cx="540.62905" cy="551" r="4.7" fill="#086660" />
+      <text x="844" y="556" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.5193</text>
+    </g>
+    <g data-model="tgn_gru_mean" data-ap="0.4915612169144722">
+      <text x="32" y="589" font-size="16" fill="#172932">TGN + GRU mean</text>
+      <line x1="295" y1="584" x2="527.50846" y2="584" stroke="#086660" stroke-width="3" />
+      <circle cx="527.50846" cy="584" r="4.7" fill="#086660" />
+      <text x="844" y="589" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4916</text>
+    </g>
+    <g data-model="tgn" data-ap="0.48270559084832204">
+      <text x="32" y="622" font-size="16" fill="#172932">Base TGN</text>
+      <line x1="295" y1="617" x2="523.31974" y2="617" stroke="#086660" stroke-width="3" />
+      <circle cx="523.31974" cy="617" r="4.7" fill="#086660" />
+      <text x="844" y="622" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4827</text>
+    </g>
+    <g data-model="tgn_no_time" data-ap="0.4507482506939055">
+      <text x="32" y="655" font-size="16" fill="#172932">TGN without time</text>
+      <line x1="295" y1="650" x2="508.20392" y2="650" stroke="#086660" stroke-width="3" />
+      <circle cx="508.20392" cy="650" r="4.7" fill="#086660" />
+      <text x="844" y="655" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4507</text>
+    </g>
+    <g data-model="tgn_no_memory" data-ap="0.4381800678634081">
+      <text x="32" y="688" font-size="16" fill="#172932">TGN without memory</text>
+      <line x1="295" y1="683" x2="502.25917" y2="683" stroke="#086660" stroke-width="3" />
+      <circle cx="502.25917" cy="683" r="4.7" fill="#086660" />
+      <text x="844" y="688" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4382</text>
+    </g>
+    <g data-model="star_tgn_hybrid_no_sequence" data-ap="0.3951040311382378">
+      <text x="32" y="721" font-size="16" fill="#172932">STAR-TGN without sequence</text>
+      <line x1="295" y1="716" x2="481.88421" y2="716" stroke="#086660" stroke-width="3" />
+      <circle cx="481.88421" cy="716" r="4.7" fill="#086660" />
+      <text x="844" y="721" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.3951</text>
+    </g>
+    <g data-model="tgn_attn" data-ap="0.3951040311382378">
+      <text x="32" y="754" font-size="16" fill="#172932">Attention TGN</text>
+      <line x1="295" y1="749" x2="481.88421" y2="749" stroke="#086660" stroke-width="3" />
+      <circle cx="481.88421" cy="749" r="4.7" fill="#086660" />
+      <text x="844" y="754" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.3951</text>
+    </g>
+    <line x1="32" y1="814" x2="844" y2="814" stroke="#dae2e2" stroke-width="1" />
+    <text x="32" y="838" font-size="15" fill="#465963">Frozen logistic transfers from LANL; in-domain logistic is fitted to synthetic data.</text>
+    <text x="32" y="858" font-size="15" fill="#465963">The blend includes supervised XGBoost. One simulation is not a production network.</text>
+    <text x="32" y="903" font-size="13" fill="#465963">Source: external_synthetic/full_test.csv</text>
+  </g>
+</svg>

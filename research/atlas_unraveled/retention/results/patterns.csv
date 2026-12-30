@@ -1,0 +1,10 @@
+site,authentication_type,logon_type,success,self_loop,tier_42,tier_43,tier_44,rows,tags
+unraveled,NTLM,Network,True,False,1,1,1,1011,0
+unraveled,Negotiate,Interactive,False,False,6,6,6,226,0
+unraveled,Negotiate,Interactive,False,True,8,8,9,2,1
+unraveled,Negotiate,Interactive,True,True,7,7,7,20,0
+unraveled,Negotiate,Interactive,True,True,7,7,8,24,0
+unraveled,Negotiate,NetworkCleartext,False,False,5,5,5,39,23
+unraveled,Negotiate,NetworkCleartext,True,False,3,3,3,1043,0
+unraveled,SSH,RemoteInteractive,True,False,2,2,2,1079,0
+unraveled,SSH,RemoteInteractive,True,True,4,4,4,4,3

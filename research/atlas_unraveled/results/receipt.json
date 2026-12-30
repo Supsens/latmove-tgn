@@ -1,0 +1,32 @@
+{
+  "protocol": "989b27559c4967710a0c1c3e2eae74692f4e242633302dbdc80099e8e74854c6",
+  "sources": "648bf79b446b25d27e902ab64b994e462e956a5bbdac3967482da2b6034e8988",
+  "adapter": "6a5506d34afbb66c5daddebafbddff8eb2ab1da1feb97bd12d1215662dcdc58e",
+  "mapping": "6df57219d6b6570f06753d47c06a128887c0e548744ca26acb3e41d6366ddc65",
+  "inputs": {
+    "research/atlas_joint/results/receipt.json": "6ca8fc9747879c310fe77b095b654a13db372b3950776b5819738329068c5b29",
+    "results_final_delivery/supervised_temporal_shadow/network.py": "9e333ef85bdb47e0684dc95ec8cbfc7796c385af38dfca828d9316cfcd5cfcef",
+    "research/atlas_public/score.py": "eb239de5b0c4ad833ee391720bb5e9466db06f35fed8158490634843cde5213f",
+    ".build/unraveled-shadow-data/partial-standard-v1/events.parquet": "5bec762f94655882d71b2da0d901f9a0ea67307c7236f80133d8787ca47f6c43",
+    "research/atlas_public/ranks.json.gz": "3c29a791f67e1eb4aac87de48f560662abf6afb073f2478894b677c91394b73c",
+    "research/atlas_joint/results/validation.parquet": "a7afe045e8ca64a07678d5e810920cd3f7a5007fdeb2f2e7b7804e8ede9f333d",
+    "research/atlas_joint/results/auth-42.npz": "d683c9bb45d0b90e02bd83bbc2eff45a303b97b88fa1ff41047e646d3d99f24c",
+    "research/atlas_joint/results/auth-43.npz": "b5ac8e9abba2853a35848e747b063e56ac05c028777725020316141469a4be89",
+    "research/atlas_joint/results/auth-44.npz": "5fb490492f032877edc99cf73bc15f03d6a7c577e5c22a120c0ead55758e4625",
+    "research/atlas_joint/results/joint-42.npz": "00fc435dbf57edbbd73057d9323027bcbe45859c181756538910b533c2f065c5",
+    "research/atlas_joint/results/joint-43.npz": "ce7548ed1ccfae029b3f9579a63a8ab3499b83cdd150241bd7695c6e82c5468d",
+    "research/atlas_joint/results/joint-44.npz": "f9088af3820f348c347d129b6f94660ba5f050c4c1048e4b2c9eaa6ef807acb9"
+  },
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "torch": "2.11.0+cu128",
+  "polars": "1.43.2",
+  "outputs": {
+    "files.csv": "d6e1f06b66bff26e59922ccc3ee76fb454f74e752ca9f7c10a326d6eec6f66df",
+    "cohorts.csv": "5c49a92ed5995e360df61fa6256c12de17eaa4ecf098d3ef21b50d7c60331482",
+    "counts.csv": "c92c3d721ee662823fba2d53ca1e3fca99fb6fc181730a22fe4b1b3163dd4982",
+    "runs.csv": "16139277b373b64a611680287947b1037a7a11146bac12f00889feebad269b55",
+    "scores.csv.gz": "62688cefc59a6e1a8f6180f5fbc3ff257247436ef3421c37abd74871f0f578ce",
+    "summary.json": "c154ac1dd3cd062309acb9d94416e7fb4a153c4e6dfe58fb7ea9cd707dfe9a4c"
+  }
+}

@@ -1,0 +1,71 @@
+\section{Base TGN and supervised XGBoost on archived scores}\label{sec:xgbfusion}
+
+This comparison is distinct from the five-seed corrected-TGN and rarity pilot.
+It pairs the archived base TGN with the supervised XGBoost control on one matched
+seed (42). The two prediction vectors align on 100,052 validation events and
+250,050 test events, of which 50 test events have published positive annotations.
+XGBoost had access to training labels; the self-supervised TGN did not use
+them in its fitting objective. The combination reuses both frozen prediction
+vectors, with no additional fitting, inference rerun, or tuning of weights.
+
+For each model $m$, a score $s$ is mapped to its right-continuous empirical
+percentile $\widehat F_m(s)$, the fraction of that model's validation scores less
+than or equal to $s$. This mapping is fit on validation scores alone, not on the
+test score distribution. The fusion is the fixed arithmetic mean of the two
+percentiles. Standalone arms retain their original raw scores. Every method is
+compared at its own frozen threshold for the same 1,000-alerts-per-million
+validation target. Thus the design does not require test-set ranks, but a test
+result still cannot establish deployed performance.
+
+\begin{table}[!htbp]
+\tcap{tab:xgbfusion}{Seed-42 retrospective test outcomes. Unmatched events have no published positive annotation and are not verified benign.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+Method & AP & F1 & Precision & Recall & Positive & Unmatched \\
+\midrule
+\CalibratedFusionRows
+\bottomrule
+\end{tabularx}}%
+\end{table}
+
+All arms flag 100 validation events. On test, the blend ranks above base TGN but
+falls below supervised XGBoost in AP (.064094 versus .631668). It flags 18 of
+the 50 positives with 494 unmatched alerts, versus 37 positives and 115 unmatched
+alerts for XGBoost. On this split and operating point, adding TGN harms the stronger
+constituent; the result is not evidence that fusion is preferable to XGBoost.
+
+The test partition was previously examined. This is a one-seed retrospective
+comparison with a supervised constituent, not an independently sealed holdout,
+a five-seed estimate, or a comparison against the streaming deployment. The
+matched result does not justify applying the ensemble to a new site or deciding
+its threshold after seeing test results.
+\subsection{Does TGN add information to logistic regression?}
+The fixed-percentile experiment tested an equal-weight rule. A separate follow-up asks whether the TGN score contains information beyond a supervised logistic score, and whether it adds anything once XGBoost is available. The component models remain frozen. This is supervised score fusion, not end-to-end graph training or a claim that the TGN alone makes the final decision.
+
+We fixed the four meta-heads before calculating their new test outcomes: logistic score alone; logistic plus TGN; logistic plus XGBoost; and all three scores. Each uses the same L2-regularized logistic head ($C=1$, unweighted classes). Bounded scores are clipped to $[10^{-6},1-10^{-6}]$ and transformed to log odds, without assuming that the component scores are calibrated probabilities. For each dataset separately, the first two thirds of the chronological validation records supply the means, scales and fitting labels. The split moves to the start of a timestamp group to prevent equal-time events from crossing it. The later validation records supply the 1,000-per-million threshold; no model is refitted after that point. The three raw component rankings are reported as controls. We use the in-domain supervised logistic component: 33 fields in the enriched LANL study and eleven fields in the simulation.
+
+The decisive comparison is between heads that differ only by the addition of TGN. We also compare against raw XGBoost to distinguish incremental information from the strongest individual detector. These are retrospective experiments: results for the original components on these same benchmark splits were known when the new question was asked. Time-ordered fitting prevents direct leakage from test labels but cannot turn those previously examined benchmarks into untouched external replications.
+
+Sensitivity is evaluated by reweighting complete test days rather than treating individual events or multiple fits on the same split as independent replicates. For both matched contrasts we use the same day multiplicities within each of 500 draws (PCG64 seed 20261124), recompute pooled AP, and exclude draws without a defined positive-class AP. The percentile range describes dependence on the observed mixture of days; it is not a confidence interval for performance at a different site.
+
+\begin{table}[!htbp]
+\tcap{tab:logitfusion}{Seven frozen-score arms. AP uses the full test ranking; counts are annotation matches / unmatched reviews at the threshold chosen on the later validation suffix.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{LANL} & \multicolumn{2}{c}{Public simulation}\\
+Arm & AP & Counts & AP & Counts \\
+\midrule
+Raw logistic & .010398 & 15 / 1,688 & .791520 & 413 / 65\\
+Raw base TGN & .001871 & 0 / 882 & .482706 & 543 / 1,266\\
+Raw XGBoost & .631668 & 39 / 295 & .962904 & 306 / 0\\
+Logistic head: LR only & .010350 & 15 / 1,688 & .791480 & 413 / 65\\
+LR + base TGN & .010404 & 15 / 1,693 & .785519 & 547 / 121\\
+LR + XGBoost & .449420 & 41 / 1,338 & .962460 & 215 / 0\\
+LR + XGBoost + base TGN & .463017 & 41 / 1,272 & .962448 & 216 / 0\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+On LANL the primary addition of base TGN to LR changed AP by only $+.000055$. Its addition to LR plus XGBoost changed AP by $+.013597$: 66 fewer unmatched reviews for the same count of 41 matches. The latter contrast favored adding the graph on four of six evaluable days; three days had no positives. Its paired day-reweighting range was $[+.002169,+.032896]$ (499 defined draws). The graph-score coefficient in this three-score head was negative: the contribution was conditional on the other scores, not a simple positive vote. Raw XGBoost still ranked highest; the three-score head recovered two more annotations but required 977 more unmatched reviews than raw XGBoost.
+
+On the public simulation, adding TGN to LR reduced AP by .005961. With XGBoost already present it changed AP by $-.000012$, with a day-reweighting range of $[-.0000154,-.0000079]$ (500 defined draws). Thus the LANL ranking benefit did not replicate. The later validation suffix had a workload cap of 33 records on LANL and six on the simulation. Only one LANL suffix record had a published positive annotation. Raw XGBoost has different operating counts than in Table~\ref{tab:xgbfusion} because this follow-up chose its threshold on that shorter suffix. Earlier base-model checkpoint selection could use the original validation split; the prefix/suffix separation applies to these new heads and thresholds. No held-out ranks or labels were used to fit them.

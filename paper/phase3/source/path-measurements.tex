@@ -1,0 +1,43 @@
+\begin{table}[!htbp]
+\tcap{tab:phasepath}{Path-first waterfall at retrospective top five distinct host routes per eight-hour shift. Auth and TCP are alternative evidence views of the same public reference. Pairs in the ranked column give rarity/TGNN versus history tree/stack. End-to-end fractions use completed references.}
+{\small\setlength{\tabcolsep}{3.4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrrrr@{}}
+\toprule
+Evidence & Documented & Failed & In order & Generated & Ranked & Reviewed & Shifts \\
+\midrule
+\PhasePathRows
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[!htbp]
+\tcap{tab:phasepathload}{Retained candidate inventory and realized route workload; equal counts for all four arms in each row do not imply identical case contents. Unmatched routes have not been adjudicated as benign.}
+{\small\setlength{\tabcolsep}{3.4pt}\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Evidence & Eligible & Candidates & Ranked routes & Reviews/arm & First start \\
+\midrule
+\PhasePathWorkload
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The authentication ceiling remains zero for the complete route, although a one-hop prefix is present in generated candidates. Conditional recall given an observable route is undefined for that view. In TCP, all three directed hops are observable in order, but the generator retains only a compatible two-hop prefix. The separate terminal-beam audit finds \TcpPrefixCount\ compatible retained two-hop candidates and \TcpValidExtensions\ valid extensions to the single compatible final record (inter-hop gap \TcpGap\ s). All \TcpTerminalKept\ retained three-hop candidates at that terminal start at least \TcpTerminalStartLead\ s later than the compatible start. The shorter-span rule prunes the complete route \emph{before} any detector ranking. Neither public prefix survives ranked representation at its sensor grade. The synthetic fixture has all completed references in the shared generated inventory, most survive deduplication, and the fixed review budget admits no exact path under any scoring rule. These are different failure stages; equal review counts do not establish equal detector quality.
+
+This archived-score diagnostic uses historical evidence files as inputs: it verifies the saved scored Parquet digest and seals the label-free candidate/ranking outputs; the separate evaluation stage verifies those digests before reading the reference. Job separation makes accidental truth access less likely; it does not create independent prospective adjudication. Recovering a host/time sequence would not validate a login detector, and recovery in the fixture would not validate its transfer to real environments.
+
+\section{A matched two-hop prefix head on disjoint synthetic families}\label{sec:prefixhead}
+We tested whether frozen TGNN event channels add value to a specific path classifier on the fixture. The development input is generator seed 2026 before relative second 115,200, covering six families. The evaluation is seed 2027 from second 147,600 onward, covering four other families. The exclusion applies to these path-head fits, not to the frozen event encoders' full pretraining history. The same simulator underlies both seeds. This endpoint uses the first two ordered event IDs of an entirely successful reference, not arbitrary windows, partial credit for matching host names, or the complete incident. Nonmatches are treated as negatives only for the exact/known fixture target, not as independently adjudicated benign patterns.
+
+Both classifier arms use the same causal two-hop inventory, labels, split, and XGBoost configuration (60 trees, depth three, learning rate .07, fixed seed 42, single thread, no tuning). Both see the inter-hop gap, two strict-prior directed-pair rarity values and the two frozen history-XGBoost event scores. The augmented arm adds the corresponding two frozen multi-source TGNN scores. No route name, host identifier, technique, or campaign field enters either head. This is a comparison of input channels with the classifier held fixed, rather than replacing the head and its inputs together. The candidate-level AP precedes route deduplication; the reviewed endpoint uses one representative per distinct directed route, at most five in the single eight-hour test shift.
+
+\begin{table}[!htbp]
+\tcap{tab:prefixresult}{Matched synthetic prefix-head test. AP uses the shared, pre-deduplication two-hop candidate inventory. The final column is exact event-ID prefix hits among documented successful prefixes; four hits do not mean four complete routes.}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Same tree head, with & Candidates & Candidate AP & Reviewed & Exact prefixes \\
+\midrule
+\PhasePrefixRows
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The augmentation retrieves \PrefixHits\ exact prefixes at the same realized case count for this replay. The result establishes a bounded synthetic prefix signal. It is exploratory and same-generator, with a single shift and fixed historical event encoders, not a validated incident-level effect or a demonstrated generalization to an unseen family across training and pretraining. The split receipt additionally gives training candidate and positive counts; the family counts separate the mixed per-family outcomes. Do not compare the prefix model's recall directly with the preceding complete-path null.

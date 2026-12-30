@@ -1,0 +1,13 @@
+{
+  "scope": "Exports of archived experiments; regeneration does not retrain models.",
+  "verified_files_this_build": {},
+  "errors": {
+    "benchmark": "Historical LANL benchmark evidence is missing: need results_final_matrix/lanl/lanl_per_seed_all.csv, or both results_final_matrix/lanl/lanl_final_summary.csv and results_final_matrix/lanl/lanl_per_seed_means.csv",
+    "corrected_control": "Saved corrected-feature evidence is missing: results_tgn_jev_study/robustness_cpu/seed42/receipt.json",
+    "fusion": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\nitro\\\\OneDrive\\\\Desktop\\\\MajorProject\\\\results_final_delivery\\\\verification\\\\pytest-audit-expanded\\\\test_missing_inputs_do_not_gen0\\\\results_tgn_jev_study\\\\mentor_fusion\\\\PLAN-2026-11-24.md'",
+    "flow": "Focused-flow evidence unavailable: docs/phase2/evidence/kaggle-task1-20261124/audited-inventory.json",
+    "xgb_fusion": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\nitro\\\\OneDrive\\\\Desktop\\\\MajorProject\\\\results_final_delivery\\\\verification\\\\pytest-audit-expanded\\\\test_missing_inputs_do_not_gen0\\\\results_tgn_jev_study\\\\xgb_tgn_fixed\\\\summary.json'",
+    "kev": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\nitro\\\\OneDrive\\\\Desktop\\\\MajorProject\\\\results_final_delivery\\\\verification\\\\pytest-audit-expanded\\\\test_missing_inputs_do_not_gen0\\\\results_tgn_jev_study\\\\kev_pointer_rtx3050_seed42\\\\metrics.json'"
+  },
+  "studies": {}
+}

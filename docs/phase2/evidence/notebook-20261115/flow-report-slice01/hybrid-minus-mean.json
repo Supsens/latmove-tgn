@@ -1,0 +1,7 @@
+{
+  "per_seed": [],
+  "uncertainty": {
+    "state": "pending",
+    "reason": "all five aligned seed pairs are required"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "run_id": "gru-s44-holdPassTheHash-b50000-31cae2d610",
+  "dataset": "authchain",
+  "scenario_path": "data/scenarios/authchain-v2/authchain.csv",
+  "scenario_digest": "17f6c6355a931d1433556d12bc667c11959c1e8e384a147f9a8e9c24cf1a8825",
+  "train_end": 115200,
+  "validation_end": 147600,
+  "known_techniques": [
+    "RDP",
+    "SMB",
+    "WinRM",
+    "PsExec",
+    "ScheduledTask",
+    "ServiceInstall"
+  ],
+  "held_out_technique": "PassTheHash",
+  "model_name": "gru",
+  "seed": 44,
+  "alert_budget_per_million": 50000,
+  "alert_threshold_rule": {
+    "configured_budget_per_million": 50000,
+    "validation_event_count": 1339,
+    "target_alert_count": 66,
+    "achieved_alert_count": 66,
+    "achieved_validation_alerts_per_million": 49290.51530993279,
+    "threshold": 0.8539615869522095,
+    "threshold_semantics": "inclusive"
+  },
+  "train_event_count": 4461,
+  "validation_event_count": 1339,
+  "test_event_count": 954,
+  "standardize_features": true,
+  "has_risk_trail": false,
+  "test_path_count": 30,
+  "alert_count": 36,
+  "path_count": 4,
+  "feature_mean": [
+    0.23716655458417396,
+    3504.4965254427257,
+    3365.155794664873,
+    1.0607487110513338,
+    1.9237839049540462,
+    0.07254745477942096,
+    1.8426361802286484,
+    2.9937233804079804,
+    0.0,
+    0.07375028020623178,
+    6550.916610625421
+  ],
+  "feature_std": [
+    0.5266018645100385,
+    4847.508228176241,
+    6309.529852926292,
+    1.0448941945950676,
+    1.6863500234627709,
+    0.10192920327261423,
+    0.8180778832825176,
+    1.1855273352766191,
+    1.0,
+    0.2613640686393857,
+    17711.267350096685
+  ]
+}

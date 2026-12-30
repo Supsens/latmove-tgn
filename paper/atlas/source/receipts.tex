@@ -1,0 +1,105 @@
+\section{Supplementary study of benign service calls}
+\label{sec:linkage}
+This appendix concerns service requests with known parentage. Its measurements are separate from the intrusion experiments. Following the distinction between carrying trace context~\cite{dapper} and inferring mappings from timing~\cite{traceweaver}, we withheld transaction IDs and response intervals from the ranker and used them to check its decisions.
+
+\exhibit{example}{An actual collision from the first confirmation block. The caller's receipts link the earlier fulfillment request to the outgoing call. A higher score admits the unrelated request instead. Abbreviated event IDs distinguish occurrences on this same route.}{fig:example}
+\subhead{From two observations to one unit of review}
+A proposal pairs successful records $A\!\to\!B$ and $B\!\to\!C$ at distinct hosts in one block with $0<t_2-t_1\leq24$ hours. We retain up to 32 eligible predecessors per terminal, preferring smaller gaps and resolving ties by a stable identifier hash. Time ties cannot establish sequence.
+
+We sort candidates by score, break ties by candidate ID and keep at most $c$ occurrences per ordered host triple. The first $k$ remaining pairs per block enter review. Each costs one slot, even if another pair shares its terminal. Let $N$ be the number of reference pairs, $G$ the number generated, $M_c$ those retained under the route cap and $H_{c,k}$ the exact hits in review. Then
+\begin{equation}
+ N-H_{c,k}=\underbrace{(N-G)}_{\text{search}}+
+ \underbrace{(G-M_c)}_{\text{route selection}}+
+ \underbrace{(M_c-H_{c,k})}_{\text{review cutoff}} .
+ \label{eq:loss}
+\end{equation}
+Yield divides hits by occupied slots. Recall divides by $N$. If $g_{br}$ counts generated references on route $r$ in block $b$, the best possible hit count is
+\begin{equation}
+ O_{c,k}=\sum_b\min\left\{k,\ \sum_r\min(c,g_{br})\right\}.
+ \label{eq:bound}
+\end{equation}
+Each route contributes at most its capped count and each block at most $k$. Ranking every reference first attains this bound because shared events are allowed. If representatives are fixed instead, write $m_b$ for the number of true pairs retained in block $b$. Then the best possible reorder achieves $U_{c,k}=\sum_b\min(k,m_b)$, since slots cannot move between blocks. Comparing $H_{c,k}\leq U_{c,k}\leq O_{c,k}$ isolates the losses still recoverable by reordering alone.
+
+\subhead{Why timing and identity are insufficient}
+Both proposed pairs in Figure~\ref{fig:example} describe the same directed route and end at the same event. Each changes the principal. One first request is an independent call with no downstream work. The other includes the downstream call before it returns. Only the caller's completion journal distinguishes these histories unambiguously.
+\clearpage
+
+\section{Controlled transactions and frozen models}
+\subhead{A reference channel outside the ranker}
+Eight logical services on one Windows host exchanged authenticated requests over loopback. A receiving service logged its observation and returned its event ID. For a two-call job the relay issued the second request before completing the first. A caller journal recorded returned IDs, request intervals, endpoints, outcomes and transaction membership. Reconciliation checked both records and containment of the second request inside the first. The ranker saw passive observations without transaction keys, operation names, response intervals or step numbers.
+
+Each block contained 32 such jobs and 64 independent calls, yielding 128 observations with up to eight jobs in flight. Each of eight routes occurred four times. Four routes preserved the principal and four changed to a service account. Blocks drained before the next began. The same application supplied both recording channels, so a shared instrumentation error remains possible.
+
+\subhead{Development, confirmation and replication}
+Two 12-block captures on route set A became development data after inspection. Fast traffic used 1--3\,ms between submissions and 6--14\,ms of relay delay. Slow traffic used 20--40\,ms and 0.5--2.5\,s. With times floored to seconds, only 7 and 363 of 384 true pairs entered their respective inventories. Native precision admitted every reference in both. We used native time for all subsequent comparisons.
+
+We fit a class-balanced logistic model on 22,669 development candidates, including 768 positives. We standardized on these rows, used an L2 penalty ($C=1$) and fit by L-BFGS. The \emph{full} score combines the frozen continuity output from the simulated prefix task with six local features. The \emph{local} ablation refits on precisely those six features alone. Neither takes literal host IDs as predictors.
+
+\begin{tabulate}{Logistic coefficients per development standard deviation. Counts use successful non-self events strictly inside the gap. The relative gap divides elapsed time by the median of up to eight preceding positive relay intervals. Missing history gives zero.}{tab:coef}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\term{Feature} & \term{Full} & \term{Local}\\\midrule
+\CoefficientRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+The fitted coefficient on elapsed time is positive after adjustment for other features. For pairs with the same intervening event counts, a longer gap may indicate slower local traffic. The shortest-gap rule ignores those counts. These coefficients describe conditional associations.
+
+We froze the full model before a 12-block confirmation on eight new routes (set B), 10--20\,ms submissions and 0.12--0.65\,s relay delays. The next recording crossed A and B with fast and slow cadences in four cycles. Each cycle used one offered-workload seed across four three-block batches, restarted services between batches and rotated condition order across cycles. All 48 blocks came from the same host.
+\clearpage
+
+\section{What improved the five-pair queue?}
+
+\subhead{Planned comparisons and retrospective controls}
+Before the crossed recording, a local protocol fixed the full versus continuity comparison at $c=1,k=5$ and the secondary full-model test allowing repeats. It specified all four cells. Score and queue hashes were recorded before matching receipts. This was a local design record, without public preregistration.
+
+We subsequently tested the local ablation, a lookup table and shortest positive gap. The lookup uses known principal equality and $\lfloor\log_2(1+n)\rfloor$, where $n$ counts intervening successful events anywhere in the block. Each development bin with $a$ exact pairs among $m$ candidates receives $(a+1)/(m+2)$. Empty bins use the smoothed overall rate. These controls and the budget sweep reuse known evaluation data.
+
+\begin{tabulate}{Receipt-verified pairs in 60 reviews per condition (384 references each). The last row combines only the four replication cells. All models see the same proposals. Gap orders by shortest positive elapsed time.}{tab:crossed}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\term{Condition} & \term{Continuity} & \term{Full} & \term{Local} & \term{Lookup} & \term{Gap}\\\midrule
+\CrossedRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+On confirmation, full and continuity retrieved disjoint sets of 16 and seven true pairs. On replication they shared only three proposals, two of them true. Full won 33 blocks, tied five and lost ten. Its gains in the four cycles were 16, 13, eight and 14 hits in 60 reviews each. Omitting one cycle at a time left gains of 35--43 in 180 reviews. This sensitivity analysis preserves the shared workload seeds and makes no claim about variation across sites.
+
+\exhibit{budget}{Exact matches across the 48 replication blocks at one occurrence per route. The right panel magnifies the paired difference between the two logistic models. Each step in budget adds 48 reviews.}{fig:budget}
+
+The full and local queues shared 230 of 240 proposals and 89 exact hits. Only two hits were exclusive to full and three to local. They tied in 45 blocks. Dropping the entire upstream score changed little here. The comparison with continuity alone therefore cannot attribute the improvement to the graph model.
+\clearpage
+
+\section{The cost of one occurrence per route}
+
+\subhead{Separating unavoidable losses from ranking errors}
+Every one of the 1,536 confirmed pairs entered the 44,730 replication proposals. With eight true routes per block, at most $48\times8=384$ transactions could represent their route under $c=1$. At five reviews the ceiling fell to 240, or 15.63\% recall. The full model returned 91 hits, giving 37.92\% yield and 5.92\% recall. The apparent disparity comes from the denominators.
+
+The full model retained 232 true representatives. Of the 1,304 references eliminated at route selection, at least 1,152 would have been eliminated even if all eight representatives per block had been chosen correctly. The remaining 152 quantify unused capacity at that stage. Another 141 true representatives fell below the cutoff. These counts in Eq.~\eqref{eq:loss} describe where a reference left the queue. They do not predict how many would reach review if one stage changed.
+
+\begin{tabulate}{Effect of allowing repeated routes on the 48 replication blocks. Each occurrence consumes one review. Distinct routes are counted within blocks and summed. The ceiling in Eq.~\eqref{eq:bound} assumes perfect knowledge of which generated pairs match.}{tab:cap}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+\term{Model} & \term{Route policy} & $k$ & \term{Reviews} & \term{Routes} & \term{Ceiling} & \term{Hits}\\\midrule
+\CapRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+With the full model's representatives fixed, the blockwise bound $U_{1,5}$ is 206. Even a perfect reordering could recover only 115 additional hits because some blocks retained fewer than five true pairs. This gives an alternative accounting of the 1,445 misses,
+\begin{equation}
+\underbrace{1{,}536-240}_{\text{finite capacity}}+
+\underbrace{240-206}_{\text{choice of occurrence}}+
+\underbrace{206-91}_{\text{ordering}}=1{,}445.
+\end{equation}
+For continuity the corresponding reordering ceiling is only 121, and for local it is 204.
+
+At five reviews the two policies have the same theoretical ceiling. Allowing repeated routes in the full ranking added 20 true pairs but displaced 15 others. The net gain of five cost 44 distinct route presentations. For continuity the same policy change lost eight hits. At ten reviews the cap itself becomes binding even for an oracle, since there are only eight true routes. With repeats, full gained 24 hits over its capped queue at this larger budget.
+
+\subhead{What occupied the other slots?}
+The receipts resolve all 149 nonmatches in the five-slot full queue. In 56 cases the calls came from different two-call jobs. In 65, one call was independent, as in Figure~\ref{fig:example}. The remaining 28 paired two independent calls. Knowing that a call participates in some transaction would still leave the first group unresolved.
+
+Of the 768 transactions that changed principal, full retrieved 37 and local retrieved 38. Continuity and the lookup retrieved none. With fixed tie order, the lookup nevertheless led both logistic models on fast B. Because identity policy was fixed by route, this contrast cannot isolate a causal effect of principal changes.
+\clearpage

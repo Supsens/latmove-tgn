@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="460" viewBox="0 0 876 460" role="img" aria-labelledby="title description" data-prevalence="0.35" data-source-table="lanl_kev/frozen_queue.csv">
+  <title id="title">LANL: validation queue reranking: average precision</title>
+  <desc id="description">100 events; 35 annotation matches. Constant-score AP: 0.3500. XGBoost (gate score): 0.7653031307659544; Base TGN: 0.4670525671128381; Kev (tuned head): 0.45608717960179923; Kev (released): 0.45372818750034266. The gate selects 100 of 100,052 validation events and reaches 35 of 52 annotation matches. These ranks change only the order of already selected events, not membership or alert volume.</desc>
+  <rect x="0" y="0" width="876" height="460" fill="#ffffff" />
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="28" font-size="12" fill="#086660" font-weight="bold" letter-spacing="1.3">CONDITIONAL ON THE FROZEN XGBOOST GATE</text>
+    <text x="32" y="66" font-size="32" fill="#172932" font-weight="bold">LANL: validation queue reranking</text>
+    <text x="33" y="94" font-size="18" fill="#465963">100 events  ·  35 annotation matches</text>
+    <line x1="33" y1="121" x2="61" y2="121" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <text x="70" y="126" font-size="15" fill="#8b4910">Constant-score AP = prevalence (0.3500)</text>
+    <text x="32" y="161" font-size="15" fill="#465963" font-weight="bold">Model</text>
+    <text x="295" y="161" font-size="15" fill="#465963" font-weight="bold">Average precision (0–1)</text>
+    <text x="844" y="161" font-size="15" fill="#465963" text-anchor="end" font-weight="bold">AP</text>
+    <line x1="295.0" y1="174" x2="295.0" y2="310" stroke="#dae2e2" stroke-width="1" />
+    <text x="295.0" y="332" font-size="14" fill="#465963" text-anchor="middle">0</text>
+    <line x1="413.25" y1="174" x2="413.25" y2="310" stroke="#dae2e2" stroke-width="1" />
+    <text x="413.25" y="332" font-size="14" fill="#465963" text-anchor="middle">0.25</text>
+    <line x1="531.5" y1="174" x2="531.5" y2="310" stroke="#dae2e2" stroke-width="1" />
+    <text x="531.5" y="332" font-size="14" fill="#465963" text-anchor="middle">0.5</text>
+    <line x1="649.75" y1="174" x2="649.75" y2="310" stroke="#dae2e2" stroke-width="1" />
+    <text x="649.75" y="332" font-size="14" fill="#465963" text-anchor="middle">0.75</text>
+    <line x1="768.0" y1="174" x2="768.0" y2="310" stroke="#dae2e2" stroke-width="1" />
+    <text x="768.0" y="332" font-size="14" fill="#465963" text-anchor="middle">1</text>
+    <line x1="460.55000" y1="174" x2="460.55000" y2="310" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <g data-model="xgboost" data-ap="0.7653031307659544">
+      <text x="32" y="193" font-size="16" fill="#172932">XGBoost (gate score)</text>
+      <line x1="295" y1="188" x2="656.98838" y2="188" stroke="#086660" stroke-width="3" />
+      <circle cx="656.98838" cy="188" r="4.7" fill="#086660" />
+      <text x="844" y="193" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7653</text>
+    </g>
+    <g data-model="base_tgn" data-ap="0.4670525671128381">
+      <text x="32" y="226" font-size="16" fill="#172932">Base TGN</text>
+      <line x1="295" y1="221" x2="515.91586" y2="221" stroke="#086660" stroke-width="3" />
+      <circle cx="515.91586" cy="221" r="4.7" fill="#086660" />
+      <text x="844" y="226" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4671</text>
+    </g>
+    <g data-model="kev_tuned" data-ap="0.45608717960179923">
+      <text x="32" y="259" font-size="16" fill="#172932">Kev (tuned head)</text>
+      <line x1="295" y1="254" x2="510.72924" y2="254" stroke="#086660" stroke-width="3" />
+      <circle cx="510.72924" cy="254" r="4.7" fill="#086660" />
+      <text x="844" y="259" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4561</text>
+    </g>
+    <g data-model="kev_released" data-ap="0.45372818750034266">
+      <text x="32" y="292" font-size="16" fill="#172932">Kev (released)</text>
+      <line x1="295" y1="287" x2="509.61343" y2="287" stroke="#086660" stroke-width="3" />
+      <circle cx="509.61343" cy="287" r="4.7" fill="#086660" />
+      <text x="844" y="292" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4537</text>
+    </g>
+    <line x1="32" y1="352" x2="844" y2="352" stroke="#dae2e2" stroke-width="1" />
+    <text x="32" y="376" font-size="15" fill="#465963">The gate selects 100 of 100,052 validation events and reaches 35 of 52 annotation matches.</text>
+    <text x="32" y="396" font-size="15" fill="#465963">These ranks change only the order of already selected events, not membership or alert volume.</text>
+    <text x="32" y="441" font-size="13" fill="#465963">Source: lanl_kev/frozen_queue.csv (split: validation)</text>
+  </g>
+</svg>

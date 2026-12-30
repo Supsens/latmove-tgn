@@ -1,0 +1,22 @@
+{
+  "run_id": "gru-s44-holdSSH-b50000-7ae77c5872",
+  "model_name": "gru",
+  "seed": 44,
+  "held_out_technique": "SSH",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.8255412578582764,
+  "test_event_count": 667,
+  "test_path_count": 30,
+  "alert_count": 26,
+  "path_count": 1,
+  "average_precision": 0.3715334107325835,
+  "precision": 0.5384615384615384,
+  "recall": 0.12727272727272726,
+  "f1": 0.20588235294117643,
+  "false_alerts_per_million": 21543.98563734291,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

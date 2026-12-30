@@ -1,0 +1,15 @@
+# Tracepoint research and prototype implementation plan
+
+Prepared 28 November 2026, before inspecting outcomes for the eight replication seeds.
+
+## Research question
+
+At a fixed retrospective workload of five distinct routes per shift, how consistently do two frozen temporal graph scores improve retrieval of exact two-event prefixes across repeat draws from the AuthChain v2 simulator? How does recovery change at larger and smaller budgets? The public PicoDomain trace supplies a separate case study of complete-route observability. An archived LANL demonstration illustrates analyst review.
+
+## Deliverables and acceptance checks
+
+- [ ] **Replicate the prefix experiment.** Use the fixed Phase 3 path heads, feature definitions, eligibility, ordering and deduplication. Verify seed 2027 against its published scores and primary counts. Run seeds 2028 through 2035 inclusive with 6,000 background observations and a background chain fraction of 0.40. Training remains on the existing 2026 fixture. Report the 2027 anchor separately. Publish both arms, all replication seeds, exact numerators and denominators, candidate average precision, and budgets 1, 5, 10, 25 and 50. Primary outcome is the within-seed change in exact hits at five reviews. Report win/tie/loss counts. The eight draws characterize simulator variation only.
+- [ ] **Publish a standalone article.** Write an editable, illustrated LaTeX paper under `paper/review-edition/`. Link the registered project title and authorship. Explain the inferential unit, score construction, provenance, matching protocol, retrospective queue, and the separate complete-route result. Generate quantitative exhibits from the study output. Verify references, page geometry and legibility after compiling from a fresh source archive.
+- [ ] **Improve the operational demonstration.** Extend the ordinary Tracepoint launch and overview with a guided comparison of two real archived cases. The analyst can inspect alternative earlier observations, the case with a gap, individual event IDs, then review and export. Read evidence from the running application's case API. Preserve source scoping, pilot behavior and the existing inbox. Verify desktop, narrow screen and keyboard interaction.
+- [ ] **Connect the paper to a reviewer-operated figure.** Build a standalone offline HTML supplement under `delivery/review-edition/` from the new aggregate CSV. Let a reader choose each measured budget and inspect paired per-seed outcomes with an accessible table. Confirm the displayed counts and handle the historical anchor separately.
+- [ ] **Ship and verify.** Give the new edition a single entry in the root guides and a short walkthrough. Deliver a PDF, editable source ZIP, numerical evidence and portable Windows console. Exercise the extracted app on a fresh journal, re-run the analysis, verify the article source builds, and check the downloadable outputs before reporting completion. Keep the previously sealed submission available for traceability.

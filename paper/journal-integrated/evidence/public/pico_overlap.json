@@ -1,0 +1,114 @@
+{
+  "successful_auth": {
+    "-1": {
+      "rows_by_hop": [
+        0,
+        0,
+        0
+      ],
+      "covered_hops": 0,
+      "all_pairs_rows_by_window": [
+        0,
+        2,
+        2
+      ],
+      "within_stream_span": [
+        true,
+        true,
+        true
+      ]
+    },
+    "0": {
+      "rows_by_hop": [
+        2,
+        0,
+        0
+      ],
+      "covered_hops": 1,
+      "all_pairs_rows_by_window": [
+        2,
+        2,
+        2
+      ],
+      "within_stream_span": [
+        true,
+        true,
+        true
+      ]
+    },
+    "1": {
+      "rows_by_hop": [
+        0,
+        0,
+        0
+      ],
+      "covered_hops": 0,
+      "all_pairs_rows_by_window": [
+        0,
+        0,
+        0
+      ],
+      "within_stream_span": [
+        true,
+        false,
+        false
+      ]
+    }
+  },
+  "completed_tcp": {
+    "-1": {
+      "rows_by_hop": [
+        0,
+        0,
+        0
+      ],
+      "covered_hops": 0,
+      "all_pairs_rows_by_window": [
+        0,
+        2,
+        1
+      ],
+      "within_stream_span": [
+        true,
+        true,
+        true
+      ]
+    },
+    "0": {
+      "rows_by_hop": [
+        2,
+        2,
+        1
+      ],
+      "covered_hops": 3,
+      "all_pairs_rows_by_window": [
+        4,
+        10,
+        5
+      ],
+      "within_stream_span": [
+        true,
+        true,
+        true
+      ]
+    },
+    "1": {
+      "rows_by_hop": [
+        0,
+        0,
+        0
+      ],
+      "covered_hops": 0,
+      "all_pairs_rows_by_window": [
+        1,
+        0,
+        0
+      ],
+      "within_stream_span": [
+        true,
+        false,
+        false
+      ]
+    }
+  }
+}

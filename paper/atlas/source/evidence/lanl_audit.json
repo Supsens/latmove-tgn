@@ -1,0 +1,741 @@
+{
+  "events": 250050,
+  "positives": 50,
+  "firstTag": 1847858,
+  "coverage": [
+    {
+      "seconds": 60,
+      "events": 170,
+      "tags": 0
+    },
+    {
+      "seconds": 300,
+      "events": 756,
+      "tags": 0
+    },
+    {
+      "seconds": 1800,
+      "events": 1477,
+      "tags": 0
+    }
+  ],
+  "models": [
+    {
+      "id": "tgn",
+      "name": "Base TGN",
+      "threshold": 0.9728555083274841,
+      "operator": ">=",
+      "flow": true,
+      "scoreMeaning": "One minus the sigmoid of the learned link logit. Larger values indicate an atypical link.",
+      "ap": 0.0018706191257306616,
+      "flowAlerts": 1,
+      "delay": null,
+      "tp": 0,
+      "fp": 776,
+      "fn": 50,
+      "tn": 249224,
+      "alerts": 776,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.003104
+    },
+    {
+      "id": "attention",
+      "name": "Attention TGN",
+      "threshold": 0.779384970664978,
+      "operator": ">=",
+      "flow": true,
+      "scoreMeaning": "One minus the sigmoid of the learned link logit. Larger values indicate an atypical link.",
+      "ap": 0.016255331322821854,
+      "flowAlerts": 10,
+      "delay": 30,
+      "tp": 13,
+      "fp": 566,
+      "fn": 37,
+      "tn": 249434,
+      "alerts": 579,
+      "precision": 0.022452504317789293,
+      "recall": 0.26,
+      "f1": 0.04133545310015898,
+      "fpr": 0.002264
+    },
+    {
+      "id": "tree",
+      "name": "XGBoost",
+      "threshold": 0.1409430205821991,
+      "operator": ">=",
+      "flow": true,
+      "scoreMeaning": "Positive-class output from a supervised fit to retained annotations.",
+      "ap": 0.6316677708218159,
+      "flowAlerts": 1,
+      "delay": 30,
+      "tp": 37,
+      "fp": 115,
+      "fn": 13,
+      "tn": 249885,
+      "alerts": 152,
+      "precision": 0.24342105263157895,
+      "recall": 0.74,
+      "f1": 0.36633663366336633,
+      "fpr": 0.00046
+    },
+    {
+      "id": "isolation",
+      "name": "Isolation Forest",
+      "threshold": 0.9988270144535677,
+      "operator": ">=",
+      "flow": true,
+      "scoreMeaning": "Anomaly percentile against training scores.",
+      "ap": 0.0015035096400643014,
+      "flowAlerts": 55,
+      "delay": null,
+      "tp": 0,
+      "fp": 55,
+      "fn": 50,
+      "tn": 249945,
+      "alerts": 55,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.00022
+    },
+    {
+      "id": "gru",
+      "name": "GRU",
+      "threshold": 0.940664529800415,
+      "operator": ">=",
+      "flow": true,
+      "scoreMeaning": "One minus the sigmoid of the learned link logit. Larger values indicate an atypical link.",
+      "ap": 0.011733158478431505,
+      "flowAlerts": 0,
+      "delay": 0,
+      "tp": 6,
+      "fp": 284,
+      "fn": 44,
+      "tn": 249716,
+      "alerts": 290,
+      "precision": 0.020689655172413793,
+      "recall": 0.12,
+      "f1": 0.03529411764705882,
+      "fpr": 0.001136
+    },
+    {
+      "id": "graph",
+      "name": "Supervised TGNN",
+      "threshold": 0.7659397125244141,
+      "operator": ">=",
+      "flow": false,
+      "scoreMeaning": "Sigmoid output of the class-weighted authentication model.",
+      "ap": 0.6337680614465149,
+      "flowAlerts": 0,
+      "delay": 64,
+      "tp": 34,
+      "fp": 212,
+      "fn": 16,
+      "tn": 249788,
+      "alerts": 246,
+      "precision": 0.13821138211382114,
+      "recall": 0.68,
+      "f1": 0.22972972972972974,
+      "fpr": 0.000848
+    },
+    {
+      "id": "history",
+      "name": "History tree",
+      "threshold": 0.3867361843585968,
+      "operator": ">",
+      "flow": false,
+      "scoreMeaning": "Positive-class output from a supervised fit to retained annotations.",
+      "ap": 0.5002646551103161,
+      "flowAlerts": 0,
+      "delay": 30,
+      "tp": 33,
+      "fp": 213,
+      "fn": 17,
+      "tn": 249787,
+      "alerts": 246,
+      "precision": 0.13414634146341464,
+      "recall": 0.66,
+      "f1": 0.22297297297297297,
+      "fpr": 0.000852
+    }
+  ],
+  "cases": [
+    {
+      "id": "151212402",
+      "time": 1840723,
+      "source": "C5763",
+      "destination": "C10939",
+      "auth": "Negotiate",
+      "success": true,
+      "logon": "RemoteInteractive",
+      "tagged": false,
+      "model": "attention",
+      "reason": "The attention score crosses its frozen cutoff. A TCP flow completed on this directed pair in the prior minute. No archived tag matches this sign-in.",
+      "scores": {
+        "tgn": {
+          "score": 0.5213772654533386,
+          "alert": false
+        },
+        "attention": {
+          "score": 0.780093789100647,
+          "alert": true
+        },
+        "tree": {
+          "score": 0.0031434441916644573,
+          "alert": false
+        },
+        "isolation": {
+          "score": 0.999463210004175,
+          "alert": true
+        },
+        "gru": {
+          "score": 0.596686065196991,
+          "alert": false
+        },
+        "graph": {
+          "score": 0.00012138298916397616,
+          "alert": false
+        },
+        "history": {
+          "score": 2.646877328515984e-05,
+          "alert": false
+        }
+      },
+      "flows": [
+        {
+          "seconds": 60,
+          "start": 1840663,
+          "end": 1840723,
+          "count": 1,
+          "bytes": 14996,
+          "packets": 306,
+          "duration": 72,
+          "tcp": 1.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 300,
+          "start": 1840423,
+          "end": 1840723,
+          "count": 4,
+          "bytes": 87070,
+          "packets": 1533,
+          "duration": 288,
+          "tcp": 1.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 1800,
+          "start": 1838923,
+          "end": 1840723,
+          "count": 16,
+          "bytes": 682677,
+          "packets": 11912,
+          "duration": 1122,
+          "tcp": 1.0,
+          "udp": 0.0
+        }
+      ],
+      "prior": [
+        {
+          "id": "150955417",
+          "time": 1837990,
+          "source": "C5763",
+          "destination": "C1840",
+          "auth": "Negotiate",
+          "success": true
+        }
+      ]
+    },
+    {
+      "id": "151996530",
+      "time": 1847888,
+      "source": "C17693",
+      "destination": "C2725",
+      "auth": "NTLM",
+      "success": true,
+      "logon": "Network",
+      "tagged": true,
+      "model": "attention",
+      "reason": "The first tagged alert for the attention model follows the first test tag by 30 seconds. No same-pair flow completed in the preceding 30 minutes.",
+      "scores": {
+        "tgn": {
+          "score": 0.6116718053817749,
+          "alert": false
+        },
+        "attention": {
+          "score": 0.7839088439941406,
+          "alert": true
+        },
+        "tree": {
+          "score": 0.9336429238319397,
+          "alert": true
+        },
+        "isolation": {
+          "score": 0.7130062227877294,
+          "alert": false
+        },
+        "gru": {
+          "score": 0.9476612210273743,
+          "alert": true
+        },
+        "graph": {
+          "score": 0.4798341393470764,
+          "alert": false
+        },
+        "history": {
+          "score": 0.4102703034877777,
+          "alert": true
+        }
+      },
+      "flows": [
+        {
+          "seconds": 60,
+          "start": 1847828,
+          "end": 1847888,
+          "count": 0,
+          "bytes": 0,
+          "packets": 0,
+          "duration": 0,
+          "tcp": 0.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 300,
+          "start": 1847588,
+          "end": 1847888,
+          "count": 0,
+          "bytes": 0,
+          "packets": 0,
+          "duration": 0,
+          "tcp": 0.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 1800,
+          "start": 1846088,
+          "end": 1847888,
+          "count": 0,
+          "bytes": 0,
+          "packets": 0,
+          "duration": 0,
+          "tcp": 0.0,
+          "udp": 0.0
+        }
+      ],
+      "prior": [
+        {
+          "id": "151908732",
+          "time": 1847103,
+          "source": "C2725",
+          "destination": "C586",
+          "auth": "Kerberos",
+          "success": true
+        },
+        {
+          "id": "151993193",
+          "time": 1847858,
+          "source": "C17693",
+          "destination": "C2725",
+          "auth": "NTLM",
+          "success": true
+        }
+      ]
+    },
+    {
+      "id": "152000761",
+      "time": 1847922,
+      "source": "C17693",
+      "destination": "C2725",
+      "auth": "NTLM",
+      "success": true,
+      "logon": "Network",
+      "tagged": true,
+      "model": "graph",
+      "reason": "The first tagged alert for the authentication-only graph follows two earlier tagged attempts on the same pair. The graph uses authentication history only.",
+      "scores": {
+        "tgn": {
+          "score": 0.6148508191108704,
+          "alert": false
+        },
+        "attention": {
+          "score": 0.8000892400741577,
+          "alert": true
+        },
+        "tree": {
+          "score": 0.930527925491333,
+          "alert": true
+        },
+        "isolation": {
+          "score": 0.7135827750054673,
+          "alert": false
+        },
+        "gru": {
+          "score": 0.9480035901069641,
+          "alert": true
+        },
+        "graph": {
+          "score": 0.9029794931411743,
+          "alert": true
+        },
+        "history": {
+          "score": 0.7874431014060974,
+          "alert": true
+        }
+      },
+      "flows": [
+        {
+          "seconds": 60,
+          "start": 1847862,
+          "end": 1847922,
+          "count": 0,
+          "bytes": 0,
+          "packets": 0,
+          "duration": 0,
+          "tcp": 0.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 300,
+          "start": 1847622,
+          "end": 1847922,
+          "count": 0,
+          "bytes": 0,
+          "packets": 0,
+          "duration": 0,
+          "tcp": 0.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 1800,
+          "start": 1846122,
+          "end": 1847922,
+          "count": 0,
+          "bytes": 0,
+          "packets": 0,
+          "duration": 0,
+          "tcp": 0.0,
+          "udp": 0.0
+        }
+      ],
+      "prior": [
+        {
+          "id": "151908732",
+          "time": 1847103,
+          "source": "C2725",
+          "destination": "C586",
+          "auth": "Kerberos",
+          "success": true
+        },
+        {
+          "id": "151993193",
+          "time": 1847858,
+          "source": "C17693",
+          "destination": "C2725",
+          "auth": "NTLM",
+          "success": true
+        },
+        {
+          "id": "151996530",
+          "time": 1847888,
+          "source": "C17693",
+          "destination": "C2725",
+          "auth": "NTLM",
+          "success": true
+        }
+      ]
+    },
+    {
+      "id": "160742562",
+      "time": 1943022,
+      "source": "C17412",
+      "destination": "C586",
+      "auth": "Kerberos",
+      "success": true,
+      "logon": "Network",
+      "tagged": false,
+      "model": "tgn",
+      "reason": "This is the only base TGN alert with a completed same-pair flow in the preceding 30 minutes. Its annotation status is unmatched.",
+      "scores": {
+        "tgn": {
+          "score": 0.9806433320045471,
+          "alert": true
+        },
+        "attention": {
+          "score": 0.31556200981140137,
+          "alert": false
+        },
+        "tree": {
+          "score": 7.263305633387063e-06,
+          "alert": false
+        },
+        "isolation": {
+          "score": 0.9790254279409133,
+          "alert": false
+        },
+        "gru": {
+          "score": 0.0003688335418701172,
+          "alert": false
+        },
+        "graph": {
+          "score": 3.6299374187365174e-05,
+          "alert": false
+        },
+        "history": {
+          "score": 1.2246292499185074e-05,
+          "alert": false
+        }
+      },
+      "flows": [
+        {
+          "seconds": 60,
+          "start": 1942962,
+          "end": 1943022,
+          "count": 0,
+          "bytes": 0,
+          "packets": 0,
+          "duration": 0,
+          "tcp": 0.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 300,
+          "start": 1942722,
+          "end": 1943022,
+          "count": 2,
+          "bytes": 4467,
+          "packets": 19,
+          "duration": 11,
+          "tcp": 0.5,
+          "udp": 0.0
+        },
+        {
+          "seconds": 1800,
+          "start": 1941222,
+          "end": 1943022,
+          "count": 6,
+          "bytes": 12077,
+          "packets": 52,
+          "duration": 22,
+          "tcp": 0.5,
+          "udp": 0.16666666666666666
+        }
+      ],
+      "prior": [
+        {
+          "id": "160735561",
+          "time": 1942958,
+          "source": "C6621",
+          "destination": "C586",
+          "auth": "Kerberos",
+          "success": true
+        },
+        {
+          "id": "160736774",
+          "time": 1942969,
+          "source": "C21040",
+          "destination": "C586",
+          "auth": "Kerberos",
+          "success": true
+        },
+        {
+          "id": "160738444",
+          "time": 1942985,
+          "source": "C3600",
+          "destination": "C586",
+          "auth": "NTLM",
+          "success": true
+        },
+        {
+          "id": "160739728",
+          "time": 1942997,
+          "source": "C586",
+          "destination": "C586",
+          "auth": "Kerberos",
+          "success": true
+        },
+        {
+          "id": "160741411",
+          "time": 1943012,
+          "source": "C586",
+          "destination": "C586",
+          "auth": "Kerberos",
+          "success": true
+        }
+      ]
+    },
+    {
+      "id": "197244237",
+      "time": 2391428,
+      "source": "C24800",
+      "destination": "C936",
+      "auth": "NTLM",
+      "success": true,
+      "logon": "Network",
+      "tagged": false,
+      "model": "tree",
+      "reason": "The supervised tree crosses its cutoff with earlier same-pair traffic. This sign-in has no matching tag.",
+      "scores": {
+        "tgn": {
+          "score": 0.45767951011657715,
+          "alert": false
+        },
+        "attention": {
+          "score": 0.16210895776748657,
+          "alert": false
+        },
+        "tree": {
+          "score": 0.2086893618106842,
+          "alert": true
+        },
+        "isolation": {
+          "score": 0.9971768822441798,
+          "alert": false
+        },
+        "gru": {
+          "score": 0.6955212354660034,
+          "alert": false
+        },
+        "graph": {
+          "score": 0.30584627389907837,
+          "alert": false
+        },
+        "history": {
+          "score": 0.015354480594396591,
+          "alert": false
+        }
+      },
+      "flows": [
+        {
+          "seconds": 60,
+          "start": 2391368,
+          "end": 2391428,
+          "count": 0,
+          "bytes": 0,
+          "packets": 0,
+          "duration": 0,
+          "tcp": 0.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 300,
+          "start": 2391128,
+          "end": 2391428,
+          "count": 15,
+          "bytes": 2830311,
+          "packets": 3862,
+          "duration": 254,
+          "tcp": 1.0,
+          "udp": 0.0
+        },
+        {
+          "seconds": 1800,
+          "start": 2389628,
+          "end": 2391428,
+          "count": 78,
+          "bytes": 6449037,
+          "packets": 17086,
+          "duration": 1720,
+          "tcp": 1.0,
+          "udp": 0.0
+        }
+      ],
+      "prior": [
+        {
+          "id": "192276119",
+          "time": 2344505,
+          "source": "C936",
+          "destination": "C936",
+          "auth": "Negotiate",
+          "success": true
+        },
+        {
+          "id": "193090979",
+          "time": 2354970,
+          "source": "C936",
+          "destination": "C2106",
+          "auth": "Kerberos",
+          "success": true
+        },
+        {
+          "id": "194063600",
+          "time": 2364305,
+          "source": "C936",
+          "destination": "C936",
+          "auth": "Negotiate",
+          "success": true
+        },
+        {
+          "id": "196406834",
+          "time": 2384399,
+          "source": "C936",
+          "destination": "C936",
+          "auth": "Negotiate",
+          "success": true
+        },
+        {
+          "id": "197049829",
+          "time": 2389755,
+          "source": "C24800",
+          "destination": "C936",
+          "auth": "NTLM",
+          "success": true
+        }
+      ]
+    }
+  ],
+  "historical": {
+    "events": 100700,
+    "positives": 700,
+    "seeds": 5,
+    "models": [
+      {
+        "id": "tgn",
+        "name": "Base TGN",
+        "medianF1": 0.0,
+        "hitSeeds": 2,
+        "ap": 0.10087909910969466,
+        "f1": 0.07889979741312139,
+        "fpr": 0.000156
+      },
+      {
+        "id": "graphsage",
+        "name": "Static GraphSAGE",
+        "medianF1": 0.04228855721393035,
+        "hitSeeds": 4,
+        "ap": 0.03621095564560852,
+        "f1": 0.02953146265352358,
+        "fpr": 0.000876
+      },
+      {
+        "id": "gru",
+        "name": "GRU",
+        "medianF1": 0.016736401673640166,
+        "hitSeeds": 5,
+        "ap": 0.1457997020696246,
+        "f1": 0.02636537281451245,
+        "fpr": 0.00027
+      },
+      {
+        "id": "isolation_forest",
+        "name": "Isolation Forest",
+        "medianF1": 0.0,
+        "hitSeeds": 0,
+        "ap": 0.02875821757480402,
+        "f1": 0.0,
+        "fpr": 0.0011920000000000001
+      },
+      {
+        "id": "rarity",
+        "name": "Pair rarity",
+        "medianF1": 0.0,
+        "hitSeeds": 0,
+        "ap": 0.0178925669216588,
+        "f1": 0.0,
+        "fpr": 0.0
+      }
+    ]
+  }
+}

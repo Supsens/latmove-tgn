@@ -1,0 +1,29 @@
+{
+  "model_sha256": "ef4f3c479bc06d5b5713481335cb6b4ddde1ed398392f5517b9c305ed2226113",
+  "cohorts": [
+    {
+      "capture": "capture",
+      "seal_sha256": "00633983717e86cd80ef225d96766bdab791dffbdf8efc2c1ecf17012edba23c",
+      "manifest_sha256": "e1319045ac373d265309cafd139c49d9f01c90416acc2007d25f2dda8bc6d83d",
+      "proposals": 11374,
+      "positives": 384
+    },
+    {
+      "capture": "capture-slow",
+      "seal_sha256": "b6ee0a1e4abaa1d7e08e086b3c997728f00fe64c107eda6d6c2b11e25f7a838f",
+      "manifest_sha256": "8915c8808986fc5524a09abc1decef66ef14a5a80106c3915022a1c2beda3e26",
+      "proposals": 11295,
+      "positives": 384
+    }
+  ],
+  "positives": 768,
+  "negatives": 21901,
+  "solver": "lbfgs",
+  "scaling": "StandardScaler fit on all native development proposals",
+  "class_weight": "balanced",
+  "C": 1,
+  "max_iter": 2000,
+  "tol": 1e-09,
+  "iterations": 22,
+  "tuning": false
+}

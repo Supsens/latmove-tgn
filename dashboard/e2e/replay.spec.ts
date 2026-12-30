@@ -43,7 +43,7 @@ async function mockApi(page: Page) {
 
 test("compares runs and replays exact ordered evidence", async ({ page }) => {
   await mockApi(page);
-  await page.goto("/");
+  await page.goto("/research");
   await expect(page.getByRole("heading", { name: "Model comparison" })).toBeVisible();
   await expect(page.getByText("0.8000 ± 0.0400")).toBeVisible();
   await expect(page.getByText("42, 43, 44").first()).toBeVisible();

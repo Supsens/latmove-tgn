@@ -1,0 +1,128 @@
+\section{Portable Notebook Execution}\label{sec:notebooks}
+On 15 November, the runtime plan changed to hosted Kaggle and Google Colab
+notebooks. Historical cloud evidence retains its original provider attribution;
+it is not relabeled as a notebook measurement. Source editing, archive hashing,
+and file transfer use the laptop, while optimizer checks, scientific computation,
+inference experiments, and document compilation execute online. The scientific
+protocol and its historical hash are preserved; the provider revision is recorded
+in a separate runtime amendment.
+
+\subsection{Input identity and checkpoint recovery}
+The private input release includes prepared LANL flow partitions, the original
+training source archive, ten saved optimizer checkpoints, nine expert exports,
+saved validation selections, and the engineering serving bundle. Every member
+is hashed before use. ZIP-format inputs and snapshots use an opaque filename
+extension because Kaggle recursively expanded the first ZIP upload, removing the
+original archive byte identity from the notebook filesystem. Active computation
+uses fast runtime disk rather than the read-only input mount. An isolated managed
+Python 3.12.3 environment installs the declared CPU dependency profile; its complete
+resolved package list and compatibility checks are recorded independently from
+the scientific data and source identity.
+
+Kaggle verification passed 59 Phase-2 tests and 13 focused regressions against
+the archived source. All ten original optimizer checkpoints passed stream/configuration
+signatures, optimizer loading, epoch/cursor bounds, and parameter fingerprint
+checks; nine are complete and one base-TGN trial remains interrupted. The two
+saved expert selections passed the validation-grid rule. A separate fresh runtime
+restored the exact saved snapshot and repeated these checks successfully. The
+two suites contain overlapping cases and are not counted as 72 unique tests.
+This establishes compatibility on the tested CPU profile, not equivalence with
+an unrecorded original flow-job dependency environment or a validated GPU profile.
+
+Snapshots are immutable archives with destination hash readback and a completion
+pointer published last. Two valid generations are retained. Exports are attempted
+every five minutes, but actual recovery-point age depends on completed trainer
+saves and measured copy cost. Kaggle runtime disk alone is not durable storage:
+the restored snapshot was obtained from a preserved notebook output. The first
+research slice used a 90-minute envelope, with setup/work ending before export;
+the next measured continuation uses at most three hours. Provider availability
+and quotas can impose an earlier stop. No automatic paid-resource replacement
+is part of this workflow.
+
+\subsection{Notebook streaming measurement}
+The trained engineering base-TGN bundle was reassembled and verified online.
+A generated-load pilot scored 3{,}000 events at 10 events/second, followed by a
+separate 30-minute acceptance run with 18{,}000 events at the same rate. The first
+1{,}000 warm-up events are excluded from latency statistics. All events were
+scored, the final backlog was zero, duplicate delivery caused no additional
+transition, and restart restored sequence/epoch and score parity exactly.
+Table~\ref{tab:notebook-streaming} reports the longer run on Kaggle (Linux,
+Python 3.12.3, PyTorch 2.15.0+cpu; four reported logical CPUs and approximately
+31.3~GiB reported system memory). CPU library threads were limited to one.
+
+\begin{table}[t]
+\caption{Kaggle generated-load acceptance: 30 minutes, trained engineering bundle}
+\label{tab:notebook-streaming}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.52\columnwidth}>{\raggedleft\arraybackslash}p{.36\columnwidth}}
+\toprule
+Quantity & Measured \\
+\midrule
+Events / duration / rate & 18{,}000 / 1800 s / 10 s$^{-1}$ \\
+Post-warm-up measured events & 17{,}000 \\
+Scoring p50 / p95 / p99 (ms) & 1.11 / 1.28 / 2.12 \\
+Scoring maximum (ms) & 3.52 \\
+Receive-to-SSE p95 / p99 (s) & 2.99 / 3.31 \\
+Receive-to-SSE maximum (s) & 5.99 \\
+HTTP ingest p95 / p99 (ms) & 193.72 / 457.95 \\
+Peak resident set (MiB) & 363.4 \\
+Restart score absolute error & 0.0 \\
+Final backlog / stream errors & 0 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The p95 scoring and receive-to-SSE targets passed, but the maximum delivery
+delay exceeded five seconds. Average buffered backlog was 21.16 versus 22.03
+events in the two measured halves; this includes the deliberate ordering delay.
+These results characterize one paced generated workload and its notebook
+hardware, not production tail behavior. Browser rendering delay is excluded.
+An in-notebook viewer displays hash-verified saved decisions, host edges,
+threshold alerts, warm-up flags, and evidence IDs. It is explicitly a replay
+viewer; red alert edges are not confirmed attacks and scores are not calibrated
+attack probabilities.
+
+\subsection{Audited seed-42 flow pilot}\label{sec:flow-pilot}
+The saved attention-TGN and GRU selections are reused with their original source
+and input identities. A second bounded slice completed the four-point fusion-head
+selection and exported the learned hybrid and exact same-expert mean before its
+runtime cutoff. Three static controls were executed independently on the same
+prepared partitions. A fresh hosted audit merges the preserved branches after
+checking snapshot/member hashes and identical input, protocol, source, and
+dependency identities. Static-branch caches are excluded from the merge.
+The audit verifies completion hashes, aligned chronological events, regenerated
+validation-only thresholds and metrics, expert checkpoint fingerprints, and
+the exact float32 mean arithmetic. Seven final runs are verified: four of the
+seven seed-42 core methods and three static controls. This is 7/55 focused runs
+and 4/35 core runs; the three hybrid ablations and base-TGN control remain pending.
+
+Table~\ref{tab:flow-results} reports all verified seed-42 methods on 250{,}050
+test events, comprising 50 labeled positives and 250{,}000 negative-labeled events.
+The learned hybrid has AP 0.023353, compared with 0.022882 for the exact mean;
+the descriptive AP difference is $+0.000472$. At the validation-selected
+1{,}000/M threshold the hybrid detects 16/50 positives (recall 0.32) with 328
+false alerts, while the mean detects 14/50 (recall 0.28) with 268 false alerts.
+Their corresponding false-alert rates are 1{,}312 and 1{,}072 per million
+negative-labeled test events. The hybrid's higher observed recall therefore
+comes with more false alerts and does not establish superiority.
+
+\input{flow-comparison.tex}
+
+Supervised XGBoost has AP 0.631668 and recall 0.74 with 115 false alerts; it uses
+training labels and retains its separate supervised interpretation. Rarity and
+Isolation Forest have zero recall at this operating point. The audit also
+regenerates all 21 method/budget rows for 100, 1{,}000, and 10{,}000/M. Thresholds
+are selected on 100{,}052 validation events (approximately 10 alerts/M per-event
+resolution); their achieved test alert rates need not match the requested budget.
+The current comparison uses one seed on retrospectively examined enriched LANL
+data. Five-seed paired uncertainty is pending, and no matched authentication-only
+flow-benefit claim follows from these results. Completed-flow matches cover
+approximately 6.00\% of training, 2.61\% of validation, and 0.59\% of test events
+under the registered 1{,}800-second matching window.
+
+Five-seed flow confirmation, a matched authentication-only contrast, and new
+independently collected real held-out sessions remain outstanding. Consumer
+notebooks do not substitute for an authorized persistent logging environment.
+The existing five-event historical Wazuh integration evidence and the new
+generated-load acceptance checks establish different engineering properties;
+neither provides independent held-out detection efficacy.

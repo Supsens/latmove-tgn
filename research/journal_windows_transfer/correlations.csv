@@ -1,0 +1,7 @@
+capture,right_event,right_field,joined_record_pairs,distinct_guid,distinct_4624,distinct_right
+SDWIN-191027055035,4648,LogonGuid,0,0,0,0
+SDWIN-191027055035,4648,TargetLogonGuid,1,1,1,1
+SDWIN-191027055035,4769,LogonGuid,2,1,1,2
+SDWIN-200806130039,4648,LogonGuid,0,0,0,0
+SDWIN-200806130039,4648,TargetLogonGuid,0,0,0,0
+SDWIN-200806130039,4769,LogonGuid,0,0,0,0

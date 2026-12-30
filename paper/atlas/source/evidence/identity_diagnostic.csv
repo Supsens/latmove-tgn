@@ -1,0 +1,9 @@
+fixture,family,benignPrincipals,positivePrincipals,sharedPrincipals,samePrincipalTruth
+v2,DCOM,80,10,0,30
+v2,PassTheHash,80,9,0,30
+v2,SSH,80,11,0,30
+v2,WMI,80,12,0,30
+v1,DCOM,80,10,0,30
+v1,PassTheHash,80,12,0,30
+v1,SSH,80,11,0,30
+v1,WMI,80,11,0,30

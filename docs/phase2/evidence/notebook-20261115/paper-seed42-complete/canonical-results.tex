@@ -1,0 +1,27 @@
+\section{Canonical LANL Ablation Results}\label{sec:canonical-results}
+All 20 registered runs completed. The analysis verifies the archived training source and protocol, artifact hashes, validation-grid choices, checkpoint mechanism flags and parameter fingerprints. Primary metrics regenerate exactly from saved predictions. Full optimizer/cache invocation histories were not durably mirrored, so these checks do not establish total training cost or an independent optimizer-log audit.
+\begin{table*}[t]\centering\small
+\caption{Canonical authentication ablations: mean over seeds 42--46; thresholds selected on validation at 1,000 alerts/million.}
+\label{tab:canonical}\begin{tabular}{lrrrr}\toprule
+Model & Validation AP & Test AP (mean $\pm$ SD) & Test recall & Test alerts/million \\
+\midrule
+\texttt{tgn} & 0.005416 & 0.001404 $\pm$ 0.002215 & 0.036 & 38178.8 \\
+\texttt{tgn\_no\_memory} & 0.002196 & 0.000696 $\pm$ 0.000148 & 0.008 & 20382.3 \\
+\texttt{tgn\_no\_time} & 0.011670 & 0.006163 $\pm$ 0.006417 & 0.068 & 10608.3 \\
+\texttt{tgn\_no\_edge\_features} & 0.012739 & 0.018521 $\pm$ 0.015503 & 0.144 & 748.7 \\
+\bottomrule\end{tabular}\end{table*}
+\subsection{Paired mechanism contrasts}
+Table~\ref{tab:canonical-paired} reports every prespecified ablation-minus-base contrast. Shared 86,400-second blocks and shared training seeds are resampled in 2,000 replicates; score ties and all background events are retained. Marginal percentile intervals and Bonferroni-adjusted bounds for the three-comparison family are reported together. Coverage is approximate under this bootstrap, and one enriched, retrospectively examined LANL stream does not represent independent organizations.
+\begin{table*}[t]\centering\small
+\caption{Paired AP differences: ablation minus base TGN.}
+\label{tab:canonical-paired}\begin{tabular}{lrrr}\toprule
+Ablation & Mean AP difference & Marginal 95\% CI & Family-wise 95\% bounds \\
+\midrule
+\texttt{tgn\_no\_memory} & -0.000708 & [-0.010926, 0.000769] & [-0.019323, 0.000959] \\
+\texttt{tgn\_no\_time} & 0.004759 & [-0.005819, 0.017182] & [-0.013130, 0.020974] \\
+\texttt{tgn\_no\_edge\_features} & 0.017118 & [0.000573, 0.054266] & [-0.002268, 0.063376] \\
+\bottomrule\end{tabular}\end{table*}
+\subsection{Operating-point sensitivity and interpretation}
+The registered 100, 1,000 and 10,000 alerts/million sensitivity is regenerated separately for every seed. Validation has 100,052 events and 52 matched positives: attainable rate resolution is approximately 9.995 alerts/million, with target counts 10, 100 and 1,000. Tied scores can reduce achieved validation counts further. Test has 250,050 events and 50 matched positives. Thresholds are not refitted on test; observed test alert rates can differ substantially from the validation budgets, so ranking AP alone does not establish useful low-budget detection.
+The descriptive means and paired uncertainty support component-level interpretation rather than a universal base-TGN superiority claim. Removing an input channel can improve ranking under this protocol; these retrospective contrasts do not by themselves explain the causal source of a domain shift or select a final serving model. Supervised XGBoost and historical hybrid comparisons remain separately reported. Anomaly ranks are not calibrated attack probabilities.
+\noindent\textit{Reproducibility:} canonical source/run-set hashes, all artifact hashes, per-seed budget metrics and paired intervals are in the session-03 \texttt{analysis\_manifest.json}, \texttt{audit.json}, \texttt{per\_seed.csv} and \texttt{paired.json}.

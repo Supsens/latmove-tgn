@@ -1,0 +1,15 @@
+{
+  "protocol": "28947127756c4b063f98030b055f4c3bf1dd5c48485a4ec5ec912c58284cec01",
+  "thresholds": {
+    "42": 0.7447295784950256,
+    "43": 0.5411739945411682,
+    "44": 0.6024258136749268
+  },
+  "outputs": {
+    "runs.csv": "5b42f70863eb77edd392f29f105286b937d39bccc0a6bbd0049e9d01476c1267",
+    "schedule.csv": "78e26531e8ac0857fd9fc4aa9df0c6e8a1b6d34ed9703cdbedc371714be1dc5e",
+    "summary.json": "c87e3a4e39b9157c1cdca2d83dfcba531cb7c930eab411f25956e05538b13358",
+    "patterns.csv": "0d67283d9a4833383f24ff9c6c3c265fed263d8aeacec22152d8f80f50e439e2",
+    "ledger.json.gz": "aee6b2f6ba110567cf1243f4559cf312cbb2d3d8d4e0495dc84d2ca5010e29f7"
+  }
+}

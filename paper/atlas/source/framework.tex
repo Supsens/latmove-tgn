@@ -1,0 +1,31 @@
+\section{Data and evaluation design}
+\subhead{What the enterprise annotations identify}
+LANL released 58 consecutive days of de-identified network and authentication events at one-second resolution~\cite{kent,lanl}. The supervised comparisons use the first 30 days of LogOn records. A separate label-free fit uses the full release for follow-up. The release limits failed attempts to accounts with at least one success. Each directed edge has an ordinal, time, source and destination host, authentication and logon types, and outcome. The red-team file identifies events without specifying incident boundaries, families or predecessors.
+
+Removing 34 duplicates from 749 annotations left 715 distinct keys. Joining on second, source account and directed endpoints gave 700 unique matches, 14 absent keys and one ambiguous key. We excluded the ambiguous pair from the sample. Both records remain in the census as unmatched observations. All 700 retained tags were successful NTLM network logins across distinct hosts. We fixed chronological partitions before retaining every tag and the unmatched events with the smallest 64-bit BLAKE2b hashes of seed 20261106, ordinal, time and endpoints, up to the limits in Table~\ref{tab:part}.
+
+\begin{tabulate}{Enriched LANL authentication partitions. Day ranges are half-open. Unmatched observations have no matching tag and may include unrecorded malicious activity.}{tab:part}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\term{Partition} & \term{Days} & \term{Census} & \term{Sample} & \term{Tagged} & \term{Unmatched}\\\midrule
+Training & $[0,14)$ & 101,469,323 & 100,598 & 598 & 100,000\\
+Validation & $[14,21)$ & 47,686,891 & 100,052 & 52 & 100,000\\
+Test & $[21,30)$ & 66,599,593 & 250,050 & 50 & 250,000\\
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+\subhead{Chronology and completed flows}
+We carry history continuously across the two split boundaries. The sample supplies 200,650 earlier observations before test. The census supplies 149,156,214. Appendix~\ref{sec:restored} describes a separate replay starting from empty history at seven shift boundaries. Earlier project work inspected the test interval, so all LANL analyses are retrospective.
+
+For a login from $u$ to $v$ at $t$, we join flows on the same directed pair ending in $[t-w,t)$, using start plus duration as the end. Excluding flows ending at $t$ or later prevents using their final byte counts prematurely. Of the 250,050 sampled test events, 170, 756 and 1,477 had matches for $w=60,300,1800$ seconds, respectively.
+
+\subhead{Ranking, decisions and delay}
+For decreasing distinct score levels $j$, precision $P_j$ and recall $R_j$ give noninterpolated average precision (AP)~\cite{saito}. We evaluate $F_1$ and the false-positive rate (FPR) at a fixed threshold.
+\begin{equation}
+ \mathrm{AP}=\sum_j(R_j-R_{j-1})P_j,\quad
+ F_1=\frac{2\,TP}{2\,TP+FP+FN},\quad
+ \mathrm{FPR}=\frac{FP}{FP+TN}.
+\end{equation}
+Here $R_0=0$. On LANL the negative class consists of unmatched events of unknown status. Validation allowed 1,000 alerts per million LANL events and 50,000 per million AuthChain events. We excluded whole tied groups that would exceed the allowance and froze the cutoff and comparison operator. Test workloads could vary. LANL delay runs from the first test tag to the first alerted tag, possibly across unrelated activity. It is undefined without a hit.
+\clearpage

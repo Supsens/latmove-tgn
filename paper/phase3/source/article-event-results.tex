@@ -1,0 +1,36 @@
+\section{Event models and the matched comparison}\label{sec:eventarticle}
+Let $G_t$ denote the records sharing the replay clock and let $H_{t^-}$ denote history strictly before them. All $i\in G_t$ are scored as $f_\theta(x_i,H_{t^-})$ before an update using $G_t$. Tied records cannot give each other predictive features. This is a replay convention; a retrospective timestamp is not automatically the time its outcome became observable. In the risk-based authentication release, for example, a synthesized service event is not an internal host traversal \cite{wiefling2023rba}.
+
+The supervised temporal neighborhood model encodes the current event plus the four most recent earlier incident records at each endpoint. Each message carries earlier event attributes, the direction relative to the endpoint and log elapsed time. A shared two-layer message transformation is pooled separately at the two endpoints, with missing slots zero-filled. A final neural head combines the two pools and the current event. Pseudonyms define adjacency rather than learned host embeddings; usernames and current ground-truth flags do not enter predictive features. The matched history XGBoost \cite{chen2016xgboost} can exploit summaries of that same available history; it does not receive exactly the same raw sequential slot representation. No-neighbor, current-only logistic and current-only XGBoost arms distinguish use of history from architecture. The earlier broader-feature XGBoost is a practically relevant retrospective reference, not another matched arm; its features and training configuration differ.
+
+The LANL supervised comparison uses seed 42, eight epochs, batches of 512, and AdamW at learning rate .001 for both neural arms. Positive labels receive a training weight proportional to the square root of class imbalance. The cutoff target is 1,000 reviewed events per million validation events. In the multi-source fit, the graph and no-neighbor heads average seeds 42--44, source weights are normalized, and stacks fit on a separate early validation segment. The remaining suffix calibrates the cutoff; it is not used to fit model weights. The validation target does not force that many alerts: an equal-score group that would exceed the cap can be excluded as a whole. Section~\ref{sec:shadow} describes the single-source fit, and Section~\ref{sec:multisite} records the two-source training and its stack controls.
+
+\subsection{Ranking and realized workload disagree}
+\begin{table}[!htbp]
+\tcap{tab:curatedlanl}{Prepared LANL event evaluation. AP is over the full test event ranking. Counts are the realized workload and annotation matches at separate validation-selected cutoffs targeting 1,000/M. Unmatched does not mean benign. The broader reference is not a matched arm.}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Model & AP & Reviews & Matches & Unmatched \\
+\midrule
+\PhaseLanlRows
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Among matched arms for the \LanlEvents-event test with \LanlPositive\ annotation matches, the graph obtains higher AP and retrieves one more annotation at the same number of reviews than the history tree. The broader historical tree retrieves three more annotations than the graph in 94 fewer reviews even though its AP is slightly lower. The AP comparison measures ranking over the whole population; the review comparison measures the alert queue at one validation-derived operating point. Neither preference extends to unseen sites automatically.
+
+\subsection{Transfer changes the ordering}
+\begin{table}[!htbp]
+\tcap{tab:curatedtransfer}{Event transfer with frozen scores. Values are AP; below each cohort the marked/total events give the constant-score AP baseline before rounding. RBA means synthesized single-service risk-based authentication. No entry or exact-path endpoint is defined here.}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Regime and arm & RBA takeover & Guzu campaign & Later simulator \\
+\midrule
+\PhaseTransferRows
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The LANL-plus-simulation fit improves TGNN AP on later data from that same simulator compared with the LANL-only fit. On the project-new synthesized RBA takeover endpoint, the multi-source TGNN ranks above its multi-source history-tree and stack controls, yet below the LANL-only TGNN and with no realized takeover reviews. On the Guzu single-campaign fixture, the multi-source history tree ranks above the multi-source TGNN, with no reviewed events from either. Those different results are not two measurements of the same attack task. The broader LANL result, the later-simulator result, and the limited RBA rank signal all answer separate questions. Earlier LANL-only transfer checks also include direct negative results and uncertain endpoint eligibility (Appendix~\ref{sec:shadow}).
+
+Counting labeled simulator groups does not fix the path-label problem. For example, the group audit matched earliest eligible events and counted the groups where all eligible members were reviewed, but none of the multi-edge groups had a strictly contiguous directed host sequence. That is event coverage within a scenario group, not ordered path recovery. Past family holdouts on the project AuthChain fixtures can be measured against event IDs; none of the directly saved-and-checked predicted paths exactly matched an ordered reference. Two indexed hits do not have directly retained predicted path IDs (Appendix~\ref{sec:authchain}). The independent site case below uses a different, weaker reference grade.

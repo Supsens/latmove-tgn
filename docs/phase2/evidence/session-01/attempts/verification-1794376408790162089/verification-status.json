@@ -1,0 +1,15 @@
+{
+  "state": "complete",
+  "started_at": 1794373677.0602884,
+  "finished_at": 1794373682.5371995,
+  "returncode": 0,
+  "command": [
+    "/opt/phase2/venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/phase2",
+    "-q",
+    "--junitxml",
+    "/opt/phase2/evidence/pytest.xml"
+  ]
+}

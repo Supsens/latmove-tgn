@@ -1,0 +1,300 @@
+[{"stream_name":"stderr","time":8.38558315,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.385676664,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.385689685,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.385694441,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.111087114,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.111124215,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.111129794,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.111134102,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":37.228978088,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":37.229005252,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":37.229010892,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.229015307,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.229019809,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.229023832,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.229028157,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.229032341,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.229036627,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432563806,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":37.432600094,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":37.432606233,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432610819,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432613711,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432617527,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432621538,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432659896,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432668138,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432672411,"data":"\n"}
+,{"stream_name":"stderr","time":37.432676016,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":37.432680327,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":37.432684607,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432688665,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432692721,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432696636,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432701117,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.43270528,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.432709431,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":47.409058369,"data":"Note: switching to '6b719c3c3f367295f6ef336f4f751cf5ff970abc'.\n"}
+,{"stream_name":"stderr","time":47.409093683,"data":"\n"}
+,{"stream_name":"stderr","time":47.40910076,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":47.409105912,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":47.409110975,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":47.40911587,"data":"\n"}
+,{"stream_name":"stderr","time":47.40912012,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":47.409125104,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":47.409128332,"data":"\n"}
+,{"stream_name":"stderr","time":47.409131089,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":47.409134457,"data":"\n"}
+,{"stream_name":"stderr","time":47.409137534,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":47.409140502,"data":"\n"}
+,{"stream_name":"stderr","time":47.409143188,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":47.409145968,"data":"\n"}
+,{"stream_name":"stderr","time":47.409148784,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":47.409151707,"data":"\n"}
+,{"stream_name":"stderr","time":47.613109773,"data":"Note: switching to '6b719c3c3f367295f6ef336f4f751cf5ff970abc'.\n"}
+,{"stream_name":"stderr","time":47.613140733,"data":"\n"}
+,{"stream_name":"stderr","time":47.613145955,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":47.613160153,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":47.613163018,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":47.613165615,"data":"\n"}
+,{"stream_name":"stderr","time":47.613167868,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":47.61317036,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":47.613173058,"data":"\n"}
+,{"stream_name":"stderr","time":47.613175327,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":47.61317811,"data":"\n"}
+,{"stream_name":"stderr","time":47.613180456,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":47.613182781,"data":"\n"}
+,{"stream_name":"stderr","time":47.613185099,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":47.613187803,"data":"\n"}
+,{"stream_name":"stderr","time":47.613190198,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":47.613192825,"data":"\n"}
+,{"stream_name":"stderr","time":47.61319508,"data":"\n"}
+,{"stream_name":"stderr","time":47.613197406,"data":"Note: switching to '6b719c3c3f367295f6ef336f4f751cf5ff970abc'.\n"}
+,{"stream_name":"stderr","time":47.613200263,"data":"\n"}
+,{"stream_name":"stderr","time":47.613202509,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":47.613205059,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":47.613207484,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":47.613209894,"data":"\n"}
+,{"stream_name":"stderr","time":47.613212341,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":47.613214818,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":47.613217263,"data":"\n"}
+,{"stream_name":"stderr","time":47.613219541,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":47.613221928,"data":"\n"}
+,{"stream_name":"stderr","time":47.613224151,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":47.613226463,"data":"\n"}
+,{"stream_name":"stderr","time":47.613228692,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":47.613231174,"data":"\n"}
+,{"stream_name":"stderr","time":47.613233467,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":47.613235952,"data":"\n"}
+,{"stream_name":"stderr","time":52.358507751,"data":"\rFetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rFetching 3 files:  33%|███▎      | 1/3 [00:00\u003c00:00,  7.68it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":52.377178438,"data":"\rFetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rFetching 3 files:  33%|███▎      | 1/3 [00:00\u003c00:00,  7.68it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":52.377215199,"data":"\n"}
+,{"stream_name":"stderr","time":52.377233465,"data":"\rFetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rFetching 3 files:  33%|███▎      | 1/3 [00:00\u003c00:00,  7.68it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":53.183409798,"data":"\rFetching 3 files:  67%|██████▋   | 2/3 [00:00\u003c00:00,  2.22it/s]\rFetching 3 files:  67%|██████▋   | 2/3 [00:00\u003c00:00,  2.22it/s]\n"}
+,{"stream_name":"stderr","time":53.210461738,"data":"\rFetching 3 files:  67%|██████▋   | 2/3 [00:00\u003c00:00,  2.22it/s]\rFetching 3 files: 100%|██████████| 3/3 [00:01\u003c00:00,  2.86it/s]\rFetching 3 files: 100%|██████████| 3/3 [00:01\u003c00:00,  2.90it/s]\n"}
+,{"stream_name":"stderr","time":53.410934043,"data":"\rFetching 5 files:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rFetching 3 files: 100%|██████████| 3/3 [00:01\u003c00:00,  2.86it/s]\rFetching 3 files: 100%|██████████| 3/3 [00:01\u003c00:00,  2.90it/s]\n"}
+,{"stream_name":"stderr","time":53.410972245,"data":"\rFetching 5 files:   0%|          | 0/5 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":53.410977943,"data":"\rFetching 3 files: 100%|██████████| 3/3 [00:01\u003c00:00,  2.86it/s]\rFetching 3 files: 100%|██████████| 3/3 [00:01\u003c00:00,  2.90it/s]\n"}
+,{"stream_name":"stderr","time":53.654283458,"data":"\rFetching 5 files:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rFetching 5 files:  20%|██        | 1/5 [00:00\u003c00:00,  7.60it/s]\rFetching 5 files:  20%|██        | 1/5 [00:00\u003c00:00,  7.60it/s]\n"}
+,{"stream_name":"stderr","time":54.120745169,"data":"\rFetching 5 files:  20%|██        | 1/5 [00:00\u003c00:00,  7.60it/s]\rFetching 5 files:  80%|████████  | 4/5 [00:00\u003c00:00,  6.64it/s]\rFetching 5 files:  80%|████████  | 4/5 [00:00\u003c00:00,  6.64it/s]\n"}
+,{"stream_name":"stderr","time":66.635316981,"data":"\rFetching 5 files:  80%|████████  | 4/5 [00:00\u003c00:00,  6.64it/s]\rFetching 5 files: 100%|██████████| 5/5 [00:13\u003c00:00,  3.65s/it]\rFetching 5 files: 100%|██████████| 5/5 [00:13\u003c00:00,  2.66s/it]\n"}
+,{"stream_name":"stderr","time":66.743553556,"data":"\rFetching 5 files: 100%|██████████| 5/5 [00:13\u003c00:00,  3.65s/it]\rFetching 5 files: 100%|██████████| 5/5 [00:13\u003c00:00,  2.66s/it]\n"}
+,{"stream_name":"stderr","time":66.743593272,"data":"\n"}
+,{"stream_name":"stderr","time":66.743598408,"data":"\rFetching 5 files: 100%|██████████| 5/5 [00:13\u003c00:00,  3.65s/it]\rFetching 5 files: 100%|██████████| 5/5 [00:13\u003c00:00,  2.66s/it]\n"}
+,{"stream_name":"stderr","time":100.233351875,"data":"\rLoading weights:   0%|          | 0/320 [00:00\u003c?, ?it/s]\rLoading weights:  88%|████████▊ | 280/320 [00:00\u003c00:00, 2798.31it/s]\rLoading weights: 100%|██████████| 320/320 [00:00\u003c00:00, 2821.37it/s]\n"}
+,{"stream_name":"stderr","time":100.302662826,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":100.305149916,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 79, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":100.305174988,"data":"    run(*map(Path,sys.argv[1:]))\n"}
+,{"stream_name":"stderr","time":100.305180494,"data":"    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305185474,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 54, in run\n"}
+,{"stream_name":"stderr","time":100.305206182,"data":"    scorer = CPU()\n"}
+,{"stream_name":"stderr","time":100.30521006,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 50, in __init__\n"}
+,{"stream_name":"stderr","time":100.305212683,"data":"    self.tok, self.model = ck.load(\"cpu\", p.LoadOptions(dtype=torch.bfloat16, merge=True, backend=\"torch\", attn=\"sdpa\"))\n"}
+,{"stream_name":"stderr","time":100.305215713,"data":"                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305218576,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 233, in load\n"}
+,{"stream_name":"stderr","time":100.305222569,"data":"    m = self._load_mlx(tok, opts) if self.backend(device, opts) == \"mlx\" else self._load_torch(tok, device, opts)\n"}
+,{"stream_name":"stderr","time":100.305226748,"data":"                                                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305231195,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 257, in _load_torch\n"}
+,{"stream_name":"stderr","time":100.305234979,"data":"    m, merged = self._full_torch(tok, device, opts) if self.full else self._adapted_torch(tok, device, opts)\n"}
+,{"stream_name":"stderr","time":100.305239243,"data":"                                                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305243176,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 300, in _adapted_torch\n"}
+,{"stream_name":"stderr","time":100.30524746,"data":"    m.lm = PeftModel.from_pretrained(m.lm, self.path, torch_device=str(device)).to(device)   # trainable token embeddings, if any, live in the adapter\n"}
+,{"stream_name":"stderr","time":100.305251724,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305255715,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 593, in from_pretrained\n"}
+,{"stream_name":"stderr","time":100.305259731,"data":"    model = MODEL_TYPE_TO_PEFT_MODEL_MAPPING[config.task_type](\n"}
+,{"stream_name":"stderr","time":100.305263853,"data":"        model,\n"}
+,{"stream_name":"stderr","time":100.305268253,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":100.305272167,"data":"        low_cpu_mem_usage=low_cpu_mem_usage,\n"}
+,{"stream_name":"stderr","time":100.305275975,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.305279595,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 3178, in __init__\n"}
+,{"stream_name":"stderr","time":100.305283527,"data":"    super().__init__(model, peft_config, adapter_name, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.305287321,"data":"    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305291084,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 177, in __init__\n"}
+,{"stream_name":"stderr","time":100.30529652,"data":"    self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)\n"}
+,{"stream_name":"stderr","time":100.305300441,"data":"                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305304283,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py\", line 344, in __init__\n"}
+,{"stream_name":"stderr","time":100.305308428,"data":"    self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)\n"}
+,{"stream_name":"stderr","time":100.305316954,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305321184,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py\", line 978, in inject_adapter\n"}
+,{"stream_name":"stderr","time":100.305325602,"data":"    self._create_and_replace(\n"}
+,{"stream_name":"stderr","time":100.305329172,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":100.305367228,"data":"        peft_config, adapter_name, target, target_name, parent, current_key=key\n"}
+,{"stream_name":"stderr","time":100.305371333,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.305375233,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.305378784,"data":"    ^\n"}
+,{"stream_name":"stderr","time":100.3053823,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 298, in _create_and_replace\n"}
+,{"stream_name":"stderr","time":100.305386354,"data":"    new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.305390336,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 447, in _create_new_module\n"}
+,{"stream_name":"stderr","time":100.305394546,"data":"    new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.305398307,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py\", line 160, in dispatch_torchao\n"}
+,{"stream_name":"stderr","time":100.305402223,"data":"    if not is_torchao_available():\n"}
+,{"stream_name":"stderr","time":100.305404632,"data":"           ~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":100.305407918,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py\", line 153, in is_torchao_available\n"}
+,{"stream_name":"stderr","time":100.305412109,"data":"    raise ImportError(\n"}
+,{"stream_name":"stderr","time":100.305415816,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":100.305419373,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.305423045,"data":"ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported\n"}
+,{"stream_name":"stderr","time":100.324360062,"data":"\rLoading weights:   0%|          | 0/320 [00:00\u003c?, ?it/s]\rLoading weights:  88%|████████▊ | 280/320 [00:00\u003c00:00, 2798.31it/s]\rLoading weights: 100%|██████████| 320/320 [00:00\u003c00:00, 2821.37it/s]\n"}
+,{"stream_name":"stderr","time":100.324391921,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":100.324396558,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 79, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":100.324400834,"data":"    run(*map(Path,sys.argv[1:]))\n"}
+,{"stream_name":"stderr","time":100.324404543,"data":"    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324408141,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 54, in run\n"}
+,{"stream_name":"stderr","time":100.324411858,"data":"    scorer = CPU()\n"}
+,{"stream_name":"stderr","time":100.324415191,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 50, in __init__\n"}
+,{"stream_name":"stderr","time":100.324418834,"data":"    self.tok, self.model = ck.load(\"cpu\", p.LoadOptions(dtype=torch.bfloat16, merge=True, backend=\"torch\", attn=\"sdpa\"))\n"}
+,{"stream_name":"stderr","time":100.324433116,"data":"                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324437052,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 233, in load\n"}
+,{"stream_name":"stderr","time":100.324441045,"data":"    m = self._load_mlx(tok, opts) if self.backend(device, opts) == \"mlx\" else self._load_torch(tok, device, opts)\n"}
+,{"stream_name":"stderr","time":100.324444741,"data":"                                                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324448194,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 257, in _load_torch\n"}
+,{"stream_name":"stderr","time":100.32445171,"data":"    m, merged = self._full_torch(tok, device, opts) if self.full else self._adapted_torch(tok, device, opts)\n"}
+,{"stream_name":"stderr","time":100.324455181,"data":"                                                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324458899,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 300, in _adapted_torch\n"}
+,{"stream_name":"stderr","time":100.324462921,"data":"    m.lm = PeftModel.from_pretrained(m.lm, self.path, torch_device=str(device)).to(device)   # trainable token embeddings, if any, live in the adapter\n"}
+,{"stream_name":"stderr","time":100.324466824,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324470303,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 593, in from_pretrained\n"}
+,{"stream_name":"stderr","time":100.324474058,"data":"    model = MODEL_TYPE_TO_PEFT_MODEL_MAPPING[config.task_type](\n"}
+,{"stream_name":"stderr","time":100.32447732,"data":"        model,\n"}
+,{"stream_name":"stderr","time":100.324480902,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":100.32448472,"data":"        low_cpu_mem_usage=low_cpu_mem_usage,\n"}
+,{"stream_name":"stderr","time":100.324488083,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.324493207,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 3178, in __init__\n"}
+,{"stream_name":"stderr","time":100.324496922,"data":"    super().__init__(model, peft_config, adapter_name, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.324500596,"data":"    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324503913,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 177, in __init__\n"}
+,{"stream_name":"stderr","time":100.324507554,"data":"    self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)\n"}
+,{"stream_name":"stderr","time":100.324510759,"data":"                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324514203,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py\", line 344, in __init__\n"}
+,{"stream_name":"stderr","time":100.324518079,"data":"    self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)\n"}
+,{"stream_name":"stderr","time":100.324522711,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324527019,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py\", line 978, in inject_adapter\n"}
+,{"stream_name":"stderr","time":100.324531281,"data":"    self._create_and_replace(\n"}
+,{"stream_name":"stderr","time":100.324538523,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":100.324542115,"data":"        peft_config, adapter_name, target, target_name, parent, current_key=key\n"}
+,{"stream_name":"stderr","time":100.324545931,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324549371,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.324552546,"data":"    ^\n"}
+,{"stream_name":"stderr","time":100.324556012,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 298, in _create_and_replace\n"}
+,{"stream_name":"stderr","time":100.324559985,"data":"    new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.324563849,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 447, in _create_new_module\n"}
+,{"stream_name":"stderr","time":100.324567745,"data":"    new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.324571409,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py\", line 160, in dispatch_torchao\n"}
+,{"stream_name":"stderr","time":100.324574979,"data":"    if not is_torchao_available():\n"}
+,{"stream_name":"stderr","time":100.324578384,"data":"           ~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":100.324581822,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py\", line 153, in is_torchao_available\n"}
+,{"stream_name":"stderr","time":100.324585431,"data":"    raise ImportError(\n"}
+,{"stream_name":"stderr","time":100.324589144,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":100.324593132,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.324596623,"data":"ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported\n"}
+,{"stream_name":"stderr","time":100.32460055,"data":"\n"}
+,{"stream_name":"stderr","time":100.324605014,"data":"\rLoading weights:   0%|          | 0/320 [00:00\u003c?, ?it/s]\rLoading weights:  88%|████████▊ | 280/320 [00:00\u003c00:00, 2798.31it/s]\rLoading weights: 100%|██████████| 320/320 [00:00\u003c00:00, 2821.37it/s]\n"}
+,{"stream_name":"stderr","time":100.324610097,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":100.324613717,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 79, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":100.324617607,"data":"    run(*map(Path,sys.argv[1:]))\n"}
+,{"stream_name":"stderr","time":100.324621274,"data":"    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324624745,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 54, in run\n"}
+,{"stream_name":"stderr","time":100.324628478,"data":"    scorer = CPU()\n"}
+,{"stream_name":"stderr","time":100.324632124,"data":"  File \"/tmp/kev-synth-auth-transfer/panel.py\", line 50, in __init__\n"}
+,{"stream_name":"stderr","time":100.324636118,"data":"    self.tok, self.model = ck.load(\"cpu\", p.LoadOptions(dtype=torch.bfloat16, merge=True, backend=\"torch\", attn=\"sdpa\"))\n"}
+,{"stream_name":"stderr","time":100.324659034,"data":"                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324663248,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 233, in load\n"}
+,{"stream_name":"stderr","time":100.324670958,"data":"    m = self._load_mlx(tok, opts) if self.backend(device, opts) == \"mlx\" else self._load_torch(tok, device, opts)\n"}
+,{"stream_name":"stderr","time":100.324675007,"data":"                                                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324678586,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 257, in _load_torch\n"}
+,{"stream_name":"stderr","time":100.324682079,"data":"    m, merged = self._full_torch(tok, device, opts) if self.full else self._adapted_torch(tok, device, opts)\n"}
+,{"stream_name":"stderr","time":100.324685487,"data":"                                                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.32468863,"data":"  File \"/tmp/kev-synth-auth-transfer/upstream/kev/checkpoint.py\", line 300, in _adapted_torch\n"}
+,{"stream_name":"stderr","time":100.324692405,"data":"    m.lm = PeftModel.from_pretrained(m.lm, self.path, torch_device=str(device)).to(device)   # trainable token embeddings, if any, live in the adapter\n"}
+,{"stream_name":"stderr","time":100.324696103,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324699546,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 593, in from_pretrained\n"}
+,{"stream_name":"stderr","time":100.324703458,"data":"    model = MODEL_TYPE_TO_PEFT_MODEL_MAPPING[config.task_type](\n"}
+,{"stream_name":"stderr","time":100.324707217,"data":"        model,\n"}
+,{"stream_name":"stderr","time":100.324710456,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":100.324714114,"data":"        low_cpu_mem_usage=low_cpu_mem_usage,\n"}
+,{"stream_name":"stderr","time":100.324728054,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.32473134,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 3178, in __init__\n"}
+,{"stream_name":"stderr","time":100.324734922,"data":"    super().__init__(model, peft_config, adapter_name, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.324740347,"data":"    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.32474431,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 177, in __init__\n"}
+,{"stream_name":"stderr","time":100.32474843,"data":"    self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)\n"}
+,{"stream_name":"stderr","time":100.324752279,"data":"                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324755931,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py\", line 344, in __init__\n"}
+,{"stream_name":"stderr","time":100.32475967,"data":"    self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)\n"}
+,{"stream_name":"stderr","time":100.324763501,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324767392,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py\", line 978, in inject_adapter\n"}
+,{"stream_name":"stderr","time":100.324771326,"data":"    self._create_and_replace(\n"}
+,{"stream_name":"stderr","time":100.324774876,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":100.324778338,"data":"        peft_config, adapter_name, target, target_name, parent, current_key=key\n"}
+,{"stream_name":"stderr","time":100.324781637,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":100.324788635,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.324792135,"data":"    ^\n"}
+,{"stream_name":"stderr","time":100.324795403,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 298, in _create_and_replace\n"}
+,{"stream_name":"stderr","time":100.324799577,"data":"    new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.324803815,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 447, in _create_new_module\n"}
+,{"stream_name":"stderr","time":100.32480799,"data":"    new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)\n"}
+,{"stream_name":"stderr","time":100.32481194,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py\", line 160, in dispatch_torchao\n"}
+,{"stream_name":"stderr","time":100.324816246,"data":"    if not is_torchao_available():\n"}
+,{"stream_name":"stderr","time":100.324819801,"data":"           ~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":100.324823328,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py\", line 153, in is_torchao_available\n"}
+,{"stream_name":"stderr","time":100.324827502,"data":"    raise ImportError(\n"}
+,{"stream_name":"stderr","time":100.324830979,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":100.324835149,"data":"    )\n"}
+,{"stream_name":"stderr","time":100.324838484,"data":"ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported\n"}
+,{"stream_name":"stderr","time":102.175973226,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":102.176625042,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":102.176655502,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":102.176667988,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":102.176672955,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":102.176677369,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":102.176682057,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":102.176686092,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":102.176690302,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":102.176694064,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":102.176698215,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":102.176702179,"data":"Exception encountered at \"In [4]\":\n"}
+,{"stream_name":"stderr","time":102.176705984,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":102.176709502,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":102.176722403,"data":"/tmp/ipykernel_16/380102821.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":102.176725185,"data":"      1 matches = [p.parent for p in INPUT.rglob('manifest.json') if p.parent.name == 'synthetic-auth' and hashlib.sha256(p.read_bytes()).hexdigest() == '831b248179366f3d70ef0e7c79f3de6a0103a0b760e1bd9854d45a6106a3786e']\n"}
+,{"stream_name":"stderr","time":102.176727892,"data":"      2 assert len(matches) == 1\n"}
+,{"stream_name":"stderr","time":102.176730351,"data":"----\u003e 3 subprocess.run([sys.executable,'-u', str(WORK/'panel.py'), str(WORK), str(matches[0]), '/kaggle/working/kev_panel'],env=env,check=True)\n"}
+,{"stream_name":"stderr","time":102.17673328,"data":"\n"}
+,{"stream_name":"stderr","time":102.176735739,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":102.176738256,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":102.176740663,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":102.176743009,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":102.176745512,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":102.176748017,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":102.176750424,"data":"\n"}
+,{"stream_name":"stderr","time":102.176754126,"data":"CalledProcessError: Command '['/usr/bin/python3', '-u', '/tmp/kev-synth-auth-transfer/panel.py', '/tmp/kev-synth-auth-transfer', '/kaggle/input/notebooks/supsen/latmove-synthetic-auth-prep-20261124/synthetic-auth', '/kaggle/working/kev_panel']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":102.176757261,"data":"\n"}
+,{"stream_name":"stderr","time":105.069795333,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":105.069843233,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":105.26407216,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":105.264094076,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":106.229067,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":106.330303652,"data":"[NbConvertApp] Writing 25597 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":110.170318625,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":110.832306066,"data":"[NbConvertApp] Writing 310055 bytes to __results__.html\n"}
+]

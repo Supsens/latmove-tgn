@@ -1,0 +1,22 @@
+{
+  "run_id": "star_tgn_no_rps-s44-holdPassTheHash-b50000-148848f119",
+  "model_name": "star_tgn_no_rps",
+  "seed": 44,
+  "held_out_technique": "PassTheHash",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.8476060628890991,
+  "test_event_count": 666,
+  "test_path_count": 30,
+  "alert_count": 44,
+  "path_count": 0,
+  "average_precision": 0.24056304731957212,
+  "precision": 0.09090909090909091,
+  "recall": 0.03669724770642202,
+  "f1": 0.05228758169934641,
+  "false_alerts_per_million": 71813.28545780969,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

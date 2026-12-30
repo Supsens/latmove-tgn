@@ -1,0 +1,59 @@
+{
+  "design": "Prospective repetition of the frozen ranker across independently varied route sets and traffic cadence on the existing benign loopback service testbed. Both route sets and both cadences have been observed previously. No refitting.",
+  "cells": [
+    [
+      "primary",
+      "primary"
+    ],
+    [
+      "confirm",
+      "primary"
+    ],
+    [
+      "primary",
+      "slow"
+    ],
+    [
+      "confirm",
+      "slow"
+    ]
+  ],
+  "orders": [
+    [
+      0,
+      1,
+      3,
+      2
+    ],
+    [
+      1,
+      2,
+      0,
+      3
+    ],
+    [
+      2,
+      3,
+      1,
+      0
+    ],
+    [
+      3,
+      0,
+      2,
+      1
+    ]
+  ],
+  "seeds": [
+    23741,
+    30539,
+    42349,
+    74357
+  ],
+  "blocks_per_batch": 3,
+  "slots_per_block": 5,
+  "primary": "Calibrated minus native exact receipt-verified pair count, one representative per route, at the same five-pair capacity per block. Publish all four cells and pooled descriptive counts; no minimum improvement for reporting.",
+  "secondary": "Compare enabling repeated occurrences on the calibrated head at the identical five pair reviews per block, sorted by descending frozen score then ascending candidate ID. Report distinct routes among presentations.",
+  "design_unit": "Within each cycle, the four three-block batches use the same seed for the offered workload. Routes and cadence vary. Services restart per batch with up to eight concurrent client jobs. Submission order can jitter. These are repeated within-site observations.",
+  "reference_handling": "Capture may verify completion inventory. Evaluate accuracy only after collection of all batches and sealing the single passive score ledger. Record input, protocol, prediction and model digests."
+}

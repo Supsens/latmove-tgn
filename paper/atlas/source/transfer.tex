@@ -1,0 +1,27 @@
+\section{Direct parent links in sampled production calls}
+
+\subhead{A change of workload and reference}
+The Alibaba 2021 trace samples 0.5\% of production call graphs~\cite{alibaba}. We used complete CSV records from the first MiB of compressed shards 0 and 12. Each prefix spans ten 30-second blocks. The two sets of 950 and 861 raw trace IDs were disjoint. The first analysis added shortest gap after observing the original scores. Before acquiring the second prefix, an hour later on the trace clock, the protocol fixed the slice, the three original methods and their comparisons. Local and lookup are retrospective on both.
+
+We retained remote procedure calls with positive caller-side response time and distinct, identified services. A response passed the scorer's eligibility gate without asserting authentication or application success. Principals and authentication types were missing. The scorer received opaque row keys. For evaluation we removed the final component of the hierarchical call identifier to obtain a parent key in the same trace. Both keys had to identify unique admitted rows. We required an ordered timestamp, a shared relay, three distinct services and the same block.
+
+Of 37,705 and 42,412 raw rows, 4,593 and 4,058 passed admission. Of 1,537 and 1,136 uniquely resolvable direct links, 1,345 and 958 met the pair conditions. Every eligible reference appeared among the 41,889 and 25,652 proposals, respectively. We cannot measure links whose parents were outside the observed prefix.
+
+\begin{tabulate}{Direct parent links in production calls at five reviews per block. Retained counts verified pairs surviving route selection. Hits are out of 50 reviews per slice. Ranges vary only the order within tied scores.}{tab:transfer}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{\term{Initial slice}}&\multicolumn{3}{c}{\term{Follow-up slice}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\term{Ordering} & Retained & Hits & Range & Retained & Hits & Range\\\midrule
+\TransferRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+The full model retained 310 verified representatives across these slices and surfaced none. Removing the cap at five reviews still gave zero. Doubling the budget with the cap in place also gave zero for both logistic models. Shortest gap went from zero hits on controlled replication to 41 and 32 here. A further three and six shortest-gap reviews matched an ambiguous parent key and received no credit.
+
+\subhead{Can score ties explain the reversal?}
+For a tied tier, remove routes represented at higher scores. Let $q$ be the remaining slots limited by the number of distinct routes in the tier. Let $p$ and $n$ count routes with at least one matching and one nonmatching occurrence, respectively, allowing overlap. Under $c=1$ the tier can yield from $\max(0,q-n)$ to $\min(q,p)$ hits. Either extreme is attainable by ordering eligible occurrences first. Summing across tiers and blocks gives Table~\ref{tab:transfer}. Even the lower limits for shortest gap exceed the upper limits for continuity.
+
+The reversal concerns reconstruction of service calls. The production trace lacks user identity, samples requests and records time in milliseconds. The controlled jobs deliberately delay the relay. These differences changed together. The reversal cannot be attributed to any one of them, and neither dataset supplies a malicious-path endpoint.
+\clearpage

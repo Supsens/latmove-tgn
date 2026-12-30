@@ -1,0 +1,55 @@
+% Compile twice with pdfLaTeX. No shell escape, bibliography backend or web access.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,array,tabularx}
+\usepackage[top=24mm,bottom=24mm,left=26mm,right=26mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{xcolor,caption,fancyhdr,titlesec,ragged2e}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{muted}{HTML}{435970}
+\definecolor{line}{HTML}{AABCC4}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Temporal Graph Neural Network for Detecting Multi-Stage Lateral Movement and Generalizing to Unseen Network Attacks},
+pdfauthor={Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, E. Deepak},
+pdfsubject={Authentication and network-flow analysis in temporal host graphs},
+pdfkeywords={Tracepoint, lateral movement, temporal graphs, network flows, unseen attack families}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\floatpagefraction}{.8}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\textfraction}{.05}
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}[1]{{\sffamily\footnotesize\color{muted}#1}}
+\fancyhead[L]{\running{Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak}}
+\fancyhead[R]{\running{\bfseries\color{teal} TRACEPOINT}}
+\fancyfoot[L]{\running{Temporal graph learning for multi-stage lateral movement}}
+\fancyfoot[R]{\running{\bfseries\color{ink}\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{opening}{\fancyhf{}\fancyhead[L]{\running{\color{teal}\bfseries TRACEPOINT\hspace{1em}\textnormal{\sffamily Team 05}}}
+\fancyhead[R]{\running{Research manuscript\hspace{.8em}/\hspace{.8em}December 2026}}
+\fancyfoot[R]{\running{\bfseries\thepage}}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\captionsetup{hypcap=false,font={small},labelfont={sf,bf,color=teal},labelsep=period,
+ justification=justified,singlelinecheck=false,skip=5pt}
+\newcommand{\term}[1]{\textsf{\textbf{\color{ink}#1}}}
+\newcommand{\lead}[1]{\noindent\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\exhibit}[3]{\par\vspace{7pt}\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{generated/#1.pdf}
+\captionof{figure}{#2}\label{#3}\end{minipage}\par\vspace{5pt}}
+\newenvironment{tabulate}[2]{\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}
+\captionsetup{position=top}\captionof{table}{#1}\label{#2}\small\centering}{\end{minipage}\par\vspace{6pt}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\refsource}[2]{\href{#1}{#2}}
+\input{generated/values}
+\begin{document}\setcounter{section}{5}\setcounter{table}{4}\setcounter{figure}{1}\input{restored}\input{observability}\setcounter{section}{13}\input{stress}\end{document}

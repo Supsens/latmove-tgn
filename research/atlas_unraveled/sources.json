@@ -1,0 +1,179 @@
+{
+  "commit": "d2ea90055d82fa448ab20588a13e3ec8bfd74816",
+  "project": 35594914,
+  "original_receipt": "6114069eaf858c9fa0f9820aedba415d6c6a18ec05495ccbca95737b44a47a95",
+  "files": [
+    {
+      "cohort": "SSH-01",
+      "part": 1,
+      "source": "auth",
+      "path_sha256": "d49cc95923315ff1a0fb687a0fc22261d2a4633c6371888407256b82b26a4073",
+      "git_blob": "d2fc126b037ef0a9d3d7ef38a6399c7433a59bc9",
+      "sha256": "dfefae34e4d6c260a7785e11467b192af1af0756e57dbdf894dcc9379ec7afaa",
+      "byte_count": 632892,
+      "csv_records": 4579,
+      "windows_login_id_counts": {}
+    },
+    {
+      "cohort": "SSH-02",
+      "part": 1,
+      "source": "auth",
+      "path_sha256": "6770501d2f32461dc9bc1a11ffb6bb7d9e9978fcdb88dbf3b641f845d4697f01",
+      "git_blob": "a41df999be57ba3d7f3e75b9a9e4cc9d8eebb3f5",
+      "sha256": "179a1d520070278785040da2ada070924d49eb98a728495587df317dfd8d0c2e",
+      "byte_count": 1649039,
+      "csv_records": 11730,
+      "windows_login_id_counts": {}
+    },
+    {
+      "cohort": "SSH-03",
+      "part": 1,
+      "source": "auth",
+      "path_sha256": "50c00c0f16b447b6bb427e0be81508069a58515b682dda2b218da675c4e82d29",
+      "git_blob": "0125edafa8e4814fd4c9e6b570e2e814255e489f",
+      "sha256": "253608e3571bfc36a21211eb04700d3b31fd46960402740b272657eeb7510dda",
+      "byte_count": 1854013,
+      "csv_records": 15293,
+      "windows_login_id_counts": {}
+    },
+    {
+      "cohort": "SSH-04",
+      "part": 1,
+      "source": "auth",
+      "path_sha256": "42de6d5c2882de24d32df5720977283b14681ef094e2034e1f62a8743fffed5a",
+      "git_blob": "5ac5e7edbf40d0ecec0385106c91d75f6b256610",
+      "sha256": "a7233a6cda2317648140fd03d20ba565472ca1c5077e132c65514584b4c357f5",
+      "byte_count": 2025377,
+      "csv_records": 16447,
+      "windows_login_id_counts": {}
+    },
+    {
+      "cohort": "SSH-05",
+      "part": 1,
+      "source": "auth",
+      "path_sha256": "5036b5115b6517e58f03e9ab003700af3f1e190116a6c51c6412143dd383d63b",
+      "git_blob": "25de7b857a1cb96a8d522b56129fd2ef4c5e069d",
+      "sha256": "b93950a8167252c5b83956e4ce80c478df17e43cb59ff91d14d843cb269b9ed3",
+      "byte_count": 647462,
+      "csv_records": 4875,
+      "windows_login_id_counts": {}
+    },
+    {
+      "cohort": "SSH-06",
+      "part": 1,
+      "source": "auth",
+      "path_sha256": "bc02b4dd01b301e477f4badf5018f7ec00d1e2fd45388ddca7a9676de0dced80",
+      "git_blob": "eeeac74d5d93b6df09d81c0cd6f08f3f0e05e931",
+      "sha256": "254f4095a59e9a9a42af62502eb8073fc3a787ce4f1f88345ccb28e1aa5988f5",
+      "byte_count": 1798552,
+      "csv_records": 14730,
+      "windows_login_id_counts": {}
+    },
+    {
+      "cohort": "SSH-07",
+      "part": 1,
+      "source": "auth",
+      "path_sha256": "1c642457f2b185b0a942c615750f6d6b52a795340f27ada54041fe4bf37d8817",
+      "git_blob": "5eb954dc30aa211e713debf97fdbf4fcd109dca7",
+      "sha256": "214354d8ce418c2bcf9496055ed8b1eac7698f37e521da91e582ea1957bd8da2",
+      "byte_count": 2058676,
+      "csv_records": 16377,
+      "windows_login_id_counts": {}
+    },
+    {
+      "cohort": "SSH-08",
+      "part": 1,
+      "source": "auth",
+      "path_sha256": "a660e37a0495225823ee62beb24eb038e9d537a24e3e026869dd6007c104da56",
+      "git_blob": "e7fdc5659c45cd4a95a6bf8cde0ba6a0ccc0ded7",
+      "sha256": "6c4a7bdda17fa617b45300433cefe052d89e31deaa63a11f1cb52a307acf4f6e",
+      "byte_count": 706206,
+      "csv_records": 5178,
+      "windows_login_id_counts": {}
+    },
+    {
+      "cohort": "Windows-09",
+      "part": 1,
+      "source": "windows",
+      "path_sha256": "0215dec4e287aa94f4551506dcd867985764b23b922d1f0de159c045ae83833e",
+      "git_blob": "5d59d80b0c004d7eee83df18b781477d03e68516",
+      "sha256": "d5c866caf66dbbf969db59723b467e422c7fdba86cefce087b01af8048506ad5",
+      "byte_count": 27365132,
+      "csv_records": 24946,
+      "windows_login_id_counts": {
+        "4624": 7570,
+        "4625": 407
+      }
+    },
+    {
+      "cohort": "Windows-10",
+      "part": 1,
+      "source": "windows",
+      "path_sha256": "fe7879dda933cd0a8632dffb82d18ae339edc89eeb83bd7333ef8eeefa70507b",
+      "git_blob": "f8fa5b5bc54ff14ca4d6a819109b3d446a9b77d5",
+      "sha256": "03c78a57452090b500c07d76c96c9fc96dd0a76973cf9611302a68654395e17c",
+      "byte_count": 20980618,
+      "csv_records": 19116,
+      "windows_login_id_counts": {
+        "4624": 5975,
+        "4625": 87
+      }
+    },
+    {
+      "cohort": "Windows-10",
+      "part": 2,
+      "source": "windows",
+      "path_sha256": "e4e4f3cf515411faeb23197842b69dc68fdce443dfe5b1f66b6c493fb15abcf7",
+      "git_blob": "b18096dae14a37eda9f7e65560c10ceccaeaed57",
+      "sha256": "2fe49fcdc12550ba6339278db5cab632669563e66e104e2dc26b0b7f72e4a36d",
+      "byte_count": 27065465,
+      "csv_records": 24708,
+      "windows_login_id_counts": {
+        "4624": 7676,
+        "4625": 166
+      }
+    },
+    {
+      "cohort": "Windows-11",
+      "part": 1,
+      "source": "windows",
+      "path_sha256": "eaca44d95e31926beec809ed831b440c361afecb185e46581a9baf2bdecf1644",
+      "git_blob": "dbf901c935c6ddc868e5fd4d0d35b646d37e7729",
+      "sha256": "e771d108ec83e36a4765e2f0ae414b8115768e260e2e030b102642c09a1c2ebb",
+      "byte_count": 27760290,
+      "csv_records": 24360,
+      "windows_login_id_counts": {
+        "4624": 8222,
+        "4625": 48
+      }
+    },
+    {
+      "cohort": "Windows-12",
+      "part": 1,
+      "source": "windows",
+      "path_sha256": "ae34b3318264692fee08a9ea7a9388f9385f537a77fd8eb1d33879062bde3bb8",
+      "git_blob": "fa23b9cd1277bbd140e76bc3d754174c041629d7",
+      "sha256": "77163e82a16b5cfcaacf69143a53ac35d3e755b53141ff5bf1448118371ca33b",
+      "byte_count": 27331150,
+      "csv_records": 25169,
+      "windows_login_id_counts": {
+        "4624": 7245,
+        "4625": 266
+      }
+    },
+    {
+      "cohort": "Windows-12",
+      "part": 2,
+      "source": "windows",
+      "path_sha256": "6307a0a5c5b5dfffe7dd5f090c33529c02c96c56b97ed9c1c8701c77e60ff621",
+      "git_blob": "c92ff69d4476a534c2681b9a8995883c4a91a0f1",
+      "sha256": "e6654875e279506ce5c9345bb3544cad2b6b2715ddf4a1c06230e0b0b35f1bdc",
+      "byte_count": 27316884,
+      "csv_records": 25174,
+      "windows_login_id_counts": {
+        "4624": 7239,
+        "4625": 263
+      }
+    }
+  ]
+}

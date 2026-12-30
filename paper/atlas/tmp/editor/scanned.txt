@@ -1,0 +1,1405 @@
+TRACEPOINT       Team 05                                             Research manuscript / December 2026
+
+
+
+
+Temporal Graph Neural Network for
+Detecting Multi-Stage Lateral Movement
+and Generalizing to Unseen Network Attacks
+Ch. Pranava Sri,        M. Bala Rohith,      Supriyo Senapati        and   E. Deepak
+Department of CSE (AIML & IoT), R&AI
+VNR Vignana Jyothi Institute of Engineering & Technology
+
+Abstract Sampling a login stream changes both the history seen by a temporal graph model
+and the number of events competing for review. We separate these effects on 50 Los Alamos
+red-team annotations in seven intervals selected by tag times. Across three frozen fits of a
+supervised graph model, restoring earlier logins while scoring the same 47,298 events reduced
+average precision from 0.734–0.749 to 0.016–0.069. Applying the original cutoffs to all 12,550,270
+recorded logins produced 182,032–235,938 alerts, including 19–20 of the 50 tags. In the original
+250,050-event test, no tagged login had a matching completed flow on its own edge or in its
+recent neighborhood. To test reconstruction, we withheld four attack families from training
+and validation in two simulations. Each simulation contained 120 test paths replayed across
+three fits. A recurrent temporal graph network (TGN) flagged at least one step in 107 and
+64 of 360 replays, respectively. Every path lacked at least one required alert, ruling out exact
+reconstruction from alerts. Searching all events under an account continuity rule recovered 36
+and 24 exact matches in 60 reviews per simulation by shortest mean gap, compared with 32
+and 20 by maximum TGN score. These retrospective results separate the effects of history,
+alert selection and path ranking.
+Keywords    Lateral movement, temporal graphs, authentication, network flows
+
+
+1 Introduction
+In Figure 1, the first login triggers an immediate alert. The next falls below the cutoff. Two
+later alerts join into a fragment and the last login goes unflagged. The incident counts as
+detected even though the returned fragment begins more than seven minutes after the first step.
+
+AuthChain v2       /   dcom-p0005                                              TGN risk score · elapsed time
+
+           0.742                0.318              0.846             0.725                0.214
+            +0 s                +216 s             +436 s             +649 s              +826 s
+
+
+WS-010                 WS-029             SRV-37            WS-031              WS-015             SRV-25
+
+
+         Alert             Below cutoff            Returned path / 0.783
+
+
+Figure 1. A five-step DCOM incident withheld from training in AuthChain v2, seed 42. All five Kerberos
+attempts succeed. At a cutoff of 0.6853, only events three and four form a returned path. Times are
+relative to the first event.
+   We ask two questions about the information lost between observation and review. How much
+of a detector’s apparent accuracy depends on which earlier logins survive sampling? Once a
+detector raises an alert, which steps of a multi-host sequence remain recoverable?
+   An enterprise log lets us replay the same tagged events with different histories. It lacks
+verified links between those events. We therefore test exact reconstruction separately, using
+simulated sequences with known event identifiers. We distinguish missed alerts from losses in
+search and ranking, then test how account changes affect retrieval.
+
+
+
+                                                                                                           1
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                      TRACEPOINT
+
+
+
+
+2 Related work
+From link prediction to event classification
+Bowman et al. [1] rank anomalous authentication links from network representations. Euler [2]
+models how weighted graph snapshots evolve. Merging logins on the same pair makes a link a
+useful unit for detecting unusual connectivity, but discards the order of individual records within
+a snapshot. The time-aware subgraph classifier of Zhou et al. [3] instead centers the prediction
+on a particular authentication. We preserve that event-level unit and restrict historical messages
+to strictly earlier seconds.
+   Jbeil [4] evaluates inductive link prediction with graph entities held out. An unfamiliar
+endpoint and a withheld attack family pose distinct tests. A later login from a familiar host
+may be part of either a familiar or a new attack. A replication of Jbeil [5] also identified a
+released evaluation routine comparing observed links with sampled alternatives. The replication
+could not establish which split produced the original results. We use artificial links during
+training alone and evaluate against annotations on observed events.
+
+How the observed stream shapes performance
+Argus [6] combines authentication activity and network-flow statistics. He et al. [7] incorporate
+authentication, flow and source indicators in a continuous-time model. Our narrower comparison
+asks which logins have a completed flow available to the scorer. We examine both the effect of
+fitting with four flow features and the effect of removing those features after training.
+    Wang et al. [8] document sensitivity to preprocessing and threshold selection across graph
+intrusion detectors. Larroche [9] shows how changes in labeling and evaluation populations
+alter results on enterprise benchmarks, including Los Alamos. In simulation, Al-Ghanimi [10]
+finds that an identity-based control can outperform a TGN. We use a prior-source lookup to
+check recurrence, then isolate history from workload by changing only one at a time for a fixed
+set of tagged events.
+
+Which part of an incident counts as recovered?
+Using Los Alamos National Laboratory (LANL) data, Zhao and Hassan [11, Sec. 4, EG4]
+found that adding edge features to Argus raised average precision from 0.014 to 0.105 while the
+fraction of campaign groups with a detected event fell from 71.9% to 64.9%. This illustrates
+why a ranking over events need not preserve coverage across campaigns. Even a hit in every
+group would leave the sequence of actions unresolved.
+   Hopper [12] infers login paths and initiating users from enterprise evidence. HADES [13] uses
+logon sessions to trace activity across machines after an authentication anomaly. MotifTrace [14]
+assembles ranked paths across attack stages and evaluates reconstructed edges. We require
+the entire ordered list of event identifiers for an exact match. This strict endpoint penalizes a
+missing step or an extra step even when the returned fragment could help an investigator. We
+therefore report partial overlap and consecutive pairs as well. Differences in reference labels,
+timing and review cost preclude a numerical ranking of these systems against ours.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                         2
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                       TRACEPOINT
+
+
+
+
+3 Data and evaluation design
+What the enterprise annotations identify
+LANL released 58 consecutive days of de-identified network and authentication events at one-
+second resolution [15, 16]. We use the first 30 relative days of LogOn records. The release limits
+failed attempts to accounts with at least one success. Each directed edge has an ordinal, time,
+source and destination host, authentication and logon types, and outcome. The red-team file
+identifies events without specifying incident boundaries, families or predecessors.
+    Removing 34 duplicates from 749 annotations left 715 distinct keys. Joining on second, source
+account and directed endpoints gave 700 unique matches, 14 absent keys and one ambiguous
+key. We excluded the ambiguous records. All 700 retained tags were successful NTLM network
+logins across distinct hosts. We fixed chronological partitions before retaining every tag and the
+unmatched events with the smallest 64-bit BLAKE2b hashes of seed 20261106, ordinal, time
+and endpoints, up to the limits in Table 1.
+Table 1. Enriched LANL authentication partitions. Day ranges are half-open. Unmatched observations
+have no matching tag and may include unrecorded malicious activity.
+
+Partition                   Days                   Events            Tagged             Unmatched
+Training                    [0, 14)                100,598              598                 100,000
+Validation                  [14, 21)               100,052               52                 100,000
+Test                        [21, 30)               250,050               50                 250,000
+
+
+Chronology and completed flows
+In the continuous sampled test, the 200,650 earlier records initialize the model’s history. For
+the seven selected intervals we reset history at each shift boundary, vary the available history
+for fixed targets and then expand the set of targets (Section 6). Both use tags from the same
+exercise, with 598 already available during supervised training. Earlier project work inspected
+the test data, so all LANL analyses are retrospective.
+   For a login from u to v at t, we join flows on the same directed pair ending in [t − w, t), using
+start plus duration as the end. Excluding flows ending at t or later prevents using their final
+byte counts prematurely. Of the 250,050 sampled test events, 170, 756 and 1,477 had matches
+for w = 60, 300, 1800 seconds, respectively.
+
+Ranking, decisions and delay
+For decreasing distinct score levels j, precision Pj and recall Rj give noninterpolated average
+precision (AP) [17]. We evaluate F1 and the false-positive rate (FPR) at a fixed threshold.
+                    X                                   2TP                     FP
+             AP =        (Rj − Rj−1 )Pj ,   F1 =                 ,    FPR =           .          (1)
+                     j
+                                                   2TP + FP + FN              FP + TN
+
+Here R0 = 0. On LANL the negative class consists of unmatched events of unknown status.
+Validation allowed 1,000 alerts per million LANL events and 50,000 per million AuthChain
+events. We excluded whole tied groups that would exceed the allowance and froze the cutoff
+and comparison operator. Test workloads could vary. LANL delay runs from the first test tag
+to the first alerted tag, possibly across unrelated activity. It is undefined without a hit.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                          3
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                                  TRACEPOINT
+
+
+
+
+4 Temporal graph models and controls
+Each login is an edge from host ui to host vi with attributes xi . All edges in a second t form a
+group Gt and read the same prior state Ht− . A model-specific update U then incorporates only
+observed interactions.
+
+                             si = Fθ (ui , vi , xi , Ht− ),       Ht = U (Ht− , Gt ).                   (2)
+
+The recurrent model learns whether a link resembles observed traffic. The supervised model
+learns whether an event resembles a training annotation. Neither score is a calibrated probability
+of attack.
+
+Recurrent TGN for link anomaly detection
+Following the TGN framework [18], the PyTorch implementation combines edge attributes,
+endpoint memories, an elapsed-time vector and mean neighbor memory. It concatenates the
+source and destination neighbor lists in that order and uses the last ten entries. The clock
+applies a learned cosine transform to log(1 + ∆t), with elapsed time since the more recent
+endpoint update and zero if either host is new. A rectified hidden layer yields a link logit ℓi
+and risk 1 − σ(ℓi ).
+   Binary cross-entropy contrasts observed links with substitutions drawn from earlier hosts,
+excluding the source, true destination and previously seen directed pairs. Substitutions retain
+the observed edge features, which may disagree with the substituted endpoint. They carry no
+attack label. A gated recurrent unit (GRU) updates both endpoints from a projected message,
+averaging simultaneous updates per host. The family experiments used 32 hidden units, Adam
+at 0.01 and ten epochs. Comparison models include a per-source GRU and a static GraphSAGE
+link predictor [19] with two PyTorch Geometric aggregation layers [20]. The static model
+symmetrizes the training graph and scores endpoint embeddings by scaled dot product.
+
+Supervised temporal graph neural network (TGNN) for LANL
+For a host v, let N4− (v, t) contain its four latest strictly earlier events. With a shared two-layer,
+32-unit rectified message encoder ϕ and signed endpoint role djv , we use
+                                       X
+                      hv (t) = 41                 ϕ(xj , djv , log(1 + t − tj )/ log(86401)) .          (3)
+                                    j∈N4− (v,t)
+
+There is no recursive aggregation of older messages. The role takes values +1 for a source, −1
+for a destination and zero for a self-loop. A fixed divisor preserves information about missing
+neighbors. A 32-unit hidden layer combines hu , hv with current features. A scalar output
+followed by a sigmoid gives the risk score. Hosts index history without learned embeddings. We
+omit account names.
+    At each seed (42–44), we paired two fits. Each used 31 input fields. The first 27 encode
+authentication and logon types, failure and self-loops. Four additional channels carry log(1 +
+count)/5, log(1 + bytes)/15 and TCP and UDP fractions in the 30-minute flow history. The
+control zeros those channels in both current events and past messages. Each pair shared
+initialization and minibatch permutations. We built histories chronologically before shuffling
+training examples. Both fits used eight epochs, batches of 512,p AdamW at 0.001, weight decay
+0.01 and weighted binary cross-entropy with positive weight n− /n+ .
+    The model orders earlier ties by category codes, failure, self-loop, role and finally event ID.
+At the four-message limit, that last rule can change which flow summaries survive. Unknown
+categories have reserved positions. We assume event-time arrival order.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                  4
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                                 TRACEPOINT
+
+
+
+
+5 Event scores on the sampled LANL stream
+Training with completed flows
+Each supervised TGNN fit admitted 100 validation events. Adding flows changed test AP by
++0.0101, −0.0024 and −0.0052 at seeds 42–44 (Table 2). Mean AP moved from 0.6529 to 0.6537.
+At a fixed 100 reviews of the test ranking, all three authentication controls recovered 34 tags.
+The joint fits recovered 34, 33 and 34. The differences concern repeat fits on the same records.
+Table 2. Paired refits on the prepared LANL test. Auth masks four flow channels. Joint uses them. TP
+counts tags out of 50. FP counts unmatched alerts out of 250,000. Every fit first flagged a tagged row 64
+seconds after the first test tag.
+
+Seed        Input            AP         TP         FP       Prec.          Recall         F1       FPR (%)
+42          Auth         0.6433          34       196       0.148           0.680       0.243         0.0784
+            Joint        0.6534          34       196       0.148           0.680       0.243         0.0784
+43          Auth         0.6654          37       169       0.180           0.740       0.289         0.0676
+            Joint        0.6630          36       160       0.184           0.720       0.293         0.0640
+44          Auth         0.6501          34       203       0.143           0.680       0.237         0.0812
+            Joint        0.6449          34       192       0.150           0.680       0.246         0.0768
+
+
+Removing flows from a trained model
+Of the 250,050 test logins, 1,477 had a direct match and another 7,237 had a match only in
+a prior message. None of the 50 tags had either form of exposure. The joint fit could assign
+a different score to a tag through its learned parameters, even though all flow inputs to that
+prediction were zero.
+   We reloaded each joint fit and zeroed all four flow channels for current and prior events
+without changing its weights or cutoff. Exactly 8,714 scores changed in each fit, all on unmatched
+events. One, three and one alert decisions changed, respectively. The corresponding AP values
+were 0.6535, 0.6620 and 0.6450. A tagged login can move in rank even when only its competitors
+change score.
+
+Other scorers on the same events
+A separate seed-42 experiment used 11 authentication inputs, a flow-availability flag and seven
+measures per window (presence, counts, bytes, packets, duration and TCP and UDP fractions).
+XGBoost [21] used training labels. Isolation Forest ranked anomalies by training-score percentile.
+The recurrent models learned links.
+Table 3. Archived seed-42 controls on the same LANL events. Cutoffs follow the same validation budget.
+A dash denotes undefined time to a first hit.
+
+Scorer                       AP          TP           FP             F1             FPR (%)        Delay (s)
+Base TGN                 0.0019            0          776         0.0000              0.3104             —
+Attention TGN            0.0163           13          566         0.0413              0.2264             30
+XGBoost                  0.6317           37          115         0.3663              0.0460             30
+Isolation Forest         0.0015            0           55         0.0000              0.0220             —
+GRU                      0.0117            6          284         0.0353              0.1136              0
+
+   XGBoost retrieved 37 tags in 152 alerts. The joint fits had higher AP but retrieved at most
+36 tags in 196–230 alerts. The base TGN returned 776 unmatched alerts and no tags. The
+differences in features and objectives prevent isolating architecture alone.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                  5
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                             TRACEPOINT
+
+
+
+
+6 Separating history from competition for review
+Restoring earlier logins reduced AP by 0.690, 0.680 and 0.728 for seeds 42–44 on the same
+47,298 events. The fraction tagged stayed at 50/47,298. A correction for prevalence alone would
+miss this change in ranking.
+
+Two controlled comparisons
+We selected the seven aligned eight-hour shifts containing test tags. Each prefix started with
+empty memory at the shift boundary and ended after its last tagged second. All sampled
+LogOns matched by ordinal and six observed fields. The added records lacked comparable flow
+features, so we used the three frozen authentication-only TGNNs at their validation cutoffs.
+   First we replayed the sample alone. Next we processed every LogOn in each prefix and
+extracted scores at the sampled ordinals, changing history for fixed targets. Ranking the entire
+second replay then added competitors without changing scores on shared rows.
+Table 4. Pooled prefix results. Hits count tagged alerts out of 50. The last column gives the median
+rank of a tag, assigning ties their last position. Rows within each seed use one inclusive cutoff.
+
+Seed       History           Ranked               AP       Hits    Alerts    Unmatched                Rank
+42         Sampled            47,298       0.7339883        36         64              28              28
+           Restored           47,298       0.0436312        19        781             762         1,260.5
+           Restored       12,550,270       0.0001602        19    202,073         202,054       323,494.5
+43         Sampled            47,298       0.7493620        43        171             128              26
+           Restored           47,298       0.0693227        19        702             683           802.5
+           Restored       12,550,270       0.0002772        19    182,032         182,013       206,262.5
+44         Sampled            47,298       0.7432236        37         72              35           27.5
+           Restored           47,298       0.0156076        20        907             887        1,460.5
+           Restored       12,550,270       0.0000608        20    235,938         235,918        372,809
+
+
+              Sampled history                  Restored history             Validation cutoff
+
+     Day     21      22            26a                     26b              27        28         29
+       1
+
+42
+
+       0
+       1
+
+43
+
+       0
+       1
+
+44
+
+       0
+Figure 2. Paired scores for all 50 tags in recording order. Rows identify fit seeds. The labels 26a and
+26b distinguish shifts on day 26. Scores changed for every tag and fell for 37, 38 and 40, respectively.
+   With restored history, 20, 25 and 20 tags fell below the cutoff and three, one and three crossed
+it upward. At seed 43, unmatched alerts rose from 128 to 683 on the same rows. Ranking all
+12,550,270 LogOns raised that count to 182,013 while preserving the same 19 tagged alerts.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                 6
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                                   TRACEPOINT
+
+
+
+
+How the four-message history changed
+The restored stream filled every previously empty destination history. Across the 50 tagged
+events, destination messages occupied 194 of 200 slots, up from 63. Their median age fell from
+991 to 169.5 seconds. The fixed divisor in the message average makes occupancy relevant even
+when the observed event types are unchanged.
+Table 5. History at each tagged event. Age pools occupied slots. Empty counts tags with no prior
+record at that endpoint. Prior tag counts histories containing an earlier tag, checked after scoring. The
+network receives no tag indicators.
+
+Endpoint             History            Occupied           Empty             Median age (s)          Prior tag
+Source               Sampled                   131                 9                   1,209               40
+Source               Restored                  172                 3                   335.5               34
+Destination          Sampled                    63                26                     991               10
+Destination          Restored                  194                 0                   169.5                6
+
+   Message identity, age and occupancy changed together. This comparison cannot attribute
+the score changes to one input alone. To check temporal ordering we rescored the first 4,096
+restored events of each prefix after removing its suffix. We also shuffled the labels in each fixed
+sample. Both checks reproduced the corresponding original scores exactly.
+
+Does one interval explain the decline?
+AP fell at both steps in all 21 prefix-by-seed comparisons. Workloads varied. In the first day 26
+prefix, seed 42 recovered 14 tags in 25 alerts on the sample. With restored history it recovered
+eight in 308 alerts, then eight in 74,026 when every LogOn entered the ranking.
+Table 6. Inclusive bounds in seconds since the LANL time origin. Sample and All count LogOns. Each
+seed column gives tagged alerts / total alerts with all observed LogOns in history and in the queue.
+
+    Start           End        Tags     Sample              All         Seed 42        Seed 43        Seed 44
+1,843,200      1,852,419          4        4,041      1,042,207        1 / 12,743    2 / 11,405     2 / 15,265
+1,929,600      1,931,895          1          882        243,806         0 / 3,490     0 / 3,244      0 / 4,149
+2,275,200      2,303,870         15       12,761      3,360,749        8 / 74,026    8 / 68,021     8 / 82,601
+2,304,000      2,307,167         11        1,368        352,492         4 / 4,548     4 / 4,091      4 / 5,551
+2,361,600      2,383,984          9        9,661      2,611,699        4 / 37,176    4 / 32,946     4 / 44,030
+2,448,000      2,468,190          2        8,706      2,316,705        0 / 33,084    0 / 29,454     0 / 39,923
+2,534,400      2,557,047          8        9,879      2,622,612        2 / 37,006    1 / 32,871     2 / 44,419
+
+   We removed each prefix in turn and ranked the remaining scores again. Day 26 contributed
+26 of 50 tags, so we also omitted both of its prefixes together. The order of the three AP values
+persisted in every comparison.
+Table 7. AP after deletion with weights and histories fixed. The range covers seven single omissions per
+fit. The final columns omit both day 26 intervals together, leaving 24 tags.
+
+Condition                        Omit one prefix             Seed 42                Seed 43           Seed 44
+Sampled                          0.64726–0.82904              0.49044              0.48018             0.47257
+Restored history                 0.01282–0.08559              0.01168              0.02026             0.00877
+All LogOns                 0.00004929–0.00038333           0.00004230           0.00006406          0.00003279
+
+   These are descriptive checks within one exercise. Selecting intervals by tag times precludes
+estimating typical shift workload. The continuous 250,050-event test also has different bounds
+and initial histories. Its scores cannot serve as the sampled condition here.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                    7
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                        TRACEPOINT
+
+
+
+
+7 Can a flagged login be traced one step back?
+A control for recurring sources
+The 50 LANL test tags came from two computers, both tagged during training. After inspecting
+this concentration, we tested a binary rule that flags every event from any of the four sources
+with a training tag. On the continuous stream, it recovered all 52 validation tags in 59 alerts
+and all 50 test tags in 61 alerts. Its test AP was 50/61 = 0.8197. All 61 alerts tied, so a reviewer
+opening 25 could find as few as 14 or as many as 25 tags.
+   This rule ignores prior activity at scoring time. It therefore isolates a change in the competing
+population within the intervals of Section 6. The rule retrieved the same 50 tags among 55
+alerts on retained rows and 892 on all recorded logins. The corresponding AP fell from 0.9091
+to 0.0561. The host rule still ranked the tags above most other events in these intervals. There
+is no tagged test case on which to measure its behavior at a new source.
+
+What the current login can distinguish
+Three archived classifiers used only authentication type, logon type, outcome and self-loop
+status. A neural classifier without history, logistic regression and XGBoost each placed all 50
+tags in the highest-scoring group of 26,348 tied events. Their AP was 50/26,348 = 0.00190.
+None admitted this group at its validation cutoff. The strong result for the source rule and the
+poor results for current attributes come from the same sampled test.
+
+Possible predecessors in the restored records
+For each tagged B → C login, we looked for a successful A → B login in a strictly earlier second
+of the same shift, requiring three distinct hosts. No tag had an eligible predecessor in the
+sampled records. Restoring activity produced 42 possible assignments for ten tagged terminals.
+One source accounted for all ten and the other source for the remaining 40.
+                              No eligible predecessor         Eligible predecessor
+                                                     100
+
+           Joint 42
+
+
+           Joint 43
+
+
+           Joint 44
+
+                      1              10          100           1,000          10,000     100,000
+                                      Rank among 250,050 test events (log scale)
+
+Figure 3. Ranks of all 50 tags under the joint fits on the continuous sampled test. Diamonds mark
+terminals with an eligible predecessor in the restored records. The vertical line marks 100 reviews.
+Restored records establish eligibility only.
+   Each of the six fits in Table 2 flagged the same two of the ten eligible terminals. Both
+occurred on day 29, on the same directed pair. Their nearest eligible predecessor was the same
+event, more than four hours earlier. Seven of the ten nearest predecessors were over two hours
+away. Limiting the gap to five minutes left just two terminals, with gaps of two and four seconds.
+All six fits missed both.
+   The contrast illustrates two limits of endpoint matching. Events before the shift boundary
+are invisible under this rule, and any number of unrelated activities can intervene within a shift.
+The LANL annotations cannot establish whether a possible predecessor belongs to the same
+action. Exact path recall on these records is undefined.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                           8
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                       TRACEPOINT
+
+
+
+
+8 Applying LANL models to three other datasets
+We applied all six supervised LANL fits to three previously examined datasets, retaining the
+original weights, vocabulary and cutoffs. We reset history between sources. None supplied
+comparable completed flows. We set those channels to zero in current and prior events, making
+missing telemetry indistinguishable from an empty window. Each source defines its own target.
+
+What each publisher recorded
+Synthetic Enterprise Authentication Logs provides 180,000 generated events [22]. The first 15
+days supplied chronological history and the last 15 supplied 90,000 scored rows, including 42,300
+marked malicious. The prevalence of 47% differs sharply from the 0.020% in our LANL test.
+   Unraveled is a semi-synthetic laboratory network [23]. We used eight SSH and two Windows
+exports on nine hosts, each with its own clock and empty initial history. Four Windows exports
+required a different parser and were excluded. Of 1,992 sign-ins, 27 had a lateral-movement
+stage label. Four were local and 23 had unresolved address and host tokens. None establishes a
+verified remote transition.
+   The Risk-Based Authentication (RBA) data describe synthesized logins to a single sign-on
+service [24]. We used the first 200,000 rows and retained the tied final timestamp, giving 200,001
+rows and three account takeovers. Anonymized IP tokens supplied the source and one logical
+service the destination. This tests a change of authentication task.
+Table 8. External test results. Mean AP averages three fits within each source. Each pair gives true
+alerts / all alerts at each fit’s LANL cutoff. An empty queue has no precision estimate.
+
+Dataset               Input            Mean AP              Seed 42      Seed 43           Seed 44
+Synthetic             Auth               0.545157                 0/0       0/3                0/0
+                      Joint              0.522729                 0/0      4 / 12              0/0
+Unraveled             Auth               0.007328            0 / 235      0 / 244           0 / 278
+                      Joint              0.007350            0 / 238      0 / 217           0 / 276
+RBA                   Auth               0.000152                 0/0       0/0                0/0
+                      Joint              0.000135                 0/0       0/0                0/0
+
+   Only one of the 18 external runs flagged a positive event. On the synthetic test, joint seed 43
+returned four matches and eight unmatched alerts, yielding F1 = 0.00019. On Unraveled, each
+joint fit sent 217–276 unmatched events to review while missing all 27 tags. The RBA queues
+were empty. The same validation policy led to markedly different workloads across tasks.
+
+Are the synthetic chain identifiers path references?
+The 42,300 positives belonged to 10,680 labeled groups. Removing 8,883 self-loops left 33,417
+events in 10,637 nonempty groups, including 10,249 with multiple directed edges. None formed
+a continuous sequence with each destination equal to the next source throughout. Scoring
+complete host paths against these groups would conflate campaign membership with continuity.
+All four tagged alerts were self-loops. No fit flagged a non-self member of any group. With no
+complete, continuous multi-edge references, exact path recall is undefined.
+   On the synthetic data, mean AP exceeded the positive fraction, yet the LANL cutoffs almost
+never triggered. On Unraveled the mean AP for either input was below the positive fraction of
+27/1,992. Adjusting a cutoff changes workload but leaves that ordering intact.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                          9
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                         TRACEPOINT
+
+
+
+
+9 Which steps can the sensors show?
+Coverage changes within the enterprise test
+Of the 1,477 direct LANL flow matches at 30 minutes, 1,474 occurred among 84,642 sampled
+logins on days 21–23. Daily counts fell from 661 and 671 to 142. On days 24–29 only three of
+165,408 logins matched, all on day 27. These six days contained 45 of the 50 tags.
+   A missing match can reflect connection timing, direction or collection limits. The availability
+flag was set throughout the test. It indicates a flow stream was present, without establishing
+uninterrupted coverage of each host. The benefit of flows under better coverage remains open.
+
+One documented route in a controlled network
+PicoDomain provides an operator workbook and passive Zeek records from a Windows labo-
+ratory [25, 26]. We revisited three consecutive transitions documented on 20 July 2019. The
+operators report timing accuracy within one minute. Our primary window for each hop runs
+from 60 seconds before the action to 60 seconds after the first callback, inclusive. A match
+requires the documented source and destination in that order.
+   We screened internal connections between distinct hosts. The capture contained 1,678
+explicit NTLM successes and 3,517 normally completed TCP connections. We rounded NTLM
+negotiation times down and TCP start plus duration up to whole seconds. NTLM success may
+become known after negotiation. These retrospective clocks cannot measure online alert latency.
+Table 9. Operator times in UTC and matching records in the primary windows. Offsets are seconds after
+the action. A repeated offset denotes distinct records in the same second. Letters denote workstations.
+
+Hop                Action           Callback           Gap (s)        NTLM offsets        TCP offsets
+A→B              15:07:24           15:07:47               23             +19, +19           +33, +33
+B→C              17:11:20           17:11:42               22                   —            +15, +15
+C→D              17:18:29           17:18:45               16                   —                 +28
+
+   Successful NTLM records covered only the first hop at every width. Each record shared a
+connection identifier with one TCP record. Treating these streams as independent corroboration
+would count the same connections twice.
+Table 10. Counts in hop order for five padding widths per side. All TCP includes other directed pairs.
+The final column counts ways to select one matching TCP record per hop.
+
+Padding (s)             NTLM matches                TCP matches           All TCP         TCP triples
+           0                       2, 0, 0                  0, 2, 0         0, 4, 1                  0
+          15                       2, 0, 0                  2, 2, 1         2, 4, 4                  4
+          30                       2, 0, 0                  2, 2, 1         2, 7, 4                  4
+          60                       2, 0, 0                  2, 2, 1        4, 10, 5                  4
+         120                       2, 0, 0                  2, 3, 1        7, 12, 6                  6
+
+    Without padding only the middle hop had a matching TCP completion. Connections on the
+first and last hops ended 10 and 12 seconds after their respective callbacks. Fifteen seconds
+on each side sufficed to observe all three. At the primary width, the disjoint windows admit
+2 × 2 × 1 = 4 different record sequences for one host route.
+    The workbook supplied both endpoints and times for this previously inspected route. It gives
+no event IDs linking one action to the next. A completed connection alone cannot establish a
+successful login or its intent. We ran no detector here and cannot infer exact path recall from
+these overlaps.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                            10
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                        TRACEPOINT
+
+
+
+
+10 Detection of held-out families in simulation
+Protocol and units of analysis
+AuthChain generates synthetic authentication sequences. Its two configurations (v1, v2) use
+4,000 and 6,000 background events with generator seeds 2026 and 2027. Each contains 300
+labeled incidents with two to five transitions. Training ended at hour 32 and validation at
+hour 41. The six development families were RDP, SMB, WinRM, PsExec, ScheduledTask and
+ServiceInstall. No event from the four evaluation families occurred before hour 41. Each test
+slice through hour 48 kept the same background plus one of DCOM, PassTheHash, SSH or
+WMI. Family names denote simulated scenarios.
+    Each family supplied 30 reference paths per configuration. Three seeds (42–44) replayed the
+same 120 paths, giving 360 evaluations per configuration. References retain failed attempts.
+We recomputed TGN and GRU scores from retained post-validation checkpoints and verified
+the original AP and predicted path identities in all 48 neural runs. Only seeds with checkable
+predictions were included.
+    We fit two controls per seed and configuration. GraphSAGE used 32-dimensional embeddings,
+Adam at 0.01 and ten epochs. Supervised XGBoost used 200 depth-four trees at learning rate
+0.1. The tree and both recurrent scorers received eleven standardized inputs covering pair
+counts and recency, endpoint recency, fan-in and fan-out, failure history, authentication and
+logon types, self-loops and current outcome. Only the tree used attack labels during fitting.
+Only the training rows determined scaling and categorical vocabularies.
+Table 11. Event detection and path recovery for held-out families. Event metrics pool replay counts
+within each configuration. Delay is the median from reference start to the first alert on a true edge,
+conditional on detection. The last three counts each have denominator 360.
+
+Set      Method                 F1       FPR (%)           Delay (s)   Detected   Touched      Exact
+v1       TGN                 0.149             3.47             113         107         11          0
+         GRU                 0.197             2.80              88         134         18          0
+         GraphSAGE           0.043             7.42               0          21         19          3
+         XGBoost             0.165             3.01             110         105         21          0
+v2       TGN                 0.094             2.87             82.5         64          6          0
+         GRU                 0.166             2.73               30        111         15          0
+         GraphSAGE           0.043             7.32              192         28         16          0
+         XGBoost             0.155             3.45              103        105         12          0
+
+   A reference is detected if any step raises an alert. A returned path touches it if they share an
+event ID. An exact match requires equality of the entire ordered ID sequence. Under alert-only
+search, each exact match implies a touch, and each touch implies detection.
+   The pooled event counts were 1,338 positives in 8,022 evaluations for v1 and 1,224 in 11,388
+for v2. At seed 43, a boundary tie forced a strict cutoff (s > 0.5266047120094299) for v2 TGN,
+admitting 23 of 1,339 validation events against a limit of 66. Other runs used inclusive cutoffs.
+   The TGN flagged 126 positive events in 358 alerts on v1 and 75 in 367 alerts on v2. Of
+the 360 reference replays per configuration, 107 and 64 triggered an alert, including 90 and 54
+within five minutes. The shorter median delay in v2 therefore accompanies fewer detections.
+   Of 120 distinct paths per configuration, 57 and 46 triggered an alert in at least one seed.
+Only 16 in v1 and three in v2 did so in every seed. The GRU had higher F1 and lower FPR
+on both configurations. Shared incidents and background rows preclude treating replays as
+independent observations.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                           11
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                                     TRACEPOINT
+
+
+
+
+11 How alert selection limits exact reconstruction
+Alert selection before path search
+The decoder starts from every flagged edge, extending a path only when the next source equals
+the last destination. Time must increase by at most 1,800 seconds per step and a host cannot
+recur. At each depth it retains the top 20 extensions by geometric mean risk, breaking ties
+by the event-ID sequence. It emits distinct paths of two to five edges after removing proper
+contiguous subpaths of longer survivors.
+   Let A be the selected event IDs, T the ordered reference sequences and Tb (A) the predictions.
+For a nonempty reference set, any decoder restricted to alerts satisfies
+
+                                           |T ∩ Tb (A)|    1 X
+                                Rexact =                ≤          1{ IDs(p) ⊆ A }.                           (4)
+                                               |T |       |T | p∈T
+
+At the frozen threshold this upper bound was zero for the TGN in both configurations. TGN
+predictions overlapped 11 references on v1 and six on v2. They preserved a true adjacent pair
+in nine and six cases, respectively. The three GraphSAGE successes were the same two-step
+DCOM reference in v1, once per seed. Its 0.83% exact recall reflects one distinct incident.
+                                     Any alert           Touched       Correct pair
+                   AuthChain v1                                             AuthChain v2
+                                    15                                                   13
+           DCOM        2                                           DCOM         2
+                       2                                                        2
+                                                    37                                        18
+   PassTheHash         3                                      PassTheHash       1
+                       3                                                        1
+                                                      39                                       20
+             SSH       2                                             SSH        2
+                   0                                                            2
+                                    16                                                   13
+             WMI           4                                         WMI        1
+                           4                                                    1
+
+                   0           10    20       30     40                     0       10        20    30   40
+
+
+Figure 4. TGN outcomes for each excluded family, out of 90 path replays per row. A correct pair
+requires two consecutive true events to appear consecutively in one prediction. None of the eight groups
+had a complete prediction.
+
+
+Increasing the event budget
+We independently regenerated all 96 frozen prediction sets, then repeated the decoder for each
+method using the highest-scoring 1, 5, 10 or 20% of test events per family and seed. We rounded
+counts down and broke ties by ascending SHA-256 of the event ID. This retrospective sweep
+uses the complete test ranking. It is an offline diagnostic.
+   The TGN recovered 0, 0, 1 and 4 complete paths on v1 and 0, 0, 0 and 2 on v2. At 20%,
+every required alert was present in 15 and seven replays respectively. Search lost 11 and five
+potential matches. The 20% setting required 1,602 and 2,268 event selections for exact recall
+below 1.2%.
+   At 10% the v2 TGN flagged a step in 153 replays. Only 39 shared any event with a returned
+prediction, and none had all its edges flagged. The budget split a tied group in eight of 12
+family–seed combinations, making this count sensitive to the tie rule.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                      12
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                            TRACEPOINT
+
+
+
+
+12 Searching beyond the flagged logins
+We removed the alert requirement and enumerated directed sequences of two to five attempts
+under the same time and host constraints. One variant also required consecutive records to
+share a known principal. We removed proper contiguous subpaths after applying each rule.
+We then ranked candidates by the geometric mean of the constituent scores, by the maximum
+TGN score, or by increasing mean inter-event gap. We broke ties by the SHA-256 digest of the
+ordered IDs. Each of the 12 family–seed cells per configuration contributed five path reviews.
+This exploratory analysis changes both search and review cost.
+Table 12. Exact path hits in 60 reviews of maximal paths. Host uses endpoint and time constraints.
+Account also requires principal continuity. The last row is the expected count from uniform selection of
+five candidates per cell.
+
+                                                     AuthChain v1                     AuthChain v2
+Path ordering                                Host             Account         Host              Account
+TGN geometric mean                               9                     9         7                      5
+TGN maximum                                     15                    32         5                     20
+GRU geometric mean                               1                     3         1                      1
+GraphSAGE geometric mean                         8                    33         4                     15
+XGBoost geometric mean                           0                    15         3                      3
+Shortest mean gap                               30                    36        12                     24
+Uniform expectation                         10.79                   29.75      6.21                  19.72
+
+    Search with the host and time rules generated all 360 reference replays on each configuration
+before removing subpaths. After that step 330 and 321 survived. Requiring principal continuity
+left 357 on each. The rule excludes some longer extensions that would otherwise remove true
+sequences as subpaths. It also reduces the number of competitors. For a cell with m exact
+references among n candidates, a uniform five-item sample yields 5m/n expected hits. Summing
+over cells, the expected count rose from 10.79 to 29.75 in v1 and from 6.21 to 19.72 in v2.
+    With the account rule, ranking by the highest TGN score recovered 32 and 20 paths. Those
+totals are close to the corresponding uniform expectations. Mean gap alone found 36 and 24.
+Equal path counts also conceal different amounts of work. The 60 maximum-score reviews in v1
+contained 215 edge positions, versus 150 for shortest mean gap.
+
+Why the apparent gains are fragile
+All 240 distinct reference paths preserve the principal. No attack principal also appeared in
+the background principal pool of its test slice. Checking equality alone can therefore remove
+many unrelated candidates without excluding a single true sequence. The shortest-gap ordering
+also repeats the same decisions across all three seeds. Its 36 and 24 hits represent 12 and eight
+distinct paths.
+   We next test two ways to relax these assumptions. We first ask whether a separate ranker
+can recover only the first two logins. We then alter the account field downstream of the event
+scorer to measure how much of the apparent recovery relies on simulated identity continuity
+(Section 14).
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                               13
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                                      TRACEPOINT
+
+
+
+
+13 Ranking the first two steps of a successful route
+For each fully successful AuthChain v2 incident we used the first two event IDs as the reference.
+This endpoint excludes failed routes and interior pairs. The start of a simulated internal route
+need not coincide with initial access.
+   For each successful terminal we kept up to 32 successful incoming events at its source,
+requiring three distinct hosts, a positive gap of at most 24 hours and the same shift. We
+preferred shorter gaps, then a stable ID hash. The highest-scoring occurrence represented each
+route. A review consumed one such pair.
+
+Holding the candidate set fixed
+We trained four nested XGBoost classifiers on 9,235 pairs (102 positive) before second 115,200
+of development seed 2026. Each used 60 depth-three trees, learning rate 0.07 and seed 42. The
+first used elapsed time, prior edge rarity and both history-tree event scores. The second added
+both TGNN scores. The third added indicators of availability and agreement for principal,
+authentication type and logon type. The fourth, called continuity, added recent arrivals and
+departures for those accounts and whether the first event coincided with the latest matching
+arrival at the relay. The lookback was 30 minutes.
+    The six training scenarios excluded DCOM, PassTheHash, SSH and WMI. These four families
+supplied the test incidents from second 147,600 onward in each of 16 draws (seeds 2036–2051,
+6,000 background events, chained fraction 0.40). Earlier event models trained separately on
+LANL and simulated data supplied fixed scores. Only the pair classifiers have the stated family
+exclusion. Each draw contributed one review shift.
+Table 13. Exact simulated prefixes in 16 shifts. The columns give pooled hits at k reviews per shift and
+one occurrence per route. AP averages the 16 candidate rankings before route selection.
+
+Cumulative features                                 AP             1         5          10          25              50
+History                                            0.258           2         22         45          107         216
++ TGNN scores                                      0.311           7         35         73          151         260
++ Agreement                                        0.368          11         46         85          177         308
++ Account history (continuity)                     0.589           8         39         84          226         481
+
+
+
+                  1    0     0    0     0     -1      0     0      0   0    +1     0    -1    0     0     -1    -1
+
+                  5    0     0    0     0     0       0     -2    +1   -2    -1    0    +1    0     -1    -2    -1
+       Reviews
+
+
+
+
+                 10   +1     0    0     0     0      +1     0     +1   -2    -1    0    +3    -1    0     -3    0
+
+                 25   +4     +4   +2   +4     +1     +9    +1     +4   0    +4     +5   +2   +3     +2    +1   +3
+
+                 50 +11 +11       +8   +12    +9    +11    +9     +15 +12 +15 +15       +6   +13    +6    +10 +10
+
+                      2036             2039                2042             2045             2048              2051
+
+Figure 5. Continuity minus agreement in exact hits, paired within each draw. At five reviews, continuity
+won two shifts and lost six. At 25 it won 15 and tied once. The same 16 shifts underlie every row.
+   All 1,556 reference pairs entered the inventory. At k = 5, adding graph scores raised retrieval
+from 22 to 35 hits in 80 reviews. The graph addition improved 11 of 16 shifts, tied three and hurt
+two. Leaving out any one draw yielded a gain of 10–14 hits over 75 reviews. Agreement yielded
+46, giving 57.5% yield but only 2.96% recall. Even a perfect ranker had 80 slots. Continuity
+had the highest AP yet trailed agreement by seven hits at five reviews. Its advantage appeared
+deeper in the rankings.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                             14
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                           TRACEPOINT
+
+
+
+
+14 How much does account continuity matter?
+Each reference path in Table 12 uses one account that never appears in background traffic.
+We changed only the account aliases used for linking. Hosts, times, event scores and ordered
+reference IDs stayed fixed.
+
+Sharing an account and changing it en route
+For each of 32 assignments per configuration, we mapped the 12 reference accounts to 12 of the
+80 background accounts. In a paired copy, 15 of 30 paths per family switched to a second set of
+12 accounts from edge two onward. SHA-256 ordering by configuration and draw determined
+mappings and subsets. Labels served only to construct and evaluate the changes.
+   We applied the original time and host constraints to all attempts, including failures. Before
+pruning contiguous subpaths, we required equal accounts, allowed one change or ignored
+accounts. The one-change rule matches the constructed perturbation.
+Table 14. Mean counts at five reviews per family. Built and Kept count exact references out of 120
+before and after pruning. Pool counts all survivors. The last columns show exact hits in 20 reviews by
+shortest mean gap, maximum or geometric mean TGN score, and uniform selection in expectation.
+
+Set    Aliases          Rule            Built      Kept      Pool      Gap    Peak    Geom.    Uniform
+v1     Any              Hosts             120        110      618     10.00    5.00     3.00      3.60
+       Original         Equal             120        119      240     12.00   10.67     3.00      9.92
+       Shared           Equal             120     118.94   241.75     12.00   10.61     3.01      9.84
+       Half switch      Equal              60      59.69   229.81      5.72    6.35     1.70      5.20
+       Half switch      ≤ 1 change        120     114.47   565.94     10.59    5.84     2.88      4.05
+v2     Any              Hosts             120        107    1,044      4.00    1.67     2.33      2.07
+       Original         Equal             120        119      362      8.00    6.67     1.67      6.57
+       Shared           Equal             120     118.81   365.03      7.97    6.57     1.69      6.51
+       Half switch      Equal              60      59.56   342.03      4.22    3.78     1.00      3.48
+       Half switch      ≤ 1 change        120     112.94      911      3.00    2.28     2.31      2.49
+
+   Sharing accounts alone barely changed gap-based retrieval. When half the paths switched,
+equality excluded 60 references before ranking. Allowing one change made all 120 eligible but
+increased the v2 pool from 342 to 911 candidates on average.
+Table 15. Paired exact hits when half the references change accounts. Equal and Relaxed give totals
+under each rule. Kept and Lost partition the original hits. New hits split by whether the reference
+account stayed constant or changed. Counts average over assignments and, for TGN scores, three fits.
+
+Set      Ranking           Equal       Kept         Lost     New stable       New switched     Relaxed
+v1       Gap               5.719       4.344       1.375            0.500             5.750     10.594
+         Peak              6.354       3.104       3.250            0.000             2.740      5.844
+         Geometric         1.698       1.208       0.490            0.167             1.500      2.875
+v2       Gap               4.219       1.625       2.594            0.000             1.375      3.000
+         Peak              3.781       0.906       2.875            0.000             1.375      2.281
+         Geometric         1.000       0.896       0.104            0.271             1.146      2.312
+
+   Under gap ranking in v1, relaxing equality gained 6.25 hits and lost 1.375. In v2 it gained
+1.375 and lost 2.594. Losses can occur during pruning or ranking. All assignments reuse the
+same 120 paths per configuration and cannot estimate the frequency of real account changes.
+   When every path switched, equality excluded all exact references. Gap ranking still found a
+true adjacent pair on 11 paths in v1 and 6.875 in v2 on average.
+
+
+
+Temporal graph learning for multi-stage lateral movement                                            15
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                      TRACEPOINT
+
+
+
+
+15 Tracepoint as an investigation tool
+Inspecting the missing steps
+The offline Tracepoint prototype displays the scores, cutoff and event IDs for each returned
+sequence. In the example from Figure 1, the first login raises an alert but step two scores 0.318,
+below the 0.6853 threshold. The third and fourth events share a relay, advance by 213 seconds
+and score 0.846 and 0.725. Their geometric mean of 0.783 describes the returned fragment.
+Its last observation arrives 649 seconds after the reference began. The reviewer can inspect
+each event alongside the reference, then change the model, family or seed to see which decisions
+changed.
+   This example separates three times. Event detection occurred at the first step, the returned
+fragment began 436 seconds later, and the fragment could only be known after its last event. The
+eventual path set is computed offline after the evaluation slice closes. None of these measures
+execution time. Reference labels are available for checking the replay and are withheld from the
+model.
+
+Explaining an alert on the LANL model
+The LANL lab evaluates the seed-42 joint model and lets a reviewer mask one source of evidence
+at a time. For the tagged event in Table 16, suppressing the source history takes the score
+below the cutoff. The second event has substantial flow activity, but the unmodified model
+leaves it below threshold. These interventions describe model dependence, without attributing
+intent or estimating the effect of an action in the network.
+Table 16. Two real LANL records at the same joint-model cutoff of 0.71785. Each masking column
+recomputes the score from the fixed weights. The flow count covers 30 minutes. No source and No
+destination mask the respective endpoint history. No flow zeroes all four flow channels.
+
+Event ID             Flows              Full           No source    No destination       No flow
+189071409                 0          0.9990                0.3832           0.9893         0.9990
+197244237                78          0.4910                0.1072           0.8638         0.1922
+
+   Event 189071409 is a successful NTLM sign-in from C17693 to C10005. The second,
+197244237, is an unmatched NTLM sign-in from C24800 to C936. The latter’s 78 completed
+flows carried 6,449,037 bytes over TCP in the preceding half hour. Masking its destination
+history moves the score from 0.4910 to 0.8638 and would create an alert. Masking flows instead
+lowers it to 0.1922. A large score change can occur on either side of the cutoff, including on a
+record with no red-team annotation.
+
+Verification
+Reloading the PyTorch checkpoint reproduced all 250,050 seed-42 joint test scores exactly. The
+prototype’s JavaScript inference engine was checked on 266 distinct examples covering all 230
+alerts, all 50 tagged rows and the 20 highest-scoring flow-present rows, with overlaps removed.
+Across the original and three masking modes, the 1,064 scores agreed with PyTorch within
+4 × 10−7 and every unmodified alert decision matched. This establishes numerical agreement
+on the selected examples. Analyst accuracy and the time required for a human review remain
+unmeasured.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                       16
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                      TRACEPOINT
+
+
+
+
+16 Discussion
+Why prevalence correction alone cannot reproduce a temporal ranking
+If sampling changed only the competing events, the scores of shared logins would agree across
+samples. In the paired LANL replay, restoring activity changed the score of every tagged
+login before a single extra event entered the ranking. The median age and occupancy of prior
+messages changed as well. A calculation based only on the fraction of positives cannot recover
+this change to the inputs. For a temporal model, a reproducible evaluation needs to specify
+which events update history as well as which events receive credit.
+    There is an important asymmetry in this experiment. The models learned from thinned
+history and retained their original validation thresholds. Their deterioration measures sensitivity
+to a change in the observed stream. It leaves open how a model trained and calibrated with
+intact histories would behave. Moreover, the shifts end at selected tag times. Multiplying the
+observed alert counts to estimate a typical day would be unjustified.
+
+Which change could improve reconstruction?
+When a required login is absent from the sensor records, adding features to observed logins
+cannot recover it. When the login is recorded but falls below threshold, a search confined to
+alerts faces the same obstacle. In the family tests the second limitation alone ruled out exact
+TGN recovery at the frozen cutoffs. At larger retrospective budgets some complete references
+reached the decoder and were then lost.
+   Searching all records removed this barrier, but candidate construction dominated several
+outcomes. Requiring an unchanged account removed competitors while preserving every original
+reference before pruning. Allowing an account change admitted more true sequences and
+more competing ones. With five slots per family, even the direction of the resulting change in
+shortest-gap retrieval differed across configurations. Appendix A examines the separate problem
+of linking two benign service calls when several occurrences share a route.
+
+Limits of generalization
+The LANL exercise offers no test tag from a previously untagged source. The external datasets
+change the label definition, traffic mix and available sensors together. In AuthChain, withholding
+four families tests new scenarios inside one generator, with a separate queue for each family
+and repeated background events. These results provide no estimate of exact recovery on a new
+enterprise network. Such a test would need consecutive intervals selected before examining
+labels, independently linked event IDs and a common review budget across concurrent incidents.
+
+17 Conclusion
+Restoring login history sharply reduced retrieval on fixed targets. Restoring the remaining
+targets then exposed the workload of applying the original thresholds. In simulation, a first
+alert often left indispensable steps outside the search. An evaluation should report how many
+reference steps were observable, how many reached review and how many remained together in
+the returned sequence.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                        17
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                         TRACEPOINT
+
+
+
+
+Project and data statements
+Project. Team 05 thanks Ms. Ch. Divya for guiding the project. The title follows the
+institute’s review of 14 August 2026.
+Data and reproducibility. The accompanying materials contain editable sources, figure and
+table scripts, checksums and compact evaluation records. The records permit checks of counts,
+ranks and decisions. Recomputing scores requires the corresponding prepared inputs and model
+weights. Full LANL scoring also requires the archived log extracts. Source datasets retain their
+publishers’ terms. No incident attribution is implied by an unmatched alert.
+AI assistance. OpenAI Codex assisted with software, data analysis, checks, figures and drafting.
+Earlier project materials also report the use of GPT-6.2 Astra agents. The numerical results
+come from recorded experiments and replays.
+
+References
+ [1] B. Bowman, C. Laprade, Y. Ji and H. H. Huang. Detecting lateral movement in enterprise computer
+     networks with unsupervised graph AI. RAID, pp. 257–268, 2020.
+
+ [2] I. J. King and H. H. Huang. EULER: Detecting network lateral movement via scalable temporal
+     link prediction. NDSS, 2022.
+
+ [3] J. Zhou, J. Yao, X. Chen, S. Yu, Q. Xuan and X. Yang. Lateral movement detection via time-aware
+     subgraph classification on authentication logs. arXiv:2411.10279, 2024.
+
+ [4] J. Khoury, D. Klisura, H. Zanddizari, G. De La Torre Parra, P. Najafirad and E. Bou-Harb. Jbeil:
+     Temporal graph-based inductive learning to infer lateral movement in evolving enterprise networks.
+     IEEE Symposium on Security and Privacy, pp. 3644–3660, 2024.
+
+ [5] V. Bouček and M. Husák. Replication: Network-based lateral movement detection methods using
+     machine learning. CNSM, 2025.
+
+ [6] J. Xu, X. Shu and Z. Li. Understanding and bridging the gap between unsupervised network
+     representation learning and security analytics. IEEE Symposium on Security and Privacy, 2024.
+
+ [7] D. He, L. Yang, X. Rong and Y. Wang. Lateral movement detection via temporal graph model
+     based on threat features. IEEE Network, early access, 2026.
+
+ [8] C. Wang, P. Zheng, J. Gui, C. Hua and W. U. Hassan. R+R: From claims to crashes: A systematic
+     re-evaluation of graph-based network intrusion detection systems. ACSAC, 2025.
+
+ [9] C. Larroche. On fair and realistic performance evaluations for graph-based lateral movement
+     detectors. Accepted at ANUBIS 2026, arXiv:2607.29390.
+
+[10] H. H. O. Al-Ghanimi. Temporal graph networks for lateral-movement detection in enterprise
+     authentication logs. Mesopotamian Journal of CyberSecurity 6(1), art. 8, 2026.
+
+[11] R. Zhao and W. U. Hassan. A first-principles evaluation of graph-based network intrusion detection
+     systems. ACM CCS, 2026.
+
+[12] G. Ho, M. Dhiman, D. Akhawe, V. Paxson, S. Savage, G. M. Voelker and D. Wagner. Hopper:
+     Modeling and detecting lateral movement. USENIX Security, pp. 3093–3110, 2021.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                            18
+Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati and E. Deepak                          TRACEPOINT
+
+
+
+
+References continued
+[13] Q. Liu, K. Bao, W. U. Hassan and V. Hagenmeyer. HADES: Detecting and investigating Active
+     Directory attacks via whole network provenance analytics. IEEE Transactions on Dependable and
+     Secure Computing 23(1), 936–953, 2026.
+
+[14] C. Chen et al. MotifTrace: Multi-stage attack investigation via automated stage discovery and path
+     reconstruction on provenance graphs. Cybersecurity 9, art. 241, 2026.
+
+[15] A. D. Kent. Cybersecurity data sources for dynamic network research. In Dynamic Networks in
+     Cybersecurity, Imperial College Press, 2015.
+
+[16] A. D. Kent. Comprehensive, multi-source cyber-security events. Los Alamos National Laboratory,
+     2015. DOI 10.17021/1179829.
+
+[17] T. Saito and M. Rehmsmeier. The precision-recall plot is more informative than the ROC plot when
+     evaluating binary classifiers on imbalanced datasets. PLOS ONE 10(3), e0118432, 2015.
+
+[18] E. Rossi, B. Chamberlain, F. Frasca, D. Eynard, F. Monti and M. Bronstein. Temporal graph
+     networks for deep learning on dynamic graphs. arXiv:2006.10637, 2020.
+
+[19] W. L. Hamilton, R. Ying and J. Leskovec. Inductive representation learning on large graphs.
+     NeurIPS, 2017.
+
+[20] M. Fey and J. E. Lenssen. Fast graph representation learning with PyTorch Geometric.
+     arXiv:1903.02428, 2019.
+
+[21] T. Chen and C. Guestrin. XGBoost: A scalable tree boosting system. ACM SIGKDD, pp. 785–794,
+     2016.
+
+[22] codewithdaniel1. Synthetic enterprise authentication logs for lateral movement detection. Public
+     data release.
+
+[23] S. Myneni, K. Jha, A. Sabur, G. Agrawal, Y. Deng, A. Chowdhary and D. Huang. Unraveled —
+     A semi-synthetic dataset for Advanced Persistent Threats. Computer Networks 227, 109688, 2023.
+     Archived revision.
+
+[24] S. Wiefling, P. R. Jørgensen, S. Thunem and L. Lo Iacono. Risk-based authentication dataset. DAS
+     Group, version 1.0.0.
+
+[25] C. Laprade, B. Bowman and H. H. Huang. PicoDomain: A compact high-fidelity cybersecurity
+     dataset. arXiv:2008.09192, 2020.
+
+[26] iHeartGraph. PicoDomain operator workbook and Zeek logs. Data release at commit 4581111701c7,
+     including the operator times and network capture logs.
+
+[27] B. H. Sigelman, L. A. Barroso, M. Burrows, P. Stephenson, M. Plakal, D. Beaver, S. Jaspan and
+     C. Shanbhag. Dapper, a large-scale distributed systems tracing infrastructure. Google Technical
+     Report, 2010.
+
+[28] S. Ashok, V. Harsh, P. B. Godfrey, R. Mittal, S. Parathasarathy and L. Schwartz. TraceWeaver:
+     Distributed request tracing for microservices without application modification. ACM SIGCOMM,
+     pp. 828–842, 2024.
+
+[29] S. Luo, H. Xu, C. Lu, K. Ye, G. Xu, L. Zhang, Y. Ding, J. He and C. Xu. Characterizing microservice
+     dependency and performance: Alibaba trace analysis. ACM SoCC, pp. 412–426, 2021. Publisher
+     dataset and schema.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                             19
+Appendix   /   Linking benign service calls                                                                          TRACEPOINT
+
+
+
+
+A Supplementary study of benign service calls
+This appendix concerns service requests with known parentage. Its measurements are separate
+from the intrusion experiments. Following the distinction between carrying trace context [27]
+and inferring mappings from timing [28], we withheld transaction IDs and response intervals
+from the ranker and used them to check its decisions.
+
+Fulfillment → Catalog             Receipt match
+78e67c0d / employee-1             341.354 ms           /    score 0.448
+                                                                                                           Catalog → Orders
+                                                                                                           3cc49d4d / svc-catalog
+Fulfillment → Catalog             Rank 5 in queue
+f401fc0e / employee-2             68.449 ms        /       score 0.913
+
+
+Figure 6. An actual collision from the first confirmation block. The caller’s receipts link the earlier
+fulfillment request to the outgoing call. A higher score admits the unrelated request instead. Abbreviated
+event IDs distinguish occurrences on this same route.
+
+
+From two observations to one unit of review
+A proposal pairs successful records A → B and B → C at distinct hosts in one block with
+0 < t2 − t1 ≤ 24 hours. We retain up to 32 eligible predecessors per terminal, preferring smaller
+gaps and resolving ties by a stable identifier hash. Time ties cannot establish sequence.
+   We sort candidates by score, break ties by candidate ID and keep at most c occurrences per
+ordered host triple. The first k remaining pairs per block enter review. Each costs one slot,
+even if another pair shares its terminal. Let N be the number of reference pairs, G the number
+generated, Mc those retained under the route cap and Hc,k the exact hits in review. Then
+
+                           N − Hc,k = (N − G) + (G − Mc ) + (Mc − Hc,k ) .                                                      (5)
+                                          |    {z          }       |   {z     }    |         {z        }
+                                              search           route selection         review cutoff
+
+Yield divides hits by occupied slots. Recall divides by N . If gbr counts generated references on
+route r in block b, the best possible hit count is
+                                                               (                         )
+                                              X                        X
+                                    Oc,k =             min k,               min(c, gbr ) .                                      (6)
+                                               b                       r
+
+Each route contributes at most its capped count and each block at most k. Ranking every
+reference first attains this bound because shared events are allowed. If representatives are fixed
+instead, write mb for the number of true pairs retained in block b. Then the best possible
+                           P
+reorder achieves Uc,k = b min(k, mb ), since slots cannot move between blocks. Comparing
+Hc,k ≤ Uc,k ≤ Oc,k isolates the losses still recoverable by reordering alone.
+
+Why timing and identity are insufficient
+Both proposed pairs in Figure 6 describe the same directed route and end at the same event.
+Each changes the principal. One first request is an independent call with no downstream work.
+The other includes the downstream call before it returns. Only the caller’s completion journal
+distinguishes these histories unambiguously.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                                        20
+Appendix   /   Linking benign service calls                                               TRACEPOINT
+
+
+
+
+B Controlled transactions and frozen models
+A reference channel outside the ranker
+Eight logical services on one Windows host exchanged authenticated requests over loopback. A
+receiving service logged its observation and returned its event ID. For a two-call job the relay
+issued the second request before completing the first. A caller journal recorded returned IDs,
+request intervals, endpoints, outcomes and transaction membership. Reconciliation checked
+both records and containment of the second request inside the first. The ranker saw passive
+observations without transaction keys, operation names, response intervals or step numbers.
+   Each block contained 32 such jobs and 64 independent calls, yielding 128 observations with
+up to eight jobs in flight. Each of eight routes occurred four times. Four routes preserved the
+principal and four changed to a service account. Blocks drained before the next began. The
+same application supplied both recording channels, so a shared instrumentation error remains
+possible.
+
+Development, confirmation and replication
+Two 12-block captures on route set A became development data after inspection. Fast traffic
+used 1–3 ms between submissions and 6–14 ms of relay delay. Slow traffic used 20–40 ms and
+0.5–2.5 s. With times floored to seconds, only 7 and 363 of 384 true pairs entered their respective
+inventories. Native precision admitted every reference in both. We used native time for all
+subsequent comparisons.
+   We fit a class-balanced logistic model on 22,669 development candidates, including 768
+positives. We standardized on these rows, used an L2 penalty (C = 1) and fit by L-BFGS. The
+full score combines the frozen continuity output from the simulated prefix task with six local
+features. The local ablation refits on precisely those six features alone. Neither takes literal
+host IDs as predictors.
+Table 17. Logistic coefficients per development standard deviation. Counts use successful non-self events
+strictly inside the gap. The relative gap divides elapsed time by the median of up to eight preceding
+positive relay intervals. Missing history gives zero.
+
+Feature                                                                            Full            Local
+Frozen continuity score                                                         −0.012               —
+Known equal principal                                                            1.016            1.012
+log(1 + gap in seconds)                                                          0.969            0.968
+Intervening arrivals at relay                                                   −1.270           −1.267
+Intervening departures from relay                                               −1.507           −1.507
+Relative gap at relay                                                            0.100            0.101
+Fraction of prior departures by second principal originating at relay            0.919            0.919
+Intercept                                                                       −2.020           −2.018
+
+   The fitted coefficient on elapsed time is positive after adjustment for other features. For
+pairs with the same intervening event counts, a longer gap may indicate slower local traffic.
+The shortest-gap rule ignores those counts. These coefficients describe conditional associations.
+   We froze the full model before a 12-block confirmation on eight new routes (set B), 10–20 ms
+submissions and 0.12–0.65 s relay delays. The next recording crossed A and B with fast and
+slow cadences in four cycles. Each cycle used one offered-workload seed across four three-block
+batches, restarted services between batches and rotated condition order across cycles. All 48
+blocks came from the same host.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                              21
+Appendix    /     Linking benign service calls                                                     TRACEPOINT
+
+
+
+
+C What improved the five-pair queue?
+Planned comparisons and retrospective controls
+Before the crossed recording, a local protocol fixed the full versus continuity comparison at
+c = 1, k = 5 and the secondary full-model test allowing repeats. It specified all four cells. Score
+and queue hashes were recorded before matching receipts. This was a local design record,
+without public preregistration.
+   We subsequently tested the local ablation, a lookup table and shortest positive gap. The
+lookup uses known principal equality and ⌊log2 (1 + n)⌋, where n counts intervening successful
+events anywhere in the block. Each development bin with a exact pairs among m candidates
+receives (a + 1)/(m + 2). Empty bins use the smoothed overall rate. These controls and the
+budget sweep reuse known evaluation data.
+Table 18. Receipt-verified pairs in 60 reviews per condition (384 references each). The last row combines
+only the four replication cells. All models see the same proposals. Gap orders by shortest positive elapsed
+time.
+
+Condition                      Continuity                  Full        Local             Lookup             Gap
+Confirmation                              7                 16           16                    3                 0
+A, fast                                  13                 27           27                   22                 0
+A, slow                                   9                 25           24                    3                 0
+B, fast                                  10                 18           19                   25                 0
+B, slow                                   8                 21           22                    5                 0
+Replication                              40                 91           92                   55                 0
+
+   On confirmation, full and continuity retrieved disjoint sets of 16 and seven true pairs. On
+replication they shared only three proposals, two of them true. Full won 33 blocks, tied five and
+lost ten. Its gains in the four cycles were 16, 13, eight and 14 hits in 60 reviews each. Omitting
+one cycle at a time left gains of 35–43 in 180 reviews. This sensitivity analysis preserves the
+shared workload seeds and makes no claim about variation across sites.
+
+           Full      Local     Lookup         Continuity                                Full minus local
+
+   160                                                                          2
+
+   120                                                                          1
+                                                                                0
+    80
+                                                                               −1
+    40                                                                         −2
+                                                                               −3
+      0
+           1             3          5          7                  10                1    3    5     7       10
+                               Reviews per block                                        Reviews per block
+
+Figure 7. Exact matches across the 48 replication blocks at one occurrence per route. The right panel
+magnifies the paired difference between the two logistic models. Each step in budget adds 48 reviews.
+   The full and local queues shared 230 of 240 proposals and 89 exact hits. Only two hits were
+exclusive to full and three to local. They tied in 45 blocks. Dropping the entire upstream
+score changed little here. The comparison with continuity alone therefore cannot attribute the
+improvement to the graph model.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                     22
+Appendix   /   Linking benign service calls                                                       TRACEPOINT
+
+
+
+
+D The cost of one occurrence per route
+Separating unavoidable losses from ranking errors
+Every one of the 1,536 confirmed pairs entered the 44,730 replication proposals. With eight
+true routes per block, at most 48 × 8 = 384 transactions could represent their route under c = 1.
+At five reviews the ceiling fell to 240, or 15.63% recall. The full model returned 91 hits, giving
+37.92% yield and 5.92% recall. The apparent disparity comes from the denominators.
+    The full model retained 232 true representatives. Of the 1,304 references eliminated at route
+selection, at least 1,152 would have been eliminated even if all eight representatives per block
+had been chosen correctly. The remaining 152 quantify unused capacity at that stage. Another
+141 true representatives fell below the cutoff. These counts in Eq. (5) describe where a reference
+left the queue. They do not predict how many would reach review if one stage changed.
+Table 19. Effect of allowing repeated routes on the 48 replication blocks. Each occurrence consumes one
+review. Distinct routes are counted within blocks and summed. The ceiling in Eq. (6) assumes perfect
+knowledge of which generated pairs match.
+
+Model                Route policy               k          Reviews                 Routes    Ceiling    Hits
+Continuity           One                        5                240                  240       240       40
+                     Repeats                    5                240                  174       240       32
+Full                 One                       5                 240                  240       240       91
+                     Repeats                   5                 240                  196       240       96
+                     One                      10                 480                  480       384      159
+                     Repeats                  10                 480                  364       480      183
+Local                One                        5                240                  240       240       92
+                     Repeats                    5                240                  197       240       96
+
+   With the full model’s representatives fixed, the blockwise bound U1,5 is 206. Even a perfect
+reordering could recover only 115 additional hits because some blocks retained fewer than five
+true pairs. This gives an alternative accounting of the 1,445 misses,
+
+                           1,536 − 240 +            240 − 206
+                                                    | {z }
+                                                                            − 91} = 1,445.
+                                                                     + |206{z                            (7)
+                           |     {z      }
+                           finite capacity    choice of occurrence      ordering
+
+For continuity the corresponding reordering ceiling is only 121, and for local it is 204.
+   At five reviews the two policies have the same theoretical ceiling. Allowing repeated routes
+in the full ranking added 20 true pairs but displaced 15 others. The net gain of five cost 44
+distinct route presentations. For continuity the same policy change lost eight hits. At ten
+reviews the cap itself becomes binding even for an oracle, since there are only eight true routes.
+With repeats, full gained 24 hits over its capped queue at this larger budget.
+
+What occupied the other slots?
+The receipts resolve all 149 nonmatches in the five-slot full queue. In 56 cases the calls came
+from different two-call jobs. In 65, one call was independent, as in Figure 6. The remaining 28
+paired two independent calls. Knowing that a call participates in some transaction would still
+leave the first group unresolved.
+   Of the 768 transactions that changed principal, full retrieved 37 and local retrieved 38.
+Continuity and the lookup retrieved none. With fixed tie order, the lookup nevertheless led
+both logistic models on fast B. Because identity policy was fixed by route, this contrast cannot
+isolate a causal effect of principal changes.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                                  23
+Appendix   /   Linking benign service calls                                                 TRACEPOINT
+
+
+
+
+E Direct parent links in sampled production calls
+A change of workload and reference
+The Alibaba 2021 trace samples 0.5% of production call graphs [29]. We used complete CSV
+records from the first MiB of compressed shards 0 and 12. Each prefix spans ten 30-second
+blocks. The two sets of 950 and 861 raw trace IDs were disjoint. The first analysis added
+shortest gap after observing the original scores. Before acquiring the second prefix, an hour later
+on the trace clock, the protocol fixed the slice, the three original methods and their comparisons.
+Local and lookup are retrospective on both.
+   We retained remote procedure calls with positive caller-side response time and distinct,
+identified services. A response passed the scorer’s eligibility gate without asserting authentication
+or application success. Principals and authentication types were missing. The scorer received
+opaque row keys. For evaluation we removed the final component of the hierarchical call
+identifier to obtain a parent key in the same trace. Both keys had to identify unique admitted
+rows. We required an ordered timestamp, a shared relay, three distinct services and the same
+block.
+   Of 37,705 and 42,412 raw rows, 4,593 and 4,058 passed admission. Of 1,537 and 1,136
+uniquely resolvable direct links, 1,345 and 958 met the pair conditions. Every eligible reference
+appeared among the 41,889 and 25,652 proposals, respectively. We cannot measure links whose
+parents were outside the observed prefix.
+Table 20. Direct parent links in production calls at five reviews per block. Retained counts verified
+pairs surviving route selection. Hits are out of 50 reviews per slice. Ranges vary only the order within
+tied scores.
+
+                                      Initial slice                           Follow-up slice
+Ordering               Retained               Hits         Range   Retained          Hits        Range
+Continuity                    168               6           5–11        127             3           2–5
+Full                          169               0              0        141             0             0
+Local                         170               0              0        141             0             0
+Lookup                        206              20           0–47        158            17          0–48
+Shortest gap                  363              41          26–50        280            32         17–50
+
+   The full model retained 310 verified representatives across these slices and surfaced none.
+Removing the cap at five reviews still gave zero. Doubling the budget with the cap in place also
+gave zero for both logistic models. Shortest gap went from zero hits on controlled replication to
+41 and 32 here. A further three and six shortest-gap reviews matched an ambiguous parent key
+and received no credit.
+
+Can score ties explain the reversal?
+For a tied tier, remove routes represented at higher scores. Let q be the remaining slots limited
+by the number of distinct routes in the tier. Let p and n count routes with at least one matching
+and one nonmatching occurrence, respectively, allowing overlap. Under c = 1 the tier can
+yield from max(0, q − n) to min(q, p) hits. Either extreme is attainable by ordering eligible
+occurrences first. Summing across tiers and blocks gives Table 20. Even the lower limits for
+shortest gap exceed the upper limits for continuity.
+   The reversal concerns reconstruction of service calls. The production trace lacks user identity,
+samples requests and records time in milliseconds. The controlled jobs deliberately delay the
+relay. These differences changed together. The reversal cannot be attributed to any one of
+them, and neither dataset supplies a malicious-path endpoint.
+
+
+
+
+Temporal graph learning for multi-stage lateral movement                                             24
+

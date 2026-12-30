@@ -1,0 +1,124 @@
+{\small\sffamily\color{accent}\bfseries JOURNAL-LENGTH RESEARCH MANUSCRIPT \enspace / \enspace EVIDENCE THROUGH \MakeUppercase{\paperdate}\par}
+\vspace{9pt}
+{\fontsize{27}{30}\selectfont\bfseries Temporal Graph Models for\\ Lateral-Movement Detection\par}
+\vspace{4pt}
+{\Large\color{accent} Mechanism ablations, operating-point trade-offs, and a streaming prototype\par}
+\vspace{9pt}
+{\bfseries Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, and E. Deepak\par}
+{\small Department of CSE (AIML \& IoT), R\&AI, VNR Vignana Jyothi Institute of Engineering \& Technology\\ Project guide: Ms. Ch. Divya\par}
+\vspace{8pt}
+
+\textbf{Abstract.} We evaluate temporal graph network (TGN) components, model combinations, and a frozen authentication-scoring prototype. Across twenty prespecified runs on enriched, retrospective LANL data, removing edge features raised mean average precision (AP) from .001404 to .018521, but all family-wise intervals for ablation-versus-base changes included zero. A learned flow gate's AP change against the exact mean reversed sign across two seeds. In an earlier eight-method comparison, the GRU led mean AP and base TGN led F1 at the stated operating point; base TGN exceeded GraphSAGE AP in two of five seeds. Pre-specified offline 50:50 rank fusion of corrected TGN and training-only rarity modestly improved shared case-control validation AP (.214336 to .217596). Conversely, on a separate one-seed retrospective test, a validation-calibrated TGN--XGBoost blend underperformed XGBoost alone (.064094 versus .631668 AP). A local analyst walkthrough surfaced seven archived threshold crossings, none with a published positive label; these were not adjudicated as benign. The evidence supports descriptive comparisons and engineering feasibility, not independent efficacy, online fusion, or general detector superiority.
+
+{\small\textbf{Keywords:} temporal graph networks; authentication logs; anomaly ranking; rare-event evaluation; streaming inference; reproducibility.}
+
+\section{Introduction}
+An individually ordinary authentication can take on different significance when it follows an unusual sequence of host transitions. The converse also holds: a legitimate administrator may produce a closely connected sequence of host accesses. Monitoring therefore needs a defensible answer to two different questions: which event warrants review now, and which observed edges might support a later investigation? The first is an event-ranking problem; a connected set of alerts is only an investigation hypothesis.
+
+Our primary experiment asks whether persistent memory, a time encoder, and edge features contribute measurable AP on a fixed temporal graph protocol. The secondary experiment asks whether a learned gate adds value beyond an arithmetic mean of the very same expert scores. Both ask whether validation thresholds transfer to a later partition. A separate engineering track checks whether scores can be produced and recovered from newly arriving records without observing future events. Treating engineering acceptance as new detection evidence would conflate these questions.
+
+\unitpage{Research context}
+\section{Related work and study questions}\label{sec:related}
+\textbf{Dynamic graph representations.} TGN represents a graph as a stream of timed interactions and combines mutable memory with graph operators \cite{rossi2020tgn}. TGAT builds temporal neighborhood representations using attention and a functional time encoding \cite{xu2020tgat}. These are related design precedents; the attention-TGN evaluated here is a project implementation, not a reproduction of TGAT. GraphSAGE demonstrates inductive neighborhood aggregation \cite{hamilton2017graphsage}; the historical GraphSAGE controls and pinned official TGN references are not interchangeable with our canonical ablations. A separate GRU \cite{cho2014gru} supplies a source-history view alongside the graph expert rather than acting as a second name for TGN memory. The Temporal Graph Benchmark emphasizes that strong simple controls and reproducible splits matter because model rankings vary with data and task \cite{huang2023tgb}. Its tasks are not treated as authentication validation for this work.
+
+\textbf{Authentication analytics and comparison regime.} Bowman et al. use authentication graphs and graph link prediction to identify unusual authentication \cite{bowman2020raid}. The present study complements that line of work by isolating temporal components and comparing a learned gate with an exactly matched expert average. It does not compare numerical scores across incompatible event samplings or alert definitions. Pair rarity and Isolation Forest \cite{liu2008isolation} serve as simpler controls. XGBoost \cite{chen2016xgboost} forms a supervised reference with additional training information; availability and reliability of labeled training events are part of that comparison.
+
+\textbf{Measurement under rare positives.} Precision--recall analysis is useful when positive events are rare \cite{saito2015precision}. Its results still depend on the event population and labeling process. A method can rank a few positives high yet trigger too many alerts after its threshold is transferred into a later period. We consequently preserve both ranking and count metrics, and distinguish generalization to a later benchmark period from transfer to new logs. Neither grouping by seed nor resampling multiple blocks from one organization simulates multiple independent sites.
+
+\tcap{tab:questions}{Research questions and the evidence required to address each one.}
+\begin{tabularx}{\linewidth}{@{}P{.29\linewidth}YY@{}}
+\toprule
+Question & Design & Evidentiary limit \\
+\midrule
+Do canonical TGN components help? & Matched authentication-only variants and five seeds; paired time-block intervals. & One retrospectively examined enriched source. \\
+Does learned fusion beat averaging? & Same event IDs and exact expert checkpoints, compared seed by seed. & Only two complete hybrid--mean pairs. \\
+Do corrupted-link feature rows matter? & Shared destination draws with reused versus recomputed features. & One-epoch shared case-control validation. \\
+Can the scorer be served? & Wazuh development, generated loads, replay and restart checks. & Engineering checks, not independent efficacy. \\
+\bottomrule
+\end{tabularx}
+
+\unitpage{Study material}
+\section{Data, labels, and chronological alignment}\label{sec:data}
+LANL publishes de-identified cybersecurity events from a corporate network, including authentication, network-flow, DNS and process records, and a set of red-team annotations \cite{kent2015lanl}. This study uses a specified authentication projection, not the full release. Authentication observations are directed $(u_i,v_i)$ host interactions with timestamps and event attributes. An observation is not a claim that an access succeeded, was adversarial, or traversed an attack chain. Dataset rows link positive-labeled events to available red-team records; negative-labeled rows are unmatched, not confirmed benign. Incompleteness of these labels affects both apparent false alerts and reported ranking performance.
+
+\subsection{Enriched chronological partitions}
+The registered prepared stream is \texttt{lanl-enriched-v3-20261106}, sample seed 20261106. It preserves matched positives and limits background by chronological partition. This improves labeled-positive coverage for controlled comparison, but also alters prevalence and the history density seen by stateful features. The project had previously examined LANL test results, so the experiments are retrospective even though the test partition was not used for registered model selection. The half-open splits are fixed before sampling events and constructing history features.
+
+\tcap{tab:data}{Enriched authentication selection. Flow match is rounded coverage under the registered strict completed-flow policy.}
+\begin{tabularx}{\linewidth}{@{}lXrrrr@{}}
+\toprule
+Split & Day range & Total & Matched positives & Unmatched & Flow match \\
+\midrule
+Train & $[0,14)$ & 100,598 & 598 & 100,000 & 6.00\% \\
+Validation & $[14,21)$ & 100,052 & 52 & 100,000 & 2.61\% \\
+Test & $[21,30)$ & 250,050 & 50 & 250,000 & 0.59\% \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Feature fit and flow availability}
+The vocabulary and numerical scaling are fitted on the training selection. Authentication history features then follow the selected stream in its timestamp order rather than being recomputed from future records. A single event identity binds labels and score arrays across matched methods. When a flow context exists, the join uses previously available, completed network-flow records within the 1,800-second matching window. Missing context is represented explicitly, not imputed as substantive evidence. Coverage drops sharply between train and test; a model trained on the enriched data may therefore encounter both a different frequency of positive labels and a different frequency of flow context later.
+
+\subsection{What the data do not certify}
+Only 50 of 250,050 test events are labeled positive (0.0200\%). They define the recall denominator in this sample, not a deployment attack rate. LANL does not provide complete path truth, and its documented filtering of failed events may not represent an unfiltered local collection. These limits apply even when a model trained on LANL can score real Linux development events.
+
+\unitpage{Model mechanisms}
+\section{Causal temporal models and matched controls}\label{sec:models}
+Let $H_{t^-}$ be the feature and learned state immediately before timestamp $t$. For observations $G_t$ sharing one timestamp, the state transition is
+\begin{equation}
+  a_i=F_\theta(u_i,v_i,x_i,H_{t^-})\quad(i\in G_t),\qquad
+  H_t=U(H_{t^-},G_t).
+  \label{eq:causal}
+\end{equation}
+All scores in the group use the same prior state. Sorting for deterministic bookkeeping does not give an earlier row at the same timestamp a historical advantage. A negative example used for self-supervised optimization is a corrupted link, not a centrally adjudicated negative-label event. A label used for AP or checkpoint selection is a different object from this training target.
+
+\subsection{Canonical mechanism family}
+The intact base TGN is rerun in the same source-versioned family as the three ablations. The no-memory arm removes the persistent node-memory contribution. The no-time arm removes the time-encoding channel and does not erase chronological evaluation. The no-edge arm removes the edge feature contribution without discarding the authentication interactions as graph observations. Each change is implemented with a mechanism flag. Checkpoint and parameter fingerprints and effective flags are audited against the variant definition. The comparison isolates these implementation changes for this family, not every way a different temporal architecture could represent time, memory, or metadata.
+
+\subsection{Frozen experts and exact averaging}
+The graph expert uses attention over past interactions and supplies anomaly score $g_i$; the separately recurrent sequence expert summarizes the source's history and supplies $q_i$. Both train on observed-versus-corrupted links before becoming frozen for the gate. The hybrid computes
+\begin{equation}
+  a_i=\alpha_i g_i+(1-\alpha_i)q_i,\qquad 0\leq\alpha_i\leq 1.
+  \label{eq:gate}
+\end{equation}
+The gate sees the two scores, causal structural and path features, bounded host-risk inputs, and flow coverage. If both experts score an event low, the gate cannot produce a score above both. Risk uses jointly high expert scores relative to training score references, not the gate's own output. Risk decays and is updated after the timestamp group, so a same-timestamp sequence cannot repeatedly elevate state within its own group. The no-risk and no-path arms remove the corresponding context; the no-sequence arm directly returns the attention expert.
+
+For the exact mean control, $\alpha_i=1/2$ on the same expert checkpoint pair and aligned observations, with the archived audit checking float32 arithmetic. The contrast cannot be attributed to a different set of trained experts. It can reflect weighting or different downstream thresholds selected for the resulting scores. Pair rarity, Isolation Forest and base TGN are additional controls; the supervised tree model uses labeled training outcomes and is interpreted separately.
+
+\unitpage{Registered evaluation}
+\section{Selection, operating points, and uncertainty}\label{sec:protocol}
+The scientific protocol is registered on 11 November 2026. Canonical selection uses seed 42 and the best validation AP over hidden sizes $\{32,64\}$ and learning rates $\{.001,.003\}$, with at most 20 epochs and patience three. Exact ties prefer smaller hidden size and then lower learning rate. Scores from the already-examined test are not used for parameter selection. Canonical final seeds are 42--46; subsequent flow core seeds reuse the frozen seed-42 attention, GRU and fusion configuration selections. Source, data, configuration, and checkpoint identities are bound in receipts so that a resumed job does not silently substitute a different experiment.
+
+\subsection{Ranking and workload answer different questions}
+Average precision is the sum over score groups of precision times the change in recall. The observed alert rate uses every evaluated event; false alerts per million use only negative-labeled events. For threshold rule $d_i\in\{0,1\}$, the reported quantities include
+\begin{equation}
+  \operatorname{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\quad
+  \operatorname{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\quad
+  \operatorname{FP/M}=10^6\frac{\mathrm{FP}}{n_-}.
+  \label{eq:metrics}
+\end{equation}
+With no alerts, saved metrics use precision zero. The delay measure is elapsed event time from the first labeled test positive to the first true alert, and is undefined with no true alert. It is neither browser latency nor mean time to detect a set of incidents.
+
+\subsection{Validation-selected thresholds and ties}
+For budget $b$ per million and $n_v$ validation scores, the maximum validation count is $\lfloor b n_v/10^6\rfloor$. The rule starts at the corresponding sorted score. Use an inclusive threshold if including the tied group fits the count; otherwise make the rule strict. The threshold and its comparison operator are carried unchanged into test. At $n_v=100{,}052$, the target counts for 100, 1,000, and 10,000/M are 10, 100, and 1,000. One score changes validation rate by approximately 9.995/M. A target forcing zero alerts would require a strict threshold at 1. A test rate greater than the validation target is not an arithmetic error: a differently distributed stream may cross the same score threshold more often.
+
+\subsection{Paired uncertainty}
+The three primary comparisons are ablation-minus-base AP. The analysis resamples shared 86,400-second temporal blocks and paired training seeds for 2,000 replicates, preserving score ties and the evaluated negative-labeled events. It reports marginal percentile intervals and Bonferroni-adjusted family-wise bounds. Pairing keeps both variants on the same resampled event blocks and seed draws, instead of treating event-wise errors as independent. Intervals are approximate and do not establish equivalence or model selection for serving. The incomplete flow matrix is not assigned a five-seed interval merely because two pairs are informative.
+
+\unitpage{Architecture}
+\section{Offline research and online state ownership}\label{sec:architecture}
+Offline research and online serving share the requirement in Eq.~\eqref{eq:causal}, but have different inputs, state, and outputs. The offline runner has split files, archived training code, and evaluation labels. It writes checkpoint fingerprints, prediction arrays, thresholds, and result manifests. The online scorer receives an immutable authentication-only bundle and records as they arrive. It does not read annotation files or update learned weights. A project dashboard can replay verified offline decisions; that view is not itself a live scorer.
+
+\begin{center}
+\boxstep{Collector}{normalized logs}\,$\to$\,\boxstep{Durable journal}{event-time order}\,$\to$\,\boxstep{Frozen scorer}{prior group state}\,$\to$\,\boxstep{Outbox / SSE}{read-only clients}
+\end{center}
+\fcap{fig:boundary}{Live data path. The owner scores from pre-group state and commits observed transitions and decisions. Browsers consume server-sent events (SSE) without mutating model state.}
+
+\subsection{Collection, ordering and admission}
+The versioned Wazuh connector consumes ordinary authentication telemetry as well as potentially alerting activity. It normalizes source and destination, timestamp and clock provenance, a stable event identity, and source-specific authentication attributes. Linux and Windows mappings are documented; their timestamp availability and categorical semantics need not match. Missing or unknown fields remain explicit. Invalid events are rejected rather than silently manufactured into legal edges. Deduplication keys combine environment, producer and stable event identity, so retries do not imply a second authentication.
+
+The owner buffers by event time with a default two-second lateness allowance. Once a group is finalized, later arrivals for that group are quarantined instead of rewriting historical decisions or state. Duplicate deliveries carry no second state transition. One state owner per environment protects journal consistency. New state starts fresh for a new environment: saved LANL host memory is discarded rather than transferred into a newly named set of hosts. The 1,000-event warm-up convention is engineering metadata, not a calibrated point after which alert quality is certified.
+
+\subsection{Recovery and the analyst boundary}
+Snapshots and the journal recover state and processing sequence; the outbox stores decisions so that delivery can resume without recomputing a different result. Reader and writer permissions are separated. A reader reconnects with its last received event identifier and does not alter scoring order or the journal. Evidence shown with an event is separated from retrospective path inspection, which can include later edges. A score and an alert are triage outputs. Their range, threshold, or display color should not be interpreted as a probability of malicious behavior.
+
+The bundle fixes model weights, feature order, vocabularies and unknown-value handling, scaling statistics, and the validation-derived threshold operator. Identity mismatches are readiness failures. These constraints support reproducible scoring, while the formal choice of a deployment model remains a separate validation and resource question.

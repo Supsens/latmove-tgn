@@ -1,0 +1,5 @@
+{"event_id":"recorded-example-record-1","timestamp":1794375908,"source":"phase2-host-a","destination":"phase2-host-b","account":"fixture-user","protocol":"SSH","logon_type":"RemoteInteractive","outcome":"success"}
+{"event_id":"recorded-example-record-2","timestamp":1794375910,"source":"phase2-host-a","destination":"phase2-host-c","account":"fixture-user","protocol":"SSH","logon_type":"RemoteInteractive","outcome":"success"}
+{"event_id":"recorded-example-record-3","timestamp":1794375914,"source":"phase2-host-a","destination":"phase2-host-b","account":"fixture-user","protocol":"SSH","logon_type":"RemoteInteractive","outcome":"failure"}
+{"event_id":"recorded-example-record-4","timestamp":1794375918,"source":"phase2-host-a","destination":"phase2-host-b","account":"fixture-user","protocol":"SSH","logon_type":"RemoteInteractive","outcome":"success"}
+{"event_id":"recorded-example-record-5","timestamp":1794375920,"source":"phase2-host-b","destination":"phase2-host-c","account":"fixture-user","protocol":"SSH","logon_type":"RemoteInteractive","outcome":"success"}

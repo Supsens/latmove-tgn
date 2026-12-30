@@ -1,0 +1,7367 @@
+{
+  "supported": true,
+  "events": [
+    {
+      "event_id": "ac-0005050",
+      "timestamp": 147701,
+      "source": "WS-005",
+      "destination": "SRV-37",
+      "score": 0.11990058422088623,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002116",
+      "timestamp": 147735,
+      "source": "WS-022",
+      "destination": "SRV-01",
+      "score": 0.12300765514373779,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002676",
+      "timestamp": 147736,
+      "source": "WS-021",
+      "destination": "SRV-07",
+      "score": 0.12615346908569336,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003188",
+      "timestamp": 147796,
+      "source": "WS-069",
+      "destination": "SRV-04",
+      "score": 0.6327216625213623,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003422",
+      "timestamp": 147898,
+      "source": "WS-062",
+      "destination": "SRV-06",
+      "score": 0.14673054218292236,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004869",
+      "timestamp": 147924,
+      "source": "WS-071",
+      "destination": "SRV-20",
+      "score": 0.16938036680221558,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002650",
+      "timestamp": 147982,
+      "source": "WS-043",
+      "destination": "SRV-17",
+      "score": 0.11737465858459473,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004960",
+      "timestamp": 148073,
+      "source": "WS-102",
+      "destination": "SRV-35",
+      "score": 0.8668463230133057,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004360",
+      "timestamp": 148081,
+      "source": "WS-109",
+      "destination": "SRV-27",
+      "score": 0.1355106234550476,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004628",
+      "timestamp": 148150,
+      "source": "WS-080",
+      "destination": "SRV-04",
+      "score": 0.542733907699585,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001187",
+      "timestamp": 148198,
+      "source": "WS-050",
+      "destination": "SRV-21",
+      "score": 0.6123363375663757,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003778",
+      "timestamp": 148218,
+      "source": "WS-035",
+      "destination": "SRV-28",
+      "score": 0.15583598613739014,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003262",
+      "timestamp": 148286,
+      "source": "WS-033",
+      "destination": "SRV-06",
+      "score": 0.11378443241119385,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004512",
+      "timestamp": 148422,
+      "source": "WS-106",
+      "destination": "SRV-06",
+      "score": 0.07443952560424805,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002425",
+      "timestamp": 148473,
+      "source": "WS-093",
+      "destination": "SRV-16",
+      "score": 0.16492623090744019,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004646",
+      "timestamp": 148701,
+      "source": "WS-115",
+      "destination": "SRV-21",
+      "score": 0.8963297605514526,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004652",
+      "timestamp": 148721,
+      "source": "WS-102",
+      "destination": "DC-03",
+      "score": 0.7104567289352417,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002001",
+      "timestamp": 148746,
+      "source": "WS-084",
+      "destination": "SRV-12",
+      "score": 0.16270887851715088,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001200",
+      "timestamp": 148871,
+      "source": "WS-115",
+      "destination": "WS-073",
+      "score": 0.5285387635231018,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001922",
+      "timestamp": 148945,
+      "source": "WS-061",
+      "destination": "SRV-30",
+      "score": 0.12062680721282959,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002351",
+      "timestamp": 149028,
+      "source": "WS-012",
+      "destination": "DC-04",
+      "score": 0.12687641382217407,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002768",
+      "timestamp": 149163,
+      "source": "WS-058",
+      "destination": "SRV-15",
+      "score": 0.11874592304229736,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001191",
+      "timestamp": 149199,
+      "source": "WS-040",
+      "destination": "SRV-12",
+      "score": 0.11241579055786133,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000813",
+      "timestamp": 149207,
+      "source": "WS-065",
+      "destination": "SRV-23",
+      "score": 0.10690557956695557,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003798",
+      "timestamp": 149208,
+      "source": "WS-016",
+      "destination": "SRV-36",
+      "score": 0.10523444414138794,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003416",
+      "timestamp": 149232,
+      "source": "WS-108",
+      "destination": "SRV-38",
+      "score": 0.12688463926315308,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001192",
+      "timestamp": 149281,
+      "source": "SRV-12",
+      "destination": "WS-093",
+      "score": 0.5437592267990112,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000814",
+      "timestamp": 149312,
+      "source": "SRV-23",
+      "destination": "WS-088",
+      "score": 0.5545498132705688,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001991",
+      "timestamp": 149323,
+      "source": "WS-120",
+      "destination": "SRV-06",
+      "score": 0.10548430681228638,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004305",
+      "timestamp": 149344,
+      "source": "WS-070",
+      "destination": "SRV-11",
+      "score": 0.14886057376861572,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004325",
+      "timestamp": 149368,
+      "source": "WS-094",
+      "destination": "SRV-35",
+      "score": 0.7393484115600586,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002396",
+      "timestamp": 149432,
+      "source": "WS-056",
+      "destination": "SRV-10",
+      "score": 0.17886608839035034,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001427",
+      "timestamp": 149473,
+      "source": "WS-005",
+      "destination": "WS-025",
+      "score": 0.9543852210044861,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000815",
+      "timestamp": 149542,
+      "source": "WS-088",
+      "destination": "SRV-18",
+      "score": 0.406119167804718,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002207",
+      "timestamp": 149674,
+      "source": "WS-100",
+      "destination": "SRV-27",
+      "score": 0.1460644006729126,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001428",
+      "timestamp": 149675,
+      "source": "WS-025",
+      "destination": "WS-068",
+      "score": 0.5124318599700928,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003358",
+      "timestamp": 149699,
+      "source": "WS-049",
+      "destination": "SRV-36",
+      "score": 0.12839186191558838,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001429",
+      "timestamp": 149769,
+      "source": "WS-068",
+      "destination": "SRV-28",
+      "score": 0.14183282852172852,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003506",
+      "timestamp": 149785,
+      "source": "WS-102",
+      "destination": "SRV-34",
+      "score": 0.168698251247406,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003117",
+      "timestamp": 149794,
+      "source": "WS-046",
+      "destination": "SRV-27",
+      "score": 0.11537021398544312,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004658",
+      "timestamp": 149809,
+      "source": "WS-109",
+      "destination": "SRV-04",
+      "score": 0.9118943810462952,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002592",
+      "timestamp": 149941,
+      "source": "WS-068",
+      "destination": "SRV-09",
+      "score": 0.5724058747291565,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004776",
+      "timestamp": 150093,
+      "source": "WS-028",
+      "destination": "SRV-37",
+      "score": 0.14712440967559814,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002802",
+      "timestamp": 150114,
+      "source": "WS-061",
+      "destination": "DC-02",
+      "score": 0.27923327684402466,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003912",
+      "timestamp": 150119,
+      "source": "WS-120",
+      "destination": "SRV-28",
+      "score": 0.10445809364318848,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003550",
+      "timestamp": 150177,
+      "source": "WS-098",
+      "destination": "DC-02",
+      "score": 0.24436938762664795,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002202",
+      "timestamp": 150186,
+      "source": "WS-071",
+      "destination": "SRV-40",
+      "score": 0.133611261844635,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001176",
+      "timestamp": 150259,
+      "source": "WS-044",
+      "destination": "WS-067",
+      "score": 0.5426624417304993,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004171",
+      "timestamp": 150318,
+      "source": "WS-093",
+      "destination": "SRV-06",
+      "score": 0.10072821378707886,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002534",
+      "timestamp": 150331,
+      "source": "WS-086",
+      "destination": "DC-05",
+      "score": 0.12161880731582642,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004068",
+      "timestamp": 150341,
+      "source": "WS-051",
+      "destination": "SRV-32",
+      "score": 0.13742083311080933,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001177",
+      "timestamp": 150445,
+      "source": "WS-067",
+      "destination": "WS-109",
+      "score": 0.5422900915145874,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003832",
+      "timestamp": 150483,
+      "source": "WS-010",
+      "destination": "SRV-07",
+      "score": 0.122927725315094,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003929",
+      "timestamp": 150511,
+      "source": "WS-039",
+      "destination": "SRV-10",
+      "score": 0.13786578178405762,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003951",
+      "timestamp": 150547,
+      "source": "WS-117",
+      "destination": "SRV-01",
+      "score": 0.1501753330230713,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003458",
+      "timestamp": 150555,
+      "source": "WS-091",
+      "destination": "DC-02",
+      "score": 0.11297422647476196,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004079",
+      "timestamp": 150566,
+      "source": "WS-060",
+      "destination": "SRV-27",
+      "score": 0.09120523929595947,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004688",
+      "timestamp": 150575,
+      "source": "WS-031",
+      "destination": "SRV-14",
+      "score": 0.12552672624588013,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003920",
+      "timestamp": 150582,
+      "source": "WS-099",
+      "destination": "DC-05",
+      "score": 0.12209188938140869,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003505",
+      "timestamp": 150599,
+      "source": "WS-062",
+      "destination": "SRV-38",
+      "score": 0.12287259101867676,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001877",
+      "timestamp": 150649,
+      "source": "WS-030",
+      "destination": "SRV-15",
+      "score": 0.11328428983688354,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004196",
+      "timestamp": 150761,
+      "source": "WS-045",
+      "destination": "SRV-33",
+      "score": 0.15867310762405396,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004400",
+      "timestamp": 150799,
+      "source": "WS-084",
+      "destination": "SRV-01",
+      "score": 0.17055678367614746,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001891",
+      "timestamp": 150912,
+      "source": "WS-079",
+      "destination": "SRV-06",
+      "score": 0.08119899034500122,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002352",
+      "timestamp": 150939,
+      "source": "WS-047",
+      "destination": "DC-01",
+      "score": 0.13751816749572754,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001653",
+      "timestamp": 150949,
+      "source": "WS-017",
+      "destination": "WS-083",
+      "score": 0.4119647741317749,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004602",
+      "timestamp": 150953,
+      "source": "WS-079",
+      "destination": "SRV-10",
+      "score": 0.22463834285736084,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002392",
+      "timestamp": 150961,
+      "source": "WS-077",
+      "destination": "SRV-14",
+      "score": 0.14305227994918823,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000838",
+      "timestamp": 150976,
+      "source": "WS-057",
+      "destination": "WS-036",
+      "score": 0.4943854808807373,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000801",
+      "timestamp": 150995,
+      "source": "WS-084",
+      "destination": "WS-012",
+      "score": 0.5265089273452759,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000839",
+      "timestamp": 151048,
+      "source": "WS-036",
+      "destination": "SRV-11",
+      "score": 0.1538017988204956,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004916",
+      "timestamp": 151055,
+      "source": "WS-027",
+      "destination": "SRV-28",
+      "score": 0.11425936222076416,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000802",
+      "timestamp": 151095,
+      "source": "WS-012",
+      "destination": "WS-111",
+      "score": 0.5599988698959351,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004601",
+      "timestamp": 151102,
+      "source": "WS-051",
+      "destination": "DC-05",
+      "score": 0.14215296506881714,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001654",
+      "timestamp": 151132,
+      "source": "WS-083",
+      "destination": "WS-102",
+      "score": 0.5317176580429077,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000791",
+      "timestamp": 151177,
+      "source": "WS-079",
+      "destination": "WS-070",
+      "score": 0.5094853639602661,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000803",
+      "timestamp": 151223,
+      "source": "WS-111",
+      "destination": "SRV-17",
+      "score": 0.17946505546569824,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001655",
+      "timestamp": 151285,
+      "source": "WS-102",
+      "destination": "WS-071",
+      "score": 0.5153393149375916,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000792",
+      "timestamp": 151312,
+      "source": "WS-070",
+      "destination": "WS-057",
+      "score": 0.48106908798217773,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002919",
+      "timestamp": 151339,
+      "source": "WS-089",
+      "destination": "DC-04",
+      "score": 0.12295758724212646,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004629",
+      "timestamp": 151361,
+      "source": "WS-101",
+      "destination": "DC-03",
+      "score": 0.6115097999572754,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000793",
+      "timestamp": 151445,
+      "source": "WS-057",
+      "destination": "WS-008",
+      "score": 0.5464990735054016,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001138",
+      "timestamp": 151455,
+      "source": "WS-043",
+      "destination": "WS-039",
+      "score": 0.6725133061408997,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002503",
+      "timestamp": 151491,
+      "source": "WS-059",
+      "destination": "SRV-02",
+      "score": 0.12985461950302124,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004509",
+      "timestamp": 151546,
+      "source": "WS-052",
+      "destination": "SRV-31",
+      "score": 0.2516518831253052,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000794",
+      "timestamp": 151563,
+      "source": "WS-008",
+      "destination": "SRV-08",
+      "score": 0.4666677713394165,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000795",
+      "timestamp": 151632,
+      "source": "SRV-08",
+      "destination": "SRV-06",
+      "score": 0.04878133535385132,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004996",
+      "timestamp": 151674,
+      "source": "WS-077",
+      "destination": "SRV-19",
+      "score": 0.13662272691726685,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003033",
+      "timestamp": 151887,
+      "source": "WS-055",
+      "destination": "SRV-38",
+      "score": 0.12410688400268555,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001253",
+      "timestamp": 151893,
+      "source": "WS-015",
+      "destination": "WS-054",
+      "score": 0.4817696213722229,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003783",
+      "timestamp": 151917,
+      "source": "WS-080",
+      "destination": "SRV-06",
+      "score": 0.07189011573791504,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001792",
+      "timestamp": 152006,
+      "source": "WS-067",
+      "destination": "SRV-21",
+      "score": 0.46454739570617676,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004083",
+      "timestamp": 152007,
+      "source": "WS-006",
+      "destination": "DC-04",
+      "score": 0.10612601041793823,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002574",
+      "timestamp": 152014,
+      "source": "WS-054",
+      "destination": "SRV-33",
+      "score": 0.1785106062889099,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004592",
+      "timestamp": 152021,
+      "source": "WS-004",
+      "destination": "DC-05",
+      "score": 0.405605673789978,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002190",
+      "timestamp": 152072,
+      "source": "WS-070",
+      "destination": "SRV-32",
+      "score": 0.12879592180252075,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004176",
+      "timestamp": 152078,
+      "source": "WS-049",
+      "destination": "SRV-04",
+      "score": 0.874963641166687,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002977",
+      "timestamp": 152090,
+      "source": "WS-049",
+      "destination": "SRV-05",
+      "score": 0.49718397855758667,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004001",
+      "timestamp": 152107,
+      "source": "WS-079",
+      "destination": "SRV-07",
+      "score": 0.11936765909194946,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002842",
+      "timestamp": 152145,
+      "source": "WS-041",
+      "destination": "SRV-01",
+      "score": 0.1342254877090454,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001955",
+      "timestamp": 152149,
+      "source": "WS-052",
+      "destination": "SRV-11",
+      "score": 0.14400118589401245,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001142",
+      "timestamp": 152177,
+      "source": "WS-035",
+      "destination": "WS-020",
+      "score": 0.47956007719039917,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000804",
+      "timestamp": 152181,
+      "source": "WS-025",
+      "destination": "WS-094",
+      "score": 0.45861029624938965,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001143",
+      "timestamp": 152215,
+      "source": "WS-020",
+      "destination": "WS-010",
+      "score": 0.5222600698471069,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000805",
+      "timestamp": 152216,
+      "source": "WS-094",
+      "destination": "WS-072",
+      "score": 0.5536345839500427,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004561",
+      "timestamp": 152228,
+      "source": "WS-013",
+      "destination": "SRV-25",
+      "score": 0.1592450737953186,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002134",
+      "timestamp": 152415,
+      "source": "WS-079",
+      "destination": "DC-03",
+      "score": 0.39648085832595825,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000806",
+      "timestamp": 152422,
+      "source": "WS-072",
+      "destination": "WS-105",
+      "score": 0.554848313331604,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003289",
+      "timestamp": 152460,
+      "source": "WS-064",
+      "destination": "SRV-08",
+      "score": 0.28365033864974976,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000757",
+      "timestamp": 152471,
+      "source": "WS-092",
+      "destination": "WS-068",
+      "score": 0.943429708480835,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000758",
+      "timestamp": 152517,
+      "source": "WS-068",
+      "destination": "WS-080",
+      "score": 0.5335854291915894,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000807",
+      "timestamp": 152556,
+      "source": "WS-105",
+      "destination": "SRV-38",
+      "score": 0.10864120721817017,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000759",
+      "timestamp": 152627,
+      "source": "WS-080",
+      "destination": "WS-098",
+      "score": 0.5400510430335999,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002610",
+      "timestamp": 152663,
+      "source": "WS-032",
+      "destination": "SRV-17",
+      "score": 0.17473411560058594,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002922",
+      "timestamp": 152687,
+      "source": "WS-039",
+      "destination": "SRV-14",
+      "score": 0.19344955682754517,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001379",
+      "timestamp": 152768,
+      "source": "WS-116",
+      "destination": "SRV-04",
+      "score": 0.9655767679214478,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000760",
+      "timestamp": 152771,
+      "source": "WS-098",
+      "destination": "SRV-19",
+      "score": 0.23086905479431152,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004963",
+      "timestamp": 152930,
+      "source": "WS-078",
+      "destination": "SRV-06",
+      "score": 0.09193187952041626,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001454",
+      "timestamp": 152937,
+      "source": "WS-049",
+      "destination": "WS-089",
+      "score": 0.5078631639480591,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004807",
+      "timestamp": 153001,
+      "source": "WS-064",
+      "destination": "SRV-25",
+      "score": 0.13506734371185303,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001380",
+      "timestamp": 153004,
+      "source": "SRV-04",
+      "destination": "WS-059",
+      "score": 0.5376690626144409,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003893",
+      "timestamp": 153069,
+      "source": "WS-040",
+      "destination": "SRV-32",
+      "score": 0.12187552452087402,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001455",
+      "timestamp": 153107,
+      "source": "WS-089",
+      "destination": "WS-105",
+      "score": 0.8179001808166504,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001381",
+      "timestamp": 153111,
+      "source": "WS-059",
+      "destination": "WS-064",
+      "score": 0.4899912476539612,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004411",
+      "timestamp": 153118,
+      "source": "WS-027",
+      "destination": "SRV-07",
+      "score": 0.1238817572593689,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003626",
+      "timestamp": 153120,
+      "source": "WS-050",
+      "destination": "SRV-04",
+      "score": 0.9601724743843079,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004384",
+      "timestamp": 153162,
+      "source": "WS-120",
+      "destination": "SRV-31",
+      "score": 0.11760169267654419,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003227",
+      "timestamp": 153184,
+      "source": "WS-080",
+      "destination": "SRV-24",
+      "score": 0.21623879671096802,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003008",
+      "timestamp": 153247,
+      "source": "WS-078",
+      "destination": "SRV-05",
+      "score": 0.1791093945503235,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003953",
+      "timestamp": 153325,
+      "source": "WS-120",
+      "destination": "DC-03",
+      "score": 0.9250907897949219,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002027",
+      "timestamp": 153336,
+      "source": "WS-059",
+      "destination": "DC-03",
+      "score": 0.885979413986206,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004232",
+      "timestamp": 153409,
+      "source": "WS-079",
+      "destination": "SRV-01",
+      "score": 0.1157989501953125,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003975",
+      "timestamp": 153428,
+      "source": "WS-087",
+      "destination": "SRV-21",
+      "score": 0.6142793893814087,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002031",
+      "timestamp": 153450,
+      "source": "WS-002",
+      "destination": "SRV-11",
+      "score": 0.15197598934173584,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003321",
+      "timestamp": 153454,
+      "source": "WS-115",
+      "destination": "SRV-34",
+      "score": 0.12695837020874023,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004572",
+      "timestamp": 153461,
+      "source": "WS-002",
+      "destination": "SRV-34",
+      "score": 0.13971573114395142,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002729",
+      "timestamp": 153564,
+      "source": "WS-016",
+      "destination": "DC-02",
+      "score": 0.17432785034179688,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001579",
+      "timestamp": 153600,
+      "source": "WS-088",
+      "destination": "SRV-11",
+      "score": 0.08344143629074097,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002957",
+      "timestamp": 153634,
+      "source": "WS-059",
+      "destination": "SRV-24",
+      "score": 0.1546250581741333,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001580",
+      "timestamp": 153672,
+      "source": "SRV-11",
+      "destination": "SRV-08",
+      "score": 0.27942174673080444,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002061",
+      "timestamp": 153822,
+      "source": "WS-080",
+      "destination": "SRV-06",
+      "score": 0.11327743530273438,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003698",
+      "timestamp": 153866,
+      "source": "WS-040",
+      "destination": "SRV-09",
+      "score": 0.5133370161056519,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003758",
+      "timestamp": 153884,
+      "source": "WS-017",
+      "destination": "SRV-18",
+      "score": 0.11994320154190063,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001462",
+      "timestamp": 153885,
+      "source": "WS-025",
+      "destination": "WS-052",
+      "score": 0.5504412055015564,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003197",
+      "timestamp": 153885,
+      "source": "WS-015",
+      "destination": "SRV-34",
+      "score": 0.13161802291870117,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003038",
+      "timestamp": 153913,
+      "source": "WS-117",
+      "destination": "SRV-01",
+      "score": 0.09644883871078491,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002972",
+      "timestamp": 153926,
+      "source": "WS-118",
+      "destination": "SRV-08",
+      "score": 0.11936569213867188,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001614",
+      "timestamp": 153941,
+      "source": "WS-052",
+      "destination": "WS-042",
+      "score": 0.5373371839523315,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001918",
+      "timestamp": 153941,
+      "source": "WS-030",
+      "destination": "SRV-23",
+      "score": 0.11381149291992188,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000816",
+      "timestamp": 153981,
+      "source": "WS-115",
+      "destination": "SRV-40",
+      "score": 0.2449299693107605,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002409",
+      "timestamp": 154059,
+      "source": "WS-044",
+      "destination": "DC-03",
+      "score": 0.8846035003662109,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002623",
+      "timestamp": 154073,
+      "source": "WS-009",
+      "destination": "SRV-36",
+      "score": 0.11848074197769165,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003548",
+      "timestamp": 154085,
+      "source": "WS-006",
+      "destination": "SRV-22",
+      "score": 0.13971352577209473,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000817",
+      "timestamp": 154125,
+      "source": "SRV-40",
+      "destination": "WS-114",
+      "score": 0.45336174964904785,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001463",
+      "timestamp": 154179,
+      "source": "WS-052",
+      "destination": "WS-083",
+      "score": 0.3652111291885376,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001263",
+      "timestamp": 154181,
+      "source": "WS-055",
+      "destination": "WS-045",
+      "score": 0.5115715265274048,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002099",
+      "timestamp": 154214,
+      "source": "WS-110",
+      "destination": "SRV-09",
+      "score": 0.5449792146682739,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001615",
+      "timestamp": 154226,
+      "source": "WS-042",
+      "destination": "SRV-35",
+      "score": 0.6092135310173035,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000818",
+      "timestamp": 154241,
+      "source": "WS-114",
+      "destination": "SRV-18",
+      "score": 0.3367730975151062,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004571",
+      "timestamp": 154281,
+      "source": "WS-023",
+      "destination": "SRV-22",
+      "score": 0.13497275114059448,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002400",
+      "timestamp": 154378,
+      "source": "WS-007",
+      "destination": "SRV-17",
+      "score": 0.13616150617599487,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000819",
+      "timestamp": 154393,
+      "source": "SRV-18",
+      "destination": "SRV-30",
+      "score": 0.38009113073349,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002769",
+      "timestamp": 154403,
+      "source": "WS-111",
+      "destination": "SRV-13",
+      "score": 0.12592077255249023,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001464",
+      "timestamp": 154427,
+      "source": "WS-083",
+      "destination": "WS-028",
+      "score": 0.5279045104980469,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0005007",
+      "timestamp": 154452,
+      "source": "WS-098",
+      "destination": "SRV-03",
+      "score": 0.12012845277786255,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003639",
+      "timestamp": 154453,
+      "source": "WS-052",
+      "destination": "SRV-37",
+      "score": 0.19550549983978271,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001804",
+      "timestamp": 154497,
+      "source": "WS-077",
+      "destination": "SRV-27",
+      "score": 0.20125293731689453,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001161",
+      "timestamp": 154649,
+      "source": "WS-111",
+      "destination": "WS-010",
+      "score": 0.3771825432777405,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003105",
+      "timestamp": 154656,
+      "source": "WS-103",
+      "destination": "SRV-10",
+      "score": 0.12220513820648193,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003898",
+      "timestamp": 154665,
+      "source": "WS-068",
+      "destination": "SRV-33",
+      "score": 0.12644463777542114,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002488",
+      "timestamp": 154710,
+      "source": "WS-098",
+      "destination": "SRV-26",
+      "score": 0.4269212484359741,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003491",
+      "timestamp": 154746,
+      "source": "WS-044",
+      "destination": "SRV-32",
+      "score": 0.13532352447509766,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001102",
+      "timestamp": 154789,
+      "source": "WS-084",
+      "destination": "WS-033",
+      "score": 0.5372756123542786,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003334",
+      "timestamp": 154821,
+      "source": "WS-013",
+      "destination": "SRV-11",
+      "score": 0.49234330654144287,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001103",
+      "timestamp": 154841,
+      "source": "WS-033",
+      "destination": "WS-009",
+      "score": 0.47462236881256104,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000854",
+      "timestamp": 154850,
+      "source": "WS-052",
+      "destination": "WS-080",
+      "score": 0.948647677898407,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001162",
+      "timestamp": 154865,
+      "source": "WS-010",
+      "destination": "WS-041",
+      "score": 0.5520057678222656,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003113",
+      "timestamp": 154869,
+      "source": "WS-013",
+      "destination": "SRV-14",
+      "score": 0.3927268385887146,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000855",
+      "timestamp": 154927,
+      "source": "WS-080",
+      "destination": "SRV-05",
+      "score": 0.13339948654174805,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000856",
+      "timestamp": 154970,
+      "source": "SRV-05",
+      "destination": "WS-020",
+      "score": 0.5290683507919312,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004686",
+      "timestamp": 154987,
+      "source": "WS-096",
+      "destination": "SRV-06",
+      "score": 0.140112042427063,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002728",
+      "timestamp": 155002,
+      "source": "WS-018",
+      "destination": "SRV-26",
+      "score": 0.21518641710281372,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003848",
+      "timestamp": 155008,
+      "source": "WS-002",
+      "destination": "SRV-08",
+      "score": 0.1515163779258728,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000857",
+      "timestamp": 155032,
+      "source": "WS-020",
+      "destination": "SRV-01",
+      "score": 0.14641618728637695,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000849",
+      "timestamp": 155075,
+      "source": "WS-058",
+      "destination": "SRV-05",
+      "score": 0.1301264762878418,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003217",
+      "timestamp": 155108,
+      "source": "WS-083",
+      "destination": "SRV-28",
+      "score": 0.35600167512893677,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000850",
+      "timestamp": 155126,
+      "source": "SRV-05",
+      "destination": "WS-073",
+      "score": 0.6364567279815674,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001104",
+      "timestamp": 155129,
+      "source": "WS-009",
+      "destination": "WS-075",
+      "score": 0.565265953540802,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003103",
+      "timestamp": 155149,
+      "source": "WS-060",
+      "destination": "SRV-08",
+      "score": 0.05999326705932617,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004940",
+      "timestamp": 155193,
+      "source": "WS-045",
+      "destination": "SRV-09",
+      "score": 0.8041083812713623,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003684",
+      "timestamp": 155195,
+      "source": "WS-042",
+      "destination": "SRV-09",
+      "score": 0.9745176434516907,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000858",
+      "timestamp": 155245,
+      "source": "SRV-01",
+      "destination": "SRV-31",
+      "score": 0.3201819062232971,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000851",
+      "timestamp": 155333,
+      "source": "WS-073",
+      "destination": "SRV-06",
+      "score": 0.2395784854888916,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002735",
+      "timestamp": 155337,
+      "source": "WS-047",
+      "destination": "SRV-36",
+      "score": 0.11671537160873413,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003078",
+      "timestamp": 155369,
+      "source": "WS-078",
+      "destination": "SRV-04",
+      "score": 0.9657339453697205,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004891",
+      "timestamp": 155374,
+      "source": "WS-079",
+      "destination": "SRV-22",
+      "score": 0.17551040649414062,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004829",
+      "timestamp": 155681,
+      "source": "WS-015",
+      "destination": "SRV-01",
+      "score": 0.14572370052337646,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001912",
+      "timestamp": 155724,
+      "source": "WS-005",
+      "destination": "SRV-23",
+      "score": 0.10160470008850098,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002016",
+      "timestamp": 155754,
+      "source": "WS-038",
+      "destination": "SRV-28",
+      "score": 0.12619376182556152,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003307",
+      "timestamp": 155756,
+      "source": "WS-040",
+      "destination": "SRV-09",
+      "score": 0.9011802077293396,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002865",
+      "timestamp": 155764,
+      "source": "WS-108",
+      "destination": "DC-05",
+      "score": 0.1465604305267334,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004767",
+      "timestamp": 155860,
+      "source": "WS-034",
+      "destination": "SRV-22",
+      "score": 0.0959087610244751,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002935",
+      "timestamp": 155984,
+      "source": "WS-112",
+      "destination": "SRV-23",
+      "score": 0.11321032047271729,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002062",
+      "timestamp": 155992,
+      "source": "WS-025",
+      "destination": "SRV-37",
+      "score": 0.11628156900405884,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004769",
+      "timestamp": 156120,
+      "source": "WS-091",
+      "destination": "SRV-22",
+      "score": 0.08773291110992432,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003622",
+      "timestamp": 156121,
+      "source": "WS-102",
+      "destination": "SRV-09",
+      "score": 0.9132956862449646,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003625",
+      "timestamp": 156122,
+      "source": "WS-016",
+      "destination": "SRV-37",
+      "score": 0.11937373876571655,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003528",
+      "timestamp": 156200,
+      "source": "WS-043",
+      "destination": "SRV-33",
+      "score": 0.12637847661972046,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003915",
+      "timestamp": 156220,
+      "source": "WS-053",
+      "destination": "SRV-22",
+      "score": 0.05727207660675049,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003944",
+      "timestamp": 156237,
+      "source": "WS-075",
+      "destination": "SRV-14",
+      "score": 0.1189684271812439,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004576",
+      "timestamp": 156490,
+      "source": "WS-034",
+      "destination": "SRV-38",
+      "score": 0.39806175231933594,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001667",
+      "timestamp": 156575,
+      "source": "WS-030",
+      "destination": "WS-010",
+      "score": 0.46479904651641846,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001668",
+      "timestamp": 156660,
+      "source": "WS-010",
+      "destination": "WS-034",
+      "score": 0.514564037322998,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002007",
+      "timestamp": 156686,
+      "source": "WS-083",
+      "destination": "SRV-04",
+      "score": 0.8623400926589966,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003824",
+      "timestamp": 156758,
+      "source": "WS-100",
+      "destination": "SRV-27",
+      "score": 0.12071400880813599,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001693",
+      "timestamp": 156769,
+      "source": "WS-104",
+      "destination": "WS-115",
+      "score": 0.5020884871482849,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000761",
+      "timestamp": 156798,
+      "source": "WS-097",
+      "destination": "WS-013",
+      "score": 0.5084825158119202,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001694",
+      "timestamp": 156816,
+      "source": "WS-115",
+      "destination": "WS-075",
+      "score": 0.622726321220398,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002082",
+      "timestamp": 156827,
+      "source": "WS-040",
+      "destination": "SRV-20",
+      "score": 0.33527350425720215,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002646",
+      "timestamp": 156851,
+      "source": "WS-112",
+      "destination": "DC-01",
+      "score": 0.1779981255531311,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002414",
+      "timestamp": 156861,
+      "source": "WS-112",
+      "destination": "SRV-10",
+      "score": 0.17527443170547485,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000762",
+      "timestamp": 156964,
+      "source": "WS-013",
+      "destination": "WS-044",
+      "score": 0.5648139715194702,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002655",
+      "timestamp": 156972,
+      "source": "WS-072",
+      "destination": "SRV-16",
+      "score": 0.13055706024169922,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003156",
+      "timestamp": 157007,
+      "source": "WS-111",
+      "destination": "SRV-10",
+      "score": 0.1270134449005127,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001695",
+      "timestamp": 157032,
+      "source": "WS-075",
+      "destination": "WS-089",
+      "score": 0.560897171497345,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004337",
+      "timestamp": 157084,
+      "source": "WS-014",
+      "destination": "SRV-02",
+      "score": 0.13989990949630737,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004777",
+      "timestamp": 157119,
+      "source": "WS-027",
+      "destination": "SRV-07",
+      "score": 0.12441819906234741,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000763",
+      "timestamp": 157203,
+      "source": "WS-044",
+      "destination": "SRV-05",
+      "score": 0.1587929129600525,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004115",
+      "timestamp": 157211,
+      "source": "WS-009",
+      "destination": "SRV-26",
+      "score": 0.356071412563324,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003540",
+      "timestamp": 157243,
+      "source": "WS-031",
+      "destination": "SRV-36",
+      "score": 0.20090323686599731,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002734",
+      "timestamp": 157342,
+      "source": "WS-051",
+      "destination": "SRV-38",
+      "score": 0.13357704877853394,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004622",
+      "timestamp": 157409,
+      "source": "WS-016",
+      "destination": "SRV-09",
+      "score": 0.9552350044250488,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001087",
+      "timestamp": 157442,
+      "source": "WS-047",
+      "destination": "WS-037",
+      "score": 0.47274404764175415,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003702",
+      "timestamp": 157467,
+      "source": "WS-064",
+      "destination": "SRV-26",
+      "score": 0.19315069913864136,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003909",
+      "timestamp": 157467,
+      "source": "WS-095",
+      "destination": "SRV-08",
+      "score": 0.24792921543121338,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002866",
+      "timestamp": 157501,
+      "source": "WS-082",
+      "destination": "SRV-03",
+      "score": 0.11255306005477905,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001088",
+      "timestamp": 157519,
+      "source": "WS-037",
+      "destination": "WS-031",
+      "score": 0.55394446849823,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004878",
+      "timestamp": 157549,
+      "source": "WS-030",
+      "destination": "SRV-40",
+      "score": 0.1117284893989563,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004691",
+      "timestamp": 157665,
+      "source": "WS-044",
+      "destination": "DC-03",
+      "score": 0.599915623664856,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002280",
+      "timestamp": 157893,
+      "source": "WS-004",
+      "destination": "SRV-25",
+      "score": 0.13891547918319702,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0005076",
+      "timestamp": 157949,
+      "source": "WS-008",
+      "destination": "SRV-35",
+      "score": 0.572084903717041,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000751",
+      "timestamp": 157951,
+      "source": "WS-001",
+      "destination": "WS-055",
+      "score": 0.4823192358016968,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001892",
+      "timestamp": 158042,
+      "source": "WS-067",
+      "destination": "SRV-26",
+      "score": 0.1388629674911499,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004733",
+      "timestamp": 158087,
+      "source": "WS-080",
+      "destination": "SRV-28",
+      "score": 0.29193973541259766,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003638",
+      "timestamp": 158126,
+      "source": "WS-079",
+      "destination": "SRV-13",
+      "score": 0.1683889627456665,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002338",
+      "timestamp": 158158,
+      "source": "WS-080",
+      "destination": "SRV-17",
+      "score": 0.4665513038635254,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000752",
+      "timestamp": 158175,
+      "source": "WS-055",
+      "destination": "SRV-08",
+      "score": 0.16562187671661377,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003029",
+      "timestamp": 158277,
+      "source": "WS-025",
+      "destination": "SRV-15",
+      "score": 0.1273653507232666,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004521",
+      "timestamp": 158308,
+      "source": "WS-010",
+      "destination": "DC-03",
+      "score": 0.535940408706665,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004000",
+      "timestamp": 158355,
+      "source": "WS-041",
+      "destination": "SRV-13",
+      "score": 0.23022103309631348,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004118",
+      "timestamp": 158514,
+      "source": "WS-024",
+      "destination": "SRV-03",
+      "score": 0.1671733856201172,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001126",
+      "timestamp": 158516,
+      "source": "WS-081",
+      "destination": "WS-053",
+      "score": 0.5510952472686768,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002658",
+      "timestamp": 158578,
+      "source": "WS-084",
+      "destination": "SRV-27",
+      "score": 0.11445879936218262,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001766",
+      "timestamp": 158579,
+      "source": "WS-085",
+      "destination": "SRV-26",
+      "score": 0.06719005107879639,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004551",
+      "timestamp": 158585,
+      "source": "WS-024",
+      "destination": "SRV-05",
+      "score": 0.17702704668045044,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001127",
+      "timestamp": 158596,
+      "source": "WS-053",
+      "destination": "WS-102",
+      "score": 0.5184749364852905,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002502",
+      "timestamp": 158619,
+      "source": "WS-099",
+      "destination": "SRV-30",
+      "score": 0.1147812008857727,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004004",
+      "timestamp": 158635,
+      "source": "WS-012",
+      "destination": "SRV-02",
+      "score": 0.10494726896286011,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004053",
+      "timestamp": 158665,
+      "source": "WS-099",
+      "destination": "SRV-40",
+      "score": 0.1527424454689026,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003989",
+      "timestamp": 158708,
+      "source": "WS-101",
+      "destination": "SRV-20",
+      "score": 0.10872095823287964,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002038",
+      "timestamp": 158731,
+      "source": "WS-076",
+      "destination": "DC-01",
+      "score": 0.1077154278755188,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004811",
+      "timestamp": 158775,
+      "source": "WS-005",
+      "destination": "SRV-30",
+      "score": 0.1604596972465515,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003431",
+      "timestamp": 158845,
+      "source": "WS-053",
+      "destination": "SRV-17",
+      "score": 0.22898638248443604,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003927",
+      "timestamp": 158852,
+      "source": "WS-107",
+      "destination": "SRV-28",
+      "score": 0.15059822797775269,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002634",
+      "timestamp": 158894,
+      "source": "WS-052",
+      "destination": "SRV-24",
+      "score": 0.12956857681274414,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002786",
+      "timestamp": 158926,
+      "source": "WS-118",
+      "destination": "SRV-31",
+      "score": 0.13432079553604126,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004970",
+      "timestamp": 158970,
+      "source": "WS-014",
+      "destination": "SRV-18",
+      "score": 0.14676111936569214,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003168",
+      "timestamp": 159023,
+      "source": "WS-054",
+      "destination": "SRV-05",
+      "score": 0.18535596132278442,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002024",
+      "timestamp": 159047,
+      "source": "WS-118",
+      "destination": "SRV-09",
+      "score": 0.8844344615936279,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002924",
+      "timestamp": 159101,
+      "source": "WS-045",
+      "destination": "SRV-35",
+      "score": 0.6149138808250427,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003793",
+      "timestamp": 159108,
+      "source": "WS-113",
+      "destination": "DC-02",
+      "score": 0.1274701952934265,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003582",
+      "timestamp": 159122,
+      "source": "WS-108",
+      "destination": "SRV-39",
+      "score": 0.1837884783744812,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003958",
+      "timestamp": 159136,
+      "source": "WS-075",
+      "destination": "SRV-40",
+      "score": 0.12225234508514404,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003714",
+      "timestamp": 159173,
+      "source": "WS-088",
+      "destination": "SRV-14",
+      "score": 0.12973171472549438,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004152",
+      "timestamp": 159206,
+      "source": "WS-082",
+      "destination": "SRV-09",
+      "score": 0.7209153175354004,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000852",
+      "timestamp": 159217,
+      "source": "WS-016",
+      "destination": "SRV-30",
+      "score": 0.13540273904800415,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001254",
+      "timestamp": 159231,
+      "source": "WS-109",
+      "destination": "WS-092",
+      "score": 0.49013811349868774,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003226",
+      "timestamp": 159336,
+      "source": "WS-003",
+      "destination": "SRV-09",
+      "score": 0.8594277501106262,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004155",
+      "timestamp": 159393,
+      "source": "WS-050",
+      "destination": "DC-01",
+      "score": 0.12041622400283813,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002848",
+      "timestamp": 159398,
+      "source": "WS-040",
+      "destination": "SRV-17",
+      "score": 0.12418472766876221,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000853",
+      "timestamp": 159399,
+      "source": "SRV-30",
+      "destination": "SRV-21",
+      "score": 0.46024489402770996,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001756",
+      "timestamp": 159458,
+      "source": "WS-104",
+      "destination": "SRV-31",
+      "score": 0.19076257944107056,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004271",
+      "timestamp": 159462,
+      "source": "WS-023",
+      "destination": "SRV-39",
+      "score": 0.16754025220870972,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002790",
+      "timestamp": 159525,
+      "source": "WS-109",
+      "destination": "DC-02",
+      "score": 0.1752452850341797,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001222",
+      "timestamp": 159571,
+      "source": "WS-075",
+      "destination": "WS-007",
+      "score": 0.5531861782073975,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001556",
+      "timestamp": 159572,
+      "source": "WS-042",
+      "destination": "WS-112",
+      "score": 0.5141124725341797,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002799",
+      "timestamp": 159661,
+      "source": "WS-012",
+      "destination": "SRV-31",
+      "score": 0.12681937217712402,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004586",
+      "timestamp": 159722,
+      "source": "WS-007",
+      "destination": "SRV-12",
+      "score": 0.41388022899627686,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004184",
+      "timestamp": 159729,
+      "source": "WS-081",
+      "destination": "DC-03",
+      "score": 0.9203715324401855,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001223",
+      "timestamp": 159854,
+      "source": "WS-007",
+      "destination": "WS-059",
+      "score": 0.5911159515380859,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003854",
+      "timestamp": 159862,
+      "source": "WS-046",
+      "destination": "SRV-20",
+      "score": 0.1843394637107849,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003404",
+      "timestamp": 159891,
+      "source": "WS-076",
+      "destination": "SRV-32",
+      "score": 0.27559202909469604,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004708",
+      "timestamp": 159929,
+      "source": "WS-091",
+      "destination": "SRV-31",
+      "score": 0.14350104331970215,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003701",
+      "timestamp": 159989,
+      "source": "WS-102",
+      "destination": "SRV-08",
+      "score": 0.16422021389007568,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003123",
+      "timestamp": 160020,
+      "source": "WS-055",
+      "destination": "SRV-23",
+      "score": 0.12163949012756348,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003419",
+      "timestamp": 160040,
+      "source": "WS-076",
+      "destination": "SRV-18",
+      "score": 0.1401301622390747,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002310",
+      "timestamp": 160074,
+      "source": "WS-082",
+      "destination": "SRV-18",
+      "score": 0.1501116156578064,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004937",
+      "timestamp": 160108,
+      "source": "WS-106",
+      "destination": "SRV-26",
+      "score": 0.18155932426452637,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000808",
+      "timestamp": 160184,
+      "source": "WS-057",
+      "destination": "WS-029",
+      "score": 0.460490882396698,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000844",
+      "timestamp": 160220,
+      "source": "WS-076",
+      "destination": "WS-008",
+      "score": 0.47028017044067383,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004727",
+      "timestamp": 160250,
+      "source": "WS-018",
+      "destination": "SRV-10",
+      "score": 0.17795336246490479,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003134",
+      "timestamp": 160256,
+      "source": "WS-061",
+      "destination": "SRV-25",
+      "score": 0.12705600261688232,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003201",
+      "timestamp": 160290,
+      "source": "WS-096",
+      "destination": "SRV-10",
+      "score": 0.060733914375305176,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000809",
+      "timestamp": 160306,
+      "source": "WS-029",
+      "destination": "SRV-08",
+      "score": 0.14552640914916992,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001350",
+      "timestamp": 160315,
+      "source": "WS-110",
+      "destination": "WS-088",
+      "score": 0.4513503909111023,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004542",
+      "timestamp": 160346,
+      "source": "WS-049",
+      "destination": "SRV-20",
+      "score": 0.0682365894317627,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001351",
+      "timestamp": 160379,
+      "source": "WS-088",
+      "destination": "SRV-19",
+      "score": 0.3109130859375,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000845",
+      "timestamp": 160396,
+      "source": "WS-008",
+      "destination": "WS-029",
+      "score": 0.5238466858863831,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000810",
+      "timestamp": 160401,
+      "source": "SRV-08",
+      "destination": "WS-038",
+      "score": 0.518675684928894,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001352",
+      "timestamp": 160411,
+      "source": "SRV-19",
+      "destination": "SRV-20",
+      "score": 0.05426424741744995,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002357",
+      "timestamp": 160413,
+      "source": "WS-034",
+      "destination": "SRV-03",
+      "score": 0.18565261363983154,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000811",
+      "timestamp": 160440,
+      "source": "WS-038",
+      "destination": "WS-073",
+      "score": 0.6743072271347046,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000846",
+      "timestamp": 160470,
+      "source": "WS-029",
+      "destination": "WS-100",
+      "score": 0.5175923109054565,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002719",
+      "timestamp": 160475,
+      "source": "WS-028",
+      "destination": "SRV-24",
+      "score": 0.15600872039794922,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001081",
+      "timestamp": 160484,
+      "source": "WS-037",
+      "destination": "WS-079",
+      "score": 0.49297332763671875,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000812",
+      "timestamp": 160503,
+      "source": "WS-073",
+      "destination": "SRV-35",
+      "score": 0.6375648975372314,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004560",
+      "timestamp": 160517,
+      "source": "WS-090",
+      "destination": "SRV-18",
+      "score": 0.06639862060546875,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004302",
+      "timestamp": 160578,
+      "source": "WS-028",
+      "destination": "SRV-23",
+      "score": 0.17452257871627808,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003051",
+      "timestamp": 160629,
+      "source": "WS-049",
+      "destination": "SRV-10",
+      "score": 0.13728034496307373,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004249",
+      "timestamp": 160661,
+      "source": "WS-054",
+      "destination": "SRV-17",
+      "score": 0.39524340629577637,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003963",
+      "timestamp": 160665,
+      "source": "WS-056",
+      "destination": "SRV-22",
+      "score": 0.1663123369216919,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000847",
+      "timestamp": 160679,
+      "source": "WS-100",
+      "destination": "SRV-32",
+      "score": 0.2509114742279053,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002493",
+      "timestamp": 160818,
+      "source": "WS-031",
+      "destination": "SRV-17",
+      "score": 0.12727630138397217,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004159",
+      "timestamp": 160821,
+      "source": "WS-086",
+      "destination": "SRV-37",
+      "score": 0.13542324304580688,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004798",
+      "timestamp": 160852,
+      "source": "WS-103",
+      "destination": "SRV-35",
+      "score": 0.9921650290489197,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000778",
+      "timestamp": 160857,
+      "source": "WS-067",
+      "destination": "WS-113",
+      "score": 0.50872403383255,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000848",
+      "timestamp": 160887,
+      "source": "SRV-32",
+      "destination": "SRV-06",
+      "score": 0.3806494474411011,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004885",
+      "timestamp": 160891,
+      "source": "WS-040",
+      "destination": "SRV-13",
+      "score": 0.12071847915649414,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001250",
+      "timestamp": 160906,
+      "source": "WS-044",
+      "destination": "WS-001",
+      "score": 0.46681249141693115,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002228",
+      "timestamp": 160912,
+      "source": "WS-012",
+      "destination": "DC-02",
+      "score": 0.25509268045425415,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002720",
+      "timestamp": 160926,
+      "source": "WS-049",
+      "destination": "SRV-30",
+      "score": 0.13243603706359863,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003546",
+      "timestamp": 160937,
+      "source": "WS-083",
+      "destination": "SRV-08",
+      "score": 0.15495896339416504,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000779",
+      "timestamp": 160946,
+      "source": "WS-113",
+      "destination": "WS-036",
+      "score": 0.4773447513580322,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001888",
+      "timestamp": 160955,
+      "source": "WS-055",
+      "destination": "SRV-32",
+      "score": 0.1311301589012146,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003866",
+      "timestamp": 160996,
+      "source": "WS-007",
+      "destination": "SRV-09",
+      "score": 0.934728741645813,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001251",
+      "timestamp": 160999,
+      "source": "WS-001",
+      "destination": "SRV-08",
+      "score": 0.09899431467056274,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000780",
+      "timestamp": 161048,
+      "source": "WS-036",
+      "destination": "WS-085",
+      "score": 0.5624978542327881,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003150",
+      "timestamp": 161119,
+      "source": "WS-076",
+      "destination": "DC-04",
+      "score": 0.1600612998008728,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001252",
+      "timestamp": 161137,
+      "source": "SRV-08",
+      "destination": "WS-060",
+      "score": 0.5832545757293701,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001890",
+      "timestamp": 161157,
+      "source": "WS-011",
+      "destination": "SRV-39",
+      "score": 0.12454420328140259,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004185",
+      "timestamp": 161174,
+      "source": "WS-058",
+      "destination": "SRV-03",
+      "score": 0.14362835884094238,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001895",
+      "timestamp": 161216,
+      "source": "WS-044",
+      "destination": "SRV-21",
+      "score": 0.36178505420684814,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001374",
+      "timestamp": 161241,
+      "source": "WS-107",
+      "destination": "WS-041",
+      "score": 0.93171226978302,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002161",
+      "timestamp": 161245,
+      "source": "WS-067",
+      "destination": "DC-04",
+      "score": 0.19569271802902222,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000781",
+      "timestamp": 161265,
+      "source": "WS-085",
+      "destination": "SRV-23",
+      "score": 0.13120496273040771,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002138",
+      "timestamp": 161399,
+      "source": "WS-003",
+      "destination": "SRV-25",
+      "score": 0.15839725732803345,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003733",
+      "timestamp": 161473,
+      "source": "WS-047",
+      "destination": "DC-01",
+      "score": 0.14421504735946655,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002511",
+      "timestamp": 161486,
+      "source": "WS-086",
+      "destination": "SRV-08",
+      "score": 0.17351484298706055,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002943",
+      "timestamp": 161504,
+      "source": "WS-017",
+      "destination": "DC-05",
+      "score": 0.15701371431350708,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004424",
+      "timestamp": 161508,
+      "source": "WS-098",
+      "destination": "SRV-03",
+      "score": 0.136269211769104,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002687",
+      "timestamp": 161548,
+      "source": "WS-066",
+      "destination": "SRV-23",
+      "score": 0.08571499586105347,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003185",
+      "timestamp": 161558,
+      "source": "WS-076",
+      "destination": "SRV-15",
+      "score": 0.12578999996185303,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003919",
+      "timestamp": 161623,
+      "source": "WS-051",
+      "destination": "SRV-20",
+      "score": 0.12858796119689941,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002706",
+      "timestamp": 161699,
+      "source": "WS-111",
+      "destination": "SRV-33",
+      "score": 0.1288156509399414,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003249",
+      "timestamp": 161727,
+      "source": "WS-108",
+      "destination": "SRV-21",
+      "score": 0.7742730379104614,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003206",
+      "timestamp": 161868,
+      "source": "WS-061",
+      "destination": "SRV-13",
+      "score": 0.21761786937713623,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004718",
+      "timestamp": 162066,
+      "source": "WS-030",
+      "destination": "SRV-09",
+      "score": 0.9667211174964905,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002962",
+      "timestamp": 162080,
+      "source": "WS-097",
+      "destination": "SRV-31",
+      "score": 0.19116652011871338,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000828",
+      "timestamp": 162102,
+      "source": "WS-008",
+      "destination": "SRV-21",
+      "score": 0.922909140586853,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001822",
+      "timestamp": 162144,
+      "source": "WS-079",
+      "destination": "SRV-01",
+      "score": 0.24864792823791504,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0005010",
+      "timestamp": 162156,
+      "source": "WS-052",
+      "destination": "SRV-28",
+      "score": 0.13637465238571167,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000829",
+      "timestamp": 162222,
+      "source": "SRV-21",
+      "destination": "SRV-08",
+      "score": 0.04425168037414551,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004924",
+      "timestamp": 162285,
+      "source": "WS-078",
+      "destination": "SRV-28",
+      "score": 0.2101609706878662,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000830",
+      "timestamp": 162289,
+      "source": "SRV-08",
+      "destination": "SRV-10",
+      "score": 0.06647014617919922,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002404",
+      "timestamp": 162357,
+      "source": "WS-070",
+      "destination": "SRV-01",
+      "score": 0.2851257920265198,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000831",
+      "timestamp": 162375,
+      "source": "SRV-10",
+      "destination": "WS-088",
+      "score": 0.4348863363265991,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001784",
+      "timestamp": 162413,
+      "source": "WS-120",
+      "destination": "SRV-13",
+      "score": 0.24750930070877075,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003121",
+      "timestamp": 162455,
+      "source": "WS-005",
+      "destination": "SRV-26",
+      "score": 0.137442946434021,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002107",
+      "timestamp": 162464,
+      "source": "WS-009",
+      "destination": "SRV-11",
+      "score": 0.14442133903503418,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002168",
+      "timestamp": 162476,
+      "source": "WS-026",
+      "destination": "SRV-14",
+      "score": 0.12166774272918701,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000832",
+      "timestamp": 162593,
+      "source": "WS-088",
+      "destination": "SRV-35",
+      "score": 0.6891605854034424,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004934",
+      "timestamp": 162599,
+      "source": "WS-005",
+      "destination": "SRV-27",
+      "score": 0.1568082571029663,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002876",
+      "timestamp": 162799,
+      "source": "WS-088",
+      "destination": "SRV-17",
+      "score": 0.08334630727767944,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002736",
+      "timestamp": 162865,
+      "source": "WS-073",
+      "destination": "DC-03",
+      "score": 0.8601902723312378,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000753",
+      "timestamp": 162873,
+      "source": "WS-034",
+      "destination": "SRV-24",
+      "score": 0.12556958198547363,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002737",
+      "timestamp": 162935,
+      "source": "WS-024",
+      "destination": "DC-01",
+      "score": 0.18025314807891846,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000754",
+      "timestamp": 162943,
+      "source": "SRV-24",
+      "destination": "SRV-02",
+      "score": 0.32551413774490356,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001680",
+      "timestamp": 162973,
+      "source": "WS-094",
+      "destination": "SRV-16",
+      "score": 0.14293593168258667,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003608",
+      "timestamp": 162981,
+      "source": "WS-098",
+      "destination": "SRV-04",
+      "score": 0.7072061896324158,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003048",
+      "timestamp": 163014,
+      "source": "WS-064",
+      "destination": "SRV-29",
+      "score": 0.4523991346359253,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001793",
+      "timestamp": 163061,
+      "source": "WS-005",
+      "destination": "SRV-28",
+      "score": 0.18033450841903687,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003844",
+      "timestamp": 163080,
+      "source": "WS-087",
+      "destination": "SRV-12",
+      "score": 0.11420077085494995,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001681",
+      "timestamp": 163176,
+      "source": "SRV-16",
+      "destination": "WS-008",
+      "score": 0.515345573425293,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003366",
+      "timestamp": 163203,
+      "source": "WS-118",
+      "destination": "SRV-30",
+      "score": 0.15909039974212646,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002362",
+      "timestamp": 163213,
+      "source": "WS-016",
+      "destination": "SRV-22",
+      "score": 0.10446470975875854,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004278",
+      "timestamp": 163234,
+      "source": "WS-104",
+      "destination": "SRV-16",
+      "score": 0.2253822684288025,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003399",
+      "timestamp": 163243,
+      "source": "WS-106",
+      "destination": "SRV-08",
+      "score": 0.9523108005523682,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002415",
+      "timestamp": 163254,
+      "source": "WS-007",
+      "destination": "SRV-03",
+      "score": 0.12903273105621338,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002609",
+      "timestamp": 163256,
+      "source": "WS-057",
+      "destination": "SRV-10",
+      "score": 0.3264971375465393,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003904",
+      "timestamp": 163276,
+      "source": "WS-031",
+      "destination": "SRV-10",
+      "score": 0.09081077575683594,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002253",
+      "timestamp": 163325,
+      "source": "WS-057",
+      "destination": "SRV-25",
+      "score": 0.16765248775482178,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002114",
+      "timestamp": 163361,
+      "source": "WS-096",
+      "destination": "SRV-26",
+      "score": 0.21130746603012085,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001682",
+      "timestamp": 163427,
+      "source": "WS-008",
+      "destination": "WS-092",
+      "score": 0.743802547454834,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004223",
+      "timestamp": 163430,
+      "source": "WS-109",
+      "destination": "SRV-26",
+      "score": 0.20819032192230225,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002617",
+      "timestamp": 163448,
+      "source": "WS-098",
+      "destination": "SRV-36",
+      "score": 0.23350310325622559,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0005077",
+      "timestamp": 163492,
+      "source": "WS-112",
+      "destination": "SRV-35",
+      "score": 0.9598557949066162,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002297",
+      "timestamp": 163500,
+      "source": "WS-076",
+      "destination": "DC-01",
+      "score": 0.14111101627349854,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002663",
+      "timestamp": 163518,
+      "source": "WS-063",
+      "destination": "DC-03",
+      "score": 0.5472815036773682,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0005066",
+      "timestamp": 163575,
+      "source": "WS-058",
+      "destination": "SRV-20",
+      "score": 0.17397934198379517,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003689",
+      "timestamp": 163606,
+      "source": "WS-111",
+      "destination": "SRV-40",
+      "score": 0.13406574726104736,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002958",
+      "timestamp": 163607,
+      "source": "WS-019",
+      "destination": "SRV-08",
+      "score": 0.8859131932258606,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002541",
+      "timestamp": 163622,
+      "source": "WS-018",
+      "destination": "SRV-26",
+      "score": 0.08732980489730835,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002345",
+      "timestamp": 163647,
+      "source": "WS-040",
+      "destination": "SRV-25",
+      "score": 0.14988338947296143,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000840",
+      "timestamp": 163691,
+      "source": "WS-005",
+      "destination": "SRV-17",
+      "score": 0.1418439745903015,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002281",
+      "timestamp": 163730,
+      "source": "WS-079",
+      "destination": "SRV-14",
+      "score": 0.12125730514526367,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003464",
+      "timestamp": 163731,
+      "source": "WS-072",
+      "destination": "SRV-05",
+      "score": 0.12007319927215576,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003473",
+      "timestamp": 163734,
+      "source": "WS-042",
+      "destination": "SRV-23",
+      "score": 0.16688770055770874,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001934",
+      "timestamp": 163744,
+      "source": "WS-090",
+      "destination": "SRV-26",
+      "score": 0.09789437055587769,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002320",
+      "timestamp": 163781,
+      "source": "WS-037",
+      "destination": "SRV-17",
+      "score": 0.14334893226623535,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001631",
+      "timestamp": 163787,
+      "source": "WS-055",
+      "destination": "WS-061",
+      "score": 0.5605118274688721,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003640",
+      "timestamp": 163791,
+      "source": "WS-084",
+      "destination": "SRV-02",
+      "score": 0.11078131198883057,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004534",
+      "timestamp": 163818,
+      "source": "WS-025",
+      "destination": "SRV-07",
+      "score": 0.14459609985351562,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000841",
+      "timestamp": 163840,
+      "source": "SRV-17",
+      "destination": "WS-012",
+      "score": 0.5703046917915344,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004092",
+      "timestamp": 163848,
+      "source": "WS-005",
+      "destination": "SRV-30",
+      "score": 0.14444661140441895,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004324",
+      "timestamp": 163889,
+      "source": "WS-011",
+      "destination": "DC-03",
+      "score": 0.8015089631080627,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001307",
+      "timestamp": 163915,
+      "source": "WS-097",
+      "destination": "WS-084",
+      "score": 0.5276719927787781,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001632",
+      "timestamp": 163953,
+      "source": "WS-061",
+      "destination": "WS-083",
+      "score": 0.5469875335693359,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002811",
+      "timestamp": 163954,
+      "source": "WS-110",
+      "destination": "SRV-20",
+      "score": 0.179029643535614,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001308",
+      "timestamp": 163985,
+      "source": "WS-084",
+      "destination": "SRV-29",
+      "score": 0.23037952184677124,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003181",
+      "timestamp": 164026,
+      "source": "WS-094",
+      "destination": "SRV-37",
+      "score": 0.11637932062149048,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001096",
+      "timestamp": 164046,
+      "source": "WS-063",
+      "destination": "WS-014",
+      "score": 0.5254777669906616,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000842",
+      "timestamp": 164064,
+      "source": "WS-012",
+      "destination": "SRV-03",
+      "score": 0.09876686334609985,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004703",
+      "timestamp": 164067,
+      "source": "WS-006",
+      "destination": "SRV-01",
+      "score": 0.15816336870193481,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003592",
+      "timestamp": 164081,
+      "source": "WS-092",
+      "destination": "DC-03",
+      "score": 0.9888955950737,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003341",
+      "timestamp": 164126,
+      "source": "WS-100",
+      "destination": "SRV-24",
+      "score": 0.13493144512176514,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002448",
+      "timestamp": 164161,
+      "source": "WS-092",
+      "destination": "SRV-10",
+      "score": 0.05963331460952759,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001633",
+      "timestamp": 164169,
+      "source": "WS-083",
+      "destination": "WS-092",
+      "score": 0.6080241203308105,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000843",
+      "timestamp": 164170,
+      "source": "SRV-03",
+      "destination": "SRV-21",
+      "score": 0.37355875968933105,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0005042",
+      "timestamp": 164216,
+      "source": "WS-099",
+      "destination": "SRV-24",
+      "score": 0.11144083738327026,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003330",
+      "timestamp": 164247,
+      "source": "WS-094",
+      "destination": "DC-05",
+      "score": 0.1684378981590271,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001224",
+      "timestamp": 164277,
+      "source": "WS-011",
+      "destination": "SRV-35",
+      "score": 0.8943831920623779,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003786",
+      "timestamp": 164292,
+      "source": "WS-084",
+      "destination": "SRV-15",
+      "score": 0.1569311022758484,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001225",
+      "timestamp": 164308,
+      "source": "SRV-35",
+      "destination": "SRV-07",
+      "score": 0.3943215608596802,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001097",
+      "timestamp": 164340,
+      "source": "WS-014",
+      "destination": "SRV-15",
+      "score": 0.17488765716552734,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002418",
+      "timestamp": 164454,
+      "source": "WS-033",
+      "destination": "SRV-31",
+      "score": 0.15324771404266357,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002103",
+      "timestamp": 164456,
+      "source": "WS-078",
+      "destination": "SRV-31",
+      "score": 0.1518152952194214,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004915",
+      "timestamp": 164483,
+      "source": "WS-009",
+      "destination": "SRV-36",
+      "score": 0.12085437774658203,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003311",
+      "timestamp": 164493,
+      "source": "WS-080",
+      "destination": "SRV-36",
+      "score": 0.12676900625228882,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001226",
+      "timestamp": 164510,
+      "source": "SRV-07",
+      "destination": "SRV-31",
+      "score": 0.05859583616256714,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003895",
+      "timestamp": 164549,
+      "source": "WS-033",
+      "destination": "SRV-03",
+      "score": 0.14624816179275513,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001426",
+      "timestamp": 164551,
+      "source": "WS-040",
+      "destination": "WS-026",
+      "score": 0.5413681268692017,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002830",
+      "timestamp": 164566,
+      "source": "WS-044",
+      "destination": "SRV-19",
+      "score": 0.17608284950256348,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002257",
+      "timestamp": 164599,
+      "source": "WS-032",
+      "destination": "SRV-36",
+      "score": 0.060375332832336426,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002390",
+      "timestamp": 164662,
+      "source": "WS-013",
+      "destination": "DC-05",
+      "score": 0.14676064252853394,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002678",
+      "timestamp": 164700,
+      "source": "WS-007",
+      "destination": "SRV-28",
+      "score": 0.14266562461853027,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001569",
+      "timestamp": 164782,
+      "source": "WS-030",
+      "destination": "WS-035",
+      "score": 0.5033573508262634,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000824",
+      "timestamp": 164849,
+      "source": "WS-053",
+      "destination": "WS-003",
+      "score": 0.5165852308273315,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004642",
+      "timestamp": 164874,
+      "source": "WS-047",
+      "destination": "SRV-33",
+      "score": 0.1666930913925171,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002847",
+      "timestamp": 164933,
+      "source": "WS-026",
+      "destination": "SRV-17",
+      "score": 0.1727641224861145,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003823",
+      "timestamp": 164961,
+      "source": "WS-088",
+      "destination": "SRV-25",
+      "score": 0.1450176239013672,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002741",
+      "timestamp": 164969,
+      "source": "WS-040",
+      "destination": "SRV-14",
+      "score": 0.14413541555404663,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000825",
+      "timestamp": 165004,
+      "source": "WS-003",
+      "destination": "WS-097",
+      "score": 0.5216689705848694,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001570",
+      "timestamp": 165067,
+      "source": "WS-035",
+      "destination": "WS-083",
+      "score": 0.428991436958313,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000826",
+      "timestamp": 165072,
+      "source": "WS-097",
+      "destination": "WS-094",
+      "score": 0.4806414246559143,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002243",
+      "timestamp": 165127,
+      "source": "WS-026",
+      "destination": "SRV-28",
+      "score": 0.08367609977722168,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001571",
+      "timestamp": 165133,
+      "source": "WS-083",
+      "destination": "SRV-15",
+      "score": 0.18885266780853271,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004440",
+      "timestamp": 165274,
+      "source": "WS-005",
+      "destination": "SRV-29",
+      "score": 0.24914872646331787,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000827",
+      "timestamp": 165308,
+      "source": "WS-094",
+      "destination": "SRV-28",
+      "score": 0.11029261350631714,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000755",
+      "timestamp": 165397,
+      "source": "WS-078",
+      "destination": "DC-02",
+      "score": 0.2942080497741699,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000776",
+      "timestamp": 165404,
+      "source": "WS-043",
+      "destination": "WS-070",
+      "score": 0.46312040090560913,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003403",
+      "timestamp": 165415,
+      "source": "WS-028",
+      "destination": "SRV-08",
+      "score": 0.9703728556632996,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000756",
+      "timestamp": 165420,
+      "source": "DC-02",
+      "destination": "SRV-22",
+      "score": 0.3059200644493103,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000777",
+      "timestamp": 165435,
+      "source": "WS-070",
+      "destination": "SRV-38",
+      "score": 0.41413193941116333,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003586",
+      "timestamp": 165445,
+      "source": "WS-118",
+      "destination": "SRV-05",
+      "score": 0.10609406232833862,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002777",
+      "timestamp": 165508,
+      "source": "WS-056",
+      "destination": "DC-03",
+      "score": 0.9810685515403748,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000820",
+      "timestamp": 165538,
+      "source": "WS-074",
+      "destination": "SRV-32",
+      "score": 0.12326020002365112,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002820",
+      "timestamp": 165568,
+      "source": "WS-061",
+      "destination": "SRV-21",
+      "score": 0.9184107184410095,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003282",
+      "timestamp": 165591,
+      "source": "WS-057",
+      "destination": "SRV-08",
+      "score": 0.6450462937355042,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003750",
+      "timestamp": 165618,
+      "source": "WS-042",
+      "destination": "SRV-14",
+      "score": 0.11210596561431885,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002136",
+      "timestamp": 165624,
+      "source": "WS-049",
+      "destination": "SRV-16",
+      "score": 0.13962095975875854,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000821",
+      "timestamp": 165675,
+      "source": "SRV-32",
+      "destination": "WS-105",
+      "score": 0.48422062397003174,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003539",
+      "timestamp": 165699,
+      "source": "WS-093",
+      "destination": "SRV-26",
+      "score": 0.12809640169143677,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000782",
+      "timestamp": 165740,
+      "source": "WS-091",
+      "destination": "WS-067",
+      "score": 0.46210891008377075,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000833",
+      "timestamp": 165777,
+      "source": "WS-009",
+      "destination": "WS-117",
+      "score": 0.5626331567764282,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004578",
+      "timestamp": 165802,
+      "source": "WS-097",
+      "destination": "SRV-28",
+      "score": 0.07375574111938477,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000822",
+      "timestamp": 165833,
+      "source": "WS-105",
+      "destination": "WS-031",
+      "score": 0.5192543268203735,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004364",
+      "timestamp": 165839,
+      "source": "WS-015",
+      "destination": "SRV-01",
+      "score": 0.14608561992645264,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000783",
+      "timestamp": 165855,
+      "source": "WS-067",
+      "destination": "WS-008",
+      "score": 0.38388609886169434,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002760",
+      "timestamp": 165860,
+      "source": "WS-006",
+      "destination": "SRV-06",
+      "score": 0.14583712816238403,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000834",
+      "timestamp": 165868,
+      "source": "WS-117",
+      "destination": "WS-068",
+      "score": 0.4985209107398987,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002702",
+      "timestamp": 165890,
+      "source": "WS-117",
+      "destination": "DC-01",
+      "score": 0.23929619789123535,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000835",
+      "timestamp": 165898,
+      "source": "WS-068",
+      "destination": "SRV-15",
+      "score": 0.06816840171813965,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001818",
+      "timestamp": 165900,
+      "source": "WS-007",
+      "destination": "SRV-09",
+      "score": 0.5389725565910339,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001129",
+      "timestamp": 165902,
+      "source": "WS-115",
+      "destination": "WS-107",
+      "score": 0.48968666791915894,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004701",
+      "timestamp": 165913,
+      "source": "WS-101",
+      "destination": "SRV-35",
+      "score": 0.9386461973190308,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001130",
+      "timestamp": 165972,
+      "source": "WS-107",
+      "destination": "SRV-06",
+      "score": 0.15935367345809937,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003952",
+      "timestamp": 165976,
+      "source": "WS-006",
+      "destination": "SRV-06",
+      "score": 0.13756251335144043,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003797",
+      "timestamp": 165998,
+      "source": "WS-036",
+      "destination": "SRV-04",
+      "score": 0.6609595417976379,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000784",
+      "timestamp": 166001,
+      "source": "WS-008",
+      "destination": "WS-089",
+      "score": 0.45228666067123413,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000823",
+      "timestamp": 166018,
+      "source": "WS-031",
+      "destination": "SRV-37",
+      "score": 0.2134191393852234,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003532",
+      "timestamp": 166105,
+      "source": "WS-060",
+      "destination": "SRV-34",
+      "score": 0.41094106435775757,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003343",
+      "timestamp": 166109,
+      "source": "WS-094",
+      "destination": "SRV-18",
+      "score": 0.21981346607208252,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001903",
+      "timestamp": 166121,
+      "source": "WS-078",
+      "destination": "SRV-21",
+      "score": 0.8877500295639038,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000836",
+      "timestamp": 166128,
+      "source": "SRV-15",
+      "destination": "WS-053",
+      "score": 0.4508207440376282,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002466",
+      "timestamp": 166196,
+      "source": "WS-096",
+      "destination": "DC-02",
+      "score": 0.16226112842559814,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000837",
+      "timestamp": 166199,
+      "source": "WS-053",
+      "destination": "SRV-32",
+      "score": 0.34706228971481323,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000785",
+      "timestamp": 166223,
+      "source": "WS-089",
+      "destination": "WS-104",
+      "score": 0.5176563262939453,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003557",
+      "timestamp": 166246,
+      "source": "WS-105",
+      "destination": "SRV-07",
+      "score": 0.21937477588653564,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003673",
+      "timestamp": 166257,
+      "source": "WS-060",
+      "destination": "SRV-19",
+      "score": 0.18798679113388062,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004830",
+      "timestamp": 166258,
+      "source": "WS-107",
+      "destination": "SRV-12",
+      "score": 0.1295849084854126,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001843",
+      "timestamp": 166327,
+      "source": "WS-017",
+      "destination": "SRV-35",
+      "score": 0.9897658228874207,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000786",
+      "timestamp": 166335,
+      "source": "WS-104",
+      "destination": "SRV-14",
+      "score": 0.15475666522979736,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002094",
+      "timestamp": 166370,
+      "source": "WS-026",
+      "destination": "SRV-19",
+      "score": 0.12650710344314575,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002936",
+      "timestamp": 166395,
+      "source": "WS-090",
+      "destination": "SRV-21",
+      "score": 0.7054834365844727,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002914",
+      "timestamp": 166491,
+      "source": "WS-114",
+      "destination": "SRV-19",
+      "score": 0.20640474557876587,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004653",
+      "timestamp": 166523,
+      "source": "WS-057",
+      "destination": "SRV-16",
+      "score": 0.40598875284194946,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004679",
+      "timestamp": 166608,
+      "source": "WS-074",
+      "destination": "SRV-24",
+      "score": 0.14070773124694824,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001584",
+      "timestamp": 166651,
+      "source": "WS-034",
+      "destination": "WS-009",
+      "score": 0.6245287656784058,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002981",
+      "timestamp": 166673,
+      "source": "WS-097",
+      "destination": "SRV-05",
+      "score": 0.12224066257476807,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003655",
+      "timestamp": 166705,
+      "source": "WS-034",
+      "destination": "SRV-14",
+      "score": 0.13184791803359985,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002553",
+      "timestamp": 166738,
+      "source": "WS-071",
+      "destination": "SRV-17",
+      "score": 0.2081063985824585,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003967",
+      "timestamp": 166804,
+      "source": "WS-023",
+      "destination": "SRV-26",
+      "score": 0.11994940042495728,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001686",
+      "timestamp": 166816,
+      "source": "WS-096",
+      "destination": "WS-108",
+      "score": 0.5672450065612793,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001154",
+      "timestamp": 166828,
+      "source": "WS-074",
+      "destination": "SRV-35",
+      "score": 0.8988474607467651,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002113",
+      "timestamp": 166861,
+      "source": "WS-003",
+      "destination": "SRV-37",
+      "score": 0.12178969383239746,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004675",
+      "timestamp": 166876,
+      "source": "WS-074",
+      "destination": "SRV-30",
+      "score": 0.39876753091812134,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003198",
+      "timestamp": 166939,
+      "source": "WS-009",
+      "destination": "SRV-30",
+      "score": 0.14124667644500732,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004428",
+      "timestamp": 166988,
+      "source": "WS-079",
+      "destination": "DC-02",
+      "score": 0.1289510726928711,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000796",
+      "timestamp": 167021,
+      "source": "WS-084",
+      "destination": "WS-019",
+      "score": 0.5379412174224854,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001933",
+      "timestamp": 167033,
+      "source": "WS-038",
+      "destination": "SRV-39",
+      "score": 0.12906908988952637,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002269",
+      "timestamp": 167049,
+      "source": "WS-087",
+      "destination": "SRV-09",
+      "score": 0.5829198360443115,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001155",
+      "timestamp": 167051,
+      "source": "SRV-35",
+      "destination": "WS-102",
+      "score": 0.5900468826293945,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001598",
+      "timestamp": 167069,
+      "source": "WS-040",
+      "destination": "DC-05",
+      "score": 0.1926552653312683,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001181",
+      "timestamp": 167081,
+      "source": "WS-072",
+      "destination": "WS-101",
+      "score": 0.529497504234314,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004865",
+      "timestamp": 167093,
+      "source": "WS-009",
+      "destination": "SRV-17",
+      "score": 0.12954211235046387,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004367",
+      "timestamp": 167148,
+      "source": "WS-102",
+      "destination": "SRV-16",
+      "score": 0.29134154319763184,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003534",
+      "timestamp": 167197,
+      "source": "WS-057",
+      "destination": "SRV-16",
+      "score": 0.10167086124420166,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002453",
+      "timestamp": 167209,
+      "source": "WS-104",
+      "destination": "SRV-31",
+      "score": 0.1330711841583252,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000771",
+      "timestamp": 167211,
+      "source": "WS-073",
+      "destination": "WS-025",
+      "score": 0.4570247530937195,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001599",
+      "timestamp": 167257,
+      "source": "DC-05",
+      "destination": "SRV-30",
+      "score": 0.3312036991119385,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000797",
+      "timestamp": 167260,
+      "source": "WS-019",
+      "destination": "SRV-19",
+      "score": 0.0710068941116333,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003347",
+      "timestamp": 167270,
+      "source": "WS-016",
+      "destination": "DC-02",
+      "score": 0.13742023706436157,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001182",
+      "timestamp": 167295,
+      "source": "WS-101",
+      "destination": "WS-026",
+      "score": 0.9039931297302246,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000772",
+      "timestamp": 167299,
+      "source": "WS-025",
+      "destination": "WS-108",
+      "score": 0.39172011613845825,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004274",
+      "timestamp": 167358,
+      "source": "WS-055",
+      "destination": "SRV-11",
+      "score": 0.13494223356246948,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004145",
+      "timestamp": 167393,
+      "source": "WS-082",
+      "destination": "DC-02",
+      "score": 0.05514562129974365,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000773",
+      "timestamp": 167437,
+      "source": "WS-108",
+      "destination": "SRV-16",
+      "score": 0.17784351110458374,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000798",
+      "timestamp": 167458,
+      "source": "SRV-19",
+      "destination": "WS-003",
+      "score": 0.7960976362228394,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002237",
+      "timestamp": 167492,
+      "source": "WS-082",
+      "destination": "SRV-14",
+      "score": 0.06044703722000122,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001183",
+      "timestamp": 167510,
+      "source": "WS-026",
+      "destination": "WS-107",
+      "score": 0.8851375579833984,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000774",
+      "timestamp": 167534,
+      "source": "SRV-16",
+      "destination": "WS-085",
+      "score": 0.5866830348968506,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000746",
+      "timestamp": 167547,
+      "source": "WS-047",
+      "destination": "WS-074",
+      "score": 0.5316923260688782,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000799",
+      "timestamp": 167547,
+      "source": "WS-003",
+      "destination": "WS-079",
+      "score": 0.4606010317802429,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004220",
+      "timestamp": 167574,
+      "source": "WS-013",
+      "destination": "SRV-16",
+      "score": 0.13418197631835938,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000800",
+      "timestamp": 167586,
+      "source": "WS-079",
+      "destination": "SRV-37",
+      "score": 0.10304147005081177,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0005062",
+      "timestamp": 167600,
+      "source": "WS-018",
+      "destination": "SRV-07",
+      "score": 0.1519259214401245,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000775",
+      "timestamp": 167621,
+      "source": "WS-085",
+      "destination": "SRV-21",
+      "score": 0.7455750107765198,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000747",
+      "timestamp": 167635,
+      "source": "WS-074",
+      "destination": "WS-086",
+      "score": 0.5704712867736816,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004507",
+      "timestamp": 167647,
+      "source": "WS-019",
+      "destination": "SRV-23",
+      "score": 0.24971050024032593,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001422",
+      "timestamp": 167707,
+      "source": "WS-036",
+      "destination": "WS-025",
+      "score": 0.7984097003936768,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004091",
+      "timestamp": 167735,
+      "source": "WS-078",
+      "destination": "SRV-13",
+      "score": 0.18957668542861938,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002992",
+      "timestamp": 167821,
+      "source": "WS-117",
+      "destination": "SRV-38",
+      "score": 0.12150520086288452,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000748",
+      "timestamp": 167837,
+      "source": "WS-086",
+      "destination": "WS-012",
+      "score": 0.6245393753051758,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000787",
+      "timestamp": 167840,
+      "source": "WS-021",
+      "destination": "WS-100",
+      "score": 0.38510483503341675,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002635",
+      "timestamp": 167843,
+      "source": "WS-055",
+      "destination": "SRV-27",
+      "score": 0.1303662657737732,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003513",
+      "timestamp": 167853,
+      "source": "WS-074",
+      "destination": "SRV-31",
+      "score": 0.09932643175125122,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001423",
+      "timestamp": 167873,
+      "source": "WS-025",
+      "destination": "WS-024",
+      "score": 0.5575602650642395,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002166",
+      "timestamp": 167888,
+      "source": "WS-010",
+      "destination": "SRV-30",
+      "score": 0.14095568656921387,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004870",
+      "timestamp": 167904,
+      "source": "WS-060",
+      "destination": "SRV-01",
+      "score": 0.13296765089035034,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000749",
+      "timestamp": 167990,
+      "source": "WS-012",
+      "destination": "WS-008",
+      "score": 0.41766202449798584,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001949",
+      "timestamp": 168003,
+      "source": "WS-009",
+      "destination": "SRV-15",
+      "score": 0.16556453704833984,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000788",
+      "timestamp": 168025,
+      "source": "WS-100",
+      "destination": "DC-02",
+      "score": 0.07531112432479858,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002335",
+      "timestamp": 168053,
+      "source": "WS-110",
+      "destination": "SRV-38",
+      "score": 0.13251382112503052,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002050",
+      "timestamp": 168056,
+      "source": "WS-028",
+      "destination": "SRV-19",
+      "score": 0.25308293104171753,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003830",
+      "timestamp": 168080,
+      "source": "WS-024",
+      "destination": "SRV-25",
+      "score": 0.33367830514907837,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000750",
+      "timestamp": 168092,
+      "source": "WS-008",
+      "destination": "SRV-35",
+      "score": 0.7911101579666138,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000789",
+      "timestamp": 168123,
+      "source": "DC-02",
+      "destination": "SRV-20",
+      "score": 0.49844247102737427,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004822",
+      "timestamp": 168150,
+      "source": "WS-019",
+      "destination": "SRV-26",
+      "score": 0.1907123327255249,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004752",
+      "timestamp": 168152,
+      "source": "WS-004",
+      "destination": "SRV-15",
+      "score": 0.0664522647857666,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001975",
+      "timestamp": 168194,
+      "source": "WS-079",
+      "destination": "SRV-29",
+      "score": 0.22815608978271484,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004596",
+      "timestamp": 168194,
+      "source": "WS-111",
+      "destination": "SRV-20",
+      "score": 0.2496030330657959,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002086",
+      "timestamp": 168224,
+      "source": "WS-060",
+      "destination": "DC-04",
+      "score": 0.21201300621032715,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002800",
+      "timestamp": 168267,
+      "source": "WS-039",
+      "destination": "DC-04",
+      "score": 0.32746177911758423,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000790",
+      "timestamp": 168311,
+      "source": "SRV-20",
+      "destination": "SRV-27",
+      "score": 0.34082919359207153,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003873",
+      "timestamp": 168324,
+      "source": "WS-035",
+      "destination": "SRV-01",
+      "score": 0.12299209833145142,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004634",
+      "timestamp": 168331,
+      "source": "WS-096",
+      "destination": "SRV-19",
+      "score": 0.07282835245132446,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001767",
+      "timestamp": 168344,
+      "source": "WS-075",
+      "destination": "SRV-15",
+      "score": 0.05390310287475586,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003414",
+      "timestamp": 168344,
+      "source": "WS-118",
+      "destination": "SRV-27",
+      "score": 0.1297265887260437,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003368",
+      "timestamp": 168400,
+      "source": "WS-053",
+      "destination": "SRV-04",
+      "score": 0.5643534660339355,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004306",
+      "timestamp": 168443,
+      "source": "WS-049",
+      "destination": "SRV-22",
+      "score": 0.1266579031944275,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004876",
+      "timestamp": 168512,
+      "source": "WS-041",
+      "destination": "SRV-19",
+      "score": 0.06769698858261108,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001880",
+      "timestamp": 168515,
+      "source": "WS-073",
+      "destination": "DC-02",
+      "score": 0.24184221029281616,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000767",
+      "timestamp": 168564,
+      "source": "WS-032",
+      "destination": "WS-078",
+      "score": 0.5467610359191895,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004069",
+      "timestamp": 168588,
+      "source": "WS-027",
+      "destination": "SRV-10",
+      "score": 0.16442334651947021,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002732",
+      "timestamp": 168620,
+      "source": "WS-088",
+      "destination": "SRV-28",
+      "score": 0.2175302505493164,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000768",
+      "timestamp": 168642,
+      "source": "WS-078",
+      "destination": "WS-047",
+      "score": 0.5124961137771606,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002397",
+      "timestamp": 168666,
+      "source": "WS-004",
+      "destination": "SRV-20",
+      "score": 0.9383478164672852,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002984",
+      "timestamp": 168676,
+      "source": "WS-001",
+      "destination": "SRV-09",
+      "score": 0.9074814915657043,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001659",
+      "timestamp": 168692,
+      "source": "WS-045",
+      "destination": "WS-083",
+      "score": 0.44405001401901245,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002143",
+      "timestamp": 168707,
+      "source": "WS-002",
+      "destination": "SRV-14",
+      "score": 0.132571280002594,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000769",
+      "timestamp": 168717,
+      "source": "WS-047",
+      "destination": "WS-058",
+      "score": 0.5582641363143921,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003682",
+      "timestamp": 168757,
+      "source": "WS-022",
+      "destination": "SRV-35",
+      "score": 0.9537050127983093,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003411",
+      "timestamp": 168777,
+      "source": "WS-054",
+      "destination": "SRV-29",
+      "score": 0.12379926443099976,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004897",
+      "timestamp": 168781,
+      "source": "WS-076",
+      "destination": "SRV-18",
+      "score": 0.11633211374282837,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002225",
+      "timestamp": 168797,
+      "source": "WS-022",
+      "destination": "SRV-28",
+      "score": 0.19630759954452515,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002710",
+      "timestamp": 168799,
+      "source": "WS-052",
+      "destination": "SRV-28",
+      "score": 0.10574209690093994,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004754",
+      "timestamp": 168822,
+      "source": "WS-098",
+      "destination": "SRV-35",
+      "score": 0.8244628310203552,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004821",
+      "timestamp": 168824,
+      "source": "WS-036",
+      "destination": "SRV-32",
+      "score": 0.8852880001068115,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000764",
+      "timestamp": 168829,
+      "source": "WS-084",
+      "destination": "SRV-23",
+      "score": 0.13978171348571777,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001858",
+      "timestamp": 168890,
+      "source": "WS-030",
+      "destination": "SRV-24",
+      "score": 0.1460130214691162,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000770",
+      "timestamp": 168901,
+      "source": "WS-058",
+      "destination": "SRV-05",
+      "score": 0.20227092504501343,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004852",
+      "timestamp": 168929,
+      "source": "WS-067",
+      "destination": "SRV-17",
+      "score": 0.17187607288360596,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003286",
+      "timestamp": 168967,
+      "source": "WS-036",
+      "destination": "SRV-33",
+      "score": 0.2999497652053833,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004793",
+      "timestamp": 169001,
+      "source": "WS-080",
+      "destination": "SRV-15",
+      "score": 0.08950883150100708,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002302",
+      "timestamp": 169028,
+      "source": "WS-044",
+      "destination": "SRV-16",
+      "score": 0.1403328776359558,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000765",
+      "timestamp": 169037,
+      "source": "SRV-23",
+      "destination": "SRV-12",
+      "score": 0.34374338388442993,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0000766",
+      "timestamp": 169072,
+      "source": "SRV-12",
+      "destination": "SRV-05",
+      "score": 0.20885401964187622,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002274",
+      "timestamp": 169073,
+      "source": "WS-083",
+      "destination": "SRV-16",
+      "score": 0.0561223030090332,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003553",
+      "timestamp": 169077,
+      "source": "WS-054",
+      "destination": "SRV-37",
+      "score": 0.16445940732955933,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002522",
+      "timestamp": 169153,
+      "source": "WS-056",
+      "destination": "SRV-11",
+      "score": 0.117739737033844,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0005043",
+      "timestamp": 169202,
+      "source": "WS-024",
+      "destination": "SRV-33",
+      "score": 0.2402443289756775,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002875",
+      "timestamp": 169211,
+      "source": "WS-043",
+      "destination": "SRV-02",
+      "score": 0.1334754228591919,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002422",
+      "timestamp": 169217,
+      "source": "WS-084",
+      "destination": "SRV-12",
+      "score": 0.21681350469589233,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002715",
+      "timestamp": 169391,
+      "source": "WS-092",
+      "destination": "SRV-04",
+      "score": 0.7134484052658081,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004153",
+      "timestamp": 169396,
+      "source": "WS-075",
+      "destination": "SRV-08",
+      "score": 0.5206080079078674,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003545",
+      "timestamp": 169507,
+      "source": "WS-044",
+      "destination": "SRV-15",
+      "score": 0.06161993741989136,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002194",
+      "timestamp": 169513,
+      "source": "WS-028",
+      "destination": "SRV-05",
+      "score": 0.08112305402755737,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003176",
+      "timestamp": 169548,
+      "source": "WS-116",
+      "destination": "SRV-32",
+      "score": 0.909091591835022,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002589",
+      "timestamp": 169619,
+      "source": "WS-023",
+      "destination": "SRV-14",
+      "score": 0.11524242162704468,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002182",
+      "timestamp": 169725,
+      "source": "WS-108",
+      "destination": "SRV-08",
+      "score": 0.434248149394989,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003298",
+      "timestamp": 169846,
+      "source": "WS-078",
+      "destination": "SRV-31",
+      "score": 0.15831130743026733,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002370",
+      "timestamp": 169853,
+      "source": "WS-063",
+      "destination": "SRV-11",
+      "score": 0.13429176807403564,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003180",
+      "timestamp": 169862,
+      "source": "WS-020",
+      "destination": "SRV-37",
+      "score": 0.14042800664901733,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003596",
+      "timestamp": 169880,
+      "source": "WS-068",
+      "destination": "SRV-01",
+      "score": 0.15132415294647217,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001913",
+      "timestamp": 169882,
+      "source": "WS-016",
+      "destination": "SRV-15",
+      "score": 0.07129734754562378,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003365",
+      "timestamp": 169886,
+      "source": "WS-114",
+      "destination": "SRV-09",
+      "score": 0.9649786949157715,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004089",
+      "timestamp": 169931,
+      "source": "WS-051",
+      "destination": "SRV-36",
+      "score": 0.1819271445274353,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002265",
+      "timestamp": 169993,
+      "source": "WS-068",
+      "destination": "SRV-24",
+      "score": 0.14954251050949097,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004316",
+      "timestamp": 170028,
+      "source": "WS-084",
+      "destination": "SRV-16",
+      "score": 0.09803938865661621,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003833",
+      "timestamp": 170177,
+      "source": "WS-097",
+      "destination": "DC-05",
+      "score": 0.11533850431442261,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002813",
+      "timestamp": 170204,
+      "source": "WS-112",
+      "destination": "SRV-14",
+      "score": 0.06356805562973022,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002912",
+      "timestamp": 170208,
+      "source": "WS-001",
+      "destination": "SRV-36",
+      "score": 0.17370712757110596,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004948",
+      "timestamp": 170280,
+      "source": "WS-065",
+      "destination": "SRV-03",
+      "score": 0.12081557512283325,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003266",
+      "timestamp": 170295,
+      "source": "WS-116",
+      "destination": "SRV-39",
+      "score": 0.13482099771499634,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002100",
+      "timestamp": 170297,
+      "source": "WS-054",
+      "destination": "SRV-16",
+      "score": 0.0634344220161438,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002002",
+      "timestamp": 170306,
+      "source": "WS-060",
+      "destination": "SRV-16",
+      "score": 0.06926357746124268,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004623",
+      "timestamp": 170318,
+      "source": "WS-082",
+      "destination": "SRV-02",
+      "score": 0.1297202706336975,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0001956",
+      "timestamp": 170492,
+      "source": "WS-040",
+      "destination": "SRV-11",
+      "score": 0.10309445858001709,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003205",
+      "timestamp": 170500,
+      "source": "WS-049",
+      "destination": "SRV-03",
+      "score": 0.1600136160850525,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002929",
+      "timestamp": 170526,
+      "source": "WS-088",
+      "destination": "SRV-14",
+      "score": 0.10557472705841064,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002762",
+      "timestamp": 170606,
+      "source": "WS-084",
+      "destination": "SRV-02",
+      "score": 0.15999555587768555,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002500",
+      "timestamp": 170624,
+      "source": "WS-095",
+      "destination": "SRV-11",
+      "score": 0.05638319253921509,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004085",
+      "timestamp": 170720,
+      "source": "WS-117",
+      "destination": "SRV-40",
+      "score": 0.11206430196762085,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002527",
+      "timestamp": 170903,
+      "source": "WS-036",
+      "destination": "SRV-26",
+      "score": 0.12952947616577148,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002201",
+      "timestamp": 170935,
+      "source": "WS-076",
+      "destination": "SRV-08",
+      "score": 0.9667770266532898,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002011",
+      "timestamp": 170966,
+      "source": "WS-008",
+      "destination": "SRV-28",
+      "score": 0.19234848022460938,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003916",
+      "timestamp": 170973,
+      "source": "WS-115",
+      "destination": "SRV-04",
+      "score": 0.9417030811309814,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002463",
+      "timestamp": 171022,
+      "source": "WS-019",
+      "destination": "SRV-23",
+      "score": 0.17315590381622314,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004548",
+      "timestamp": 171227,
+      "source": "WS-104",
+      "destination": "SRV-05",
+      "score": 0.17665284872055054,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004648",
+      "timestamp": 171230,
+      "source": "WS-120",
+      "destination": "DC-03",
+      "score": 0.5956937074661255,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003484",
+      "timestamp": 171250,
+      "source": "WS-115",
+      "destination": "DC-01",
+      "score": 0.2232741117477417,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004738",
+      "timestamp": 171266,
+      "source": "WS-016",
+      "destination": "SRV-39",
+      "score": 0.11019670963287354,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004614",
+      "timestamp": 171356,
+      "source": "WS-038",
+      "destination": "SRV-03",
+      "score": 0.12756985425949097,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004275",
+      "timestamp": 171368,
+      "source": "WS-071",
+      "destination": "SRV-38",
+      "score": 0.1859530806541443,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003022",
+      "timestamp": 171416,
+      "source": "WS-120",
+      "destination": "SRV-01",
+      "score": 0.18236833810806274,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003374",
+      "timestamp": 171435,
+      "source": "WS-019",
+      "destination": "SRV-35",
+      "score": 0.8688868880271912,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003171",
+      "timestamp": 171543,
+      "source": "WS-098",
+      "destination": "DC-04",
+      "score": 0.38424283266067505,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002545",
+      "timestamp": 171577,
+      "source": "WS-116",
+      "destination": "SRV-01",
+      "score": 0.07591712474822998,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003924",
+      "timestamp": 171578,
+      "source": "WS-042",
+      "destination": "SRV-17",
+      "score": 0.13567978143692017,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003746",
+      "timestamp": 171589,
+      "source": "WS-076",
+      "destination": "SRV-06",
+      "score": 0.24550849199295044,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003016",
+      "timestamp": 171681,
+      "source": "WS-043",
+      "destination": "SRV-28",
+      "score": 0.15330475568771362,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003647",
+      "timestamp": 171694,
+      "source": "WS-006",
+      "destination": "SRV-28",
+      "score": 0.10071998834609985,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004187",
+      "timestamp": 171710,
+      "source": "WS-106",
+      "destination": "SRV-13",
+      "score": 0.12261039018630981,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003739",
+      "timestamp": 171779,
+      "source": "WS-081",
+      "destination": "SRV-15",
+      "score": 0.1715843677520752,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003859",
+      "timestamp": 171786,
+      "source": "WS-046",
+      "destination": "DC-01",
+      "score": 0.11841154098510742,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0002948",
+      "timestamp": 171887,
+      "source": "WS-027",
+      "destination": "SRV-19",
+      "score": 0.2511647939682007,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003817",
+      "timestamp": 171909,
+      "source": "WS-046",
+      "destination": "SRV-05",
+      "score": 0.07123708724975586,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004106",
+      "timestamp": 172041,
+      "source": "WS-029",
+      "destination": "SRV-05",
+      "score": 0.055593132972717285,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0004280",
+      "timestamp": 172119,
+      "source": "WS-093",
+      "destination": "DC-05",
+      "score": 0.13416022062301636,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    },
+    {
+      "event_id": "ac-0003804",
+      "timestamp": 172219,
+      "source": "WS-079",
+      "destination": "SRV-18",
+      "score": 0.12888681888580322,
+      "source_risk": 0.0,
+      "destination_risk": 0.0,
+      "novelty": 0.0
+    }
+  ],
+  "hosts": {
+    "DC-01": {
+      "risk": 0.0,
+      "updated_at": 171786
+    },
+    "DC-02": {
+      "risk": 1.0,
+      "updated_at": 168515
+    },
+    "DC-03": {
+      "risk": 0.0,
+      "updated_at": 171230
+    },
+    "DC-04": {
+      "risk": 1.0,
+      "updated_at": 171543
+    },
+    "DC-05": {
+      "risk": 1.0,
+      "updated_at": 172119
+    },
+    "SRV-01": {
+      "risk": 1.0,
+      "updated_at": 171577
+    },
+    "SRV-02": {
+      "risk": 0.0,
+      "updated_at": 170606
+    },
+    "SRV-03": {
+      "risk": 1.0,
+      "updated_at": 171356
+    },
+    "SRV-04": {
+      "risk": 1.0,
+      "updated_at": 170973
+    },
+    "SRV-05": {
+      "risk": 1.0,
+      "updated_at": 172041
+    },
+    "SRV-06": {
+      "risk": 0.0,
+      "updated_at": 171589
+    },
+    "SRV-07": {
+      "risk": 0.0,
+      "updated_at": 167600
+    },
+    "SRV-08": {
+      "risk": 1.0,
+      "updated_at": 170935
+    },
+    "SRV-09": {
+      "risk": 1.0,
+      "updated_at": 169886
+    },
+    "SRV-10": {
+      "risk": 1.0,
+      "updated_at": 168588
+    },
+    "SRV-11": {
+      "risk": 1.0,
+      "updated_at": 170624
+    },
+    "SRV-12": {
+      "risk": 0.0,
+      "updated_at": 169217
+    },
+    "SRV-13": {
+      "risk": 0.0,
+      "updated_at": 171710
+    },
+    "SRV-14": {
+      "risk": 0.0,
+      "updated_at": 170526
+    },
+    "SRV-15": {
+      "risk": 1.0,
+      "updated_at": 171779
+    },
+    "SRV-16": {
+      "risk": 0.0,
+      "updated_at": 170306
+    },
+    "SRV-17": {
+      "risk": 1.0,
+      "updated_at": 171578
+    },
+    "SRV-18": {
+      "risk": 1.0,
+      "updated_at": 172219
+    },
+    "SRV-19": {
+      "risk": 1.0,
+      "updated_at": 171887
+    },
+    "SRV-20": {
+      "risk": 1.0,
+      "updated_at": 168666
+    },
+    "SRV-21": {
+      "risk": 1.0,
+      "updated_at": 167621
+    },
+    "SRV-22": {
+      "risk": 1.0,
+      "updated_at": 168443
+    },
+    "SRV-23": {
+      "risk": 0.0,
+      "updated_at": 171022
+    },
+    "SRV-24": {
+      "risk": 1.0,
+      "updated_at": 169993
+    },
+    "SRV-25": {
+      "risk": 0.0,
+      "updated_at": 168080
+    },
+    "SRV-26": {
+      "risk": 1.0,
+      "updated_at": 170903
+    },
+    "SRV-27": {
+      "risk": 0.0,
+      "updated_at": 168344
+    },
+    "SRV-28": {
+      "risk": 0.0,
+      "updated_at": 171694
+    },
+    "SRV-29": {
+      "risk": 1.0,
+      "updated_at": 168777
+    },
+    "SRV-30": {
+      "risk": 0.0,
+      "updated_at": 167888
+    },
+    "SRV-31": {
+      "risk": 0.0,
+      "updated_at": 169846
+    },
+    "SRV-32": {
+      "risk": 1.0,
+      "updated_at": 169548
+    },
+    "SRV-33": {
+      "risk": 1.0,
+      "updated_at": 169202
+    },
+    "SRV-34": {
+      "risk": 1.0,
+      "updated_at": 166105
+    },
+    "SRV-35": {
+      "risk": 0.0,
+      "updated_at": 171435
+    },
+    "SRV-36": {
+      "risk": 0.0,
+      "updated_at": 170208
+    },
+    "SRV-37": {
+      "risk": 0.0,
+      "updated_at": 169862
+    },
+    "SRV-38": {
+      "risk": 1.0,
+      "updated_at": 171368
+    },
+    "SRV-39": {
+      "risk": 1.0,
+      "updated_at": 171266
+    },
+    "SRV-40": {
+      "risk": 0.0,
+      "updated_at": 170720
+    },
+    "WS-001": {
+      "risk": 0.0,
+      "updated_at": 170208
+    },
+    "WS-002": {
+      "risk": 0.0,
+      "updated_at": 168707
+    },
+    "WS-003": {
+      "risk": 0.0,
+      "updated_at": 167547
+    },
+    "WS-004": {
+      "risk": 0.0,
+      "updated_at": 168666
+    },
+    "WS-005": {
+      "risk": 0.0,
+      "updated_at": 165274
+    },
+    "WS-006": {
+      "risk": 0.0,
+      "updated_at": 171694
+    },
+    "WS-007": {
+      "risk": 0.0,
+      "updated_at": 165900
+    },
+    "WS-008": {
+      "risk": 0.0,
+      "updated_at": 170966
+    },
+    "WS-009": {
+      "risk": 0.0,
+      "updated_at": 168003
+    },
+    "WS-010": {
+      "risk": 0.0,
+      "updated_at": 167888
+    },
+    "WS-011": {
+      "risk": 0.0,
+      "updated_at": 164277
+    },
+    "WS-012": {
+      "risk": 0.0,
+      "updated_at": 167990
+    },
+    "WS-013": {
+      "risk": 0.0,
+      "updated_at": 167574
+    },
+    "WS-014": {
+      "risk": 0.0,
+      "updated_at": 164340
+    },
+    "WS-015": {
+      "risk": 0.0,
+      "updated_at": 165839
+    },
+    "WS-016": {
+      "risk": 0.0,
+      "updated_at": 171266
+    },
+    "WS-017": {
+      "risk": 0.0,
+      "updated_at": 166327
+    },
+    "WS-018": {
+      "risk": 0.0,
+      "updated_at": 167600
+    },
+    "WS-019": {
+      "risk": 0.0,
+      "updated_at": 171435
+    },
+    "WS-020": {
+      "risk": 0.0,
+      "updated_at": 169862
+    },
+    "WS-021": {
+      "risk": 0.0,
+      "updated_at": 167840
+    },
+    "WS-022": {
+      "risk": 0.0,
+      "updated_at": 168797
+    },
+    "WS-023": {
+      "risk": 0.0,
+      "updated_at": 169619
+    },
+    "WS-024": {
+      "risk": 0.0,
+      "updated_at": 169202
+    },
+    "WS-025": {
+      "risk": 0.0,
+      "updated_at": 167873
+    },
+    "WS-026": {
+      "risk": 0.0,
+      "updated_at": 167510
+    },
+    "WS-027": {
+      "risk": 0.0,
+      "updated_at": 171887
+    },
+    "WS-028": {
+      "risk": 0.0,
+      "updated_at": 169513
+    },
+    "WS-029": {
+      "risk": 0.0,
+      "updated_at": 172041
+    },
+    "WS-030": {
+      "risk": 0.0,
+      "updated_at": 168890
+    },
+    "WS-031": {
+      "risk": 0.0,
+      "updated_at": 166018
+    },
+    "WS-032": {
+      "risk": 0.0,
+      "updated_at": 168564
+    },
+    "WS-033": {
+      "risk": 0.0,
+      "updated_at": 164549
+    },
+    "WS-034": {
+      "risk": 0.0,
+      "updated_at": 166705
+    },
+    "WS-035": {
+      "risk": 0.0,
+      "updated_at": 168324
+    },
+    "WS-036": {
+      "risk": 0.0,
+      "updated_at": 170903
+    },
+    "WS-037": {
+      "risk": 0.0,
+      "updated_at": 163781
+    },
+    "WS-038": {
+      "risk": 0.0,
+      "updated_at": 171356
+    },
+    "WS-039": {
+      "risk": 0.0,
+      "updated_at": 168267
+    },
+    "WS-040": {
+      "risk": 0.0,
+      "updated_at": 170492
+    },
+    "WS-041": {
+      "risk": 0.0,
+      "updated_at": 168512
+    },
+    "WS-042": {
+      "risk": 0.0,
+      "updated_at": 171578
+    },
+    "WS-043": {
+      "risk": 0.0,
+      "updated_at": 171681
+    },
+    "WS-044": {
+      "risk": 0.0,
+      "updated_at": 169507
+    },
+    "WS-045": {
+      "risk": 0.0,
+      "updated_at": 168692
+    },
+    "WS-046": {
+      "risk": 0.0,
+      "updated_at": 171909
+    },
+    "WS-047": {
+      "risk": 0.0,
+      "updated_at": 168717
+    },
+    "WS-048": {
+      "risk": 0.0,
+      "updated_at": 141532
+    },
+    "WS-049": {
+      "risk": 0.0,
+      "updated_at": 170500
+    },
+    "WS-050": {
+      "risk": 0.0,
+      "updated_at": 159393
+    },
+    "WS-051": {
+      "risk": 0.0,
+      "updated_at": 169931
+    },
+    "WS-052": {
+      "risk": 0.0,
+      "updated_at": 168799
+    },
+    "WS-053": {
+      "risk": 0.0,
+      "updated_at": 168400
+    },
+    "WS-054": {
+      "risk": 0.0,
+      "updated_at": 170297
+    },
+    "WS-055": {
+      "risk": 0.0,
+      "updated_at": 167843
+    },
+    "WS-056": {
+      "risk": 0.0,
+      "updated_at": 169153
+    },
+    "WS-057": {
+      "risk": 0.0,
+      "updated_at": 167197
+    },
+    "WS-058": {
+      "risk": 0.0,
+      "updated_at": 168901
+    },
+    "WS-059": {
+      "risk": 1.0,
+      "updated_at": 159854
+    },
+    "WS-060": {
+      "risk": 0.0,
+      "updated_at": 170306
+    },
+    "WS-061": {
+      "risk": 0.0,
+      "updated_at": 165568
+    },
+    "WS-062": {
+      "risk": 0.0,
+      "updated_at": 150599
+    },
+    "WS-063": {
+      "risk": 0.0,
+      "updated_at": 169853
+    },
+    "WS-064": {
+      "risk": 0.0,
+      "updated_at": 163014
+    },
+    "WS-065": {
+      "risk": 0.0,
+      "updated_at": 170280
+    },
+    "WS-066": {
+      "risk": 0.0,
+      "updated_at": 161548
+    },
+    "WS-067": {
+      "risk": 0.0,
+      "updated_at": 168929
+    },
+    "WS-068": {
+      "risk": 0.0,
+      "updated_at": 169993
+    },
+    "WS-069": {
+      "risk": 0.0,
+      "updated_at": 147796
+    },
+    "WS-070": {
+      "risk": 0.0,
+      "updated_at": 165435
+    },
+    "WS-071": {
+      "risk": 0.0,
+      "updated_at": 171368
+    },
+    "WS-072": {
+      "risk": 0.0,
+      "updated_at": 167081
+    },
+    "WS-073": {
+      "risk": 0.0,
+      "updated_at": 168515
+    },
+    "WS-074": {
+      "risk": 0.0,
+      "updated_at": 167853
+    },
+    "WS-075": {
+      "risk": 0.0,
+      "updated_at": 169396
+    },
+    "WS-076": {
+      "risk": 0.0,
+      "updated_at": 171589
+    },
+    "WS-077": {
+      "risk": 0.0,
+      "updated_at": 154497
+    },
+    "WS-078": {
+      "risk": 0.0,
+      "updated_at": 169846
+    },
+    "WS-079": {
+      "risk": 0.0,
+      "updated_at": 172219
+    },
+    "WS-080": {
+      "risk": 0.0,
+      "updated_at": 169001
+    },
+    "WS-081": {
+      "risk": 0.0,
+      "updated_at": 171779
+    },
+    "WS-082": {
+      "risk": 0.0,
+      "updated_at": 170318
+    },
+    "WS-083": {
+      "risk": 0.0,
+      "updated_at": 169073
+    },
+    "WS-084": {
+      "risk": 0.0,
+      "updated_at": 170606
+    },
+    "WS-085": {
+      "risk": 0.0,
+      "updated_at": 167621
+    },
+    "WS-086": {
+      "risk": 0.0,
+      "updated_at": 167837
+    },
+    "WS-087": {
+      "risk": 0.0,
+      "updated_at": 167049
+    },
+    "WS-088": {
+      "risk": 0.0,
+      "updated_at": 170526
+    },
+    "WS-089": {
+      "risk": 0.0,
+      "updated_at": 166223
+    },
+    "WS-090": {
+      "risk": 0.0,
+      "updated_at": 166395
+    },
+    "WS-091": {
+      "risk": 0.0,
+      "updated_at": 165740
+    },
+    "WS-092": {
+      "risk": 0.0,
+      "updated_at": 169391
+    },
+    "WS-093": {
+      "risk": 0.0,
+      "updated_at": 172119
+    },
+    "WS-094": {
+      "risk": 0.0,
+      "updated_at": 166109
+    },
+    "WS-095": {
+      "risk": 0.0,
+      "updated_at": 170624
+    },
+    "WS-096": {
+      "risk": 0.0,
+      "updated_at": 168331
+    },
+    "WS-097": {
+      "risk": 0.0,
+      "updated_at": 170177
+    },
+    "WS-098": {
+      "risk": 0.0,
+      "updated_at": 171543
+    },
+    "WS-099": {
+      "risk": 0.0,
+      "updated_at": 164216
+    },
+    "WS-100": {
+      "risk": 0.0,
+      "updated_at": 168025
+    },
+    "WS-101": {
+      "risk": 0.0,
+      "updated_at": 167295
+    },
+    "WS-102": {
+      "risk": 0.0,
+      "updated_at": 167148
+    },
+    "WS-103": {
+      "risk": 0.0,
+      "updated_at": 160852
+    },
+    "WS-104": {
+      "risk": 0.0,
+      "updated_at": 171227
+    },
+    "WS-105": {
+      "risk": 0.0,
+      "updated_at": 166246
+    },
+    "WS-106": {
+      "risk": 0.0,
+      "updated_at": 171710
+    },
+    "WS-107": {
+      "risk": 1.0,
+      "updated_at": 167510
+    },
+    "WS-108": {
+      "risk": 0.0,
+      "updated_at": 169725
+    },
+    "WS-109": {
+      "risk": 0.0,
+      "updated_at": 163430
+    },
+    "WS-110": {
+      "risk": 0.0,
+      "updated_at": 168053
+    },
+    "WS-111": {
+      "risk": 0.0,
+      "updated_at": 168194
+    },
+    "WS-112": {
+      "risk": 0.0,
+      "updated_at": 170204
+    },
+    "WS-113": {
+      "risk": 0.0,
+      "updated_at": 160946
+    },
+    "WS-114": {
+      "risk": 0.0,
+      "updated_at": 169886
+    },
+    "WS-115": {
+      "risk": 0.0,
+      "updated_at": 171250
+    },
+    "WS-116": {
+      "risk": 0.0,
+      "updated_at": 171577
+    },
+    "WS-117": {
+      "risk": 0.0,
+      "updated_at": 170720
+    },
+    "WS-118": {
+      "risk": 0.0,
+      "updated_at": 168344
+    },
+    "WS-119": {
+      "risk": 1.0,
+      "updated_at": 135474
+    },
+    "WS-120": {
+      "risk": 0.0,
+      "updated_at": 171416
+    }
+  }
+}

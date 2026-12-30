@@ -1,0 +1,38 @@
+\input{generated/sensitivity_observability}
+\section{Which steps can the sensors show?}
+\label{sec:observability}
+
+\subhead{Coverage changes within the enterprise test}
+Of the 1,477 direct LANL flow matches at 30 minutes, 1,474 occurred among 84,642 sampled logins on days 21--23. Daily counts fell from 661 and 671 to 142. On days 24--29 only three of 165,408 logins matched, all on day 27. These six days contained 45 of the 50 tags.
+
+A missing match can reflect connection timing, direction or collection limits. The availability flag was set throughout the test. It indicates a flow stream was present, without establishing uninterrupted coverage of each host. The benefit of flows under better coverage remains open.
+
+\subhead{One documented route in a controlled network}
+PicoDomain provides an operator workbook and passive Zeek records from a Windows laboratory~\cite{pico,picodata}. We revisited three consecutive transitions documented on 20 July 2019. The operators report timing accuracy within one minute. Our primary window for each hop runs from 60 seconds before the action to 60 seconds after the first callback, inclusive. A match requires the documented source and destination in that order.
+
+We screened internal connections between distinct hosts. The capture contained 1,678 explicit NTLM successes and 3,517 normally completed TCP connections. We rounded NTLM negotiation times down and TCP start plus duration up to whole seconds. NTLM success may become known after negotiation. These retrospective clocks cannot measure online alert latency.
+
+\begin{tabulate}{Operator times in UTC and matching records in the primary windows. Offsets are seconds after the action. A repeated offset denotes distinct records in the same second. Letters denote workstations.}{tab:route-times}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\term{Hop} & \term{Action} & \term{Callback} & \term{Gap (s)} & \term{NTLM offsets} & \term{TCP offsets}\\\midrule
+\RouteTimes
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Successful NTLM records covered only the first hop at every width. Each record shared a connection identifier with one TCP record. Treating these streams as independent corroboration would count the same connections twice.
+
+\begin{tabulate}{Counts in hop order for five padding widths per side. All TCP includes other directed pairs. The final column counts ways to select one matching TCP record per hop.}{tab:route-widths}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\term{Padding (s)} & \term{NTLM matches} & \term{TCP matches} & \term{All TCP} & \term{TCP triples}\\\midrule
+\RouteWidths
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Without padding only the middle hop had a matching TCP completion. Connections on the first and last hops ended 10 and 12 seconds after their respective callbacks. Fifteen seconds on each side sufficed to observe all three. At the primary width, the disjoint windows admit $2\times2\times1=4$ different record sequences for one host route.
+
+The workbook supplied both endpoints and times for this previously inspected route. It gives no event IDs linking one action to the next. A completed connection alone cannot establish a successful login or its intent. We ran no detector here and cannot infer exact path recall from these overlaps.
+\clearpage

@@ -1,0 +1,65 @@
+{
+  "format": "auth-bundle-v1",
+  "model_name": "tgn",
+  "weights_sha256": "42c5bc4cca174146189ae77bf0f7a2131840c8b216ad26e0fc5c573d9ddbae65",
+  "feature_schema": "causal-auth-v1-seconds",
+  "feature_names": [
+    "pair_count",
+    "source_recency",
+    "destination_recency",
+    "source_fan_out",
+    "destination_fan_in",
+    "source_failure_rate",
+    "authentication_type_id",
+    "logon_type_id",
+    "self_loop",
+    "current_failure",
+    "pair_recency"
+  ],
+  "feature_mean": [
+    0.24427994616419918,
+    3657.9961866307763,
+    3545.912516823688,
+    1.0363391655450875,
+    1.8557649170031405,
+    0.06321985137360348,
+    1.8398384925975775,
+    2.990130103185285,
+    0.0,
+    0.06998654104979811,
+    6782.971063257066
+  ],
+  "feature_std": [
+    0.5504961542488671,
+    5529.662904901416,
+    6802.810567170324,
+    1.023951942619564,
+    1.6097683557524565,
+    0.08308539964677764,
+    0.8205586138099825,
+    1.1896787443262598,
+    1.0,
+    0.25512433267268925,
+    18054.376194272252
+  ],
+  "authentication_types": {
+    "Negotiate": 3,
+    "NTLM": 2,
+    "Kerberos": 1
+  },
+  "logon_types": {
+    "Batch": 1,
+    "Interactive": 2,
+    "RemoteInteractive": 4,
+    "Network": 3,
+    "Service": 5
+  },
+  "unknown_category_id": 0,
+  "window_seconds": 3600,
+  "threshold": 0.8578604459762573,
+  "threshold_semantics": "inclusive",
+  "threshold_provenance": "validation rule from manifest sha256:a21d35384399015fe909e6edf479082bcd96fdbf274ba5b63a7bb8834bb300e0",
+  "training_provenance": "tgn-s42; dataset:3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb; provenance audit required",
+  "warm_up_events": 1000,
+  "initialization": "fresh-environment"
+}

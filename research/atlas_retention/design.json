@@ -1,0 +1,28 @@
+{
+  "question": "How does suppressing earlier tagged writes change frozen retrieval on the same enriched LANL queue?",
+  "scope": "Retrospective. Original scores and source recurrence previously known. Checked eligibility counts and overlap before defining interventions. New deletion scores unseen at design lock.",
+  "package_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+  "fit_manifest_sha256": "6ca8fc9747879c310fe77b095b654a13db372b3950776b5819738329068c5b29",
+  "seeds": [42, 43, 44],
+  "fits": "Frozen auth-only TemporalNet checkpoints, their original vocabulary and inclusive 100th highest validation cutoffs",
+  "splits": [["train", 100598, 598], ["validation", 100052, 52], ["test", 250050, 50]],
+  "order": "One clock, ascending timestamp then event ID within each split. Strictly earlier incident messages only. Original semantic tie order. Four slots per endpoint. Refill from earlier retained messages after deletions.",
+  "targets": "All 250050 test events every time, including the rows whose future writes are suppressed",
+  "fixed_arms": {
+    "full": [],
+    "tagged": ["train", "validation", "test"],
+    "pretest": ["train", "validation"],
+    "test_only": ["test"]
+  },
+  "placebos": {
+    "uniform": "Sample untagged positions separately by split. Match the total number of tags within each split.",
+    "matched": "Sample untagged successful non-loop NTLM Network rows separately by split and floor(timestamp / 28800). Match the number of tags in each such stratum. All tags meet that pattern."
+  },
+  "draws": 16,
+  "selection": "Draws 1 through 16. Per stratum, use random.Random('atlas-retention/{arm}/{draw}/{split}/{stratum}').sample(range(pool_size), k) to index chronological eligible positions without replacement. Stratum is the decimal shift number for matched and all for uniform. Same masks for all three fits.",
+  "overlap": "Measure support and selected deletions sharing the source or destination of any tag in the same split. Do not select on identifiers, improve matches after seeing scores or add fits.",
+  "primary": "Complete-score-group AP for each fit with all tagged writes suppressed versus full history. Compare each placebo distribution with the same baseline. No inferential tests.",
+  "secondary": "Pretest-only and test-only suppression, prior-tag occupancy by endpoint and reference status, changed contexts and scores, better and worse last tied ranks, median last tied tag rank, gained and lost alerts by status, hits and unmatched workload.",
+  "controls": "Full replay must match archived test arrays and decisions. No model or cutoff changes. Current fields fixed, no same-second or deleted writes in history. Scores outside changed neighborhoods must agree exactly.",
+  "limits": "The archive is already conditioned on outcomes. Retention changes earlier messages with the learned parameters frozen. No randomization of labels, source identity balance, restoration of missing traffic, training intervention or causal identification."
+}

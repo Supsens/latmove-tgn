@@ -1,0 +1,31 @@
+{
+  "verified_runs": [
+    {
+      "run_id": "tgn_attn-s43",
+      "model": "tgn_attn",
+      "seed": 43,
+      "complete_sha256": "22816b50d8c316dae244d1b921209339d3d15fa490d5edd3595f80dc2ac2687c",
+      "tp": 0,
+      "fp": 14616,
+      "fn": 50,
+      "tn": 235384,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.00036642245674339423,
+      "false_alerts_per_million": 58464.0,
+      "detection_delay_seconds": null
+    }
+  ],
+  "complete_count": 1,
+  "expected_count": 7,
+  "pending": [
+    "gru-s43",
+    "tgn_gru_mean-s43",
+    "star_tgn_hybrid-s43",
+    "star_tgn_hybrid_no_risk-s43",
+    "star_tgn_hybrid_no_path-s43",
+    "star_tgn_hybrid_no_sequence-s43"
+  ],
+  "scope": "descriptive flow evidence; five-seed paired inference remains pending"
+}

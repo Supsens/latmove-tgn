@@ -1,0 +1,22 @@
+{
+  "run_id": "tgn-s42-holdSSH-b50000-d3eaca64f4",
+  "model_name": "tgn",
+  "seed": 42,
+  "held_out_technique": "SSH",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.5689840316772461,
+  "test_event_count": 667,
+  "test_path_count": 30,
+  "alert_count": 22,
+  "path_count": 3,
+  "average_precision": 0.44415821255550914,
+  "precision": 0.6818181818181818,
+  "recall": 0.13636363636363635,
+  "f1": 0.22727272727272724,
+  "false_alerts_per_million": 12567.324955116697,
+  "scenario_detection_rate": 0.16666666666666666,
+  "true_edge_coverage": 0.05454545454545454,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.16666666666666666,
+  "first_alert_delay_seconds": 45.4
+}

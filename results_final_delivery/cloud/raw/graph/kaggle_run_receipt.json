@@ -1,0 +1,16 @@
+{
+  "provider": "Kaggle",
+  "kernel": "supsen/latmove-synthetic-auth-graph-20261124",
+  "stage": "graph",
+  "Linux": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "device": "CPU",
+  "elapsed_seconds": 1082.343294620514,
+  "prepared_dataset_path": "/kaggle/input/notebooks/supsen/latmove-synthetic-auth-prep-20261124/synthetic-auth",
+  "dataset_hash": "3920cfe0063eb2eca9b98cf961fb4de72fb8acead0b83d74698b3a18934ca7c0",
+  "prepared_manifest_sha256": "831b248179366f3d70ef0e7c79f3de6a0103a0b760e1bd9854d45a6106a3786e",
+  "pinned_source_sha256": "a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489",
+  "runner_sha256": "fe4402b479a7bfa18ab3466fd8c2fa30f7c9c6c514515de6816e09ae7c09f3b2",
+  "stage_complete_sha256": "f1a5bd8927e10aa96f9fa7cfd7a555e257518066bf5a35dcf78a766e5ae0dfe9",
+  "transfer_exit_code": null
+}

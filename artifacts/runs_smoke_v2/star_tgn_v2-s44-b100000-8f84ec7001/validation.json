@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "artifact_hashes": {
+    "alerts.parquet": "96e1425efb942a68cee8adde0387973c998285a5d06f9f25068fcb561291352c",
+    "checkpoint/star_tgn_v2.bin": "24ae6e820ad1c66c0824af262761ff4f074e1315a7075187f4c03c4dff27b005",
+    "config.yaml": "3c34714bc513ded4e6096fb49244ca7c3458bec533ee9f6e7212b8d8a46f9567",
+    "environment.json": "500dc0169da1d719e68f3c22551db335940ee27df86b148e5953d7098df80216",
+    "event_metrics.json": "9424d7bea2ecfb0b27a6649c7433f362e7e0803bfb5910f7edcaad7898527c58",
+    "manifest.json": "3d2585f03542160184f687095ddce0a85a74cdecfc90ec288ed8d6c3df256c9b",
+    "memory.json": "a87c73abd5e42de672364251c45a8df210bccdd5e9e405f881cd997e9d1d47f9",
+    "path_metrics.json": "c3153e1a595c9eb6fb9885772e367da4f8f52356fd26c721abbe4564914c76ac",
+    "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "scores.parquet": "9c0e14913bb8ff73cf0598a8043a85c49e66e8febe733999260541781789d465",
+    "timing.json": "b24837e955a1f9b0724c5119a794f961aa80a5aeba2ee0fd86d757eee9b53414",
+    "validation_scores.parquet": "08cd46af5c08e614e8b611ff8beb6b670df133ce5a55585452648b1e41744e9d"
+  }
+}

@@ -1,0 +1,120 @@
+\unitpage{Primary retrospective result}
+\section{Canonical authentication-only ablations}\label{sec:canonical}
+The registered canonical matrix contains 20 completed runs: four variants and five final seeds. The analysis verifies archived training identity, configuration selection, output hashes, effective mechanism flags and parameter fingerprints. The primary metrics regenerate from saved predictions. Full historical optimizer and cache invocation logs are not all preserved, so this establishes more than a manifest check but less than a fresh independent audit of every training invocation and cost.
+
+\tcap{tab:canonical}{Five-seed means. Test AP is accompanied by between-seed SD; precision, recall and all-alert rate are test metrics at the primary validation threshold.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Variant & Val. AP & Test AP $\pm$ SD & Precision & Recall & Alerts/M \\
+\midrule
+\CanonicalPrimary
+\bottomrule
+\end{tabularx}}
+
+\tcap{tab:canonpaired}{Paired test AP shifts for ablation minus base TGN. Both interval types use 2,000 paired temporal-block and seed replicates.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrll@{}}
+\toprule
+Variant & Mean change & Marginal 95\% interval & Family-wise 95\% bounds \\
+\midrule
+\CanonicalBounds
+\bottomrule
+\end{tabularx}}
+
+The no-edge model had the highest observed mean AP and the fewest alerts at the primary threshold. The marginal interval for its AP change excludes zero, but the prespecified family-wise interval does not. Neither no-time nor no-memory excludes zero on either interval type. An absence of a supported contrast is not evidence that the components are equivalent. In particular, removing the edge channel could change how the objective uses differences between observed and sampled edges; the canonical result does not isolate that channel as the cause of score instability.
+
+\subsection{Operational interpretation}
+The mean base alert rate is 38,178.8/M at the validation target of 1,000/M, versus 748.7/M for no edge features. The second rate is much lower, but that variant detects only .144 of labeled positives on average, with mean precision .03633. Lower workload in isolation is not broad detection. No constrained serving-model selection or production alert cap is inferred from these test rows.
+
+Tables~\ref{tab:canonicalseed} and~\ref{tab:canonsens} expose the variation suppressed by the summary. For example, at the primary budget base TGN emits 19,701 false alerts at seed 42 and 382 at seed 43, though both runs catch two labeled positives. This difference is why pooled mean AP cannot substitute for a seed-level workload audit. Even at the lowest declared budget the base test alert rate is 5,406.1/M on average. The resulting workload concerns are visible without attributing a causal explanation to any one input channel.
+
+\unitpage{Exploratory flow-enabled result}
+\section{Matched expert fusion: a sign reversal}\label{sec:flow}
+All rows use aligned flow-enabled authentication identities on the same retrospective test population. The audited combined seed-42 lineage provides the core methods and four controls; the complete seed-43 continuation provides all seven core methods, and seed 44 has one audited attention-TGN run. Audits check aligned chronological scores, run-completion content identities, frozen selections, the exact-mean arithmetic, and validation-only threshold use.
+
+\tcap{tab:flow}{Flow-enabled comparisons. Each cell is AP / true alerts / false alerts; alert counts use the validation-selected 1,000/M threshold. Recall is true alerts divided by 50. A dash indicates no audited result.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Method & Seed 42 & Seed 43 & Seed 44 \\
+\midrule
+\FlowPrimary
+\bottomrule
+\end{tabularx}}
+
+\textbf{Learned gate versus exact mean.} Hybrid-minus-mean AP changes from $+.000472$ to $-.001696$ across seeds 42 and 43. At the primary threshold, seed 42 gains two true alerts and adds 60 false alerts (4.65\% precision versus 4.96\%). Seed 43 gains two true alerts and adds 12,133 false alerts; hybrid precision is about 0.016\%, compared with no true alerts for the mean. With 250,000 negative-labeled events, the seed-43 hybrid's 12,229 false alerts correspond to 48,916/M negative-labeled events.
+
+\textbf{Mechanism variants.} Removing path inputs decreases AP at seed 42 but increases it at seed 43 relative to the hybrid. The no-sequence arm matches the graph expert's AP and primary counts as expected from its definition. Neither a small change in one seed nor the absence of an observed difference in another establishes whether a context feature generally improves ranking. The extra seed-44 attention result supplies no aligned hybrid--mean contrast.
+
+\textbf{Supervised reference.} Seed-42 XGBoost obtains AP .631668, recall .74 and precision .24342 with 115 false alerts (460/M negative-labeled events). It has training labels and one audited seed. Its within-partition gap matters, but does not show that it transfers to a different label regime, site, or prevalence. The base TGN, rarity, and Isolation Forest results at the primary point are retained, including their zero recall, rather than filtered by performance.
+
+\unitpage{Alert-volume sensitivity}
+\section{Operating-point comparisons across the two aligned pairs}\label{sec:flowthreshold}
+The threshold budgets are selected independently from each method's validation scores. Table~\ref{tab:pairsens} therefore compares operating choices with the same validation target, not equal realized test workloads. The actual counts show why target budget, observed alert rate, false-alert rate, and delay are distinct. The AP comparison in Section~\ref{sec:flow} uses the whole ranking and is unchanged by varying the threshold.
+
+\tcap{tab:pairsens}{Exact-mean and learned-hybrid sensitivity. All/M is total test alerts per million sampled events. Delay is from the first positive to the first true alert and is undefined when none occurs.}
+{\small\begin{tabularx}{\linewidth}{@{}rrXrrrrr@{}}
+\toprule
+Seed & Target/M & Method & TP & FP & Precision & All/M & Delay (s) \\
+\midrule
+\FlowPairSensitivity
+\bottomrule
+\end{tabularx}}
+
+\textbf{Seed 42.} At 100/M neither fusion method catches a labeled positive. At 1,000/M the hybrid catches more positives but has lower precision. At 10,000/M both catch 28; the hybrid emits 504 more false alerts. A threshold change can therefore remove the small recall advantage without reversing the precision gap. These are trade-offs of the evaluated rules, not a new ranking claim.
+
+\textbf{Seed 43.} The 100/M rules miss all 50 positives, yet the hybrid emits 2,281 false alerts versus one for the mean. At the primary point the first of the hybrid's two true alerts occurs 448,471 seconds after the first labeled positive. At 10,000/M the immediate first true alert does not mean the whole period is well covered: both methods produce thousands of false alerts and detect at most 20 labeled positives. The seed-43 hybrid raises 10,470 more false alerts than the mean for one extra detected label at this broader point.
+
+These observations motivate monitoring score distributions and achieved alert burden separately from AP. They do not tell an operator to retune on the test stream, nor prove that sampling, flow coverage or a single model feature caused the instability. A prospective threshold would need validation under the intended collection, labeling and workload conditions. Appendix~\ref{app:flow} reports the full seed-42 budget grid and evidence coverage, including rows not emphasized in this comparison.
+
+\unitpage{Local temporal-graph experiment}
+\section{Corrupted-link features: GPU pilot and CPU replication}\label{sec:tgpilot}
+The 24 November addendum tests a distinct implementation decision: how to construct the feature vector of a sampled negative destination. If $(u,v,t)$ is an observed edge and $v'$ is a selected corrupted destination, copying the observed row retains features computed for $(u,v)$ while asking the model to score $(u,v')$. The recomputation arm instead forms endpoint- and pair-dependent features for $(u,v')$ using the same strict-past state $H_{t^-}$. Features that depend on the observed context remain governed by the declared adapter. No observation or update is invented for the corrupted link.
+
+\begin{equation}
+\begin{aligned}
+  \text{Reused:}&\ (u,v',t,\ x(u,v,t;H_{t^-})),\\
+  \text{Recomputed:}&\ (u,v',t,\ x(u,v',t;H_{t^-})).
+\end{aligned}
+\label{eq:negative}
+\end{equation}
+Both arms share destination draws, exclude real equal-time edges from those draws, and commit state only for genuine observations. The pilot uses the authentication projection, 3,000 selected training rows and 3,064 selected validation rows containing all 52 matched positives. It uses hidden size 32, learning rate .001 and one epoch. This differs from the full-partition canonical and flow protocols; its AP values do not enter either main result table.
+
+\subsection{GPU pilot and same-data CPU replication}
+On the Windows RTX 3050 Laptop GPU with PyTorch 2.11.0+cu128, seed 42 gives AP .076853 for reused features and .190538 for recomputed features. Recorded fit times are 28.994 and 28.860 seconds, respectively, and both saved weight reloads pass the recorded fingerprint check. The subsequent CPU runs use the same validation event IDs and labels; they test seed robustness, not device-level numerical parity or relative performance of CPU and GPU training.
+
+\tcap{tab:cpu}{Windows CPU replications. AP on the shared retrospective case-control validation set; change is recomputed minus reused.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Seed & AP, reused & AP, recomputed & Change \\
+\midrule
+\CpuReplications
+\bottomrule
+\end{tabularx}}
+
+Recomputation improves AP in four of five seeds, with a negative difference of .016515 at seed 46. All ten AP values regenerate from saved predictions. The shared validation cases and one-epoch design support an implementation signal, not five independent test sets or a confirmed replacement model. The local pilot does not access held-out test scores. An expanded evaluation must preserve the sampling and state rules, keep simple controls, and seal a distinct evaluation before claiming a general improvement.
+
+\unitpage{Engineering results}
+\section{Streaming integration, workload and recovery}\label{sec:engresults}
+\textbf{Export parity.} The frozen base-TGN engineering bundle was checked on 4,458 training events in 4,387 timestamp groups. Feature reconstruction error was 0 and maximum score error was $1.19\times10^{-7}$ against a declared $10^{-6}$ float32 tolerance. The check read no labels and did not update learned weights. Bundle parity verifies that the same feature and score calculations can be reproduced; it does not verify useful detection on new domains.
+
+\textbf{Real development events.} One isolated Wazuh 4.9.2 deployment enrolled three endpoint agents and collected five authorized authentication events. The exercise included ordinary login, benign administration, a failed-password control and multi-host account use. A versioned adapter passed these events into the scorer and decisions reached the reader interface. No scenario annotation entered the scored records. All five decisions were in warm-up. This was a development integration exercise, not an independent efficacy evaluation.
+
+\tcap{tab:workloads}{Two separately attributed generated-load measurements: 18,000 events over 30 minutes, paced at 10/s, with 17,000 post-warm-up scoring and SSE observations per run.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Measure & Historical cloud worker & Kaggle notebook \\
+\midrule
+Events scored / final backlog & 18,000 / 0 & 18,000 / 0 \\
+Scoring p50 / p95 / p99 (ms) & .44 / .60 / .97 & 1.11 / 1.28 / 2.12 \\
+Scoring maximum (ms) & 2.31 & 3.52 \\
+Receive-to-SSE p50 / p95 / p99 (s) & 2.365 / 2.615 / 2.677 & 2.461 / 2.991 / 3.306 \\
+Receive-to-SSE maximum (s) & 4.782 & 5.992 \\
+HTTP ingest p95 (ms) & 29.7 & 193.7 \\
+Mean backlog, first / second half & 21.06 / 21.18 & 21.16 / 22.03 \\
+Peak resident set (MiB) & 412.5 & 363.4 \\
+Restart score absolute error & 0 & 0 \\
+\bottomrule
+\end{tabularx}}
+
+Both generated-load runs pass the p95 scoring (250 ms) and receive-to-SSE (5 s) targets, with no extra transition on duplicate delivery. The Kaggle maximum exceeds five seconds. SSE receipt is not browser rendering; the deliberate event-time buffer contributes to message delay. These measurements use eight reported logical CPUs in the historical environment and four in the notebook and should not be read as a hardware-normalized speed advantage or a production capacity measurement.
+
+\textbf{Windows CPU and first render.} A loopback replay of the fixture produces five exact hosted scores (maximum error 0) and the same alert on event 5. Restart and duplicate redelivery preserve decisions, alerts and the state epoch. In a separate 100-event benign load at 10/s, p95 feature-plus-score is 2.385 ms and p95 server receipt to the first browser DOM row is 3.584 s. The two-second allowance is active; all records are within warm-up. Unlike the 30-minute measurements, this endpoint includes a browser row update. It is a short engineering check, not a production performance or detection result.

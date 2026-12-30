@@ -1,0 +1,30 @@
+\unitpage{Appendix / Separate annotation proxy}
+\section{Kev pointer-head annotation-membership probe}\label{app:kevproxy}
+
+This pilot asks whether numeric authentication features predict membership in the
+published LANL annotation set. It is a balanced case-control proxy, not an incident
+or held-out detection test. A missing annotation is not a verified benign label.
+The chronological sample contains 256 training examples and one validation set of
+104 examples: 52 with published annotations and 52 without.
+
+The released Kev model and the tuned variant use the same frozen representation;
+only the supervised pointer head was updated (seed 42, eight epochs, RTX 3050
+laptop GPU). The logistic comparator uses the same saved validation rows. The
+audit matched their ordered event IDs, timestamps and labels, verified input and
+artifact hashes, and recalculated each AP from saved scores.
+
+\tcap{tab:kevproxy}{Average precision for annotation membership on the same 104 validation cases.}
+{\small\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Method & Validation AP \\
+\midrule
+\KevProxyRows
+\bottomrule
+\end{tabularx}}%
+
+Pointer-head tuning improves AP over released Kev in this sample but does not
+match the logistic reference. The balanced sample is not representative of
+deployment prevalence, and the outputs are not calibrated attack probabilities.
+No result here ranks Kev against a TGN, validates incident triage, or changes
+the local prototype's model. The evidence guide identifies the archived scores
+and the separate procedure for reproducing this table.

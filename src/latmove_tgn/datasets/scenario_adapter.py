@@ -175,3 +175,51 @@ def leave_one_technique_out(
         validation=tuple(partitions["validation"]),
         test=tuple(partitions["test"]),
     )
+
+
+def temporal_leave_one_technique_out(
+    events: tuple[ScenarioEvent, ...],
+    held_out_technique: str,
+    *,
+    train_end: int,
+    validation_end: int,
+    known_techniques: tuple[str, ...],
+) -> ScenarioSplit:
+    """Hold one technique to the future test horizon and split by time.
+
+    Known-technique and benign events are assigned chronologically. Every
+    held-out-technique event must fall at or after ``validation_end`` so the
+    resulting partitions stay ordered for causal score-before-observe replay.
+    """
+
+    known = set(known_techniques)
+    partitions: dict[str, list[ScenarioEvent]] = {
+        "train": [],
+        "validation": [],
+        "test": [],
+    }
+    for event in events:
+        if event.is_malicious:
+            if event.technique == held_out_technique:
+                if event.timestamp < validation_end:
+                    raise ValueError(
+                        "held-out technique events must fall after validation_end"
+                    )
+                partitions["test"].append(event)
+                continue
+            if event.technique not in known:
+                continue
+        if event.timestamp < train_end:
+            split = "train"
+        elif event.timestamp < validation_end:
+            split = "validation"
+        else:
+            split = "test"
+        partitions[split].append(event)
+    for rows in partitions.values():
+        rows.sort(key=lambda event: (event.timestamp, event.event_id))
+    return ScenarioSplit(
+        train=tuple(partitions["train"]),
+        validation=tuple(partitions["validation"]),
+        test=tuple(partitions["test"]),
+    )

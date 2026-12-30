@@ -1,0 +1,303 @@
+{
+  "format": "flow-audited-coverage-v1",
+  "scope": "Deduplicated inventory of preserved hosted audits; not a newly evaluated or pooled statistical result",
+  "verified_focused": 19,
+  "registered_focused": 55,
+  "verified_core": 15,
+  "registered_core": 35,
+  "counts_by_model": {
+    "tgn_attn": 3,
+    "gru": 2,
+    "tgn_gru_mean": 2,
+    "star_tgn_hybrid": 2,
+    "star_tgn_hybrid_no_risk": 2,
+    "star_tgn_hybrid_no_path": 2,
+    "star_tgn_hybrid_no_sequence": 2,
+    "tgn": 1,
+    "xgboost_supervised": 1,
+    "rarity": 1,
+    "isolation_forest": 1
+  },
+  "paired_hybrid_mean_seeds": [
+    42,
+    43
+  ],
+  "sources": {
+    "seed42_audit": {
+      "path": "docs/phase2/evidence/notebook-20261115/flow-report-seed42-complete/result-audit.json",
+      "sha256": "9f4964f49aeedab3741d340707fe5fb504785cbc535374d03914a3ffb9527d91"
+    },
+    "seed43_prior_audit": {
+      "path": "docs/phase2/evidence/notebook-20261115/flow-report-s43-slice02/result-audit.json",
+      "sha256": "4c41cae62794c5ea110c58e542452eb7141fef52bed3954707895bca674322a9"
+    },
+    "seed44_slice01": {
+      "path": "docs/phase2/evidence/notebook-20261115/core-s44-slice01/evidence/result-audit.json",
+      "sha256": "8d323ef5f0a9ccfbfa80d73b4fe8612f36854d4ce5dce0626f9cba8203b8e607"
+    },
+    "seed43_slice03": {
+      "path": "docs/phase2/evidence/kaggle-task1-20261124/core-s43-slice03/evidence/result-audit.json",
+      "sha256": "67c25f698842bb602ec8ccaab14f840e41a6910df3d176c7bc1c755ef8da436b"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "tgn_attn-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "8cf853562a4076dfa168086fe714a3abb332fa8f67bd13639e5f04d9c8218952"
+    },
+    {
+      "run_id": "gru-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "4a836fb2ddcebc216a3aa98eeafc02be0b3b3f4b7180629749fefd16402a3c74"
+    },
+    {
+      "run_id": "tgn_gru_mean-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "aeed9ca2ca65b4046fe4c190b90b2545ca496b98fb0d7c27132b6790aef5971b"
+    },
+    {
+      "run_id": "star_tgn_hybrid-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "7d4ec09303ff95a17b3121bd62d05f0c95d9e46fbe8276cebae442d1eef39cff"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_risk-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "2f01815f9726bed988118b9aab9722279fd94e927db68d7617588cc1d3553a3f"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_path-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "76886e1b6c3767f6135698ba427cd073bd983b9466f4cae67b08903be180d513"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_sequence-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "6208bd279290297e8e5274f082dff5235cf7d10ad82469eaab43a4969c429e31"
+    },
+    {
+      "run_id": "tgn-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "8ac3115675b6174926705d34e363bbd1529e07768ecc6916e8643f9f1ca557b6"
+    },
+    {
+      "run_id": "xgboost_supervised-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "6fd3af7234a240d4efeb832886dd29d0fcd1639635f9ee894eef3744ec4dfd9f"
+    },
+    {
+      "run_id": "rarity-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "68e289b1a47853ec81c8c28144809cd9cd7831c071aea7be58448f3e2e07bfb4"
+    },
+    {
+      "run_id": "isolation_forest-s42",
+      "state": "verified",
+      "source": "seed42_audit",
+      "complete_sha256": "9c082a74d0104d85543fce1075e2eaeb93a0f58b3809ff2bd1bad908f7f9f452"
+    },
+    {
+      "run_id": "tgn_attn-s43",
+      "state": "verified",
+      "source": "seed43_slice03",
+      "complete_sha256": "22816b50d8c316dae244d1b921209339d3d15fa490d5edd3595f80dc2ac2687c"
+    },
+    {
+      "run_id": "gru-s43",
+      "state": "verified",
+      "source": "seed43_slice03",
+      "complete_sha256": "a4b5ef5aadd85b586fe0079aad956cc2ca517797d81232ba44851c9127768ff5"
+    },
+    {
+      "run_id": "tgn_gru_mean-s43",
+      "state": "verified",
+      "source": "seed43_slice03",
+      "complete_sha256": "e041a5f2bd25d53b1f0aa69700b25b0de4fca7bb1e5d81fc4ca5d5a9d2beb189"
+    },
+    {
+      "run_id": "star_tgn_hybrid-s43",
+      "state": "verified",
+      "source": "seed43_slice03",
+      "complete_sha256": "de392aad6dcba3ec740bf24b895bb0d1570a4efdda40dbd8b755174496df4a21"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_risk-s43",
+      "state": "verified",
+      "source": "seed43_slice03",
+      "complete_sha256": "e275c21ff1bb64fca4bd993b79f793aabef479de0a04c4abe5cec035129e9d01"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_path-s43",
+      "state": "verified",
+      "source": "seed43_slice03",
+      "complete_sha256": "9852fbcff198ff31e29ae09788e5f8428695ff5c657d7a177c790514d64ba25e"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_sequence-s43",
+      "state": "verified",
+      "source": "seed43_slice03",
+      "complete_sha256": "1402658b56d52d41978a5f05d8453ba38cf864ebd752315dbdd0c2620b721706"
+    },
+    {
+      "run_id": "tgn-s43",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "xgboost_supervised-s43",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "rarity-s43",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "isolation_forest-s43",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn_attn-s44",
+      "state": "verified",
+      "source": "seed44_slice01",
+      "complete_sha256": "f418e55d266fa35a17f30d55463879c3094006bff7a70bbc4b803e8c31a88bc6"
+    },
+    {
+      "run_id": "gru-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn_gru_mean-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_risk-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_path-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_sequence-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "xgboost_supervised-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "rarity-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "isolation_forest-s44",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn_attn-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "gru-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn_gru_mean-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_risk-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_path-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_sequence-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "xgboost_supervised-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "rarity-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "isolation_forest-s45",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn_attn-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "gru-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn_gru_mean-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_risk-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_path-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "star_tgn_hybrid_no_sequence-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "tgn-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "xgboost_supervised-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "rarity-s46",
+      "state": "not_yet_audited"
+    },
+    {
+      "run_id": "isolation_forest-s46",
+      "state": "not_yet_audited"
+    }
+  ]
+}

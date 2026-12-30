@@ -5,8 +5,8 @@ import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Temporal Lateral Movement Lab",
-  description: "Local replay and comparison UI for reproducible temporal-graph experiments",
+  title: "Lateral Movement Watch",
+  description: "Live lateral-movement demo and LANL research comparison lab",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

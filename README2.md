@@ -1,5 +1,7 @@
 # README 2 — Codebase Map & Implementation Inventory
 
+For the current **Tracepoint analyst application**, use [Start-Tracepoint.cmd](Start-Tracepoint.cmd) and the [operations architecture and walkthrough](docs/phase2/mentor-workbench.md). The dashboard and API described below are the separate historical research tools.
+
 This document explains **what every folder contains** and **what has actually
 been implemented**, folder by folder. It complements `README.md` (which covers
 the research summary and how to run the pipeline).

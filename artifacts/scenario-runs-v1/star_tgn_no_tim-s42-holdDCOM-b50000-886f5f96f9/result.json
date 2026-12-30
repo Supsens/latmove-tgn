@@ -1,0 +1,22 @@
+{
+  "run_id": "star_tgn_no_tim-s42-holdDCOM-b50000-886f5f96f9",
+  "model_name": "star_tgn_no_tim",
+  "seed": 42,
+  "held_out_technique": "DCOM",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.5899598598480225,
+  "test_event_count": 670,
+  "test_path_count": 30,
+  "alert_count": 36,
+  "path_count": 3,
+  "average_precision": 0.263422773838101,
+  "precision": 0.1388888888888889,
+  "recall": 0.04424778761061947,
+  "f1": 0.06711409395973154,
+  "false_alerts_per_million": 55655.296229802516,
+  "scenario_detection_rate": 0.06666666666666667,
+  "true_edge_coverage": 0.02654867256637168,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.06666666666666667,
+  "first_alert_delay_seconds": 64.0
+}

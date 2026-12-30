@@ -1,0 +1,48 @@
+{
+  "scenario_run_count": 168,
+  "v1_present": true,
+  "v2_present": true,
+  "star_recall": {
+    "count": 24,
+    "mean": 0.01388888888888889,
+    "std": 0.019453069170725493,
+    "min": 0.0,
+    "max": 0.06666666666666667,
+    "ci95": [
+      0.006944444444444444,
+      0.020833333333333332
+    ]
+  },
+  "tgn_recall": {
+    "count": 24,
+    "mean": 0.02361111111111111,
+    "std": 0.023008435056211664,
+    "min": 0.0,
+    "max": 0.06666666666666667,
+    "ci95": [
+      0.015277777777777779,
+      0.03333333333333333
+    ]
+  },
+  "G1": {
+    "status": "fail",
+    "detail": "star_tgn mean 0.0139 CI [0.0069, 0.0208] vs tgn mean 0.0236 CI [0.0153, 0.0333] (n=24/24)"
+  },
+  "G2": {
+    "status": "fail",
+    "detail": "SDR star 0.0139 vs tgn 0.0236; TEC star 0.0070 vs tgn 0.0124"
+  },
+  "G3": {
+    "status": "pass",
+    "detail": "star_tgn mean 0.0139 (n=24) vs star_tgn_no_rps mean 0.0000 (n=12)"
+  },
+  "g4_star_sources": [
+    "star_tgn-s42-b10-228a334020",
+    "star_tgn-s43-b10-0de30537e0",
+    "star_tgn-s44-b10-6e13c546ec"
+  ],
+  "G4": {
+    "status": "fail",
+    "detail": "LANL AP star_tgn mean 0.0552 (n=3) vs gru mean 0.1065 CI [0.0941, 0.1190]"
+  }
+}

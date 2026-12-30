@@ -4,13 +4,18 @@ import {
   comparisonListSchema,
   eventListSchema,
   pathListSchema,
+  riskTrailSchema,
   runListSchema,
   runSummarySchema,
+  scenarioRunListSchema,
+  scenarioSummarySchema,
   type ComparisonRow,
   type EventRecord,
   type PathRecord,
+  type RiskTrail,
   type RunInfo,
   type RunSummary,
+  type ScenarioRunInfo,
 } from "@/lib/contracts";
 import { eventWindowQuery } from "@/lib/time";
 
@@ -74,6 +79,24 @@ export function getComparison(): Promise<ComparisonRow[]> {
   return request("/api/v1/results/comparison", comparisonListSchema);
 }
 
+export function getScenarioRuns(): Promise<ScenarioRunInfo[]> {
+  return request("/api/v1/scenario/runs", scenarioRunListSchema);
+}
+
+export function getScenarioResult(runId: string): Promise<Record<string, unknown>> {
+  const schema = z.record(z.string(), z.unknown());
+  return request(`/api/v1/scenario/runs/${encodeURIComponent(runId)}/result`, schema);
+}
+
+export function getScenarioRiskTrail(runId: string): Promise<RiskTrail> {
+  return request(`/api/v1/scenario/runs/${encodeURIComponent(runId)}/risk-trail`, riskTrailSchema);
+}
+
+export function getScenarioSummary(name = "metrics.csv"): Promise<Record<string, string>[]> {
+  const query = new URLSearchParams({ name });
+  return request(`/api/v1/scenario/summary?${query.toString()}`, scenarioSummarySchema);
+}
+
 export const runtimeSchema = z.object({
   cuda_available: z.boolean(),
   device: z.string(),
@@ -89,4 +112,20 @@ export function getRuntime(): Promise<RuntimeInfo> {
 export function streamUrl(runId: string, limit = 500): string {
   const query = new URLSearchParams({ limit: String(limit) });
   return `${API_BASE}/api/v1/runs/${encodeURIComponent(runId)}/stream?${query.toString()}`;
+}
+
+export async function postDemo(path: "/reset" | "/attack" | "/tick"): Promise<Record<string, unknown>> {
+  const response = await fetch(`${API_BASE}/api/v1/demo${path}`, { method: "POST", cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Demo API returned ${response.status}`);
+  }
+  return response.json() as Promise<Record<string, unknown>>;
+}
+
+export async function getDemoState(): Promise<Record<string, unknown>> {
+  const response = await fetch(`${API_BASE}/api/v1/demo/state`, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Demo API returned ${response.status}`);
+  }
+  return response.json() as Promise<Record<string, unknown>>;
 }

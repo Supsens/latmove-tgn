@@ -1,0 +1,462 @@
+{
+  "ages_browser.json": {
+    "sha256": "22b0b130b983c85f0c8e133aaa1dd4a0ad4b975b282296b21675de7c3370bc88",
+    "source": "research/atlas_retention/mechanism/browser.json"
+  },
+  "ages_contrasts.csv": {
+    "sha256": "8973c38e44254c652002a1576aae9bd7a91637b13aa34e2947e1a7fa7679b7ae",
+    "source": "research/atlas_retention/mechanism/contrasts.csv"
+  },
+  "ages_summary.csv": {
+    "sha256": "d391ca7c1c9879c1e3d0302f09c5f97a09680f4a94084a59b7db0d1dff7bbcc7",
+    "source": "research/atlas_retention/mechanism/summary.csv"
+  },
+  "blocks.csv": {
+    "sha256": "c6e1f5ff0165129360f411dcfb0e2e1745a29ebaa9e081ab502f54ff725534ff",
+    "source": "research/tracepoint_atlas/results/blocks.csv"
+  },
+  "broader.csv": {
+    "sha256": "34688c4235a0317789106e436382e1284889122b780792671ff75ae307e4f4e8",
+    "source": "paper/journal-integrated/evidence/historical/lanl_flow/matched_full.csv"
+  },
+  "budget.csv": {
+    "sha256": "af32890cee5ffa30ac981343c3f08905bcc717e928d8d960a33e0f01d4c04f45",
+    "source": "research/atlas_events/budget.csv"
+  },
+  "budget.json": {
+    "sha256": "869bdbcbee8fed552d7b070702c4a039032f6cf4d9ee24b93a677291652a74fc",
+    "source": "research/atlas_events/budget.json"
+  },
+  "capacity.csv": {
+    "sha256": "62262034a5d9dfe145de988e2b2e800d60f529333126ebc09ef4e40e52ade6b5",
+    "source": "Rebuilt with replay.py from the two compressed family ledgers"
+  },
+  "capacity_cells.csv": {
+    "sha256": "fa7366a5c3376948a3ee835f253e893686a46c8a2ce7eceaadd7693fe8895785",
+    "source": "Rebuilt with replay.py from the two compressed family ledgers"
+  },
+  "cells.csv": {
+    "sha256": "ef14e28050bf43f199c330c9df9165ab43eae5cbd473987438e4fe958299e68d",
+    "source": "research/atlas_families/results/cells.csv"
+  },
+  "common_ranks.csv": {
+    "sha256": "b7bba98456f8fb34cbd23a7ca89ad14bed35869771145fe737eb29d3a5eb2858",
+    "source": "research/atlas_events/common_ranks.csv"
+  },
+  "confirmation.csv": {
+    "sha256": "048776289f26a1a62a9d5ec0dd24c554359f3b52a157f8ea0abce4e07dc0097c",
+    "source": "paper/journal-integrated/evidence/observed/study-confirm/comparison.csv"
+  },
+  "context.py": {
+    "sha256": "8815c6af0f75e8736de831cdcf52eed59054b5331b9b383bbae1202f9bbb2ed1",
+    "source": "research/atlas_families/context.py"
+  },
+  "context_cells.csv": {
+    "sha256": "a4083928fab9d24057381ac97834a94160524196f70bb9a8177c1253d070b80f",
+    "source": "research/atlas_families/results/context_cells.csv"
+  },
+  "context_models.csv": {
+    "sha256": "afa74b122fcecc287aea6cdd1ce15d9f39429b10c7750219e45566d2ace488e1",
+    "source": "research/atlas_families/results/context_models.csv"
+  },
+  "coverage.json": {
+    "sha256": "07688adf69c35dd2f97c451ba32fec78f8a1e43e4d8e6b91b7d6568ce0bbaefe",
+    "source": "paper/journal-integrated/evidence/observed/lanl/summary.json"
+  },
+  "current_only.csv": {
+    "sha256": "24061bb4ba70fc99dcd7246d0b5d4b3c00a583bb3573a5b012ff7b63e3ea5183",
+    "source": "research/atlas_events/current_only.csv"
+  },
+  "curves.csv": {
+    "sha256": "fc5ff49c49117eeaa8f55ec60577a8b6f32cec89ad6225947a96f3531f4a9d77",
+    "source": "research/tracepoint_atlas/results/curves.csv"
+  },
+  "cycles.csv": {
+    "sha256": "c7fb9fc2f42ba9d3460a09626eb9433807e06c5c8f5b7ce8731d0f8d822329f5",
+    "source": "research/tracepoint_atlas/results/cycles.csv"
+  },
+  "decoder_coefficients.csv": {
+    "sha256": "b679fab76b2e3e79b8e1dae480c0e92b677c649a803ccbbc0057425165b77dda",
+    "source": "research/atlas_decoder/results/coefficients.csv"
+  },
+  "decoder_diagnostics.csv": {
+    "sha256": "51b68f70c8de9d19e3f5f5eea8bafa80491f86ff71a6186149fd6ab2a4d1388c",
+    "source": "research/atlas_decoder/results/diagnostics.csv"
+  },
+  "decoder_events.csv": {
+    "sha256": "0505d30894aebe1ade6c74223557bf720145499d89320eb550e5d4271bc7d298",
+    "source": "research/atlas_decoder/results/events.csv"
+  },
+  "decoder_queues.csv": {
+    "sha256": "f6bace98f7d362ec47212ff996271271574c8add8aae013dba0f6ded4afdc897",
+    "source": "research/atlas_decoder/results/queues.csv"
+  },
+  "decoder_summary.csv": {
+    "sha256": "3403adfaeb231921a6e170c89da6961595b6c8f8e46c706d7dd8430196f7bce5",
+    "source": "research/atlas_decoder/results/summary.csv"
+  },
+  "example.json": {
+    "sha256": "97b2ec134ef0f479533638107398be56372cd6bbe2ee72084f1b6c3d2d5a080d",
+    "source": "Three records and their pairings. File names and input hashes are embedded."
+  },
+  "exchange_assignment.csv": {
+    "sha256": "3a7122d704dea83b024c76deeb906bae6975193aaf78b95b821d3bdc2b4dc0c4",
+    "source": "research/atlas_exchange/results/assignment.csv"
+  },
+  "exchange_stages.csv": {
+    "sha256": "e627315aa8c66e7055ef35521e84cc2a39a0063390f8835c2a94d315da502726",
+    "source": "research/atlas_exchange/results/stages.csv"
+  },
+  "external_group_coverage.csv": {
+    "sha256": "92f20eb4d25cf3bd9c2684d903ffdb89034b867d58a4253ee3f485b9fd89c939",
+    "source": "research/atlas_public/group_coverage.csv"
+  },
+  "external_history_patterns.csv": {
+    "sha256": "c8bd68c6ac8d8c5e94d73dcd2b777ce3cb4deaef28d64af86cc587a01dc06541",
+    "source": "research/atlas_external_history/results/patterns.csv"
+  },
+  "external_history_summary.json": {
+    "sha256": "52b8209ffa6690608472acfabc8554e73d7faadcbd2aedadd6a39b47ec800712",
+    "source": "research/atlas_external_history/results/summary.json"
+  },
+  "external_ranks.json.gz": {
+    "sha256": "3c29a791f67e1eb4aac87de48f560662abf6afb073f2478894b677c91394b73c",
+    "source": "research/atlas_public/ranks.json.gz"
+  },
+  "external_receipt.json": {
+    "sha256": "2765a4295e1f5fb3decd20dcf2db5cf81ed2fda5e8c5ab62c1741775e614faba",
+    "source": "research/atlas_public/receipt.json"
+  },
+  "external_runs.csv": {
+    "sha256": "474a86bf5f49abd4ed64cd3f0810a5ec4241bb2c0377a0c96377b42e6b2e958f",
+    "source": "research/atlas_public/runs.csv"
+  },
+  "external_transfer.json": {
+    "sha256": "e669cfa7c8cc35cd8b78bb5255417599793349e039f3909121eaa83530003f0d",
+    "source": "research/atlas_public/transfer.json"
+  },
+  "external_verify.py": {
+    "sha256": "c0c3891c3389c5521bd1eb62f38aa924e6caec204d004cf240f97d27fc134644",
+    "source": "research/atlas_public/verify.py"
+  },
+  "families.csv": {
+    "sha256": "8fff252018699ecb047bab1182dec68745f3654984936557c8b4d8663c2c69fd",
+    "source": "research/atlas_families/results/families.csv"
+  },
+  "fast.csv": {
+    "sha256": "7a646e1f90356989a34b7e3990de6c21c92812c1ef26970cd88bbfd318d8ab92",
+    "source": "paper/journal-integrated/evidence/observed/study/comparison.csv"
+  },
+  "fit.json": {
+    "sha256": "e0acb807a67f138e7e83c03fe2371d99b0cb5c7350d0b03c1990be58bde5d70d",
+    "source": "paper/journal-integrated/evidence/observed/fit/development-receipt.json"
+  },
+  "full.json": {
+    "sha256": "ef4f3c479bc06d5b5713481335cb6b4ddde1ed398392f5517b9c305ed2226113",
+    "source": "paper/journal-integrated/evidence/observed/fit/path-model.json"
+  },
+  "identity_diagnostic.csv": {
+    "sha256": "9645409c50a16fb70e7bf55ed9f1d90a5139ba9d1b287ae311a4a311650b9f56",
+    "source": "research/atlas_families/results/identity_diagnostic.csv"
+  },
+  "joint_examples.json": {
+    "sha256": "3f915a0fb50db762536dc51b6d3f6034f4b7231d478841f611241c0b65ba25d1",
+    "source": "research/atlas_joint/joint.json"
+  },
+  "joint_metrics.csv": {
+    "sha256": "4d3f6f30aa113b6c3c75d6f358b3bdeaf9789f30da4bba0107fc64b47fc0579f",
+    "source": "research/atlas_joint/results/metrics.csv"
+  },
+  "joint_receipt.json": {
+    "sha256": "6ca8fc9747879c310fe77b095b654a13db372b3950776b5819738329068c5b29",
+    "source": "research/atlas_joint/results/receipt.json"
+  },
+  "lanl_audit.json": {
+    "sha256": "e36c3f77e0133548335f9da51b9816aa360a82d552ef7ff8b28735dd3c7c413c",
+    "source": "research/atlas_lanl/audit.json"
+  },
+  "lanl_coverage.csv": {
+    "sha256": "f227ffa8ed4e6a6a0eb426ced1657aced534a1f070e286daea8b98a2f8c6f86c",
+    "source": "research/atlas_lanl/coverage.csv"
+  },
+  "lanl_historical.csv": {
+    "sha256": "847baeaa6df914eb4d6ea104b2c04b7b2a8d20ee90c67e166568ce95ddbd7db7",
+    "source": "research/atlas_lanl/historical.csv"
+  },
+  "lanl_historical_means.csv": {
+    "sha256": "b21bef3fe61e79c6919bac2e744e229024b3228ce685fdf435994b2f35ec7fbe",
+    "source": "research/atlas_lanl/historical_means.csv"
+  },
+  "lanl_models.csv": {
+    "sha256": "f6b23897372458ebf7b05ce42010c93e4e6b9f8fcca6867c20bb95e2543ab385",
+    "source": "research/atlas_lanl/models.csv"
+  },
+  "lanl_receipt.json": {
+    "sha256": "f2ba4df4780ca8119b95296c547809e3cc0e0cfa70bda147f08d4cc263f97177",
+    "source": "research/atlas_lanl/receipt.json"
+  },
+  "local-model.json": {
+    "sha256": "3dd6dc44289c3a595c7f73696a5601cda7461b0c3e9ee3a176557c50d4c28336",
+    "source": "research/tracepoint_atlas/results/local-model.json"
+  },
+  "models.csv": {
+    "sha256": "ba5c151f92bc30540776de651ab642470cfe137aa444bb16933785aaea00c86d",
+    "source": "research/atlas_families/results/models.csv"
+  },
+  "novelty_paired.csv": {
+    "sha256": "e6e19d4330ba7c6ee3c17c5d60646a4f0cd980e132d361478270b525d3398a5d",
+    "source": "research/atlas_novelty/results/paired.csv"
+  },
+  "novelty_rules.csv": {
+    "sha256": "fc7624ac9923c1646382b6515cc96c8016c2430ff71047887c04974ed038bb67",
+    "source": "research/atlas_novelty/results/rules.csv"
+  },
+  "novelty_stability.csv": {
+    "sha256": "3c8fa614230e617fe26206f0d58049d65a81d7a8e62b625b9e89f9f7b20cf243",
+    "source": "research/atlas_novelty/results/stability.csv"
+  },
+  "novelty_summary.csv": {
+    "sha256": "afab0031987bcb77944c32121c73c68593e873081ce0f79e5b0575adde266251",
+    "source": "research/atlas_novelty/results/summary.csv"
+  },
+  "novelty_support.csv": {
+    "sha256": "073c224155f7e6752d2427aad698301d8617a4272d528dabc935fa4bd6bf64ca",
+    "source": "research/atlas_novelty/results/support.csv"
+  },
+  "overlap.csv": {
+    "sha256": "8741db36d74340e1e38f3527a9f5248268d8caa8b06a7c817c1ac2e69edfcaa4",
+    "source": "research/atlas_events/overlap.csv"
+  },
+  "paired.csv": {
+    "sha256": "ba8f3dc84b3ad605d75b903c205a0b96fd28dfe63b54461d42e44d1155cc33b2",
+    "source": "research/tracepoint_atlas/results/paired.csv"
+  },
+  "paired_confirmation.csv": {
+    "sha256": "a8486cd1fe9fc5cefda246eaade356fae50e10e5c1095fa92625b99771d4a676",
+    "source": "paper/journal-integrated/evidence/observed/study-confirm/paired.csv"
+  },
+  "paired_ranks.csv": {
+    "sha256": "b1791813bf837a37051cffd4c05793956f9e8e6f28de633007420e91e16391c6",
+    "source": "Rebuilt with joint_ranks.py and the joint test predictions"
+  },
+  "prefix_workload.csv": {
+    "sha256": "5f364737053e3d42b99cbd429b931ad7e1f6c2b3260287a65fc18a76b3dd316b",
+    "source": "research/atlas_events/prefix_workload.csv"
+  },
+  "principals.json": {
+    "sha256": "d223dabc3c1b30ba5b98e604171e8ae7c20632cd45e2c67de0f130b07f698ab6",
+    "source": "research/atlas_families/results/principals.json"
+  },
+  "protocol.json": {
+    "sha256": "2ff69ce63d18b8e17a4e5ca281868d2ca5ebb5fb3d1e5bbd9ae215dec06a7f22",
+    "source": "paper/journal-integrated/evidence/replication/protocol.json"
+  },
+  "provenance.json": {
+    "sha256": "6500a6290de0d33f3c8a114e69c22f2caa97523b2c851ec1e33c19a6212b8cc7",
+    "source": "paper/journal-integrated/evidence/replication/provenance.json"
+  },
+  "receipt.json": {
+    "sha256": "34d0e449762dc603ff26c0013a5887ff39d516917233920d1230aad1778b815f",
+    "source": "research/atlas_events/receipt.json"
+  },
+  "references.csv": {
+    "sha256": "cf1924bd7ac79f6a595b2532822def46cadf618941b998b0df3b340a44e6a6f3",
+    "source": "research/atlas_families/results/references.csv"
+  },
+  "replication.csv": {
+    "sha256": "e9b12603256ac97ba2b712768cd5fd47a17d09cfc08941c43ca82d313798cd6a",
+    "source": "paper/journal-integrated/evidence/replication/blocks.csv"
+  },
+  "replication_boundary.csv": {
+    "sha256": "0144c162d36004a2142bdea1f4335838ad930d6fa033eb8b17b3c0435b29980b",
+    "source": "research/atlas_replication/results/boundary.csv"
+  },
+  "replication_coverage.csv": {
+    "sha256": "ff49d590f0d21ca0115a9ca45e1c6f4056bb1059bdf3812a15f7f57f11f3d898",
+    "source": "research/atlas_replication/results/coverage.csv"
+  },
+  "replication_fits.csv": {
+    "sha256": "125f29a1caff6d8dc3c2ccebcd352c0a5fb2e45bef999a5bbab16faf37169483",
+    "source": "research/atlas_replication/results/fits.csv"
+  },
+  "replication_means.csv": {
+    "sha256": "eb96bfaec907b334f1fef613f9c2dd861bd6fe3d7954f5045053ad3edc753ca2",
+    "source": "research/atlas_replication/results/means.csv"
+  },
+  "replication_paired.csv": {
+    "sha256": "609907c717657602d171346e5bd09c2dae55395da9ec944bcd4e408a2a8c066e",
+    "source": "research/atlas_replication/results/paired.csv"
+  },
+  "report.py": {
+    "sha256": "249351c943a7482826190c7917458425a790653108a6bb4d51f36d6505f18e53",
+    "source": "research/atlas_families/report.py"
+  },
+  "retention_ages.csv": {
+    "sha256": "82754596558ba30e29a668f787e96a3486accee7531459fb71e1eb71d550a95e",
+    "source": "research/atlas_retention/results/ages.csv"
+  },
+  "retention_history.csv": {
+    "sha256": "7201f22371610247ec029bd58014c7509496b73170cfd33e778d594d310a3f5e",
+    "source": "research/atlas_retention/results/history.csv"
+  },
+  "retention_runs.csv": {
+    "sha256": "288ca7e4ea1c7843c989c4671d32261510538eea85a667e5c6d9b488815e955c",
+    "source": "research/atlas_retention/results/runs.csv"
+  },
+  "retention_summary.json": {
+    "sha256": "da2575d71e93f0cea6842b9a74efc961c5ba93dcbbf608c5420dd1094040c0fb",
+    "source": "research/atlas_retention/results/summary.json"
+  },
+  "retention_support.csv": {
+    "sha256": "8c035c86feb9a38aae5786b5330c1a42bc396f347986461cccb50e3e49cb75bd",
+    "source": "research/atlas_retention/results/support.csv"
+  },
+  "rpc0.json": {
+    "sha256": "279dd1f901f71987f3accc68e8e183170fc397987f8b5e44c03ce0e63352947d",
+    "source": "paper/journal-integrated/evidence/public/alibaba_rpc.json"
+  },
+  "rpc12.json": {
+    "sha256": "e30dc946b439d7bdca463d0d9b4ff919d1da6ddee3e0fa3af58f6ceab2300467",
+    "source": "paper/journal-integrated/evidence/public/alibaba_followup.json"
+  },
+  "rpc_design.json": {
+    "sha256": "5c064585253a2a156f7a3d08043d5a9287e06f8ccaf8d59de81f0245a6603361",
+    "source": "paper/journal-integrated/evidence/public/alibaba_followup_protocol.json"
+  },
+  "rpc_stages.json": {
+    "sha256": "c48c9f9f030df0811382971c131a18ce0693188c3359a312a395cfcc1af2c387",
+    "source": "paper/journal-integrated/evidence/public/alibaba_attrition.json"
+  },
+  "seeds.csv": {
+    "sha256": "51defdfbd0196298bca07bc4f744205c99b11b2c29f8adac6d58756422c70bca",
+    "source": "research/atlas_families/results/seeds.csv"
+  },
+  "sensitivity_coverage.json": {
+    "sha256": "63720b72d38a07302d63c1d1c1c7a05b7b5165988bdf12671ac88c54b7f012be",
+    "source": "research/atlas_joint/exposure/coverage.json"
+  },
+  "sensitivity_paired.csv": {
+    "sha256": "c74413e1b202402279deaae2d14454af883d322e85781769fb7985e5604f90d6",
+    "source": "research/atlas_stress/results/paired.csv"
+  },
+  "sensitivity_route.csv": {
+    "sha256": "7e5c803bff673196d97a6b94743271f205cf93801c85ddf7f3e477626e6a6932",
+    "source": "research/atlas_route/ledger.csv"
+  },
+  "sensitivity_route.json": {
+    "sha256": "b20b156d45d6032cc05fa44595d37e3cbeed7755337226caf21df2f88c19d77c",
+    "source": "research/atlas_route/summary.json"
+  },
+  "sensitivity_stream.json": {
+    "sha256": "b0759f21707de6d8b62db65a3b76eef980d4b87fe7f853cb63e461332dde93e3",
+    "source": "research/atlas_stream/summary.json"
+  },
+  "sensitivity_stress.csv": {
+    "sha256": "bb778859a68f4b0f2a655154ad8f2e4513462fbcda2d1055e741313f02660350",
+    "source": "research/atlas_stress/results/summary.csv"
+  },
+  "simulation.json": {
+    "sha256": "fe592703ad5ea45e2b1ed228f047ae56ad641320ae777db86b67b34e35abda55",
+    "source": "paper/journal-integrated/evidence/continuity/synthetic_receipt.json"
+  },
+  "slow.csv": {
+    "sha256": "51da374a209c98263a5f355f36886fab7458d93f11e754574e74520c5bce0eb6",
+    "source": "paper/journal-integrated/evidence/observed/study-slow/comparison.csv"
+  },
+  "source_control.csv": {
+    "sha256": "05924dcd174227fca19fe640193f5c2ec6ba6e2d9dde497fe49b467f67badfe6",
+    "source": "research/atlas_events/source_control.csv"
+  },
+  "source_hosts.csv": {
+    "sha256": "4aa447f814fa183401e7075e698c8e3e037be1d8bc9464a41425aa48ae19b836",
+    "source": "research/atlas_events/source_hosts.csv"
+  },
+  "static_exposure.csv": {
+    "sha256": "8296b8f48121371047d1fd19961300cf17940cb6ab2759e14e09c65803906c0f",
+    "source": "research/atlas_static/results/exposure.csv"
+  },
+  "static_generator.csv": {
+    "sha256": "493ed619984be8d1e2c360c7609aea29ba27bbc85fcde0b4db744e96bfd0848e",
+    "source": "research/atlas_static/results/generator.csv"
+  },
+  "static_models.csv": {
+    "sha256": "7c87802d5928a52ee3f0ab0b37bd7e0bec7fa84fef53819046bbc3ff667ae5a7",
+    "source": "research/atlas_static/results/models.csv"
+  },
+  "static_negatives.csv": {
+    "sha256": "cf3477625ac1fa2b1159911a67564be7bf56db57d3e0600c1f94d48b224f752c",
+    "source": "research/atlas_static/results/negatives.csv"
+  },
+  "summary.json": {
+    "sha256": "8d3d31b2943e94b44d9697706f5e38d6dcbcfa7578640a13414fa92c84232bfc",
+    "source": "research/tracepoint_atlas/results/summary.json"
+  },
+  "supervised.csv": {
+    "sha256": "2a57d49d794056827b5cdad401ad27a475a60a2d9564ac8c34394e132f564124",
+    "source": "paper/journal-integrated/evidence/historical/supervised_shadow/comparison.csv"
+  },
+  "synthetic.csv": {
+    "sha256": "3f4c55a152f92efc2731cf059c6db12e6cb501ff8d5dc3c053d40d30369f1e36",
+    "source": "paper/journal-integrated/evidence/continuity/synthetic_budgets.csv"
+  },
+  "tagged_ranks.csv": {
+    "sha256": "33165da8b37a54150e67df74f594cdaf9b153bc9537a2cc32a5e308e320f80df",
+    "source": "research/atlas_events/tagged_ranks.csv"
+  },
+  "terminals.csv": {
+    "sha256": "3cf11a56455534775d5f069d185a903ed170b0a4a034b7487256e897a3b6b0be",
+    "source": "paper/journal-integrated/evidence/observed/lanl/terminals.csv"
+  },
+  "ties.csv": {
+    "sha256": "20706a34df7b1a354d3335e0129f2314dac49edaa535ec5f84a663a2037a25b1",
+    "source": "research/tracepoint_atlas/results/ties.csv"
+  },
+  "timing.csv": {
+    "sha256": "f5572dcd6fadd6dcaf028e50bf855d46098077962129d5b4a7ac9e2907640804",
+    "source": "research/tracepoint_atlas/results/timing.csv"
+  },
+  "transfer.csv": {
+    "sha256": "391b48249f4ff5d051bd18d20b0efb22c648e2be0216ad9ef941bde0c03faca7",
+    "source": "research/tracepoint_atlas/results/transfer.csv"
+  },
+  "transfer_blocks.csv": {
+    "sha256": "661cb8603f135ed7fc99eb941f6d95cbbdadb195446043a27025b468b5a5d0c5",
+    "source": "research/tracepoint_atlas/results/transfer_blocks.csv"
+  },
+  "unraveled_cohorts.csv": {
+    "sha256": "5c49a92ed5995e360df61fa6256c12de17eaa4ecf098d3ef21b50d7c60331482",
+    "source": "research/atlas_unraveled/results/cohorts.csv"
+  },
+  "unraveled_counts.csv": {
+    "sha256": "c92c3d721ee662823fba2d53ca1e3fca99fb6fc181730a22fe4b1b3163dd4982",
+    "source": "research/atlas_unraveled/results/counts.csv"
+  },
+  "unraveled_files.csv": {
+    "sha256": "d6e1f06b66bff26e59922ccc3ee76fb454f74e752ca9f7c10a326d6eec6f66df",
+    "source": "research/atlas_unraveled/results/files.csv"
+  },
+  "unraveled_retention.json": {
+    "sha256": "c87e3a4e39b9157c1cdca2d83dfcba531cb7c930eab411f25956e05538b13358",
+    "source": "research/atlas_unraveled/retention/results/summary.json"
+  },
+  "unraveled_runs.csv": {
+    "sha256": "16139277b373b64a611680287947b1037a7a11146bac12f00889feebad269b55",
+    "source": "research/atlas_unraveled/results/runs.csv"
+  },
+  "unraveled_summary.json": {
+    "sha256": "c154ac1dd3cd062309acb9d94416e7fb4a153c4e6dfe58fb7ea9cd707dfe9a4c",
+    "source": "research/atlas_unraveled/results/summary.json"
+  },
+  "v1.json.gz": {
+    "sha256": "7473646e1dbb14499805dcbc83b5d238088e162ec4e04b467934e79a646a069b",
+    "source": "research/atlas_families/results/v1.json.gz"
+  },
+  "v2.json.gz": {
+    "sha256": "1bfbbebcfa842bfa74c2df34c2dbe0a68b990e49edc8010d58c01bee8fa0d2a9",
+    "source": "research/atlas_families/results/v2.json.gz"
+  },
+  "verify.py": {
+    "sha256": "0d45e3f980d6a38222a82a1851e5f9894e822fd7c4e9973a479f88b2fe5fe47b",
+    "source": "research/atlas_events/verify.py"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "temporal-shadow-v1",
+  "model_sha256": "78ac5a52b6a1fb9949534a91ace2f908881cda51d814bca4c59a35a9e61bf021",
+  "auth_vocab": [
+    "?",
+    "kerberos",
+    "microsoft_authentication_pack",
+    "microsoft_authentication_packa",
+    "microsoft_authentication_packag",
+    "microsoft_authentication_package",
+    "microsoft_authentication_package_",
+    "microsoft_authentication_package_v",
+    "microsoft_authentication_package_v1",
+    "microsoft_authentication_package_v1_",
+    "microsoft_authentication_package_v1_0",
+    "negotiate",
+    "ntlm"
+  ],
+  "logon_vocab": [
+    "?",
+    "batch",
+    "cachedinteractive",
+    "interactive",
+    "network",
+    "networkcleartext",
+    "newcredentials",
+    "remoteinteractive",
+    "service",
+    "unlock"
+  ],
+  "threshold": 0.7659397125244141,
+  "threshold_semantics": "inclusive",
+  "history_slots": 4,
+  "hidden_width": 32,
+  "current": "one-hot auth (OOV first), one-hot logon (OOV first), failure, self_loop",
+  "history": "last four strictly earlier incident edges per endpoint; each message=current+signed prior role+log1p(age_seconds)/log1p(86400); sum masked shared MLP / 4",
+  "roles": "previously source +1; previously destination -1; prior self loop 0, once",
+  "normalization": "strip and casefold categories, exact opaque endpoints; no learned continuous scaling",
+  "use": "research shadow only; not calibrated probabilities or verified incidents"
+}

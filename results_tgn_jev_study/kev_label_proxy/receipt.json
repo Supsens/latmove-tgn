@@ -1,0 +1,13 @@
+{
+  "scope": "public annotation membership, retrospective and case-control",
+  "label_zero": "missing a published positive annotation, actual attack status unknown",
+  "seed": 42,
+  "training_observations": 256,
+  "validation_observations": 104,
+  "logistic_validation_ap": 0.9655520105355557,
+  "sha256": {
+    "logistic_validation.parquet": "68dd22da3d08d03173678c8d7c2485786334c1ca64c8a2ed03d06e391e7bded8",
+    "train.jsonl": "596edce992a6f0a7cdbde9d65b7c2613a2a718b9165d65dc4bf0a00ecc5267e3",
+    "validation.jsonl": "0fd249a25f8ef7d93b75b40fec0a423f66263162dc92bf23ef04db9ddcddbf49"
+  }
+}

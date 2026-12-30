@@ -120,11 +120,11 @@ class CausalFeatureState:
                         event.timestamp,
                     ),
                     self._unique_recent(
-                        self.source_recent[event.source_host],
+                        self.source_recent.get(event.source_host, ()),
                         event.timestamp,
                     ),
                     self._unique_recent(
-                        self.destination_recent[event.destination_host],
+                        self.destination_recent.get(event.destination_host, ()),
                         event.timestamp,
                     ),
                     float(failures / total) if total else 0.0,

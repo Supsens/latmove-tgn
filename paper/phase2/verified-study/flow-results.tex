@@ -1,0 +1,36 @@
+\tablecap{Verified flow results. Each cell is test AP / true alerts / false alerts at the validation-selected 1,000/M threshold (AP itself is threshold-free). Recall is true alerts divided by 50. An em dash means no audited result.}\label{tab:flow}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Method & Seed 42 & Seed 43 & Seed 44 \\
+\midrule
+Attention-TGN & .016255 / 13 / 566 & .000366 / 0 / 14,616 & .001232 / 0 / 2,535 \\
+GRU & .011733 / 6 / 284 & .007646 / 2 / 492 & --- \\
+Exact expert mean & .022882 / 14 / 268 & .002558 / 0 / 96 & --- \\
+Learned hybrid & .023353 / 16 / 328 & .000862 / 2 / 12,229 & --- \\
+Hybrid, no risk & .023300 / 16 / 327 & .000876 / 2 / 12,252 & --- \\
+Hybrid, no path & .022923 / 16 / 335 & .000962 / 3 / 8,800 & --- \\
+Hybrid, no sequence & .016255 / 13 / 566 & .000366 / 0 / 14,616 & --- \\
+\midrule
+Base TGN & .001871 / 0 / 776 & --- & --- \\
+Pair rarity & .000309 / 0 / 0 & --- & --- \\
+Isolation Forest & .001504 / 0 / 55 & --- & --- \\
+\midrule
+XGBoost (supervised) & .631668 / 37 / 115 & --- & --- \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Fusion reverses.} Hybrid-minus-mean AP is $+.000472$ at seed 42 and $-.001696$ at seed 43. At 1,000/M, the hybrid adds two true alerts in each seed, with 60 extra false alerts at seed 42 (precision 4.65\% versus 4.96\%) and 12,133 at seed 43 (precision 0.016\%; mean has no true alerts). The seed-43 hybrid takes 448,471 seconds from the first labeled positive to its first true alert, versus zero seconds at seed 42. Removing path inputs raises AP at seed 43 but lowers it at seed 42; no-sequence matches the graph expert by design.
+
+\textbf{Supervised result.} The separate XGBoost run at seed 42 has AP .631668, recall .74, and precision .2434, with 115 false alerts (460/M negative-labeled events). It uses training labels and has no cross-seed estimate in this set. Neither the large within-partition gap nor the low false-alert count is a claim about an unlabeled deployment population.
+
+\tablecap{Audited coverage. Numerators count unique model--seed runs. Denominators are seven core and eleven focused methods per seed.}\label{tab:coverage}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+Matrix & Seed 42 & Seed 43 & Seed 44 & Seed 45 & Seed 46 & Total \\
+\midrule
+Core & 7/7 & 7/7 & 1/7 & 0/7 & 0/7 & 15/35 \\
+Focused & 11/11 & 7/11 & 1/11 & 0/11 & 0/11 & 19/55 \\
+\bottomrule
+\end{tabularx}}
+
+Only two seeds have aligned hybrid/mean pairs. Five-seed uncertainty, matched authentication-only flow benefit, and hybrid superiority remain unsupported. See the appendix for artifact identities and omitted-run dispositions.

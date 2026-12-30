@@ -1,0 +1,334 @@
+{
+  "coverage": [
+    {
+      "split": "train",
+      "day": 0,
+      "rows": 6392,
+      "tags": 0,
+      "direct": 544,
+      "directTags": 0,
+      "historyOnly": 1482,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "train",
+      "day": 1,
+      "rows": 7483,
+      "tags": 10,
+      "direct": 697,
+      "directTags": 0,
+      "historyOnly": 1945,
+      "historyOnlyTags": 2
+    },
+    {
+      "split": "train",
+      "day": 2,
+      "rows": 6451,
+      "tags": 15,
+      "direct": 594,
+      "directTags": 0,
+      "historyOnly": 1790,
+      "historyOnlyTags": 4
+    },
+    {
+      "split": "train",
+      "day": 3,
+      "rows": 5604,
+      "tags": 0,
+      "direct": 500,
+      "directTags": 0,
+      "historyOnly": 1503,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "train",
+      "day": 4,
+      "rows": 5753,
+      "tags": 0,
+      "direct": 516,
+      "directTags": 0,
+      "historyOnly": 1571,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "train",
+      "day": 5,
+      "rows": 7847,
+      "tags": 21,
+      "direct": 713,
+      "directTags": 3,
+      "historyOnly": 2175,
+      "historyOnlyTags": 7
+    },
+    {
+      "split": "train",
+      "day": 6,
+      "rows": 7939,
+      "tags": 3,
+      "direct": 689,
+      "directTags": 0,
+      "historyOnly": 2149,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "train",
+      "day": 7,
+      "rows": 8042,
+      "tags": 1,
+      "direct": 262,
+      "directTags": 0,
+      "historyOnly": 1454,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "train",
+      "day": 8,
+      "rows": 8184,
+      "tags": 261,
+      "direct": 274,
+      "directTags": 22,
+      "historyOnly": 1482,
+      "historyOnlyTags": 69
+    },
+    {
+      "split": "train",
+      "day": 9,
+      "rows": 7590,
+      "tags": 5,
+      "direct": 328,
+      "directTags": 0,
+      "historyOnly": 1434,
+      "historyOnlyTags": 4
+    },
+    {
+      "split": "train",
+      "day": 10,
+      "rows": 6154,
+      "tags": 0,
+      "direct": 188,
+      "directTags": 0,
+      "historyOnly": 997,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "train",
+      "day": 11,
+      "rows": 5870,
+      "tags": 0,
+      "direct": 185,
+      "directTags": 0,
+      "historyOnly": 934,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "train",
+      "day": 12,
+      "rows": 8536,
+      "tags": 207,
+      "direct": 276,
+      "directTags": 18,
+      "historyOnly": 1265,
+      "historyOnlyTags": 46
+    },
+    {
+      "split": "train",
+      "day": 13,
+      "rows": 8753,
+      "tags": 75,
+      "direct": 272,
+      "directTags": 7,
+      "historyOnly": 1188,
+      "historyOnlyTags": 12
+    },
+    {
+      "split": "validation",
+      "day": 14,
+      "rows": 17895,
+      "tags": 25,
+      "direct": 575,
+      "directTags": 1,
+      "historyOnly": 2431,
+      "historyOnlyTags": 4
+    },
+    {
+      "split": "validation",
+      "day": 15,
+      "rows": 16209,
+      "tags": 26,
+      "direct": 372,
+      "directTags": 0,
+      "historyOnly": 1980,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "validation",
+      "day": 16,
+      "rows": 14062,
+      "tags": 0,
+      "direct": 391,
+      "directTags": 0,
+      "historyOnly": 1665,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "validation",
+      "day": 17,
+      "rows": 12004,
+      "tags": 0,
+      "direct": 295,
+      "directTags": 0,
+      "historyOnly": 1186,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "validation",
+      "day": 18,
+      "rows": 11942,
+      "tags": 0,
+      "direct": 311,
+      "directTags": 0,
+      "historyOnly": 1199,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "validation",
+      "day": 19,
+      "rows": 11776,
+      "tags": 0,
+      "direct": 303,
+      "directTags": 0,
+      "historyOnly": 1169,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "validation",
+      "day": 20,
+      "rows": 16164,
+      "tags": 1,
+      "direct": 364,
+      "directTags": 0,
+      "historyOnly": 1457,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 21,
+      "rows": 30220,
+      "tags": 4,
+      "direct": 661,
+      "directTags": 0,
+      "historyOnly": 2537,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 22,
+      "rows": 28000,
+      "tags": 1,
+      "direct": 671,
+      "directTags": 0,
+      "historyOnly": 2529,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 23,
+      "rows": 26422,
+      "tags": 0,
+      "direct": 142,
+      "directTags": 0,
+      "historyOnly": 1083,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 24,
+      "rows": 22199,
+      "tags": 0,
+      "direct": 0,
+      "directTags": 0,
+      "historyOnly": 227,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 25,
+      "rows": 21996,
+      "tags": 0,
+      "direct": 0,
+      "directTags": 0,
+      "historyOnly": 89,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 26,
+      "rows": 29632,
+      "tags": 26,
+      "direct": 0,
+      "directTags": 0,
+      "historyOnly": 306,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 27,
+      "rows": 30703,
+      "tags": 9,
+      "direct": 3,
+      "directTags": 0,
+      "historyOnly": 205,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 28,
+      "rows": 30409,
+      "tags": 2,
+      "direct": 0,
+      "directTags": 0,
+      "historyOnly": 150,
+      "historyOnlyTags": 0
+    },
+    {
+      "split": "test",
+      "day": 29,
+      "rows": 30469,
+      "tags": 8,
+      "direct": 0,
+      "directTags": 0,
+      "historyOnly": 111,
+      "historyOnlyTags": 0
+    }
+  ],
+  "summary": [
+    {
+      "model": "joint-42",
+      "originalAP": 0.6533899812905242,
+      "maskedAP": 0.6534829623534629,
+      "removed": 0,
+      "added": 1,
+      "changed": 8714,
+      "maxDelta": 0.3186652911826968
+    },
+    {
+      "model": "joint-43",
+      "originalAP": 0.6629610818820766,
+      "maskedAP": 0.662049153310863,
+      "removed": 1,
+      "added": 2,
+      "changed": 8714,
+      "maxDelta": 0.4608336640521884
+    },
+    {
+      "model": "joint-44",
+      "originalAP": 0.6448708821191622,
+      "maskedAP": 0.6450288549477213,
+      "removed": 1,
+      "added": 0,
+      "changed": 8714,
+      "maxDelta": 0.29002025723457336
+    }
+  ],
+  "sha": "1bf4f1d779265cd8014275252d796d109ba464fc3271f693bcbb102a4ecd7b83"
+}

@@ -1,0 +1,8 @@
+model,panel_events,panel_positives,panel_average_precision,training_information
+xgboost_supervised,1050,50,0.9429764808981146,Fully supervised XGBoost
+fixed_xgb_tgn,1050,50,0.835838497380691,Contains supervised XGBoost
+logistic_matched_11,1050,50,0.7700034200614219,256 fit examples; 11 auth features
+logistic_supervised_33,1050,50,0.6759361943414843,100598 fit examples; 33 auth/flow features
+tgn,1050,50,0.3127033967768048,Archived base TGN
+kev_tuned,1050,50,0.30278257941237285,256 fit examples; 11 auth features; frozen backbone
+kev_released,1050,50,0.08138012408046567,Released head; no LANL fit

@@ -28,4 +28,4 @@ experiment:
   max_epochs: 5
   patience: 2
   bootstrap_samples: 200
-feature_version: causal-case-control-v2
+feature_version: causal-case-control-v3

@@ -1,0 +1,193 @@
+[{"stream_name":"stderr","time":10.925939894999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.926086281,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.926117161,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.926124427,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.774515337,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.774551655,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.77455792,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.774562822,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":42.511072006,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":42.511126412,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":42.511137148,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.511140497,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.511143554,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.511146668,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.511149682,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.51115261,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.511155454,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.71389097,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":42.713927529,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":42.713933639,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.713938254,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.713942714,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.71394718,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.713953429,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.713978687,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.713981959,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.713984842,"data":"\n"}
+,{"stream_name":"stderr","time":42.713987479,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":42.713990502,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":42.713993468,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.713996383,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.713999245,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.714002048,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.714004951,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.714007804,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.71401063,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":53.267685097,"data":"Note: switching to '6b719c3c3f367295f6ef336f4f751cf5ff970abc'.\n"}
+,{"stream_name":"stderr","time":53.267720959,"data":"\n"}
+,{"stream_name":"stderr","time":53.267727458,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":53.267732960000004,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":53.267737789,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":53.267742948,"data":"\n"}
+,{"stream_name":"stderr","time":53.267747513,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":53.267752648,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":53.267757478,"data":"\n"}
+,{"stream_name":"stderr","time":53.267762027,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":53.267767717,"data":"\n"}
+,{"stream_name":"stderr","time":53.267772575,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":53.267777747,"data":"\n"}
+,{"stream_name":"stderr","time":53.267782607,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":53.267787489,"data":"\n"}
+,{"stream_name":"stderr","time":53.267792623,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":53.26779786,"data":"\n"}
+,{"stream_name":"stderr","time":53.471698716,"data":"Note: switching to '6b719c3c3f367295f6ef336f4f751cf5ff970abc'.\n"}
+,{"stream_name":"stderr","time":53.471725178,"data":"\n"}
+,{"stream_name":"stderr","time":53.471731457,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":53.471746768,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":53.4717512,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":53.471755386,"data":"\n"}
+,{"stream_name":"stderr","time":53.471759262,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":53.471763375,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":53.471767785,"data":"\n"}
+,{"stream_name":"stderr","time":53.471771582,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":53.471776072,"data":"\n"}
+,{"stream_name":"stderr","time":53.471779981,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":53.471783971,"data":"\n"}
+,{"stream_name":"stderr","time":53.471787768,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":53.471791758,"data":"\n"}
+,{"stream_name":"stderr","time":53.471795604,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":53.471799825,"data":"\n"}
+,{"stream_name":"stderr","time":53.471803566,"data":"\n"}
+,{"stream_name":"stderr","time":53.471807405,"data":"Note: switching to '6b719c3c3f367295f6ef336f4f751cf5ff970abc'.\n"}
+,{"stream_name":"stderr","time":53.471811478,"data":"\n"}
+,{"stream_name":"stderr","time":53.471816082,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":53.47182081,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":53.471825529,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":53.471829557,"data":"\n"}
+,{"stream_name":"stderr","time":53.471833514,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":53.471838081,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":53.471842165,"data":"\n"}
+,{"stream_name":"stderr","time":53.471845997,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":53.471850123,"data":"\n"}
+,{"stream_name":"stderr","time":53.471853925,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":53.471857764,"data":"\n"}
+,{"stream_name":"stderr","time":53.471861551,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":53.471865338,"data":"\n"}
+,{"stream_name":"stderr","time":53.471869208,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":53.471873467,"data":"\n"}
+,{"stream_name":"stdout","time":56.945558832,"data":"Found existing installation: torchao 0.10.0\n"}
+,{"stream_name":"stdout","time":57.031662058,"data":"Uninstalling torchao-0.10.0:\n"}
+,{"stream_name":"stdout","time":57.148139052,"data":"Found existing installation: torchao 0.10.0\n"}
+,{"stream_name":"stdout","time":57.148166201,"data":"Uninstalling torchao-0.10.0:\n"}
+,{"stream_name":"stdout","time":57.480910924,"data":"  Successfully uninstalled torchao-0.10.0\n"}
+,{"stream_name":"stdout","time":57.683562797,"data":"  Successfully uninstalled torchao-0.10.0\n"}
+,{"stream_name":"stderr","time":88.335119691,"data":"\rFetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":88.486243014,"data":"\rFetching 3 files:  33%|███▎      | 1/3 [00:00\u003c00:00,  5.64it/s]\rFetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":88.48629972,"data":"\rFetching 3 files:  33%|███▎      | 1/3 [00:00\u003c00:00,  5.64it/s]\n"}
+,{"stream_name":"stderr","time":88.486304813,"data":"\rFetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":88.928496755,"data":"\rFetching 3 files:  33%|███▎      | 1/3 [00:00\u003c00:00,  5.64it/s]\rFetching 3 files:  67%|██████▋   | 2/3 [00:00\u003c00:00,  4.37it/s]\rFetching 3 files:  67%|██████▋   | 2/3 [00:00\u003c00:00,  4.37it/s]\n"}
+,{"stream_name":"stderr","time":92.425784253,"data":"\rFetching 3 files:  67%|██████▋   | 2/3 [00:00\u003c00:00,  4.37it/s]\rFetching 3 files: 100%|██████████| 3/3 [00:04\u003c00:00,  1.81s/it]\rFetching 3 files: 100%|██████████| 3/3 [00:04\u003c00:00,  1.38s/it]\n"}
+,{"stream_name":"stderr","time":92.627896529,"data":"\rFetching 5 files:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rFetching 3 files: 100%|██████████| 3/3 [00:04\u003c00:00,  1.81s/it]\rFetching 3 files: 100%|██████████| 3/3 [00:04\u003c00:00,  1.38s/it]\n"}
+,{"stream_name":"stderr","time":92.627934057,"data":"\rFetching 5 files:   0%|          | 0/5 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":92.62794009,"data":"\rFetching 3 files: 100%|██████████| 3/3 [00:04\u003c00:00,  1.81s/it]\rFetching 3 files: 100%|██████████| 3/3 [00:04\u003c00:00,  1.38s/it]\n"}
+,{"stream_name":"stderr","time":92.85150457,"data":"\rFetching 5 files:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rFetching 5 files:  20%|██        | 1/5 [00:00\u003c00:00,  5.70it/s]\rFetching 5 files:  20%|██        | 1/5 [00:00\u003c00:00,  5.70it/s]\n"}
+,{"stream_name":"stderr","time":93.1501975,"data":"\rFetching 5 files:  20%|██        | 1/5 [00:00\u003c00:00,  5.70it/s]\rFetching 5 files:  80%|████████  | 4/5 [00:00\u003c00:00,  8.79it/s]\rFetching 5 files:  80%|████████  | 4/5 [00:00\u003c00:00,  8.79it/s]\n"}
+,{"stream_name":"stderr","time":109.793820629,"data":"\rFetching 5 files:  80%|████████  | 4/5 [00:00\u003c00:00,  8.79it/s]\rFetching 5 files: 100%|██████████| 5/5 [00:17\u003c00:00,  4.77s/it]\rFetching 5 files: 100%|██████████| 5/5 [00:17\u003c00:00,  3.46s/it]\n"}
+,{"stream_name":"stderr","time":109.900435466,"data":"\rFetching 5 files: 100%|██████████| 5/5 [00:17\u003c00:00,  4.77s/it]\rFetching 5 files: 100%|██████████| 5/5 [00:17\u003c00:00,  3.46s/it]\n"}
+,{"stream_name":"stderr","time":109.900477682,"data":"\n"}
+,{"stream_name":"stderr","time":109.900483965,"data":"\rFetching 5 files: 100%|██████████| 5/5 [00:17\u003c00:00,  4.77s/it]\rFetching 5 files: 100%|██████████| 5/5 [00:17\u003c00:00,  3.46s/it]\n"}
+,{"stream_name":"stderr","time":128.268742156,"data":"\rLoading weights:   0%|          | 0/320 [00:00\u003c?, ?it/s]\rLoading weights:  70%|███████   | 224/320 [00:00\u003c00:00, 2232.73it/s]\rLoading weights: 100%|██████████| 320/320 [00:00\u003c00:00, 2248.17it/s]\n"}
+,{"stream_name":"stderr","time":128.329021799,"data":"\rLoading weights:   0%|          | 0/320 [00:00\u003c?, ?it/s]\rLoading weights:  70%|███████   | 224/320 [00:00\u003c00:00, 2232.73it/s]\rLoading weights: 100%|██████████| 320/320 [00:00\u003c00:00, 2248.17it/s]\n"}
+,{"stream_name":"stderr","time":128.329064155,"data":"\n"}
+,{"stream_name":"stderr","time":128.329068239,"data":"\rLoading weights:   0%|          | 0/320 [00:00\u003c?, ?it/s]\rLoading weights:  70%|███████   | 224/320 [00:00\u003c00:00, 2232.73it/s]\rLoading weights: 100%|██████████| 320/320 [00:00\u003c00:00, 2248.17it/s]\n"}
+,{"stream_name":"stderr","time":133.191673833,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":133.313109631,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":133.397149379,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":133.397230641,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":133.397246478,"data":"\n"}
+,{"stream_name":"stderr","time":133.397251001,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":133.397255807,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":272.604390718,"data":"Completed 16 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":272.814155524,"data":"Completed 16 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":411.056197927,"data":"Completed 32 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":411.274262936,"data":"Completed 32 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":549.960507708,"data":"Completed 48 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":550.168962688,"data":"Completed 48 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":689.425542813,"data":"Completed 64 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":689.633607074,"data":"Completed 64 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":829.731532039,"data":"Completed 80 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":829.940343417,"data":"Completed 80 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":970.093372649,"data":"Completed 96 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":970.301501384,"data":"Completed 96 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1110.003423978,"data":"Completed 112 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1110.210680668,"data":"Completed 112 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1249.740607627,"data":"Completed 128 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1249.947810759,"data":"Completed 128 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1389.63233623,"data":"Completed 144 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1389.839183296,"data":"Completed 144 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1530.419566584,"data":"Completed 160 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1530.630386846,"data":"Completed 160 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1672.020310001,"data":"Completed 176 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1672.236002779,"data":"Completed 176 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1813.767130815,"data":"Completed 192 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1813.978686643,"data":"Completed 192 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1955.301666166,"data":"Completed 208 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":1955.510844445,"data":"Completed 208 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2096.028979147,"data":"Completed 224 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2096.239373614,"data":"Completed 224 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2236.13040271,"data":"Completed 240 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2236.34361821,"data":"Completed 240 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2376.527324004,"data":"Completed 256 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2376.734651824,"data":"Completed 256 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2518.876164441,"data":"Completed 272 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2519.084746295,"data":"Completed 272 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2660.287557057,"data":"Completed 288 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2660.495803551,"data":"Completed 288 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2801.308728775,"data":"Completed 304 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2801.521071666,"data":"Completed 304 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2942.832650001,"data":"Completed 320 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":2943.042320184,"data":"Completed 320 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3083.838442302,"data":"Completed 336 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3084.046256732,"data":"Completed 336 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3224.631560791,"data":"Completed 352 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3224.840898903,"data":"Completed 352 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3366.197925517,"data":"Completed 368 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3366.410684178,"data":"Completed 368 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3508.415684401,"data":"Completed 384 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3508.627347508,"data":"Completed 384 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3651.613731702,"data":"Completed 400 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3651.823348308,"data":"Completed 400 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3793.90044886,"data":"Completed 416 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3794.110301959,"data":"Completed 416 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3935.316567373,"data":"Completed 432 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":3935.524790754,"data":"Completed 432 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4077.831542761,"data":"Completed 448 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4078.043265144,"data":"Completed 448 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4219.30284759,"data":"Completed 464 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4219.513688419,"data":"Completed 464 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4361.61637329,"data":"Completed 480 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4361.867073271,"data":"Completed 480 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4503.358636349,"data":"Completed 496 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4503.569359436,"data":"Completed 496 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4643.954581511,"data":"Completed 512 of 512 fixed rows\n"}
+,{"stream_name":"stdout","time":4644.160434003,"data":"Completed 512 of 512 fixed rows\n"}
+,{"stream_name":"stderr","time":4650.204386828,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4650.204454163,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4650.427997519,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4650.428054925,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4651.540265261,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4651.648975187,"data":"[NbConvertApp] Writing 19698 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4655.034178296,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4655.718697182,"data":"[NbConvertApp] Writing 305106 bytes to __results__.html\n"}
+]

@@ -1,0 +1,38 @@
+{
+  "provider": "kaggle",
+  "status": "passed",
+  "scope": "source syntax, generated notebook syntax, fatal lint and branch-integrity tests; no research/model execution",
+  "source_files": {
+    "runtime/__init__.py": "f9bd8c307720ae9f97247d6a727e58eea22d92f44080fd955ab96d3b528e1481",
+    "runtime/portable/__init__.py": "d3f07b4179b2cfc83315ca82bdd4f6fd9455610281d0047e73194aea447d3260",
+    "runtime/portable/artifacts.py": "952925a9af1e57c6488ba63da80a7ccb81133dab2a098b2dece7b00b549dd414",
+    "runtime/portable/merge_flow.py": "bf76eca8040a42c09e684a451b79ff961f85d3d35bdc71b900d68fec625cc630",
+    "runtime/portable/report_flow.py": "1002b787829b00942fbf9cd493442017282b3105060a130e69f21d29c49e7153",
+    "scripts/package_flow_branches.py": "95bb4c63933f768fd0aedd9d21f79cfe70379af11c832fe402163e4be6f3c271",
+    "scripts/prepare_portable_notebook.py": "8ca9f0385792a3b455d8e35504adfc90a90504c03d5d070f0ee795bd660961b5",
+    "scripts/prepare_notebook_paper.py": "dec6fb581876c20e9aa2001446202fbf79f57ab41669a6a035e686b7b2ad654b",
+    "scripts/publish_notebook_paper.py": "65a97d296854bf193320c3dcf7a00d7a29b9c6f4dbccb2b34040b9be7c5381ec",
+    "tests/phase2/test_flow_branches.py": "13696e22291ec6f6dfb14737b532c60b6b62801884b539b6b165af45c2e4ed93",
+    "prepared-notebook.ipynb": "30c1d3df2b02a594d058c93172ce6bb8d9d195ce094a2c88bf4f79dffcf2ec4b"
+  },
+  "files": {
+    "lint.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "pytest.log": "a3743b2a379a4c611aab88f2dd4a717b1f18ae345d3b524353c6daddbbda95ef",
+    "prepared-notebook.ipynb": "30c1d3df2b02a594d058c93172ce6bb8d9d195ce094a2c88bf4f79dffcf2ec4b",
+    "pytest.xml": "5d22d6fe01279337a3a14ddcf25b88500c3440140fde17ac7edd0e38b42d2371",
+    "runtime/__init__.py": "f9bd8c307720ae9f97247d6a727e58eea22d92f44080fd955ab96d3b528e1481",
+    "scripts/prepare_portable_notebook.py": "8ca9f0385792a3b455d8e35504adfc90a90504c03d5d070f0ee795bd660961b5",
+    "scripts/publish_notebook_paper.py": "65a97d296854bf193320c3dcf7a00d7a29b9c6f4dbccb2b34040b9be7c5381ec",
+    "scripts/package_flow_branches.py": "95bb4c63933f768fd0aedd9d21f79cfe70379af11c832fe402163e4be6f3c271",
+    "scripts/prepare_notebook_paper.py": "dec6fb581876c20e9aa2001446202fbf79f57ab41669a6a035e686b7b2ad654b",
+    "tests/phase2/test_flow_branches.py": "13696e22291ec6f6dfb14737b532c60b6b62801884b539b6b165af45c2e4ed93",
+    "tests/phase2/.pytest_cache/CACHEDIR.TAG": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+    "tests/phase2/.pytest_cache/.gitignore": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+    "tests/phase2/.pytest_cache/README.md": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+    "tests/phase2/.pytest_cache/v/cache/nodeids": "3c09157040dc75df09f4393a7b3c7cab2f2043eb8613fa7b518a4d732cb63f42",
+    "runtime/portable/__init__.py": "d3f07b4179b2cfc83315ca82bdd4f6fd9455610281d0047e73194aea447d3260",
+    "runtime/portable/merge_flow.py": "bf76eca8040a42c09e684a451b79ff961f85d3d35bdc71b900d68fec625cc630",
+    "runtime/portable/report_flow.py": "1002b787829b00942fbf9cd493442017282b3105060a130e69f21d29c49e7153",
+    "runtime/portable/artifacts.py": "952925a9af1e57c6488ba63da80a7ccb81133dab2a098b2dece7b00b549dd414"
+  }
+}

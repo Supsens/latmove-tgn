@@ -1,0 +1,13 @@
+dataset,grade,model,operating_point,shifts,eligible_events,candidates,ranked_routes,documented_references,excluded_failed,completed_references,first_hop_observable,all_hops_observable,order_observable,generated_exact,ranked_exact,reviewed_exact,reviewed_first_route_start,path_reviews,unmatched_reviews,reviewed_exact_recall,reviewed_given_order_recall
+picodomain,public_host_time_auth,pair_rarity,retrospective_shift_top5,9,1678,38736,36,1,0,1,1,0,0,0,0,0,0,28,28,0.0,
+picodomain,public_host_time_auth,history_xgb,retrospective_shift_top5,9,1678,38736,36,1,0,1,1,0,0,0,0,0,0,28,28,0.0,
+picodomain,public_host_time_auth,tgnn,retrospective_shift_top5,9,1678,38736,36,1,0,1,1,0,0,0,0,0,0,28,28,0.0,
+picodomain,public_host_time_auth,tgnn_xgb_stack,retrospective_shift_top5,9,1678,38736,36,1,0,1,1,0,0,0,0,0,0,28,28,0.0,
+picodomain_transport,public_host_time_tcp_only,pair_rarity,retrospective_shift_top5,9,3517,103502,166,1,0,1,1,1,1,0,0,0,0,39,39,0.0,0.0
+picodomain_transport,public_host_time_tcp_only,history_xgb,retrospective_shift_top5,9,3517,103502,166,1,0,1,1,1,1,0,0,0,0,39,39,0.0,0.0
+picodomain_transport,public_host_time_tcp_only,tgnn,retrospective_shift_top5,9,3517,103502,166,1,0,1,1,1,1,0,0,0,0,39,39,0.0,0.0
+picodomain_transport,public_host_time_tcp_only,tgnn_xgb_stack,retrospective_shift_top5,9,3517,103502,166,1,0,1,1,1,1,0,0,0,0,39,39,0.0,0.0
+authchain_v2_control,synthetic_event_id,pair_rarity,retrospective_shift_top5,1,1176,40117,38211,120,19,101,101,101,101,101,99,0,0,5,5,0.0,0.0
+authchain_v2_control,synthetic_event_id,history_xgb,retrospective_shift_top5,1,1176,40117,38211,120,19,101,101,101,101,101,98,0,0,5,5,0.0,0.0
+authchain_v2_control,synthetic_event_id,tgnn,retrospective_shift_top5,1,1176,40117,38211,120,19,101,101,101,101,101,99,0,0,5,5,0.0,0.0
+authchain_v2_control,synthetic_event_id,tgnn_xgb_stack,retrospective_shift_top5,1,1176,40117,38211,120,19,101,101,101,101,101,98,0,0,5,5,0.0,0.0

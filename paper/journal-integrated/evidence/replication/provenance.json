@@ -1,0 +1,39 @@
+{
+  "design": {
+    "research/journal_replication/protocol.json": "2ff69ce63d18b8e17a4e5ca281868d2ca5ebb5fb3d1e5bbd9ae215dec06a7f22",
+    "research/journal_replication/run.py": "816c12df13cd78202caacc75b8878bf2a6cebf70ad5d17d012798625b904fc90",
+    "scripts/observed_auth_capture.py": "ffe111c1998cb9a4229989e18403dff0580955e627626f15b7d198218c6422c7",
+    "scripts/observed_auth_replay.py": "cf8d531ac5557427071ff412836e66f81aca0000072b661bc4f5420ba1273512",
+    "scripts/observed_path_fit.py": "a0735a8341aa2b14e1ca94502269ca3c13e61ca0332292d39450ff23622b6e99",
+    "artifacts/observed-edition/path-model.json": "ef4f3c479bc06d5b5713481335cb6b4ddde1ed398392f5517b9c305ed2226113"
+  },
+  "capture_manifests": {
+    "batch-00": "917a8aceb2509a09816781100b47994b79912bcd29ae84b698d3eb6e59731041",
+    "batch-01": "f286ad03c10b9147a6b82e6ac501006c62995d30dc835db824c845ef6b83f77f",
+    "batch-02": "ad657f53405b42352a2a495299c3b576412dba2eaac303775da172f0d30d77b6",
+    "batch-03": "3e5315cb8fcd8e9f1b02836a2c9e90de0d3e8536f70e57ac6066586c46283aa4",
+    "batch-04": "98556eba060b61544c712225044ac22fd7e29b9b1938bfdcaa08b73375432eea",
+    "batch-05": "69b2f0a14058e3b4dfa4e5dad785d3b44102384f28877469c713f9ee5a2a6f14",
+    "batch-06": "9f97cf0cfb3b0d8b6b3ef137f1482080d29eccabdacadefaa009b9be897b7e44",
+    "batch-07": "89f19e387606a28f9685027d9a07eb59d58a0937b2e990ea0634c6b20a6df8ca",
+    "batch-08": "4ce246d1c4201b5b5608f59b60dc0758eaac7e9df9cab5ef9af45fa2302c64b4",
+    "batch-09": "d44096ecbcb04f9ef22093711a6f070a22b76c79392d32bdc63226567921f3cc",
+    "batch-10": "66d866df61f66c8e11eb7ad26c7d03b00e1d71bea423c020bfdfaba3fe53ea5d",
+    "batch-11": "52e54744e208804a21b878125bde9770a2246f8b1fa2fedf4df90b7a8952ca91",
+    "batch-12": "1a0423212be9a5a085b46ded5ce7f6096cfc05b00b61d96ad768073b89e37acb",
+    "batch-13": "4ace935ad2e8fedc1a7bb1bbfed908a3583da47f1f5fa6c22945ab8fb9321fec",
+    "batch-14": "780770c97ac09e780325e7fec08804872838343c6498796506cb7d8806025c4f",
+    "batch-15": "ea49e12bf8107424254bc55d02ca9622a6caff9700b484331dfec6793c7baef8"
+  },
+  "scoring": {
+    "candidates.csv": "07f3e9931aed4ad6e89d37c9560093dc833e5dfd8bdbe19eae2d0a00e1ceb236",
+    "queues.csv": "7df5c5e89c0443c978135f09182a427a22759dd608a2d097dc2d695dd2767a8a",
+    "seal.json": "1612d35f463ebadda20170886f8d7edb5689459774f700bc2623b87cdac221b9",
+    "all-occurrences.csv": "d3c4bcbbb1832c17be4625ec86811d092a54de54b969780b778a1d54a8bbfba0"
+  },
+  "events": "afa1a89a1271e9f35651ca0ac237c4cff20ebc2455cdb835db5ff33ee310a860",
+  "references": "d33021d2bfb439f1f85202fe285f627ce80fefbef79cc71d11c560d8859a6ff0",
+  "events_per_block": 128,
+  "blocks": 48,
+  "comparison": "7179bd5ce9ea3127ac34dbbecdd11f474084a164a35cc8a466080de5fa948777"
+}

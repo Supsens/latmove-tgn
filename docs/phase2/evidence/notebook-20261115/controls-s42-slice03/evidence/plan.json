@@ -1,0 +1,32 @@
+{
+  "training_zip_sha256": "a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489",
+  "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+  "seeds": [
+    42
+  ],
+  "expected_runs": [
+    "tgn-s42",
+    "xgboost_supervised-s42",
+    "rarity-s42",
+    "isolation_forest-s42"
+  ],
+  "stages": [
+    [
+      42,
+      "controls",
+      [
+        "tgn",
+        "xgboost_supervised",
+        "rarity",
+        "isolation_forest"
+      ]
+    ]
+  ],
+  "legacy_models_deferred": [
+    "star_tgn",
+    "star_tgn_v2",
+    "graphsage",
+    "official_tgn"
+  ],
+  "ordering_reason": "saved experts allow core comparison before unfinished baseline search"
+}

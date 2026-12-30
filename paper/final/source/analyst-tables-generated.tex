@@ -1,0 +1,48 @@
+% Generated from verified archived study files.
+\newcommand{\HistoricalModels}{%
+Pair Rarity & 0.017893 & 0.000000 & 0.000000 & 0.000000 \\
+Isolation Forest & 0.028758 & 0.000000 & 0.000000 & 0.000000 \\
+GRU & 0.145800 & 0.026365 & 0.316972 & 0.014000 \\
+GraphSAGE & 0.036211 & 0.029531 & 0.107465 & 0.017143 \\
+Base TGN & 0.100879 & 0.078900 & 0.205769 & 0.050571 \\
+TGN without time encoding & 0.023573 & 0.011635 & 0.081535 & 0.006286 \\
+TGN without memory & 0.042020 & 0.045128 & 0.159525 & 0.026571 \\
+TGN without edge features & 0.103920 & 0.004511 & 0.209091 & 0.002286 \\
+}
+
+\newcommand{\HistoricalPaired}{%
+42 & 0.012583 & 0.032003 & 0.154439 \\
+43 & 0.072316 & 0.031122 & 0.107950 \\
+44 & 0.364048 & 0.033056 & 0.197447 \\
+45 & 0.030351 & 0.042445 & 0.120041 \\
+46 & 0.025097 & 0.042429 & 0.149121 \\
+}
+
+\newcommand{\RankFusionRows}{%
+42 & 0.190538 & 0.020783 & 0.192838 & +0.002299 \\
+43 & 0.199188 & 0.020783 & 0.201215 & +0.002027 \\
+44 & 0.283946 & 0.020783 & 0.284480 & +0.000534 \\
+45 & 0.206297 & 0.020783 & 0.209053 & +0.002756 \\
+46 & 0.191709 & 0.020783 & 0.200396 & +0.008687 \\
+Mean & 0.214336 & 0.020783 & 0.217596 & +0.003261 \\
+}
+
+\newcommand{\CalibratedFusionRows}{%
+XGBoost (supervised) & 0.631668 & 0.366337 & 0.243421 & 0.740000 & 37 & 115 \\
+Base TGN & 0.001871 & 0.000000 & 0.000000 & 0.000000 & 0 & 776 \\
+Fixed 50:50 XGBoost + TGN & 0.064094 & 0.064057 & 0.035156 & 0.360000 & 18 & 494 \\
+}
+
+\newcommand{\AnalystCounts}{%
+Published positive & 0 & 700 & 700 \\
+No matched annotation & 7 & 99,993 & 100,000 \\
+Total & 7 & 100,693 & 100,700 \\
+}
+
+\newcommand{\AnalystThreshold}{0.9999969601631165}
+
+\newcommand{\KevProxyRows}{%
+Released Kev & 0.544694 \\
+Kev with tuned pointer head & 0.875528 \\
+Logistic reference & 0.965552 \\
+}

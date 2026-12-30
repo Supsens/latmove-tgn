@@ -1,0 +1,8 @@
+# The released evidence and verification receipts hash exact bytes.
+* -text
+
+# Windows distributions include the embedded offline runtime.
+delivery/Tracepoint-*.zip filter=lfs diff=lfs merge=lfs -text
+delivery/*/Tracepoint-Windows-x64.zip filter=lfs diff=lfs merge=lfs -text
+delivery/journal/Tracepoint-Journal-Windows.zip filter=lfs diff=lfs merge=lfs -text
+delivery/atlas/Tracepoint-Atlas-Windows.zip filter=lfs diff=lfs merge=lfs -text

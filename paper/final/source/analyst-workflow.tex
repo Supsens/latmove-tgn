@@ -1,0 +1,26 @@
+\section{Tracepoint: from a ranked event to an analyst case}\label{sec:analyst}
+Tracepoint is a single-user, loopback-only console for investigating authentications. Its evidence has two origins. The initial workspace is a frozen, alert-centered sample of historical LANL activity. Local intake is a separate stream drawn from explicit submissions or a user-supplied chronological log export. Neither origin denotes a live view of the local network by default. Analysts can modify case notes and dispositions; they cannot change an archived score, update model weights, or execute a response on an endpoint.
+
+\subsection{Tracing one decision to its evidence}
+The case view also distinguishes a plausible observed sequence from a model-detected chain. For a case trigger $B\to C$, the local store can surface an earlier case-linked observation $A\to B$ within an hour, provided event IDs are distinct, all three hosts differ, and the records use the same source and clock. Equal timestamps do not establish an order. One of the seven archived cases has two eligible predecessors; the other six have none. This two-hop context is not the benchmark beam-search detector: it is a passive link between observations available to the analyst. It neither asserts a common actor nor identifies the initial compromise.
+The historical source run applies the inclusive threshold \AnalystThreshold{} to 100,700 test authentications, including 700 published positives. Seven events cross; none matches a published positive (Table~\ref{tab:analystcounts}). This is zero recall against the available annotations. It does not establish that any particular crossing was benign. The observation store packages those seven flags with bounded context, for 87 observed events spanning 64 pseudonymous hosts and 72 directed pairs. This deliberately selected display sample cannot estimate alert prevalence. All seven alerts share a destination; this is not evidence of a seven-hop path.
+
+\begin{table}[!htbp]
+\tcap{tab:analystcounts}{Published-label status and archived decisions in the complete source run, not the 87-event case workspace.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Published annotation status & Crossed & Below & Total \\
+\midrule
+\AnalystCounts
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Case 12428700 illustrates the difference between provenance and explanation. At 149,856 elapsed seconds, host C1737 authenticated to C2106. The saved score (.99999958) exceeded the archived threshold (.99999696). The export links the triggering record and preceding observed context; nine prior record identifiers are attached to this case. No record added after this decision can explain what the model knew at that point. Even the linked historical attributes are not exact model attributions: the linked context projection is version 2 and the scoring manifest declares version 3. From these facts an analyst can verify the threshold crossing, but not infer how much any individual feature contributed.
+
+\subsection{New observations, reviewed judgments and recovery}
+The analyst can import an authorized Windows Security XML export: the loopback service reads successful (4624) and failed (4625) logon records in memory and replaces host and account identifiers with workspace-specific aliases. Preview adds no observations; the analyst chooses whether to import. Invalid or unsupported records are distinguished from accepted ones. In an isolated workflow check, importing three failed logon records opened one rule case; repeating the export produced three duplicates rather than a second alert. This tests the software, not performance on real incidents. The application does not read the live Windows Security log.
+
+The local frozen TGN scores eligible new authentications from past local state. It suppresses its own alerts during the first 1,000 warm-up observations. A separate, deterministic rule opens a case when three failures for the same source, destination and account are observed within five minutes. The rule uses the account alias, both endpoints, the failure outcome and the five-minute event-time window. This rule is not an input to the graph model: its case can open during model warm-up and is not a TGN detection. Processing groups records at an identical timestamp, deduplicates identical resubmissions, and quarantines records for a group already finalized. An unknown outcome can remain visible without an inferred model decision.
+
+A reviewer can inspect a host or edge, open its alert, assign the case and record a note. Changes are stored with revisions; a stale edit must be reloaded. Export is limited to that case's linked observations and review history. Escalation records the analyst's decision rather than blocking a host or notifying an external service. A browser exercise verified note persistence, JSON export, and duplicate-safe intake in an isolated journal. This is evidence of workflow behavior, not a user study, prospective alert adjudication, or a measurement of time saved. The SQLite store is not a tamper-evident forensic archive; deployment would require access, retention and privacy decisions beyond this single-user configuration.

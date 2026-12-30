@@ -9,12 +9,13 @@ split:
   validation_end: 147600
 subset:
   end_time_seconds: 2560648
-  # Real-source count audit: stride 30 yields 116,134 candidates in the
-  # validation window, allowing the 100,000 cap and a non-zero 10/M target.
+  # Deterministic case-control subset of official LANL auth+redteam, not all 58 days.
+  # Stride 30 keeps a non-zero 10-alerts-per-million validation target.
+  # Train/test caps are the paper-scale laptop protocol (not the 5k speed-run).
   benign_stride: 30
-  max_train_events: 5000
+  max_train_events: 25000
   max_validation_events: 100000
-  max_test_events: 50000
+  max_test_events: 100000
 path:
   edge_threshold: 0.8
   max_gap_seconds: 1800
@@ -27,7 +28,7 @@ experiment:
   ablations: [tgn_no_time, tgn_no_memory, tgn_no_edge_features]
   alert_budgets_per_million: [10, 100, 1000]
   device: auto
-  max_epochs: 5
+  max_epochs: 10
   patience: 2
   bootstrap_samples: 1000
-feature_version: causal-case-control-v2
+feature_version: causal-case-control-v3

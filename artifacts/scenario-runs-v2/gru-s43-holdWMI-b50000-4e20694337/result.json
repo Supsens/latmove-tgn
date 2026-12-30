@@ -1,0 +1,22 @@
+{
+  "run_id": "gru-s43-holdWMI-b50000-4e20694337",
+  "model_name": "gru",
+  "seed": 43,
+  "held_out_technique": "WMI",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.8570942282676697,
+  "test_event_count": 944,
+  "test_path_count": 30,
+  "alert_count": 27,
+  "path_count": 1,
+  "average_precision": 0.1851990389406834,
+  "precision": 0.2222222222222222,
+  "recall": 0.061855670103092786,
+  "f1": 0.0967741935483871,
+  "false_alerts_per_million": 24793.388429752067,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

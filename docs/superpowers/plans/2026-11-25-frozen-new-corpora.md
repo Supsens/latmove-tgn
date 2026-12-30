@@ -1,0 +1,13 @@
+# New-corpus ranking, frozen after LANL fitting
+
+The student requested scores on genuinely new datasets, not a rebranding of the prior 90,000-event simulation. Keep model weights, category vocabulary and the five LANL validation decision rules unchanged. All five arms receive identical records, clocks and cold-start boundaries in each independently collected cohort. Compare full ranking by tie-group average precision only where reference positives and negatives both exist. Include all arms, tied ranks, missing coverage and realized review counts.
+
+Evaluate these published releases independently, rather than pooling incompatible labels:
+
+- **Unraveled:** passive, publisher-labeled Linux/Windows authentication events from an enterprise testbed. Use a publisher lateral-movement stage as the reference where it can be linked to a genuine directed authentication. Check inclusion of successful/failed attempts, deduplicate overlapping capture exports, and report label support; a local self-loop is not a lateral hop.
+- **Web Server Log Dataset:** organizations X/Y, check published rules on the eligible directed SSH logins only. Report rules as proxy labels; if all positives are web-process events, there is no auth rank to report. Never derive a positive from login success/failure itself.
+- **Security-Gym v4.1:** the fixed seven-day SSH stream, all eligible SSH accepted/failed records. The publisher documents a single normalized target and controlled campaigns over recorded background. This measures adjacent authentication generalization, not multi-host path detection or unscripted attacks.
+- **Rushan auth samples:** all five already-published static *_auth.csv files under data/samples at commit c61909095db9d8dca7bb09157cccfc170e86f2fb. Preserve scenario boundaries and use publisher labels. Treat them as a single small generated source; no regeneration, filtering by scores, or claim of five independent workplaces. Pooled corpus AP uses all eligible rows, with separate cohort counts and AP undefined for one-class scenarios.
+- **COMISET REAL:** separate label-free intake/workload qualification, using its previously fixed prefix; do not replace rejected data with another slice or claim a performance rank.
+
+Training controls not originally persisted may be recreated from the exact pinned training bytes/code/seed only once, without access to new-corpus outcomes. Require numerical parity of all five methods' validation scores/decisions with the archived run before using the frozen controls on external records. Each cohort must say what it measured; a missing label or input is not a zero result. None of this authorizes attack emulation or endpoint interaction.

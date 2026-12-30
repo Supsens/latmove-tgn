@@ -1,0 +1,9 @@
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: phase2-manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: phase2-host-a, IP: any, Active
+   ID: 002, Name: phase2-host-b, IP: any, Active
+   ID: 003, Name: phase2-host-c, IP: any, Active
+
+List of agentless devices:
+

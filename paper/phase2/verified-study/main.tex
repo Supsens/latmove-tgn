@@ -1,0 +1,201 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[letterpaper,left=.86in,right=.86in,top=.72in,bottom=.72in]{geometry}
+\usepackage{amsmath,booktabs,array,tabularx,xcolor,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{15243A}
+\definecolor{muted}{HTML}{46556A}
+\definecolor{accent}{HTML}{146D70}
+\definecolor{rulecolor}{HTML}{D1DCE1}
+\definecolor{tint}{HTML}{EDF5F5}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus .5pt}
+\setlength{\headheight}{14pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.19}
+\renewcommand{\headrulewidth}{.4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted} PHASE 2 RESEARCH STUDY}
+\fancyhead[R]{\footnotesize\sffamily\color{muted} LATERAL-MOVEMENT DETECTION}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted} VNR VJIET \enspace / \enspace TEAM 05}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\hypersetup{pdftitle={Temporal Graph Models for Lateral-Movement Detection},pdfauthor={Ch. Pranava Sri; M. Bala Rohith; Supriyo Senapati; E. Deepak},pdfsubject={Evidence-bounded Phase 2 research manuscript}}
+\newcommand{\pageintro}[1]{{\small\sffamily\color{accent}\bfseries\MakeUppercase{#1}}\par}
+\newcommand{\tablecap}[1]{\refstepcounter{table}\textbf{Table \thetable.} #1\par\vspace{2pt}}
+\newcommand{\figcap}[1]{\refstepcounter{figure}\textbf{Figure \thefigure.} #1\par}
+\newcommand{\flowtag}[2]{\colorbox{tint}{\parbox[c][.48in][c]{.173\linewidth}{\centering\small\sffamily\bfseries #1\\[-1pt]\scriptsize\mdseries #2}}}
+\newcommand{\paperdate}{24 November 2026}
+\begin{document}
+\pageintro{Research manuscript \enspace / \enspace Evidence through \paperdate}
+\vspace{8pt}
+{\fontsize{26}{29}\selectfont\bfseries Temporal Graph Models for\\ Lateral-Movement Detection\par}
+\vspace{5pt}
+{\Large\color{accent} Ablations, operating-point trade-offs, and a streaming prototype\par}
+\vspace{12pt}
+{\normalsize\bfseries Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, and E. Deepak\par}
+{\small Department of CSE (AIML \& IoT), R\&AI, VNR Vignana Jyothi Institute of Engineering \& Technology\\ Project guide: Ms. Ch. Divya\par}
+\vspace{8pt}
+
+\textbf{Abstract.} We study whether temporal graph components and learned graph--sequence fusion improve the detection of unusual host-to-host authentication, and whether a frozen temporal scorer can operate on a real logging pipeline. In 20 prespecified runs on enriched, retrospectively examined Los Alamos National Laboratory (LANL) authentication data, removing edge features gave the largest observed mean average precision (0.018521 versus 0.001404 for base TGN); all three multiplicity-adjusted ablation intervals included zero. On the separate flow-enabled comparison, the learned hybrid's average-precision advantage over an exact mean of the same expert scores reversed between seeds 42 and 43. At seed 43, the hybrid caught two labeled positives but produced 12,229 false alerts at a validation-selected budget of 1,000 alerts per million. Supervised XGBoost performed substantially better at seed 42 on this enriched partition, under a different label regime. The streaming prototype scored five real development events and all 18,000 events in each of two paced generated-load runs; restart reproduced scores exactly. These results establish engineering feasibility at the measured load, but not independent held-out detection efficacy, a benefit from adding flow, or model superiority.
+
+{\small\textbf{Keywords:} authentication telemetry; temporal graph networks; rare-event evaluation; false alerts; streaming inference.}
+
+\section{Introduction and related work}
+
+One authentication can look ordinary in isolation while the surrounding host transitions are unusual. At the same time, legitimate administrators may access several hosts in sequence. The task here is to rank individual authentications for review. A connected series of flagged events is an investigation lead, not confirmation of compromise, and event ranking is distinct from path reconstruction.
+
+Temporal Graph Networks (TGN) use memory and graph operators over timed interactions \cite{rossi2020tgn}; we ask which of their components help under a fixed detection protocol. A separately trained gated recurrent unit (GRU) models each source host's event history \cite{cho2014gru}. Bowman et al. \cite{bowman2020raid} likewise use authentication graphs and link prediction for anomaly detection. The question here is narrower: does a learned gate improve the \emph{same} graph and sequence experts compared with their arithmetic mean, and does a validation-selected threshold transfer into a later period? We also distinguish that retrospective question from whether a stateful implementation can collect and score newly arriving events.
+
+\newpage
+\pageintro{Study design}
+\section{Data, models, and evaluation}\label{sec:methods}
+
+\textbf{Chronological data.} The source is the de-identified LANL dataset \cite{kent2015lanl}. This study uses the first 30 days of its prepared, enriched authentication stream (sample seed 20261106). Splits are fixed before feature fitting and evaluation. All matched red-team positives are retained; background is capped. ``Negative-labeled'' means unmatched to the available red-team annotations, not verified benign. Test prevalence is 50/250,050 (0.0200\%); enrichment changes that prevalence relative to deployment. The test partition was previously examined, so the experiments are retrospective.
+
+\tablecap{Enriched LANL partitions and completed-flow coverage.}\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}lXrrr@{}}
+\toprule
+Partition & Day interval & Auth events & Matched positives & Flow match \\
+\midrule
+Train & $[0,14)$ & 100,598 & 598 & 6.00\% \\
+Validation & $[14,21)$ & 100,052 & 52 & 2.61\% \\
+Test & $[21,30)$ & 250,050 & 50 & 0.59\% \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Causal inputs and ablations.} Represent each authentication as a timestamped directed host edge. Every event at timestamp $t$ is scored using the same state from strictly before $t$; only then are observations committed. Context inputs for the flow-enabled experiment use previously available, completed network flows from a 1,800-second matching window. Missing flow context is represented explicitly. The canonical authentication-only comparison removes one component at a time from base TGN: persistent temporal memory, time encoding, or edge features. The intact model was rerun in the same source- and data-bound matrix, with flags and parameter fingerprints checked against checkpoints.
+
+\textbf{Fusion and controls.} Attention-TGN supplies a graph score $g_i$ and a separate source-history GRU supplies a sequence score $q_i$. Both optimize observed-versus-corrupted links; an observed link is not an attack label. The experts are frozen for fusion. The learned head scores $a_i=\alpha_i g_i+(1-\alpha_i)q_i$, where $\alpha_i\in[0,1]$ depends on expert scores and strict-past context, including path features and bounded host risk. Only jointly high expert scores can seed risk; the gate does not seed it. No-risk and no-path variants remove those context channels; no-sequence returns the graph expert directly. The exact-mean control sets $\alpha_i=1/2$ on the same expert checkpoints; the audit checks score alignment and arithmetic. The seed-42 comparison also includes base TGN, pair rarity, Isolation Forest, and supervised XGBoost \cite{chen2016xgboost}. XGBoost uses training labels; the temporal methods do not use them in the training objective but do use validation labels for selection.
+
+\textbf{Selection and metrics.} The 11 November protocol fixes seeds 42--46, maximizes seed-42 validation average precision (AP) over four canonical configurations (hidden size 32 or 64; learning rate .001 or .003), with 20 epochs maximum and patience three. Exact ties favor smaller hidden size then lower learning rate. Later flow core seeds use frozen seed-42 configuration selections. AP measures ranking; it is not calibration. Thresholds selected only on validation target 1,000 alerts per million ($\mathrm{M}$), with 100/M and 10,000/M as sensitivities. One validation alert changes the rate by about 10/M; score ties can lower attainable counts. Test thresholds are never refitted. Recall and precision use matched labels; false alerts per million use the negative-labeled denominator. Delay, when defined, is time from the earliest labeled test positive to the first true-positive alert, not mean incident response time.
+
+\newpage
+\pageintro{Primary retrospective result}
+\section{Canonical authentication-only ablations}\label{sec:canonical}
+
+All 20 runs completed. The audit verified the archived trainer, protocol, artifact hashes, validation selection, checkpoint flags and parameter fingerprints; it regenerated the metrics from saved predictions. Historical full optimizer and cache invocation logs were not all preserved, so the audit does not independently establish historical training cost. The results and inference below are from the registered analysis, not the later flow branch.
+
+\tablecap{Canonical results, mean across seeds 42--46. Precision, recall, and alert rate are test results at validation-selected 1,000/M.}\label{tab:canon}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Variant & Val. AP & Test AP $\pm$ SD & Precision & Recall & Alerts/M \\
+\midrule
+Base TGN & .005416 & .001404 $\pm$ .002215 & .00148 & .036 & 38,178.8 \\
+No memory & .002196 & .000696 $\pm$ .000148 & .00008 & .008 & 20,382.3 \\
+No time encoding & .011670 & .006163 $\pm$ .006417 & .00765 & .068 & 10,608.3 \\
+No edge features & .012739 & .018521 $\pm$ .015503 & .03633 & .144 & 748.7 \\
+\bottomrule
+\end{tabularx}}
+
+All three ablation-minus-base contrasts were prespecified. The analysis jointly resamples shared 86,400-second temporal blocks and training seeds in 2,000 replicates, retaining score ties and background events. It reports marginal percentile intervals and Bonferroni-adjusted family-wise bounds for the three contrasts. Coverage is approximate; the seed and block variation does not represent independent organizations.
+
+\tablecap{Paired change in test AP versus base TGN.}\label{tab:paired}
+{\small\begin{tabularx}{\linewidth}{@{}Xrll@{}}
+\toprule
+Variant & Mean change & Marginal 95\% interval & Family-wise 95\% bounds \\
+\midrule
+No memory & $-$.000708 & [$-$.010926, .000769] & [$-$.019323, .000959] \\
+No time encoding & +.004759 & [$-$.005819, .017182] & [$-$.013130, .020974] \\
+No edge features & +.017118 & [.000573, .054266] & [$-$.002268, .063376] \\
+\bottomrule
+\end{tabularx}}
+
+Removing edge features gave the largest observed AP and the lowest observed alert rate at the primary threshold. Its marginal AP interval excludes zero, but its family-wise bounds do not. The study therefore does not establish a reliable mechanism-level improvement for any of the three removals. This does not show the components are equivalent or that edge features generally hurt. The no-edge model's primary observed recall was only .144, with mean precision .0363; a lower alert rate did not imply broad detection.
+
+At the 100/M sensitivity setting, mean no-edge recall was .004 with 52.0 test alerts/M, while base TGN had recall .004 with 5,406.1 alerts/M. At 10,000/M, no-edge recall rose to .304 with 7,927.2 alerts/M; base TGN had recall .088 with 104,696.7 alerts/M. The threshold was set against the chronological validation stream in each case. Validation budgets are therefore tuning targets, not guaranteed test alert caps. The released audit contains all 60 run/budget rows, including false-alert counts and the defined delay values.
+
+\newpage
+\pageintro{Exploratory retrospective result}
+\section{Flow-enabled comparison and the seed reversal}\label{sec:flow}
+
+The flow branch uses aligned authentication identities: 50 labeled positives and 250,000 negative-labeled test events per run. The source-bound audits check per-run hashes, aligned scores, validation-only thresholds, and exact-mean arithmetic. Missing rows are not zero results.
+
+\input{flow-results.tex}
+
+\newpage
+\pageintro{Operational validation}
+\section{Streaming prototype}\label{sec:stream}
+
+The system computes new scores as authentication records arrive. A versioned Wazuh connector normalizes and forwards SSH/syslog or Windows authentication events to an authenticated ingest endpoint. The single state-owning worker writes a durable SQLite journal and buffers events by event time (two seconds of lateness by default). Causal features and a frozen scorer produce decisions, which are committed to an outbox and published to a read-only dashboard over resumable server-sent events (SSE).
+
+\begin{center}
+\flowtag{Collector}{normalized logs}\,$\to$\,\flowtag{Journal}{ordering buffer}\,$\to$\,\flowtag{Frozen scorer}{pre-group state}\,$\to$\,\flowtag{Outbox / SSE}{read-only client}
+\end{center}
+\figcap{Live scoring path. A timestamp group's state changes take effect only after its scores are computed.}\label{fig:flow}
+
+The system deduplicates by environment, producer, and stable event ID; records arriving after their group is finalized are quarantined. A restart restores the snapshot and journal sequence. The serving bundle fixes weights, feature order, vocabularies, scaling, unknown-category handling, and threshold provenance. Operational memory starts fresh per environment, with warm-up reported; incoming alerts never retrain the model. Bundle parity on 4,458 training events across 4,387 groups had zero reconstruction error and maximum score difference $1.19\times10^{-7}$, below the declared $10^{-6}$ float32 tolerance. This is an engineering base-TGN bundle, not a deployment efficacy winner.
+
+\textbf{Real-log development integration.} One isolated Wazuh 4.9.2 deployment enrolled three endpoint agents and scored five real, authorized authentication events spanning ordinary login, benign administration, a failed-password control, and multi-host account use. No scenario annotation entered an inference payload, and all decisions were made during warm-up. This is real collection and inference, not a held-out detection evaluation.
+
+\tablecap{Generated-load acceptance at 10 events/s for 30 minutes, with a shared trained bundle. Latency excludes the first 1,000 scoring events.}\label{tab:load}
+{\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Measure & Historical cloud worker & Kaggle notebook \\
+\midrule
+Events scored / final backlog & 18,000 / 0 & 18,000 / 0 \\
+Scoring p50 / p95 / p99 (ms) & .44 / .60 / .97 & 1.11 / 1.28 / 2.12 \\
+Receive-to-SSE p50 / p95 / p99 (s) & 2.365 / 2.615 / 2.677 & 2.461 / 2.991 / 3.306 \\
+Receive-to-SSE maximum (s) & 4.782 & 5.992 \\
+HTTP ingest p95 (ms) & 29.7 & 193.7 \\
+Peak resident set (MiB) & 412.5 & 363.4 \\
+Restart score absolute error & 0.0 & 0.0 \\
+\bottomrule
+\end{tabularx}}
+
+Both loads passed the registered p95 scoring (250 ms) and receive-to-SSE (5 s) engineering targets; Kaggle's maximum exceeded five seconds. Duplicate delivery created no second state transition. The measured endpoint was SSE receipt, not browser paint or analyst response. These paced CPU runs (reported 8 versus 4 logical CPUs, respectively) measure neither production tail behavior nor detection efficacy. The notebook viewer displays saved decisions and is a replay, not a live logging service.
+
+\newpage
+\pageintro{Local validation and interpretation}
+\section{Local TGNN replication and streaming verification}\label{sec:pilot}
+
+The 24 November temporal graph neural network (TGNN) addendum compares reusing an observed event's feature row for sampled negative links with recomputing strict-past endpoint and pair features for the corrupted destination. The arms share destination draws; only observed events update history. The one-epoch pilot (hidden size 32, learning rate .001) trains on 3,000 rows and uses the same 3,064 selected validation rows, including all 52 labeled positives, for both arms and all seeds.
+
+For seed 42 on an RTX 3050 Laptop GPU (PyTorch 2.11.0+cu128), reuse versus recomputation yielded AP .076853 versus .190538 and fit times 28.994 versus 28.860 s. Both weight-reload fingerprints matched. The separate five-seed CPU replication used the same validation rows; its scores do not establish CPU--GPU numerical parity or a device speed comparison.
+
+\tablecap{Windows CPU replications: AP on the shared case-control validation sample.}\label{tab:pilot}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Seed & Reused features & Recomputed features & AP change \\
+\midrule
+42 & .076853 & .190538 & +.113685 \\
+43 & .045513 & .199188 & +.153675 \\
+44 & .060483 & .283946 & +.223464 \\
+45 & .134941 & .206297 & +.071356 \\
+46 & .208224 & .191709 & $-$.016515 \\
+\midrule
+Mean & .105203 & .214336 & +.109133 \\
+\bottomrule
+\end{tabularx}}
+
+AP reproduced from saved predictions. Recomputing features improved AP in four of five seeds. These replications share the same retrospective validation cases; they are descriptive, not five independent test sets. The addendum did not access held-out test scores.
+
+\textbf{Windows trained-stream verification.} A loopback replay reproduced five hosted fixture scores exactly (maximum error 0) and the alert on event 5. Restart and duplicate redelivery preserved decisions, alerts, and the state epoch. At 10 generated benign events/s over 100 events, p95 feature-plus-score time was 2.385 ms and p95 server receipt to first rendered browser row was 3.584 s. All events were in warm-up with a two-second ordering allowance. This browser endpoint differs from SSE receipt in Table~\ref{tab:load}; the short check does not establish sustained throughput or detection efficacy.
+
+\subsection*{Discussion, limitations, and conclusion}\label{sec:discussion}
+
+The study identifies seed and threshold sensitivity, not a consistent model advantage. A flow-benefit test needs matched authentication-only and flow-enabled runs; the canonical ablations are not that control. Historical reference provenance and full training costs remain unresolved. Synthetic scenarios are not independent real logs, and LANL does not provide complete path truth. The optional Kev typed-triage comparison has no verified trained-model result.
+
+\textbf{Conclusion.} The results support a restartable prototype at the exercised load, not deployment efficacy or calibrated attack probabilities. One development-only session does not meet the target of five independent held-out sessions across multiple days. Deployment claims require a frozen model, an authorized log source, and separately annotated sessions that include benign multi-host work. Generated load and replay cannot substitute for those sessions.
+
+\newpage
+\pageintro{Artifact appendix}
+\section*{Reproducibility and evidence availability}
+The companion \texttt{EVIDENCE.md} maps tables and claims to repository artifacts, full SHA-256 identities, and build steps. The evidence tracks are distinct:
+
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item \textbf{Canonical authentication-only analysis.} The session-03 analysis manifest binds the registered protocol, archived training source \texttt{e8785e30}, and run set \texttt{bf5df0f6}. Its per-seed table has 60 model--seed--budget rows, and its paired output records all three comparisons, resampling settings, and bounds. Saved predictions are the source for metric regeneration.
+\item \textbf{Flow-enabled analysis.} The portable input archive begins \texttt{7ff3e790}. The seed-42 and later reports bind completion markers, checkpoint fingerprints, saved validation selections, the aligned exact mean, and operating-point results. Per-run files report declared threshold semantics, true/false alerts, AP, precision/recall, and defined time to first true positive. Pending rows are retained in the inventories rather than averaged in as zeros.
+\item \textbf{Streaming acceptance.} Bundle \texttt{60fe71c2} is linked to training-parity, real development integration, and distinct historical and Kaggle loads. The Windows receipt \texttt{80472915} records the exact fixture comparison, restart, and browser endpoint.
+\item \textbf{Local validation.} The 24 November addendum, GPU receipt \texttt{c2330dee}, CPU summary \texttt{0e95c866}, ordered IDs, and validation predictions bind inputs, source, measures, and weights. Neither device trial has a held-out score.
+\end{itemize}
+
+Transfer receipts verify artifact bytes, not fresh execution. The private flow input archive and controlled real-log events are not bundled with this manuscript. Use authorized prepared inputs and archived trainer versions for regeneration. The source files here are sufficient to rebuild the typeset manuscript, not to recreate any omitted experiment.
+
+{\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+\end{document}

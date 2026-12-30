@@ -1,0 +1,22 @@
+{
+  "run_id": "star_tgn_no_rse-s43-holdSSH-b50000-c475a67f75",
+  "model_name": "star_tgn_no_rse",
+  "seed": 43,
+  "held_out_technique": "SSH",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.6320542097091675,
+  "test_event_count": 667,
+  "test_path_count": 30,
+  "alert_count": 28,
+  "path_count": 0,
+  "average_precision": 0.2813063335029118,
+  "precision": 0.25,
+  "recall": 0.06363636363636363,
+  "f1": 0.10144927536231885,
+  "false_alerts_per_million": 37701.97486535009,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

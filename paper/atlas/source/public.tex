@@ -1,0 +1,28 @@
+\section{Applying LANL models to three other datasets}
+\label{sec:external}
+
+We transferred the six sampled LANL fits without changing weights, vocabulary or cutoffs. We reset histories between sources. Without a comparable flow feed, the joint model receives zeros for current and past flow channels. It cannot distinguish missing telemetry from an empty window. Each publisher defines a different target.
+
+\subhead{What each publisher recorded}
+\emph{Synthetic Enterprise Authentication Logs} provides 180,000 generated events~\cite{synthetic}. The first 15 days supplied chronological history and the last 15 supplied 90,000 scored rows, including 42,300 marked malicious. Their prevalence is 47\%, compared with 0.020\% in the enriched LANL test.
+
+For \emph{Unraveled}~\cite{unraveled}, we verified eight SSH and six Windows exports from 12 laboratory hosts. Parsing inline stage fields in four additional exports added 1,456 eligible, untagged logins. Of 3,448 eligible events, 27 on two host clocks carry a lateral-movement label. Other stages count as non-targets. Four were local. The other 23 were failed attempts with an unresolved workstation name. Among 1,079 distinct-address events none had this label. Another 45 labeled successes lacked a usable source and could not enter the graph.
+
+The \emph{Risk-Based Authentication} (RBA) data describe synthesized logins to a single sign-on service~\cite{rba}. We used the first 200,000 rows and retained the tied final timestamp, giving 200,001 rows and three account takeovers. Anonymized IP tokens supplied the source and one logical service the destination. This tests a change of authentication task.
+
+\begin{tabulate}{External test results. Mean AP averages three fits within each source. Each pair gives true alerts / all alerts at each fit's LANL cutoff. An empty queue has no precision estimate.}{tab:public}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\term{Dataset} & \term{Input} & \term{Mean AP} & \term{Seed 42} & \term{Seed 43} & \term{Seed 44}\\\midrule
+\ExternalRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Only one of the 18 external runs flagged a positive event. On the synthetic test, joint seed 43 returned four matches and eight unmatched alerts, yielding $F_1=0.00019$. On Unraveled, the highest-ranked tag placed between 3,093 and 3,228 depending on the fit. The RBA queues were empty.
+
+\subhead{Are the synthetic chain identifiers path references?}
+The 42,300 positives belonged to 10,680 labeled groups. Removing 8,883 self-loops left 33,417 events in 10,637 nonempty groups, including 10,249 with multiple directed edges. None formed a continuous sequence with each destination equal to the next source throughout. Scoring complete host paths against these groups would conflate campaign membership with continuity. All four tagged alerts were self-loops. No fit flagged a non-self member of any group. With no complete, continuous multi-edge references, exact path recall is undefined.
+
+The synthetic ranking exceeded the tagged fraction, yet almost no rows crossed the LANL cutoffs. On Unraveled both mean APs fell below $27/3{,}448$. A threshold change alone leaves these rankings intact.
+\clearpage

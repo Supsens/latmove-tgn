@@ -1,0 +1,5 @@
+{
+  "state": "passed",
+  "snapshot_sha256": "676628f31a2537d0146deb2120709b2af18657bccc1f9641274d32f997f184e6",
+  "scope": "same-session archive readback; fresh-provider-session restore still required"
+}

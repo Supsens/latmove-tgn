@@ -1,0 +1,45 @@
+{
+  "purpose": "Narrow passive source-qualification checks for a separate multi-host authentication benchmark. Neither source was scored and neither contributed model features, training, thresholds or performance results.",
+  "checked_local_date": "2026-11-25",
+  "candidates": [
+    {
+      "source": "AIT Log Data Set v2.1, russellmitchell no-PCAP scenario",
+      "publisher": "https://doi.org/10.5281/zenodo.19483937",
+      "metadata_url": "https://zenodo.org/api/records/19483937",
+      "archive_url": "https://zenodo.org/records/19483937/files/russellmitchell_no-pcaps.zip?download=1",
+      "publisher_archive_size": 522084364,
+      "publisher_archive_md5_not_independently_recomputed": "abb43a46c70939ad9f98669e3510d2b7",
+      "inspection": "HTTP 206 byte ranges for the ZIP end record, central directory, and two small auth members; Python ZipFile verified member CRCs on read. Did not retrieve or validate the complete archive. Member bytes and per-member SHA256 values were not retained.",
+      "archive_directory_entries": 14898,
+      "auth_current_and_rotated_gathered_members": 20,
+      "distinct_auth_sensors": 10,
+      "matching_label_members": ["labels/intranet_server/logs/auth.log"],
+      "matching_observed_member": "gather/intranet_server/logs/auth.log",
+      "label_member_compressed_bytes": 282,
+      "observed_member_compressed_bytes": 1909,
+      "labelled_lines": 8,
+      "explicit_remote_ssh_decisions_in_that_observed_member": 1,
+      "labelled_remote_ssh_decisions_under_zero_or_one_based_line_number_interpretation": 0,
+      "decision": "Not scored. The annotations in the matching auth member refer to local privilege escalation, user switching and sudo activity, not remote login decisions. This is not a rejection of other AIT scenarios or of the full data set."
+    },
+    {
+      "source": "UWF-ZeekData22, first published weekly Parquet, 2021-12-12 to 2021-12-19",
+      "publisher": "https://datasets.uwf.edu/",
+      "publisher_raw_schema_reference": "https://datasets.uwf.edu/tables/table2.html",
+      "member_url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2021-12-12%20-%202021-12-19/part-00000-7c2e9adb-5430-4792-a42b-10ff5bbd46e8-c000.snappy.parquet",
+      "publisher_file_size": 25872433,
+      "inspection": "HTTP 206 tail-range; decoded Parquet footer and schema with PyArrow. The full file and its digest were not retrieved.",
+      "footer_rows": 428724,
+      "footer_columns": ["resp_pkts","service","orig_ip_bytes","local_resp","missed_bytes","proto","duration","conn_state","dest_ip_zeek","orig_pkts","community_id","resp_ip_bytes","dest_port_zeek","orig_bytes","local_orig","datetime","history","resp_bytes","uid","src_port_zeek","ts","src_ip_zeek","label_tactic"],
+      "decision": "Not scored. This released table describes network connections and tactics, not authentication outcomes; conn_state is not an NTLM or Kerberos logon decision. The publisher's general raw-NTLM dictionary does not establish these fields in this physical file."
+    },
+    {
+      "source": "UWF-HostData25, first published weekly Parquet, 2025-07-20 to 2025-07-27",
+      "member_url": "https://datasets.uwf.edu/data/UWF-HostData25/parquet/2025-07-20%20-%202025-07-27/part-00000-e6381e49-69e1-4918-ad00-b66cbed702ea-c000.snappy.parquet",
+      "inspection": "HTTP 206 Parquet footer only; no full-file digest or data rows collected.",
+      "footer_rows": 3455550,
+      "decision": "Not scored. The inspected schema includes connection fields, free-text syslog-message and binary/tactic/technique labels, but no typed authentication decision; eligibility would require separate evidence about syslog content and event-to-label alignment."
+    }
+  ],
+  "scope_limit": "These are observations about the named files, not a claim that no suitable public corpus exists."
+}

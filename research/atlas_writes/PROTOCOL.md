@@ -1,0 +1,22 @@
+# Repeating retention at fixed volume
+
+Local protocol dated 12 December 2026. We have already seen the enriched LANL results, seven short prefix replays, and the targeted deletion and recency probes. The uninterrupted replay and the new random histories have not been scored. The study addresses a limitation of the earlier deletion controls. Equal numbers of uniformly selected deletions rarely change the history of a tagged source. Simply suppressing tagged writes also reduces the volume. We will compare equal-volume alternatives paired on fresh background samples. This protocol is local and retrospective.
+
+## One target set, two observation processes
+
+Use the complete, verified 30-day LogOn inventory and the exact fixed 450,700 target IDs from the original paired training and evaluation. The query stream, features of each query, three split boundaries, weights of each example in the supervised loss, training vocabulary, number of permitted writes, validation budget and all recorded annotations are fixed. Flows are disabled. An event may be observed as history, a supervised or evaluation target, both, or neither.
+
+For each of 12 draws and each chronological partition independently, draw a simple random sample without replacement of m positions, in random order, from all N recorded LogOn ordinals. Here m is 100,598, 100,052 and 250,050 for training, validation and test. N includes every recorded LogOn within that period, as in the continuous study. Use NumPy PCG64 with SeedSequence([20261212, draw, split]), draws 1–12, splits 0–2, and Generator.choice(N, size=m, replace=False, shuffle=True). Sort the following write schedules by ordinal after selection.
+
+1. **Blind.** Write exactly the m uniformly drawn positions. The schedule uses aggregate counts and no row labels.
+2. **Retained.** Write every one-to-one tag plus the first m minus p untagged positions of the same draw, where p is the total number of tags in that partition. This keeps the same number of writes and shares as many entries as possible between schedules. Ambiguous rows can be background writes and cannot supply supervision.
+
+Both schedules are offline sampling experiments with known partition lengths. For every query, the four most recent incident messages at each endpoint must be strictly earlier. Resolve tied historical messages exactly as in the original encoder. Histories carry across split boundaries. The query itself writes only if independently selected. No tag flag, name, ordinal or selection bit is a neural input. The retention intervention changes which records enter history, so the contrast includes displaced messages and their downstream effects.
+
+## Fits, held-out evaluation and controls
+
+* Primary contrast. For each frozen authentication fit (42, 43, 44), calculate retained minus blind AP on all 250,050 test targets. Report each paired contrast, draw-level means across the three fits and range over draws, as well as hit counts and unmatched workload at the original sampled validation thresholds.
+* Check whether fitting to the same observation process changes the conclusion. For each paired draw refit the authentication model once per schedule and training seed, using the same 100,598 loss examples and unchanged training code. Cross both fits with both evaluation schedules. Each evaluation uses its own schedule for the entire history, including training-period writes, and calibrates on its own validation stream. This is an explicit change from the frozen threshold control. Report AP, F1, FPR, hits and review counts for all four combinations. Test weights and cutoffs do not use test targets. Calibrate at 1,000 alerts per million with full ties.
+* Verify full equality of target inputs, counts and fit scores under the archived schedule. Check the new encoder's history against a simpler independent implementation on small constructed graphs, selected sampled histories and each tag. Verify that the number of displaced writes equals the number of missing tags in the blind schedule. Retain validation and test tie counts for exact portable rechecking of AP, decisions and summaries. Report failures or deviations.
+
+The fixed scoring queue is enriched. These AP values cannot forecast deployment performance. The blind ensemble tests uniform observation under a known budget. It does not model a realistic sensor failure process or independent networks. The paired replicates estimate sensitivity to sampling, not incident uncertainty.

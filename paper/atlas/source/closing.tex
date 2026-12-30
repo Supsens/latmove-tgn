@@ -1,0 +1,43 @@
+\section{Tracepoint as an investigation tool}
+
+\subhead{Inspecting the missing steps}
+The offline Tracepoint prototype displays the scores, cutoff and event IDs for each returned sequence. In the example from Figure~\ref{fig:case}, the first login raises an alert but step two scores 0.318, below the 0.6853 threshold. The third and fourth events share a relay, advance by 213 seconds and score 0.846 and 0.725. Their geometric mean of 0.783 describes the returned fragment. Its last observation arrives 649 seconds after the reference began. The reviewer can inspect each event alongside the reference, then change the model, family or seed to see which decisions changed.
+
+This example separates three times. Event detection occurred at the first step, the returned fragment began 436 seconds later, and the fragment could only be known after its last event. The eventual path set is computed offline after the evaluation slice closes. None of these measures execution time. Reference labels are available for checking the replay and are withheld from the model.
+
+\subhead{Explaining an alert on the LANL model}
+The LANL lab evaluates the seed-42 joint model and lets a reviewer mask one source of evidence at a time. For the tagged event in Table~\ref{tab:examples}, suppressing the source history takes the score below the cutoff. The second event has substantial flow activity, but the unmodified model leaves it below threshold. These interventions describe model dependence, without attributing intent or estimating the effect of an action in the network.
+
+\begin{tabulate}{Two real LANL records at the same joint-model cutoff of 0.71785. Each masking column recomputes the score from the fixed weights. The flow count covers 30 minutes. No source and No destination mask the respective endpoint history. No flow zeroes all four flow channels.}{tab:examples}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\term{Event ID} & \term{Flows} & \term{Full} & \term{No source} & \term{No destination} & \term{No flow}\\\midrule
+\ExampleRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Event 189071409 is a successful NTLM sign-in from C17693 to C10005. The second, 197244237, is an unmatched NTLM sign-in from C24800 to C936. The latter's 78 completed flows carried 6,449,037 bytes over TCP in the preceding half hour. Masking its destination history moves the score from 0.4910 to 0.8638 and would create an alert. Masking flows instead lowers it to 0.1922. A large score change can occur on either side of the cutoff, including on a record with no red-team annotation.
+
+\subhead{Verification}
+Reloading the PyTorch checkpoint reproduced all 250,050 seed-42 joint test scores exactly. The prototype's JavaScript inference engine was checked on 266 distinct examples covering all 230 alerts, all 50 tagged rows and the 20 highest-scoring flow-present rows, with overlaps removed. Across the original and three masking modes, the 1,064 scores agreed with PyTorch within $4\times10^{-7}$ and every unmodified alert decision matched. This establishes numerical agreement on the selected examples. Analyst accuracy and the time required for a human review remain unmeasured.
+\clearpage
+
+\section{Discussion}
+
+\subhead{Why prevalence correction alone cannot reproduce a temporal ranking}
+If sampling changed only the competing events, the scores of shared logins would agree across samples. In the paired LANL replay, restoring activity changed the score of every tagged login before a single extra event entered the ranking. The median age and occupancy of prior messages changed as well. A calculation based only on the fraction of positives cannot recover this change to the inputs. For a temporal model, a reproducible evaluation needs to specify which events update history as well as which events receive credit.
+
+There is an important asymmetry in this experiment. The models learned from thinned history and retained their original validation thresholds. Their deterioration measures sensitivity to a change in the observed stream. It leaves open how a model trained and calibrated with intact histories would behave. Moreover, the shifts end at selected tag times. Multiplying the observed alert counts to estimate a typical day would be unjustified.
+
+\subhead{Which change could improve reconstruction?}
+When a required login is absent from the sensor records, adding features to observed logins cannot recover it. When the login is recorded but falls below threshold, a search confined to alerts faces the same obstacle. In the family tests the second limitation alone ruled out exact TGN recovery at the frozen cutoffs. At larger retrospective budgets some complete references reached the decoder and were then lost.
+
+Searching all records removed this barrier, but candidate construction dominated several outcomes. Requiring an unchanged account removed competitors while preserving every original reference before pruning. Allowing an account change admitted more true sequences and more competing ones. With five slots per family, even the direction of the resulting change in shortest-gap retrieval differed across configurations. Appendix~\ref{sec:linkage} examines the separate problem of linking two benign service calls when several occurrences share a route.
+
+\subhead{Limits of generalization}
+The LANL exercise offers no test tag from a previously untagged source. The external datasets change the label definition, traffic mix and available sensors together. In AuthChain, withholding four families tests new scenarios inside one generator, with a separate queue for each family and repeated background events. These results provide no estimate of exact recovery on a new enterprise network. Such a test would need consecutive intervals selected before examining labels, independently linked event IDs and a common review budget across concurrent incidents.
+
+\section{Conclusion}
+Restoring login history sharply reduced retrieval on fixed targets. Restoring the remaining targets then exposed the workload of applying the original thresholds. In simulation, a first alert often left indispensable steps outside the search. An evaluation should report how many reference steps were observable, how many reached review and how many remained together in the returned sequence.
+\clearpage

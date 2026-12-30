@@ -1,0 +1,113 @@
+\newcommand{\EventRows}{%
+Supervised TGNN & 0.6338 & 24 & 30 & 34 & 34 & 34 & 36 & 41 \\
+Matched tree & 0.5003 & 21 & 22 & 25 & 30 & 33 & 40 & 43 \\
+Broader tree & 0.6317 & 23 & 30 & 35 & 37 & 39 & 41 & 42 \\%
+}
+
+\newcommand{\SyntheticRows}{%
+History & 0.258 & 2 & 22 & 45 & 107 & 216 \\
++ TGNN scores & 0.311 & 7 & 35 & 73 & 151 & 260 \\
++ Agreement & 0.368 & 11 & 46 & 85 & 177 & 308 \\
++ Account history (continuity) & 0.589 & 8 & 39 & 84 & 226 & 481 \\%
+}
+
+\newcommand{\CoefficientRows}{%
+Frozen continuity score & \(-0.012\) & --- \\
+Known equal principal & \(1.016\) & \(1.012\) \\
+$\log(1+\mathrm{gap\ in\ seconds})$ & \(0.969\) & \(0.968\) \\
+Intervening arrivals at relay & \(-1.270\) & \(-1.267\) \\
+Intervening departures from relay & \(-1.507\) & \(-1.507\) \\
+Relative gap at relay & \(0.100\) & \(0.101\) \\
+Fraction of prior departures by second principal originating at relay & \(0.919\) & \(0.919\) \\
+Intercept & \(-2.020\) & \(-2.018\) \\%
+}
+
+\newcommand{\CrossedRows}{%
+Confirmation & 7 & 16 & 16 & 3 & 0 \\
+\midrule
+A, fast & 13 & 27 & 27 & 22 & 0 \\
+A, slow & 9 & 25 & 24 & 3 & 0 \\
+B, fast & 10 & 18 & 19 & 25 & 0 \\
+B, slow & 8 & 21 & 22 & 5 & 0 \\
+\midrule
+\term{Replication} & 40 & 91 & 92 & 55 & 0 \\%
+}
+
+\newcommand{\CapRows}{%
+Continuity & One & 5 & 240 & 240 & 240 & 40 \\
+ & Repeats & 5 & 240 & 174 & 240 & 32 \\
+\addlinespace[3pt]
+Full & One & 5 & 240 & 240 & 240 & 91 \\
+ & Repeats & 5 & 240 & 196 & 240 & 96 \\
+ & One & 10 & 480 & 480 & 384 & 159 \\
+ & Repeats & 10 & 480 & 364 & 480 & 183 \\
+\addlinespace[3pt]
+Local & One & 5 & 240 & 240 & 240 & 92 \\
+ & Repeats & 5 & 240 & 197 & 240 & 96 \\%
+}
+
+\newcommand{\TransferRows}{%
+Continuity & 168 & 6 & 5--11 & 127 & 3 & 2--5 \\
+Full & 169 & 0 & 0 & 141 & 0 & 0 \\
+Local & 170 & 0 & 0 & 141 & 0 & 0 \\
+Lookup & 206 & 20 & 0--47 & 158 & 17 & 0--48 \\
+Shortest gap & 363 & 41 & 26--50 & 280 & 32 & 17--50 \\%
+}
+
+\newcommand{\JointRows}{%
+42 & Auth & 0.6433 & 34 & 196 & 0.148 & 0.680 & 0.243 & 0.0784 \\
+ & Joint & 0.6534 & 34 & 196 & 0.148 & 0.680 & 0.243 & 0.0784 \\
+\addlinespace[2pt]
+43 & Auth & 0.6654 & 37 & 169 & 0.180 & 0.740 & 0.289 & 0.0676 \\
+ & Joint & 0.6630 & 36 & 160 & 0.184 & 0.720 & 0.293 & 0.0640 \\
+\addlinespace[2pt]
+44 & Auth & 0.6501 & 34 & 203 & 0.143 & 0.680 & 0.237 & 0.0812 \\
+ & Joint & 0.6449 & 34 & 192 & 0.150 & 0.680 & 0.246 & 0.0768 \\%
+}
+
+\newcommand{\ControlRows}{%
+Base TGN & 0.0019 & 0 & 776 & 0.0000 & 0.3104 & --- \\
+Attention TGN & 0.0163 & 13 & 566 & 0.0413 & 0.2264 & 30 \\
+XGBoost & 0.6317 & 37 & 115 & 0.3663 & 0.0460 & 30 \\
+Isolation Forest & 0.0015 & 0 & 55 & 0.0000 & 0.0220 & --- \\
+GRU & 0.0117 & 6 & 284 & 0.0353 & 0.1136 & 0 \\%
+}
+
+\newcommand{\FamilyRows}{%
+v1 & TGN & 0.149 & 3.47 & 113 & 107 & 11 & 0 \\
+ & GRU & 0.197 & 2.80 & 88 & 134 & 18 & 0 \\
+ & GraphSAGE & 0.043 & 7.42 & 0 & 21 & 19 & 3 \\
+ & XGBoost & 0.165 & 3.01 & 110 & 105 & 21 & 0 \\
+\midrule
+v2 & TGN & 0.094 & 2.87 & 82.5 & 64 & 6 & 0 \\
+ & GRU & 0.166 & 2.73 & 30 & 111 & 15 & 0 \\
+ & GraphSAGE & 0.043 & 7.32 & 192 & 28 & 16 & 0 \\
+ & XGBoost & 0.155 & 3.45 & 103 & 105 & 12 & 0 \\%
+}
+
+\newcommand{\ContextRows}{%
+TGN geometric mean & 9 & 9 & 7 & 5 \\
+TGN maximum & 15 & 32 & 5 & 20 \\
+GRU geometric mean & 1 & 3 & 1 & 1 \\
+GraphSAGE geometric mean & 8 & 33 & 4 & 15 \\
+XGBoost geometric mean & 0 & 15 & 3 & 3 \\
+Shortest mean gap & 30 & 36 & 12 & 24 \\
+\midrule
+Uniform expectation & 10.79 & 29.75 & 6.21 & 19.72 \\%
+}
+
+\newcommand{\ExternalRows}{%
+Synthetic & Auth & 0.545157 & 0 / 0 & 0 / 3 & 0 / 0 \\
+ & Joint & 0.522729 & 0 / 0 & 4 / 12 & 0 / 0 \\
+\addlinespace[2pt]
+Unraveled & Auth & 0.004168 & 0 / 789 & 0 / 850 & 0 / 930 \\
+ & Joint & 0.004175 & 0 / 765 & 0 / 778 & 0 / 925 \\
+\addlinespace[2pt]
+RBA & Auth & 0.000152 & 0 / 0 & 0 / 0 & 0 / 0 \\
+ & Joint & 0.000135 & 0 / 0 & 0 / 0 & 0 / 0 \\%
+}
+
+\newcommand{\ExampleRows}{%
+189071409 & 0 & 0.9990 & 0.3832 & 0.9893 & 0.9990 \\
+197244237 & 78 & 0.4910 & 0.1072 & 0.8638 & 0.1922 \\%
+}

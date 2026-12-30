@@ -1,0 +1,47 @@
+{
+  "sha256_inputs": {
+    "results_tgn_jev_study/mentor_fusion/PLAN-2026-11-24.md": "ebf166b509d1227d3bf21387feb11de44fdc66f0defed5b4a3cd1f86c5260439",
+    "scripts/run_mentor_fusion.py": "37f2a4dd3735bdd9d6ad855c0a340acb75c0fa6e0b6dc09bf6562e92bb4d4517",
+    "scripts/audit_tgn_feature_pilot.py": "2564e1b75c3100402b1a801cf3d76b41c7c85a8ebf07cb53fd8853d64ea64a12",
+    "results_tgn_jev_study/robustness_cpu/seed42/receipt.json": "d06455ba63be04ce241255de1a8f129ed62857c5a1aa1b7c476e52d8b7054343",
+    "results_tgn_jev_study/robustness_cpu/seed42/recomputed_features.pt": "5e5a271355c330afd07351abdbdcd34520323f676f9f769782ff8d46558c131d",
+    "results_tgn_jev_study/robustness_cpu/seed42/reused_positive_features.pt": "7eeac856624c7cb307e2ca0cdcdd7cb3068156807948571c00c4ff92d773ad77",
+    "results_tgn_jev_study/robustness_cpu/seed42/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed42/validation_predictions.parquet": "4e9e14dc44071451a29bfe97cdb56617eb7f8910f1cd45b95f60398d3699eac8",
+    "results_tgn_jev_study/robustness_cpu/seed43/receipt.json": "e4f6c810218ce18436174dd78936cf3cef05cd972cecea32b479b9c988f14240",
+    "results_tgn_jev_study/robustness_cpu/seed43/recomputed_features.pt": "848fb87274421fb3d3b4ecf1e2063b5a2215c2fcfdc5585e2c3941a918af0acd",
+    "results_tgn_jev_study/robustness_cpu/seed43/reused_positive_features.pt": "f9a9c1b6417e3753ae364bb075665f900eb15ce92ad6699cc415edcaf9a087ab",
+    "results_tgn_jev_study/robustness_cpu/seed43/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed43/validation_predictions.parquet": "00faf4e836ebe2aa5c04a2089906cdd6e8b7eab410d3ccc6385c941c2c3bd5f2",
+    "results_tgn_jev_study/robustness_cpu/seed44/receipt.json": "ce31e7fda274456820659723ca9bd31d3aa6c24aebbc0017ec629d526ad1cc79",
+    "results_tgn_jev_study/robustness_cpu/seed44/recomputed_features.pt": "024b170b74b17f2a9a74a1d414dde17a1f5464adbf743ac757d0022d592a500d",
+    "results_tgn_jev_study/robustness_cpu/seed44/reused_positive_features.pt": "40a1a0d35723da5e9f98ccc528520538587b9db81575e82bd4433544a20dac1a",
+    "results_tgn_jev_study/robustness_cpu/seed44/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed44/validation_predictions.parquet": "497cac9abcd154488c341c97e19a7f5e52c5f80138b66d184e4d4ac4054246f1",
+    "results_tgn_jev_study/robustness_cpu/seed45/receipt.json": "9d9d4085fd474dad8f5721d59f551323d83b500d679a07b55367615069eb99cd",
+    "results_tgn_jev_study/robustness_cpu/seed45/recomputed_features.pt": "2a35f18fb15a14eaf454d0870754bcb5350305f92053cf1f490732d299d77f1c",
+    "results_tgn_jev_study/robustness_cpu/seed45/reused_positive_features.pt": "de64c631fc1a76cd330ce757a110dba2a6a09631e56576b271ef0e9ec4403fb7",
+    "results_tgn_jev_study/robustness_cpu/seed45/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed45/validation_predictions.parquet": "c39ace3f722e801bf4f142cbed894cd5a6140346025607154411decc46da03fd",
+    "results_tgn_jev_study/robustness_cpu/seed46/receipt.json": "1336b17f68f817425278558bc1c90273d2adf966a6e1f773320e931ffe8195f7",
+    "results_tgn_jev_study/robustness_cpu/seed46/recomputed_features.pt": "6b021bc47bbe76bbf5477f2890dce0cad7494fd23375918df55dc7c6b9d79476",
+    "results_tgn_jev_study/robustness_cpu/seed46/reused_positive_features.pt": "4052379a4a81ecada5d27d261f86da5332c73a482c6a86f3272ed4ef687f2173",
+    "results_tgn_jev_study/robustness_cpu/seed46/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed46/validation_predictions.parquet": "8b692bf6dfc26d98606cc18d722c090217179585b2f066ccc0d2008e7fd0df06",
+    ".build/flow-session/lanl-flow/manifest.json": "5fd3c66b9b48618a931f7c08803f12cfebf023a3a22cca0e707a5c4dc3b57ae1",
+    ".build/flow-session/lanl-flow/train.parquet": "c91ef36b9c0f95b6c3bf572ade49680b128c795da72fa617f266092c321d4c88",
+    ".build/flow-session/lanl-flow/validation.parquet": "5d43aeb0c0d662801f90f0c47612faae3b0a638e30a2225cd7d893078354df7c"
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "polars": "1.43.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0",
+    "device": "cpu; archived weights verified but never loaded or trained"
+  },
+  "sha256_outputs": {
+    "per_seed.csv": "7cd2f6490f72667a9853781cc16c3e2f5d5ab2f63d978368433ae90b7f3ab3f7",
+    "summary.json": "bc386af9fda8437bc8527cc68d298a1f875489f386ec3912ed141163eb6e1c0c"
+  }
+}

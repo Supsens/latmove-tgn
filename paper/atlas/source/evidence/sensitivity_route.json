@@ -1,0 +1,228 @@
+{
+  "dataset": "PicoDomain",
+  "date_utc": "2019-07-20",
+  "primary_padding_s": 60,
+  "streams": {
+    "ntlm": {
+      "rows": 1678,
+      "hosts": 6
+    },
+    "tcp": {
+      "rows": 3517,
+      "hosts": 7
+    }
+  },
+  "windows": [
+    {
+      "hop": 1,
+      "source": "A",
+      "destination": "B",
+      "action_utc": "15:07:24",
+      "callback_utc": "15:07:47",
+      "duration_s": 23,
+      "report_rows": "19-20",
+      "ntlm_offsets_s": [
+        19,
+        19
+      ],
+      "tcp_offsets_s": [
+        33,
+        33
+      ]
+    },
+    {
+      "hop": 2,
+      "source": "B",
+      "destination": "C",
+      "action_utc": "17:11:20",
+      "callback_utc": "17:11:42",
+      "duration_s": 22,
+      "report_rows": "36-37",
+      "ntlm_offsets_s": [],
+      "tcp_offsets_s": [
+        15,
+        15
+      ]
+    },
+    {
+      "hop": 3,
+      "source": "C",
+      "destination": "D",
+      "action_utc": "17:18:29",
+      "callback_utc": "17:18:45",
+      "duration_s": 16,
+      "report_rows": "39-40",
+      "ntlm_offsets_s": [],
+      "tcp_offsets_s": [
+        28
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "padding_s": 0,
+      "ntlm": {
+        "matches": [
+          2,
+          0,
+          0
+        ],
+        "all_rows": [
+          2,
+          0,
+          0
+        ],
+        "covered_hops": 1,
+        "compatible_triples": 0,
+        "continuous_triples": 0
+      },
+      "tcp": {
+        "matches": [
+          0,
+          2,
+          0
+        ],
+        "all_rows": [
+          0,
+          4,
+          1
+        ],
+        "covered_hops": 1,
+        "compatible_triples": 0,
+        "continuous_triples": 0
+      }
+    },
+    {
+      "padding_s": 15,
+      "ntlm": {
+        "matches": [
+          2,
+          0,
+          0
+        ],
+        "all_rows": [
+          2,
+          0,
+          2
+        ],
+        "covered_hops": 1,
+        "compatible_triples": 0,
+        "continuous_triples": 0
+      },
+      "tcp": {
+        "matches": [
+          2,
+          2,
+          1
+        ],
+        "all_rows": [
+          2,
+          4,
+          4
+        ],
+        "covered_hops": 3,
+        "compatible_triples": 4,
+        "continuous_triples": 4
+      }
+    },
+    {
+      "padding_s": 30,
+      "ntlm": {
+        "matches": [
+          2,
+          0,
+          0
+        ],
+        "all_rows": [
+          2,
+          0,
+          2
+        ],
+        "covered_hops": 1,
+        "compatible_triples": 0,
+        "continuous_triples": 0
+      },
+      "tcp": {
+        "matches": [
+          2,
+          2,
+          1
+        ],
+        "all_rows": [
+          2,
+          7,
+          4
+        ],
+        "covered_hops": 3,
+        "compatible_triples": 4,
+        "continuous_triples": 4
+      }
+    },
+    {
+      "padding_s": 60,
+      "ntlm": {
+        "matches": [
+          2,
+          0,
+          0
+        ],
+        "all_rows": [
+          2,
+          2,
+          2
+        ],
+        "covered_hops": 1,
+        "compatible_triples": 0,
+        "continuous_triples": 0
+      },
+      "tcp": {
+        "matches": [
+          2,
+          2,
+          1
+        ],
+        "all_rows": [
+          4,
+          10,
+          5
+        ],
+        "covered_hops": 3,
+        "compatible_triples": 4,
+        "continuous_triples": 4
+      }
+    },
+    {
+      "padding_s": 120,
+      "ntlm": {
+        "matches": [
+          2,
+          0,
+          0
+        ],
+        "all_rows": [
+          4,
+          2,
+          2
+        ],
+        "covered_hops": 1,
+        "compatible_triples": 0,
+        "continuous_triples": 0
+      },
+      "tcp": {
+        "matches": [
+          2,
+          3,
+          1
+        ],
+        "all_rows": [
+          7,
+          12,
+          6
+        ],
+        "covered_hops": 3,
+        "compatible_triples": 6,
+        "continuous_triples": 6
+      }
+    }
+  ]
+}

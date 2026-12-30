@@ -1,0 +1,59 @@
+\section{PicoDomain: an already executed whole-site holdout}\label{sec:pico}
+The independently published PicoDomain Windows lab capture documents an executed test campaign, not a production compromise \cite{laprade2020pico,pico_release}. The reference is one four-host route in the day-two segment of the operator workbook. With $H_1,\ldots,H_4$ denoting its directed host order, it is $H_1\to H_2\to H_3\to H_4$. Three action--callback pairs (Red Activity rows 19--20, 36--37 and 39--40) specify the three intervals. These are reproducible anchors, not a reconstruction of the entire intrusion or a claim about the external point of entry. Per the publisher's timing precision, each interval is expanded by 60 seconds at either end. The reference does not map these actions to specific attacker-linked session IDs.
+
+\subsection{Two evidence views; one campaign}
+The first adapter keeps internal directed NTLM observations with explicit outcomes. A recorded success is eligible for a path; an attempt or unknown outcome is not a successful transition. Ticket issuance is not used as proof of a destination login. The second adapter uses normally completed internal TCP connections across all observed ports. It does not infer authentication, account or intent from TCP completion. Its event clock is the rounded end-time estimate from start plus recorded duration. The NTLM timestamps reflect negotiation, but the outcome is known later. In both views replay of completed records uses the archived clocks, not measured arrival or alert latency.
+
+\begin{table}[!htbp]
+\tcap{tab:picovisibility}{Public evidence coverage across the published three days. Eligible counts are directed non-self successful-authentication or completed-TCP observations respectively. The hop counts are compatible directed observations in the operator intervals, not attacker-attributed event IDs.}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+Evidence view & Events & Hosts & Hop 1 & Hop 2 & Hop 3 & All hops \\
+\midrule
+\PhasePicoCoverage
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Both NTLM observations compatible with the first hop belonged to a recurring directed pair. That makes even first-hop compatibility weaker than incident attribution. Authentication offers no candidate observation for either of the later hops; threshold tuning cannot recover the complete route in that view. The corresponding TCP intervals are ordered, disjoint, and within the protocol's permitted inter-hop gap. Their compatible flows can form a complete network-only host/time route. The sensor comparison is not a second trial and does not hold input modality fixed.
+
+\subsection{Operating points, rank ties, and matching}
+The three frozen arms are history XGBoost, temporal GNN, and a shallow stack on both event scores. Their weights, vocabulary, thresholds and stack come from LANL and the separate enterprise simulator. Replay starts empty in each view. The historical detector generates paths only from reviewed edges. Under the primary rule it uses its own unchanged source-validation cutoff. Under the secondary rule it selects the highest-scoring $\lceil0.01\,n\rceil$ eligible events after replay and breaks a tie using stable event-ID SHA-256 order. This is a retrospective review policy, not a prospective real-time detector. The source cutoff used 1,000/M as a target with unsplit ties. The TGNN and history tree used their full \PicoSourceAlerts\ slots on \PicoCalibrationN\ calibration events; the stack used zero because the strict cutoff excluded an over-budget top-score tie. We cannot attribute its silent external queue solely to the site change.
+
+Selected observations can form a noncyclic 2--6-hop path only if they join destination to source in strictly increasing clock order and adjacent observations are at most 24 hours apart. The legacy generator caps retained continuations per incoming-event/length group and ranks by minimum, then mean, constituent score with stable deterministic ties. A first-hop hit requires a selected event with the first directed pair inside its interval. A full hit requires one proposed path of exactly the reference length with compatible evidence for all transitions in sequence. Each event or path counts toward at most one reference via one-to-one matching. AuthChain controls with known event identifiers add exact identifier matching. For PicoDomain, \emph{full} always means a direction/order/length/time match, not verified actor-linked event recovery.
+
+For a compatible observation with score $s$, its rank interval is
+\[
+  \Bigl[1+\#\{i:s_i>s\},\ \#\{i:s_i\ge s\}\Bigr].
+\]
+This interval gives the best and worst positions within the score tie. The deterministic bookkeeping rank does not show how finely the model distinguishes those records. No first-hop-compatible record ties across the actual retrospective cutoff in these two public views. Model inference and proposal functions did not consume target labels; the earlier runner loaded the adapter and operator reference in the same process and wrote the proposal receipt before using that reference to evaluate. This is model-blind retrospective evaluation, not separate-custodian or double-blind adjudication.
+
+\subsection{First hop and full route were missed}
+\begin{table}[!htbp]
+\tcap{tab:picoworkload}{Both operating points on the same public path. Workload is events / paths reviewed. First and full report hits / one documented reference. The retrospective 1\% is rounded up from the eligible event count.}
+{\small\setlength{\tabcolsep}{3.8pt}\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{} & \multicolumn{3}{c}{Frozen source cutoff}
+ & \multicolumn{3}{c}{Retrospective top 1\%} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+View and detector & Workload & First & Full & Workload & First & Full \\
+\midrule
+\PhasePicoRows
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[!htbp]
+\tcap{tab:picorankties}{First-hop diagnostic: best compatible score's tied-rank interval among eligible observations. Boundary ties report selected / tied at the retrospective budget; they are not the first-hop tie intervals. No compatible first-hop record was in either policy's reviewed event queue.}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Detector & NTLM rank & NTLM boundary & TCP rank & TCP boundary \\
+\midrule
+\PhasePicoRanks
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The frozen arms issued no event or path alerts in either view. The event-review sensitivity produced some NTLM paths from unrelated or unadjudicated activity, hence it was not a zero-workload rule, but it did not select a compatible first hop. In the TCP view, the first-hop ranks were far below the budget and none of the chosen reviewed flows even generated a qualifying route. The lack of reviewed TCP routes is therefore distinct from the lack of an authentication coverage ceiling. We do not treat unmatched proposals as confirmed false alarms. This case identifies a specific detection and workload failure; it establishes neither equivalence nor superiority between architectures and provides no population estimate.
+
+The matching synthetic control is also informative about denominators. Its chronological future block includes failed final transitions that are excluded from the completed-route denominator and accounted for separately. Eligible completed sequences have recorded identifiers even when neither the first hop nor full route is retrieved by alert-first review. That synthetic control does not add independent public incidents. The follow-up uses the existing frozen event scores to separate review losses from losses incurred before a candidate can be ranked.

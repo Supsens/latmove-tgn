@@ -1,0 +1,32 @@
+{
+  "run_id": "graphsage-s42-holdPassTheHash-b50000-e77f24fea7",
+  "dataset": "authchain",
+  "scenario_path": "data\\scenarios\\authchain\\authchain.csv",
+  "scenario_digest": "60a71ed526c4fafc9f4b1690375ee52301151a2643094a7e777e60fab77e6c08",
+  "train_end": 115200,
+  "validation_end": 147600,
+  "known_techniques": [
+    "RDP",
+    "SMB",
+    "WinRM",
+    "PsExec",
+    "ScheduledTask",
+    "ServiceInstall"
+  ],
+  "held_out_technique": "PassTheHash",
+  "model_name": "graphsage",
+  "seed": 42,
+  "alert_budget_per_million": 50000,
+  "alert_threshold_rule": {
+    "configured_budget_per_million": 50000,
+    "validation_event_count": 971,
+    "target_alert_count": 48,
+    "achieved_alert_count": 48,
+    "achieved_validation_alerts_per_million": 49433.5736354274,
+    "threshold": 0.3885876536369324,
+    "threshold_semantics": "inclusive"
+  },
+  "train_event_count": 3103,
+  "validation_event_count": 971,
+  "test_event_count": 666
+}

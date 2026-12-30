@@ -6,6 +6,27 @@ research prototype, not a live security product.
 
 You do **not** need to understand graph neural networks to run it.
 
+## Why LANL F1 looks terrible (this is expected)
+
+The paper numbers are **not** a broken app. They come from a hard, sparse
+benchmark:
+
+- LANL `auth.txt` has hundreds of millions of logins. This project scores a
+  **research subset**: 25,000 train, 100,000 validation, and 100,000 test
+  events (`configs/paper.yaml`), plus every matched red-team login in that
+  horizon. That is still not all 58 days.
+- Alerts are capped at 10, 100, or 1,000 per million validation events. That
+  is a tiny budget on a sea of unlabelled logins.
+- **F1 and precision use that frozen budget.** If the few alerts you are
+  allowed to raise do not hit those 700 labelled attacks, F1 is 0 and
+  precision can be ~0.01. Average precision (ranking quality) is the honest
+  LANL metric, and even that stays modest (~0.20 for the best variant).
+
+The live jury prototype is different: you press **Launch lateral attack** and
+the detector scores a planted 3-hop path on a small corporate graph. Those
+demo F1/precision numbers can look excellent because the attack uses **new
+host pairs**. Do not mix them up with the LANL table.
+
 ## What you will see
 
 1. Several models score each login.
@@ -23,6 +44,23 @@ Average precision can still be 0.18, 0.13, and so on. The dashboard now shows
 AP, precision, recall, and true/false/missed counts so a zero F1 is not
 mistaken for “the app is empty”.
 
+## Real paper results (LANL)
+
+The jury demo is not the paper. For the dissertation/paper:
+
+```powershell
+.\run_project.ps1 -ForcePreprocess -SkipDownload
+```
+
+That rebuilds the subset from the official `auth.txt.gz` (about 7.6 GB) using
+`configs/paper.yaml`: 25,000 train, 100,000 validation, 100,000 test events,
+10 neural epochs, three seeds, CUDA if available. Expect **overnight** on a
+laptop GPU (on the order of 8–16 hours). When it finishes, copy tables from
+`results/tables/paper_comparison.tex` and follow `docs/results-guide.md`.
+
+F1 may still be small. Report AP first, disclose the subset, and keep all
+seeds.
+
 ## Start the dashboard
 
 From the project folder in PowerShell:
@@ -33,11 +71,15 @@ From the project folder in PowerShell:
 
 Then open:
 
-- Dashboard: http://127.0.0.1:3000
+- Live attack demo: http://127.0.0.1:3000
+- LANL research lab: http://127.0.0.1:3000/research
 - API docs: http://127.0.0.1:8000/docs
 
-The dashboard reads **saved experiment files**. The live stream plays those
-saved logins in time order. It does not tap your real network.
+On the demo page, wait for normal logins, then click **Launch lateral attack**.
+The detector should flag WS-07 → JUMP-01 → DC-01 → FILES-01.
+
+The research lab reads **saved experiment files**. The live stream there plays
+those saved LANL logins in time order. Neither view taps your real network.
 
 ## Train models on your GPU
 

@@ -173,6 +173,8 @@ export function DashboardShell({ initialRunId }: DashboardShellProps) {
       <header className="app-header">
         <div className="brand">Temporal Lateral Movement Lab</div>
         <nav aria-label="Dashboard sections">
+          <a className="header-link" href="/">Live demo</a>
+          <a className="header-link" href="/hybrid">Hybrid lab</a>
           <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} type="button">Results</button>
           <button onClick={() => replayRef.current?.scrollIntoView({ behavior: "smooth" })} type="button">Replay</button>
         </nav>

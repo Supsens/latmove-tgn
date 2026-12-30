@@ -1,0 +1,4 @@
+left,right,point_difference_AP,descriptive_p2_5,descriptive_p97_5,proportion_draws_left_higher,valid_draws,undefined_draws
+tgn,xgboost_supervised,-0.4801985244893414,-0.5224328117689574,-0.4172146068001063,0.0,500,0
+fixed_xgb_tgn,xgboost_supervised,-0.1441883195875503,-0.14958615784856594,-0.13523078258357307,0.0,500,0
+static_graphsage,tgn,0.2829439746749176,0.22062065782355653,0.3242898204141646,1.0,500,0

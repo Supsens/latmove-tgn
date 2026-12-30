@@ -1,0 +1,44 @@
+[
+  {
+    "path_id": "path-d731638d2d28ccb3",
+    "event_ids": [
+      "6187",
+      "6251"
+    ],
+    "nodes": [
+      "WS-096",
+      "WS-087",
+      "SRV-18"
+    ],
+    "score": 0.7927087329051586,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-9c02110240d542d6",
+    "event_ids": [
+      "6920",
+      "6937"
+    ],
+    "nodes": [
+      "SRV-06",
+      "WS-009",
+      "SRV-28"
+    ],
+    "score": 0.7374515437181887,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-8cb8ec06705a6172",
+    "event_ids": [
+      "6200",
+      "6217"
+    ],
+    "nodes": [
+      "WS-086",
+      "SRV-23",
+      "WS-075"
+    ],
+    "score": 0.644112079300699,
+    "aggregation": "geometric_mean"
+  }
+]

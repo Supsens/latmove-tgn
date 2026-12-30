@@ -1,0 +1,2 @@
+id,label,seed,average_precision,precision,recall,f1,true_alerts,false_alerts,missed_labeled_positives,false_alerts_per_million,test_alerts_per_million,threshold,threshold_semantics,validation_alerts,validation_alerts_per_million
+logistic_supervised-s42,"Logistic regression (supervised, 33 features)",42,0.010397866567652927,0.008416622830089426,0.32,0.016401845207585853,16,1885,34,7540.0,7602.47950409918,0.6550877709957775,inclusive,100,999.4802702594651

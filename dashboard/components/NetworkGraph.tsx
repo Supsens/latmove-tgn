@@ -4,8 +4,10 @@ import { useEffect, useMemo, useRef } from "react";
 
 import type { EventRecord, PathRecord } from "@/lib/contracts";
 
+export type GraphEvent = Pick<EventRecord, "event_id" | "source" | "destination" | "is_alert">;
+
 interface NetworkGraphProps {
-  events: EventRecord[];
+  events: GraphEvent[];
   selectedPath: PathRecord | null;
   selectedEventId: string | null;
   onSelectEvent: (eventId: string) => void;
@@ -55,7 +57,9 @@ export function NetworkGraph({ events, selectedPath, selectedEventId, onSelectEv
         const eventId = tapEvent.target.data("eventId") as string;
         onSelectRef.current(eventId);
       });
-      destroy = () => graph.destroy();
+      const resizeObserver = new ResizeObserver(() => { graph.resize(); graph.fit(undefined, 25); });
+      resizeObserver.observe(container.current);
+      destroy = () => { resizeObserver.disconnect(); graph.destroy(); };
     });
     return () => {
       disposed = true;

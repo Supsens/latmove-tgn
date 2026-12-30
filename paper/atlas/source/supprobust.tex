@@ -1,0 +1,53 @@
+\section{Separating time inputs from other message changes}
+\label{sec:age}
+
+Let $x$ collect the four message ages at a chosen endpoint and let $z$ contain all other model inputs. Use subscripts 0 and 1 for the original history and the history excluding test-tag updates. For a fixed trained network write $f_{ab}=f(x_a,z_b)$. Every endpoint of every tagged test query retained four messages under both conditions. We could therefore pair slots from oldest to newest without substituting for a missing message. Pairing by slot does not imply that the same earlier event occupied the two slots.
+
+To describe the contribution of the age inputs, we averaged their marginal changes in both orders of substitution. For each tag we obtained
+\begin{equation}
+ D_x=\tfrac12\left[(f_{10}-f_{00})+(f_{11}-f_{01})\right],\quad
+ D_z=f_{11}-f_{00}-D_x.
+\end{equation}
+We repeated this calculation for source ages alone, destination ages alone and both endpoints jointly. Each row of Table~\ref{tab:ages} uses a different division into $x$ and $z$.
+
+\begin{tabulate}{Tagged alerts out of 50 by fit. Columns 00 and 11 show the observed inputs. Column 10 replaces only the selected ages and 01 replaces the complementary inputs. The final columns give $100\sum D_x/\sum(f_{11}-f_{00})$ across the 150 fit--tag pairs, on the sigmoid score and logit scales.}{tab:ages}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\term{Ages in $x$}&\term{00}&\term{10}&\term{01}&\term{11}&\term{Score (\%)}&\term{Logit (\%)}\\\midrule
+\AgeRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+Across the 200 source slots, 186 changed the earlier event identity, but just 27 changed its role or encoded sign-in attributes. Of the 186 slots originally occupied by a tagged event, the median age was 1,605 seconds. After suppressing test-tag writes, 162 source slots still contained older tags. Their median age was 941,571 seconds, nearly eleven days. The target host stayed fixed.
+
+For example, the four source messages before login 189071409 were 276, 190, 177 and 122 seconds old. Their replacement ages ranged from 941,589 to 943,036 seconds. This change alone moved the seed-42 authentication score from 0.99884 to 0.15156 at a 0.74473 cutoff. For this login all other encoded inputs produced the same score when the source ages were fixed.
+
+The mean score change over the 150 comparisons was $-0.6130$, of which $D_x$ for source ages averaged $-0.6006$. On the logit scale the corresponding numbers were $-5.5152$ and $-4.6356$. The dependence on scale cautions against interpreting these ratios as shares of AP, incident risk or real-world causes. These 50 positive-only probes cannot describe score movement in the rest of the queue.
+\clearpage
+
+\section{History selection in the other public streams}
+\label{sec:extwrite}
+
+We applied a separate history selection experiment to the external sign-ins in Section~\ref{sec:external}. We used the same three frozen authentication models. Each event receives a score in every condition. A selection bit determines whether it can enter later endpoint histories. We kept the 90,000-record warm-up in Synthetic Enterprise and initialized each of twelve Unraveled clocks and the single RBA stream empty. Rows within the same second cannot inform one another.
+
+For a clock with $N$ events and $P$ tags, the tagged schedule retained all $P$ and a random sample of $\mathrm{round}(r(N-P))$ other events. We compared this with a sample of exactly the same size drawn uniformly from the whole clock. A third control used $\mathrm{round}(rN)$ positions irrespective of labels. We used $r=0.01$ and $0.10$, eight draws per rate and the same masks for all fits. Quotas use the complete test clocks and are retrospective.
+
+\begin{tabulate}{Average precision on fixed test queues with different messages admitted to history. All uses all observations within each recorded clock. Tagged and Matched average 24 rankings each. The difference subtracts Matched from Tagged. Wins count positive differences at the same draw and fit.}{tab:extwrite}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\term{Source}&$100r$&\term{All}&\term{Tagged}&\term{Matched}&$\Delta$&\term{Wins / 24}\\\midrule
+\ExternalWriteRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+The two-rate comparison on Unraveled favored the volume-matched sample in 46 of 48 pairs. RBA favored keeping tags in 43 of 48. Its second tag arose at a repeated source and accounted for much of this contrast. Removing only that tag from the ranking with scores and history fixed reduced mean AP at 10\% from 0.000782 to 0.000048 under tagged retention. The corresponding matched values were 0.000104 and 0.000038. Just two tags then remained.
+
+\subhead{How much is encoded in a single event?}
+With both endpoint pools disabled, mean AP was 0.838229 on Synthetic Enterprise, 0.007370 on Unraveled and 0.000031 on RBA. All 25,378 simulated RemoteInteractive test events were tagged. A model that sees only the current record can exploit such regularities. The high ranking performance in the simulated stream does not imply that the network learned to follow an entity through several hosts.
+
+All comparisons share targets and model parameters. A higher AP after retaining tags is therefore neither universal across datasets nor a count of additional detected incidents. The displayed comparisons cover 450 evaluations, including 432 sampled runs, nine full histories and nine with history disabled. An additional 150 archived evaluations use the earlier ten-file Unraveled panel. We reproduced every score in that panel when extending it to fourteen files.
+\clearpage

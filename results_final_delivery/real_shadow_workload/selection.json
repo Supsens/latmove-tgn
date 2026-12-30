@@ -1,0 +1,24 @@
+{
+  "admitted_hosts": 0,
+  "admitted_records": 0,
+  "archive_member": "Comiset23_Real_Environment_Dataset.json",
+  "archive_size_bytes": 31701737521,
+  "archive_url": "https://zenodo.org/records/15375146/files/Comiset23_Real_Environment_Dataset.zip?download=1",
+  "boundary_first_observed_second": 1656655698,
+  "boundary_last_observed_second": 1656312803,
+  "complete_records": 57970,
+  "compressed_prefix_bytes": 33554432,
+  "compressed_prefix_sha256": "98de23bfb33ce592aa70b95e8e3032f5b0e1e86f7b0e8bbbe895e7c47d4588d4",
+  "exclusions": {
+    "boundary_second": 0,
+    "other_event_id": 57970
+  },
+  "incomplete_tail_bytes": 643,
+  "inflated_prefix_bytes": 157286400,
+  "inflated_prefix_sha256": "5299ec8488dfee9d8bb5a66a2e6639853c75914c37448d7053d17ef30d9010c1",
+  "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "notes": "Fixed export prefix; not full time coverage or labeled ground truth.",
+  "out_of_order_second_transitions": 6994,
+  "publisher_full_archive_md5_not_verified": "1718e161dc50b8c49e00020b596974d3",
+  "selected_id_counts": {}
+}

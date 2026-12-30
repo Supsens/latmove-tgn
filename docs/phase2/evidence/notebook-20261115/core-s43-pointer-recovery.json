@@ -1,0 +1,20 @@
+{
+  "observed_date": "2026-11-24",
+  "provider": "kaggle",
+  "failed_kernel": "supsen/latmove-flow-core-s43-slice02-20261124/1",
+  "provider_status": "ERROR",
+  "failed_dataset": "supsen/latmove-flow-core-s43-snapshots-20261124/1",
+  "declared_core_snapshot_sha256": "35337db3fdbe0cad12c2a4aabedb849c9ea2ab15fcf7cf92109aebe4c9ba276b",
+  "observed_remote_core_snapshot_sha256": "1701ba5bcb6d6e41ac286d75bb6813897daabd1aecbdc6c176076649fc43b845",
+  "failure_stage": "settings cell assertion comparing the core pointer to the pinned manifest",
+  "research_execution_reached": false,
+  "failure_log": "artifacts/portable/flow-core-s43-slice02-output-v1/latmove-flow-core-s43-slice02-20261124.log",
+  "remote_pointer_readback": "artifacts/portable/flow-core-s43-dataset-readback-v1/core-latest.json",
+  "replacement_package": "artifacts/portable/flow-core-s43-branches-v2",
+  "replacement_dataset": "supsen/latmove-flow-core-s43-snapshots-20261124/2",
+  "replacement_manifest_sha256": "17a1a4ffd2b99746b121c1c6c2f81e213c0a4f7a045692740668f1bc23da301b",
+  "remote_manifest_and_pointer_readback": "passed",
+  "resubmitted_kernel": "supsen/latmove-flow-core-s43-slice02-20261124/2",
+  "resubmitted_provider_status": "RUNNING",
+  "remedy": "Uniquely named pointer files, serialized upload, and remote manifest/pointer byte readback before resubmission"
+}

@@ -1,0 +1,15 @@
+{
+  "provider": "Kaggle",
+  "kernel": "supsen/latmove-kev-matched-logistic-20261124",
+  "configured_accelerator": "None (CPU)",
+  "attached_private_dataset_versions": [
+    "supsen/latmove-flow-inputs-20261115/3",
+    "supsen/latmove-kev-logistic-pilot-inputs-20261124/1"
+  ],
+  "input_mount": "/kaggle/input/datasets/supsen/latmove-flow-inputs-20261115/portable-flow-inputs.bin",
+  "worker_platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python_version": "3.13.18",
+  "kernel_run_type": "Batch",
+  "elapsed_seconds": 5.896926641464233,
+  "summary_sha256": "d0979d11f1c54588095fa39acccda6a258899d119e8c7bd4b5647db13600490b"
+}

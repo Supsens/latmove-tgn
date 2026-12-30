@@ -1,0 +1,22 @@
+{
+  "run_id": "graphsage-s44-holdDCOM-b50000-14fc145d6c",
+  "model_name": "graphsage",
+  "seed": 44,
+  "held_out_technique": "DCOM",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.5370099544525146,
+  "test_event_count": 670,
+  "test_path_count": 30,
+  "alert_count": 52,
+  "path_count": 5,
+  "average_precision": 0.15334235917381103,
+  "precision": 0.09615384615384616,
+  "recall": 0.04424778761061947,
+  "f1": 0.06060606060606061,
+  "false_alerts_per_million": 84380.6104129264,
+  "scenario_detection_rate": 0.06666666666666667,
+  "true_edge_coverage": 0.035398230088495575,
+  "exact_path_recovery": 0.03333333333333333,
+  "unseen_technique_recall": 0.06666666666666667,
+  "first_alert_delay_seconds": 92.5
+}

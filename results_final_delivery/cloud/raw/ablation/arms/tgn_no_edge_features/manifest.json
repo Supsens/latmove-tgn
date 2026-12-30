@@ -1,0 +1,48 @@
+{
+  "dataset_hash": "3920cfe0063eb2eca9b98cf961fb4de72fb8acead0b83d74698b3a18934ca7c0",
+  "seed": 42,
+  "configuration": {
+    "hidden_dim": 32,
+    "epochs": 3,
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "use_edge_features": false,
+    "patience": 2
+  },
+  "supervision": "self-supervised, validation AP checkpoint selection",
+  "validation_rule": {
+    "configured_budget_per_million": 1000,
+    "validation_event_count": 18109,
+    "target_alert_count": 18,
+    "achieved_alert_count": 18,
+    "achieved_validation_alerts_per_million": 993.980893478381,
+    "threshold": 0.9380674362182617,
+    "threshold_semantics": "inclusive"
+  },
+  "train_seconds": 718.593148462,
+  "fit_sample_sizes": {
+    "train": 71891,
+    "validation": 18109,
+    "test": 90000
+  },
+  "training_source_sha256": "a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489",
+  "expert_identities": null,
+  "arm": "tgn_no_edge_features",
+  "metrics": {
+    "tp": 67,
+    "fp": 16,
+    "fn": 42233,
+    "tn": 47684,
+    "precision": 0.8072289156626506,
+    "recall": 0.0015839243498817967,
+    "f1": 0.0031616449991741977,
+    "average_precision": 0.6868345023763854,
+    "false_alerts_per_million": 335.42976939203356,
+    "detection_delay_seconds": 12460.0,
+    "test_alerts_per_million": 922.2222222222222
+  },
+  "sha256": {
+    "validation_predictions.parquet": "130d6a69e45fd27cb5ce075c545d4a46a83d226b9df5ad6a964cff37f699b0c1",
+    "test_predictions.parquet": "3e793f3b42798c4c0db19c3522e9dfdd305722b01f4598df5e918c64874a4a67"
+  }
+}

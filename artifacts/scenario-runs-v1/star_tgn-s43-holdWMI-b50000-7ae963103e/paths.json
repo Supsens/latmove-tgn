@@ -1,0 +1,30 @@
+[
+  {
+    "path_id": "path-704964efabbe7aa6",
+    "event_ids": [
+      "4207",
+      "4271"
+    ],
+    "nodes": [
+      "WS-043",
+      "WS-039",
+      "SRV-14"
+    ],
+    "score": 0.7053303441576204,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-a22d7bcee824a94c",
+    "event_ids": [
+      "4921",
+      "4929"
+    ],
+    "nodes": [
+      "WS-101",
+      "WS-026",
+      "WS-107"
+    ],
+    "score": 0.6964376125897713,
+    "aggregation": "geometric_mean"
+  }
+]

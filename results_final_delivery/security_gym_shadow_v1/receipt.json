@@ -1,0 +1,43 @@
+{
+  "study": "Security-Gym v4.1 seven-day SSH transfer; no target fitting",
+  "url": "https://doi.org/10.5281/zenodo.21763493",
+  "compressed_size": 163895433,
+  "compressed_md5": "338a73eced346420ceea1eab9b3cce94",
+  "compressed_sha256": "d06590723dea52c4e3f8776c6af841c78ff9fd35ea41c49be2137c68cfe7c652",
+  "database_bytes": 2020184064,
+  "database_sha256": "ce6efab3cd17d7d21b2bf34cff675f747276e4d2307df8408fbe141982419cbb",
+  "source_protocol_sha256": "6e6ee035f2040c3a6d35ba7ea72c3b32219cc9332fb8d201b4f168a5b01aa7e8",
+  "source_script_sha256": "a7ddaa7688dd08abbbf5a70f574dc2c694bbd9934ece16d6dc8851601cea11ce",
+  "adapter_sha256": "6442eacc0bc08a186dedfd88ca718d848bacc14ee06fb769b0ed4f605168c12f",
+  "controls_sha256": {
+    "lr.npz": "0a0d1fd665e7e920ef7950fc0db9b4956483b09196986df0c50fc77a54a87e73",
+    "off.npz": "5c1f4fd1fa9e1164143c2dd4988091b620732ca7f9ddb73b8cd389b4997abddf",
+    "receipt.json": "718d6d5d29c0b426f7c570a282703dea2c2b5b0611059c1026e4aa8b3e3f539d",
+    "xgb_current.ubj": "ccad20228867f41d7d0e9b1d75b2c10983ba307fe5e8053301b949da9239f907",
+    "xgb_history.ubj": "30add35347c6d0893559ef5dc5b6e16ae7e43593c2ada3d2a2ffe29dff27de07"
+  },
+  "graph_sha256": {
+    "model.json": "90a8a3ecca54250606e07b8f02ea2808ff7c9b9fc5817c287c395e92ad9b9f37",
+    "weights.npz": "78ac5a52b6a1fb9949534a91ace2f908881cda51d814bca4c59a35a9e61bf021"
+  },
+  "rules_sha256": "0348c7da2db5324db71c245a2eb87966878e56c7d7093ffb78d068288ee3c50b",
+  "counts": {
+    "auth_log_rows": 804,
+    "unknown_decision": 558,
+    "missing_or_invalid_source": 0,
+    "invalid_label": 0,
+    "eligible": 246
+  },
+  "distinct_sources": 9,
+  "distinct_destinations": 1,
+  "source_equals_target": 0,
+  "timestamp_groups": 239,
+  "days_with_eligible_rows": 8,
+  "all_authentication_types_out_of_lanl_vocabulary": true,
+  "network_logon_in_vocabulary": true,
+  "limitations": "Single normalized VM; composed server background and scripted campaigns, publisher time-window/source labels. No independently adjudicated enterprise incident or lateral path. Raw logs are never exported.",
+  "files": {
+    "comparison.csv": "a154a8f72b979be0891309e2ea8e22b8aa07c77b04759db154ae1229724b16bf",
+    "daily.csv": "70b0327425c47e09c7daa30e49ed044a0484ce5602969c1e94d9fc559f0bde57"
+  }
+}

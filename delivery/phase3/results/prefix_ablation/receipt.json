@@ -1,0 +1,51 @@
+{
+  "candidate_prevalence": 0.03428377460964019,
+  "cut_boundary_ties": {
+    "path_xgb": [
+      {
+        "boundary_score": 0.33956313133239746,
+        "boundary_ties": 1,
+        "candidate_paths": 2946,
+        "ranked_routes": 2787,
+        "reviewed_at_boundary": 1,
+        "reviews": 5,
+        "shift_start": 144000
+      }
+    ],
+    "path_xgb_plus_frozen_tgnn": [
+      {
+        "boundary_score": 0.5435969829559326,
+        "boundary_ties": 1,
+        "candidate_paths": 2946,
+        "ranked_routes": 2787,
+        "reviewed_at_boundary": 1,
+        "reviews": 5,
+        "shift_start": 144000
+      }
+    ]
+  },
+  "design": "Exploratory synthetic two-hop prefix reranking; not a new blind site or a field trial.",
+  "evaluation_events": 1255,
+  "evaluation_seed": 2027,
+  "frozen_models_receipt_sha256": "cb391c53052fadfeb568132ac510b7784348867347bb6a7be802c6ad82e070ef",
+  "inputs_sha256": [
+    "60a71ed526c4fafc9f4b1690375ee52301151a2643094a7e777e60fab77e6c08",
+    "17f6c6355a931d1433556d12bc667c11959c1e8e384a147f9a8e9c24cf1a8825"
+  ],
+  "limits": "Target families absent from labels used to fit the two path heads. Pretrained event encoders have no certified family exclusions. Same project generator, different seeds. No end-to-end unseen-family, full-path, or independent site claim.",
+  "policy_sha256": "d8281e2fc30d8dde03d5f5fd7a2bc4776fc2c171544f8e10550b34305a9bf695",
+  "prediction_and_queue_before_target_join_sha256": "cb0128c3d37b4ef3f24ece8e67df5f80da777521180aa76c4e8db473e4bdd73e",
+  "prediction_sha256": [
+    "2a9b8c8d976b8a55beb285f6b96dc7a6efd3ebaca79544ff08e64843d83df03e",
+    "10eb64c013b03dbd5cde160e4ec7b8613c7182388b9d3147745a83c0160bcc26"
+  ],
+  "serialized_heads_sha256": [
+    "4ffd60a6c6cd1b83f1fafc72d1d66b1c513bb687a7efe33693bd3d8ddf3b8eae",
+    "70d28c6a12bfaf8a59e3d6ddf9b0f4ad9daaabc09efb94f9a9f145bf736c623b"
+  ],
+  "training_candidates": 9235,
+  "training_events": 3103,
+  "training_positive_candidates": 102,
+  "training_reference_prefixes": 102,
+  "training_seed": 2026
+}

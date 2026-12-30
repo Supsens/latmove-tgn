@@ -1,0 +1,49 @@
+\section{Detection of held-out families in simulation}
+\label{sec:families}
+
+\subhead{Protocol and units of analysis}
+AuthChain v1 and v2 (seeds 2026 and 2027) generated 4,000 and 6,000 background events and 300 labeled paths each, with two to five transitions per path. Training ended at hour 32 and validation at hour 41. Development used RDP, SMB, WinRM, PsExec, ScheduledTask and ServiceInstall. During hours 41--48 each test slice kept the same background plus one unseen family among DCOM, PassTheHash, SSH or WMI. All names share one generation rule. A path starts at a workstation, ends at a server and retains the same principal and login types. Gaps are 20--240 seconds. Only the final attempt may fail, with probability 0.20. Generated background chains have one to three steps and always succeed. These differences make sequence boundaries informative.
+
+Three seeds (42--44) replayed 30 references per family, giving 360 evaluations per configuration. We reproduced AP and path IDs in 48 neural runs. Reusing post-validation states across four family slices leaves 12 distinct TGN and GRU checkpoints.
+
+GraphSAGE used 32-dimensional embeddings, Adam at 0.01 and ten epochs. Supervised XGBoost used 200 depth-four trees at learning rate 0.1. The tree and both recurrent scorers received eleven standardized inputs covering pair counts and recency, endpoint recency, fan-in and fan-out, failure history, authentication and logon types, self-loops and current outcome. Only the tree used attack labels during fitting. Training alone determined scales and vocabularies. XGBoost scores repeated across seeds. Appendix~\ref{sec:folds} revisits GraphSAGE training negatives.
+
+\begin{tabulate}{Event detection and path recovery for held-out families. Event metrics pool replay counts within each configuration. Delay is the median from reference start to the first alert on a true edge, conditional on detection. The last three counts each have denominator 360.}{tab:family}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+\term{Set} & \term{Method} & \term{F1} & \term{FPR (\%)} & \term{Delay (s)} & \term{Detected} & \term{Touched} & \term{Exact}\\\midrule
+\FamilyRows
+\bottomrule
+\end{tabular*}
+\end{tabulate}
+
+A reference is \emph{detected} if any step raises an alert. A returned path \emph{touches} it if they share an event ID. An exact match requires equality of the entire ordered ID sequence. Under alert-only search, each exact match implies a touch, and each touch implies detection.
+
+Pooled positive counts were 1,338/8,022 and 1,224/11,388. A boundary tie forced a strict cutoff for v2 TGN seed 43, admitting 23 of 1,339 validation events against a limit of 66. All other cutoffs were inclusive.\par
+The TGN flagged 126 positive events in 358 alerts on v1 and 75 in 367 alerts on v2. Of the 360 reference replays per configuration, 107 and 64 triggered an alert, including 90 and 54 within five minutes. The shorter median delay in v2 therefore accompanies fewer detections.
+
+Of 120 paths, 57 and 46 triggered alerts in at least one seed, 16 and three in every seed. The GRU had higher F1 and lower FPR in both settings. Shared incidents and background preclude treating replays as independent.
+\clearpage
+
+\section{How alert selection limits exact reconstruction}
+
+\subhead{Alert selection before path search}
+The decoder starts from every flagged edge, extending a path only when the next source equals the last destination. Time must increase by at most 1,800 seconds per step and a host cannot recur. At each depth it retains the top 20 extensions by geometric mean risk, breaking ties by the event-ID sequence. It emits distinct paths of two to five edges after removing proper contiguous subpaths of longer survivors.
+
+Let $A$ be the selected event IDs, $\mathcal T$ the ordered reference sequences and $\widehat{\mathcal T}(A)$ the predictions. For a nonempty reference set, any decoder restricted to alerts satisfies
+\begin{equation}
+ R_{\rm exact}=\frac{|\mathcal T\cap\widehat{\mathcal T}(A)|}{|\mathcal T|}
+ \ \leq\ \frac{1}{|\mathcal T|}\sum_{p\in\mathcal T}\mathbf 1\{\,\mathrm{IDs}(p)\subseteq A\,\}.
+\end{equation}
+At the frozen threshold this upper bound was zero for the TGN in both configurations. TGN predictions overlapped 11 references on v1 and six on v2. They preserved a true adjacent pair in nine and six cases, respectively. The three GraphSAGE successes were the same two-step DCOM reference in v1, once per seed. Its 0.83\% exact recall reflects one distinct incident.
+
+\exhibit{families}{TGN outcomes for each excluded family, out of 90 path replays per row. A correct pair requires two consecutive true events to appear consecutively in one prediction. None of the eight groups had a complete prediction.}{fig:families}
+
+\subhead{Increasing the event budget}
+We independently regenerated all 96 frozen prediction sets, then repeated the decoder for each method using the highest-scoring 1, 5, 10 or 20\% of test events per family and seed. We rounded counts down and broke ties by ascending SHA-256 of the event ID. This retrospective sweep uses the complete test ranking. It is an offline diagnostic.
+
+The TGN recovered 0, 0, 1 and 4 complete paths on v1 and 0, 0, 0 and 2 on v2. At 20\%, every required alert was present in 15 and seven replays respectively. Search lost 11 and five potential matches. The 20\% setting required 1,602 and 2,268 event selections for exact recall below 1.2\%.
+
+At 10\% the v2 TGN flagged a step in 153 replays. Only 39 shared any event with a returned prediction, and none had all its edges flagged. The budget split a tied group in eight of 12 family--seed combinations, making this count sensitive to the tie rule.
+\clearpage
+

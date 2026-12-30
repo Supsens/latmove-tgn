@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-21",
+  "reviewer": "release assistant",
+  "status": "passed_for_staged_release",
+  "scope": "Local inspection and byte-integrity review of previously compiled and rendered hosted outputs; no local research, model, test, statistical, compilation, or rendering execution.",
+  "provider": "kaggle",
+  "kernel_version": "supsen/latmove-paper-20261121/2",
+  "kernel_status_observation": {
+    "command": "uv tool run --with six --from kaggle==2.2.5 kaggle kernels status supsen/latmove-paper-20261121/2",
+    "result": "KernelWorkerStatus.COMPLETE",
+    "version_pinned_downloads": [
+      "paper-output/text-extraction.log",
+      "paper-output/paper-receipt.json"
+    ],
+    "receipt_matches_collected_evidence": true,
+    "downloaded_kernel_log": "artifacts/portable/paper-output-v4/latmove-paper-20261121.log",
+    "downloaded_kernel_log_sha256": "b087761ed471867e9b2bec5959b6fbcc54cbc75f1ff879d765aa083e82f8a2bb"
+  },
+  "pdf": {
+    "file": "main.pdf",
+    "sha256": "90a3e9fccfa621bf6bf264339d5287948dd82c2ea023a186bac7c08c640d85aa",
+    "bytes": 70380,
+    "pages": 5,
+    "page_count_source": "pdfinfo.txt",
+    "page_size": "612 x 792 points (US Letter)",
+    "hosted_creation_time_utc": "2026-11-21T06:30:32Z"
+  },
+  "manifests": {
+    "hosted_receipt": "paper-receipt.json",
+    "hosted_receipt_sha256": "66f7d715e4e07730ee821ac1c1794e5f52dd15a9247eb2543facd6a67fd0a495",
+    "transfer_receipt": "transfer-receipt.json",
+    "transfer_receipt_sha256": "37ad59d713f760f4ec88221b1c194ab63e9e191fbfa6e7033aae071cbc2d4273",
+    "input_archive_sha256": "c677641b0d1541973b28c6c72ff7235376e87f08bd60b1083a5fe762fd3df07a",
+    "note": "This local review is separate from the unchanged hosted and collector manifests."
+  },
+  "integrity_inspection": {
+    "collector": "scripts/collect_portable_receipt.py --kind paper --download artifacts/portable/paper-output-v4 --output docs/phase2/evidence/notebook-20261115/paper-core7-s42",
+    "declared_artifacts_verified": 41,
+    "collector_retained_files_including_hosted_receipt": 38,
+    "verified_artifacts_not_copied_by_collector_suffix_policy": [
+      "main.aux",
+      "main.bbl",
+      "main.blg",
+      "main.out"
+    ],
+    "complete_verified_download": "artifacts/portable/paper-output-v4/paper-output",
+    "input_manifest_files_verified": 17,
+    "original_flow_report": "docs/phase2/evidence/notebook-20261115/flow-report-core7-s42",
+    "original_flow_report_manifest_sha256": "994ebb655be39895049a05f7328f7a5d6277aaf70a674c9d7999b8c704325c77",
+    "original_flow_report_declared_files_verified": 8
+  },
+  "visual_inspection": {
+    "method": "Opened every original hosted page-N.png using the read image tool.",
+    "pages_reviewed": [1, 2, 3, 4, 5],
+    "clipping_observed": false,
+    "overlap_observed": false,
+    "unreadable_table_cells_observed": false,
+    "missing_glyphs_observed": false,
+    "pages": [
+      {
+        "page": 1,
+        "image": "page-1.png",
+        "sha256": "e213540c293e51aedf6a323ec9a26da8e7771ae621299cb1777813e2cbfbc808",
+        "outcome": "pass",
+        "notes": "Title, author block, abstract, section headings, two-column text, and citation fit within the page. Expanded justification spacing is visible in the registered-protocol paragraph but remains readable."
+      },
+      {
+        "page": 2,
+        "image": "page-2.png",
+        "sha256": "af32c658cd2e3f3df28d1ab7a2ba80513023ed026048e27e89231251b3809e0b",
+        "outcome": "pass",
+        "notes": "Both text columns, mathematical notation, headings, and page number are readable and clear of margins; continuation into the next page is intact."
+      },
+      {
+        "page": 3,
+        "image": "page-3.png",
+        "sha256": "9ee7017848a6b45e32e3be95a2521476bff012e8e7ce3eb6cb5e3851ad217bb9",
+        "outcome": "pass",
+        "notes": "Full-width canonical and paired-contrast tables and the single-column historical streaming table have clear labels and values with no collisions. Narrative text fits below and beside the tables."
+      },
+      {
+        "page": 4,
+        "image": "page-4.png",
+        "sha256": "54dc2ef163551e1ad84e2613bcbc04a9886cba2ee8f801c017ba2a4005c3e19a",
+        "outcome": "pass",
+        "notes": "Notebook streaming table and all ten rows of the seed-42 flow table fit in their columns. Three hybrid-ablation rows and the separately identified supervised control are readable. Coverage and pending-work disclosures are visible."
+      },
+      {
+        "page": 5,
+        "image": "page-5.png",
+        "sha256": "1c9f21f485272d3c88834d18d302e3dc106c41bf13c46d294897d01ff7d3ee9f",
+        "outcome": "pass_for_staged_release",
+        "notes": "Continuation, remaining-evidence disclosure, and reference are intact. The final page occupies only the upper left column, with substantial whitespace; accepted for the explicitly staged manuscript and requiring final layout review for submission."
+      }
+    ]
+  },
+  "hosted_log_and_text_inspection": {
+    "three_xelatex_passes_completed": true,
+    "bibtex_completed": true,
+    "final_log_reports_five_pages": true,
+    "final_log_has_unresolved_references_or_citations": false,
+    "final_log_has_overfull_boxes_or_missing_characters": false,
+    "render_log_empty": true,
+    "text_extraction_log_empty": true,
+    "extracted_text_read_in_full": true,
+    "rendered_page_count_matches_hosted_pdfinfo": true,
+    "flow_methods_in_table": 10,
+    "seed42_core_methods": 7,
+    "seed42_static_controls": 3,
+    "focused_coverage_at_capture": "10/55",
+    "core_coverage_at_capture": "7/35",
+    "hosted_operating_point_rows": 30,
+    "observations": [
+      "Initial-pass unresolved references and the second-pass citation warning are resolved in the final pass.",
+      "Arial and Consolas availability probes fail in the hosted build; declared TeX Gyre Termes, Heros, and Cursor fallbacks are selected. Font-shape and underfull-box warnings remain, with readable rendered output.",
+      "Historical canonical five-seed results and historical engineering evidence retain their separate attribution."
+    ]
+  },
+  "publication_gate": {
+    "approved_for": "staged manuscript release",
+    "target": "paper/phase2/main.pdf",
+    "preceding_pdf_sha256": "b7377ccf2bdd30c20413ee7ce4962a26fa634523f8014f8a2379dd38013b6eb7",
+    "preceding_release": "paper/phase2/releases/previous-b7377ccf2bdd",
+    "unchanged_manuscript_sources_match_hosted_build": [
+      "main.tex",
+      "notebook-results.tex",
+      "canonical-results.tex",
+      "references.bib"
+    ],
+    "generated_flow_comparison_action": "Publication helper copies the exact hosted flow-comparison.tex, SHA-256 46d28a96ea3006dcfb424a7dd8910acd80a1f60a1bd271d612a7d7ca378ecebe.",
+    "new_build_required": false
+  },
+  "remaining_caveats_at_capture": [
+    "Seed-42 base TGN and later focused/core seeds remain pending at this paper capture.",
+    "Five-seed paired flow uncertainty and a matched authentication-only flow-benefit comparison remain pending.",
+    "The seed-42 flow comparisons are descriptive retrospective enriched-LANL evidence and do not establish model superiority, deployment prevalence, or calibrated probabilities.",
+    "Independent held-out detection efficacy and historical reference-provenance checks remain pending.",
+    "Generated-load streaming measurements establish engineering properties on the recorded hardware; the maximum notebook receive-to-SSE delay exceeds five seconds and browser rendering is excluded.",
+    "Final manuscript sections, venue selection, and submission layout remain outstanding."
+  ]
+}
