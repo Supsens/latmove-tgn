@@ -24,7 +24,7 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT_DIR = Path(__import__("matplotlib").get_data_path()) / "fonts" / "ttf"
-OUT = ROOT / "Presentation_Script_Intro_Architecture_Results.pdf"
+OUT = ROOT / "study-material" / "Presentation_Script_Intro_Architecture_Results.pdf"
 
 pdfmetrics.registerFont(TTFont("DejaVuSans", str(FONT_DIR / "DejaVuSans.ttf")))
 pdfmetrics.registerFont(TTFont("DejaVuSans-Bold", str(FONT_DIR / "DejaVuSans-Bold.ttf")))

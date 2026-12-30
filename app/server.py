@@ -194,7 +194,7 @@ def meta() -> dict:
     e = get_engine()
     meta_path = OUT / "meta.json"
     blob = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
-    metrics_path = ROOT / "results" / "metrics.csv"
+    metrics_path = ROOT / "artifacts" / "lanl-slice" / "metrics.csv"
     return {
         "threshold": e.threshold,
         "n_nodes": int(e.names.shape[0]),

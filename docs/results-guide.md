@@ -1,17 +1,10 @@
-# Results and Paper-Writing Guide
+# Earlier LANL results and paper-writing guide
 
-Copy numbers only from a validated `results/` package after
-`.\run_project.ps1`. Do not copy the live demo F1 from http://127.0.0.1:3000
-into the paper. That screen is a controlled attack you trigger. The paper uses
-LANL.
+Use this guide with the earlier [LANL dashboard](getting-started.md). For the current Atlas paper, follow the [research index](../research/README.md). Report numbers from one validated package at a time. The dashboard home page runs a controlled simulation with its own metrics.
 
 ## What this paper can claim
 
-The official LANL authentication file is not fully scored. `configs/paper.yaml`
-selects a **deterministic case-control subset**: every matched red-team login
-plus benign rows on a fixed stride, capped at 25,000 train, 100,000
-validation, and 100,000 test events, inside a fixed time horizon. Say that in
-the dataset section.
+The archived [split counts](../results/dataset_statistics.csv) are 5,000 training, 100,000 validation and 50,700 test events. They describe a selected subset of LANL. The current [paper configuration](../configs/paper.yaml) samples untagged rows at a fixed stride, with caps of 25,000, 100,000 and 100,000, and retains matched tags. For a new run, use [separate output paths](getting-started.md#optional-run-a-separate-experiment) and report the actual split counts in that run's `dataset_statistics.csv`.
 
 **Primary metric: average precision (AP).** The test set is extremely
 imbalanced. F1, precision, and recall are secondary and are tied to a frozen

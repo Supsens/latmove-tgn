@@ -1,11 +1,13 @@
-# 14-day YouTube plan to understand this project
+# 14-day YouTube plan for the earlier LANL slice console
+
+This guide follows the [slice console](../web/) and [its own results](../artifacts/lanl-slice/). For Tracepoint, start with the [study roadmap](../STUDY-ROADMAP.md) and [Atlas walkthrough](../START-HERE.md).
 
 **Who this is for:** you, a beginner. **Time:** about **1 hour per day** for **14 days**. **Goal:** explain the project in a viva without memorizing jargon. You will not become a GNN researcher in two weeks. You will understand *your* repo.
 
 **How each day works (do it in this order)**
 
 1. Watch the video (pause, rewind, 1.25x is fine). Stop when the timer says.
-2. Open the listed file in `C:\Users\nitro\MajorProject`.
+2. Open the listed file from the project root.
 3. Write 5–8 lines in a notebook: “today I learned… this maps to our code because…”
 4. Answer the check questions out loud. If you cannot, rewatch 5 minutes.
 
@@ -14,7 +16,7 @@
 - Do **not** skip Week 1. Week 2 files will look like noise otherwise.
 - Do **not** try to train Kaggle every day. Understanding beats GPU hours.
 - If a video is longer than the slot, **stop at the timestamp**. Finish it later only if you have extra time.
-- Keep `results/paper_numbers1.md` open from Day 11. Those are the only paper numbers.
+- Keep `artifacts/lanl-slice/paper_numbers1.md` open from Day 11 for the Kaggle slice results.
 
 ---
 
@@ -99,7 +101,7 @@ This day is the most important for the **paper**.
 **Do (30 min)**
 
 1. Write definitions: TP, FP, FN, TN, **precision** = TP/(TP+FP), **recall** = TP/(TP+FN), **F1** = harmonic mean.
-2. Open `results/paper_numbers1.md`. Copy the TGN row: F1 **0.026**, PR-AUC **0.028**, ROC **0.832**, recall **0.37**, FPR **0.96%**, 79 TP, 5820 FP.
+2. Open `artifacts/lanl-slice/paper_numbers1.md`. Copy the TGN row: F1 **0.026**, PR-AUC **0.028**, ROC **0.832**, recall **0.37**, FPR **0.96%**, 79 TP, 5820 FP.
 3. Compute: test attacks = 212 / 607,088 ≈ **0.035%**. Random PR-AUC ≈ 0.00035. TGN 0.028 is ~80× random.
 
 **Check**
@@ -206,7 +208,7 @@ This day is the most important for the **paper**.
 **Do (45 min)**
 
 1. Open `src/data/preprocess.py`. Follow: load `redteam.txt` → keep events on those hosts → mix auth + flows → **sort by time** → split train/val/test.
-2. Open `results/slice_meta.json`. Kaggle slice: ~4.0M events, 14,007 nodes, 706 labeled attacks (353/141/212).
+2. Open `artifacts/lanl-slice/slice_meta.json`. Kaggle slice: ~4.0M events, 14,007 nodes, 706 labeled attacks (353/141/212).
 3. Local demo slice is **smaller** (9,954 nodes). Paper uses **Kaggle**. Demo uses **local weights**. Never mix.
 
 **Check**
@@ -224,9 +226,9 @@ This day is the most important for the **paper**.
 
 1. Skim `train/train_tgn.py` (loop: score batch → loss → update).
 2. Skim `train/eval_all.py` or `notebooks/kaggle_run.py` (`metrics_row`). Threshold from **validation**, FPR cap 5%.
-3. Memorize the table in `results/paper_numbers1.md`. TGN wins **PR-AUC** and **recall**; GraphSAGE can win **ROC**; IF fails.
+3. Compare the rows in `artifacts/lanl-slice/paper_numbers1.md`. Which model ranks first on PR-AUC, recall and ROC-AUC in this slice?
 4. Alerts/day: ~**1,340** at that threshold. Say: “F1-max is not a SOC cut.”
-5. Look at `results/figures/pr_kaggle.png`.
+5. Look at `artifacts/lanl-slice/figures/pr_kaggle.png`.
 
 **Check**
 
@@ -243,7 +245,7 @@ This day is the most important for the **paper**.
 
 1. Open `src/detect/paths.py` — `reconstruct_path`: walk forward/back in **time** on high-risk edges.
 2. Open `src/detect/explain.py` — English sentence for the UI.
-3. Open `results/inject_path_success.md`: hop recall **0.95**, full chain **0.90**, injected risk 0.44 vs decoys 0.03. **Second experiment**, not LANL F1.
+3. Open `artifacts/lanl-slice/inject_path_success.md`: hop recall **0.95**, full chain **0.90**, injected risk 0.44 vs decoys 0.03. This is a separate experiment from LANL F1.
 4. LANL labels are mostly isolated auths on **C17693**, so they are weak path labels.
 
 **Check**

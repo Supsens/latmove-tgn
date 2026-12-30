@@ -107,9 +107,16 @@ class ArtifactRepository:
     def list_runs(self) -> list[RunInfo]:
         if not self.run_root.is_dir():
             return []
+        # Keep the replay selector on the same experiments as the comparison table.
+        # The shared cache can also contain older runs and interrupted staging folders.
+        self._require_valid_results()
+        source_ids = _json_object(self.results_dir / "manifest.json").get("source_run_ids")
+        if not isinstance(source_ids, list) or not all(isinstance(r, str) for r in source_ids):
+            raise ValueError("invalid results package: expected source_run_ids")
+        published = set(source_ids)
         runs = []
         for path in sorted(self.run_root.iterdir()):
-            if path.is_dir():
+            if path.name in published and path.is_dir():
                 manifest_path = self._run_dir(path.name) / "manifest.json"
                 runs.append(self._run_info(_json_object(manifest_path)))
         return runs

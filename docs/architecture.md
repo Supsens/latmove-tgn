@@ -4,7 +4,7 @@
 >
 > **Scope lock:** Covers the system as built at `docs/source/2026-08-11-tgnn-lateral-movement.md` + STAR-TGN (`src/latmove_tgn/models/star_tgn.py`) and AuthChain benchmark (`src/latmove_tgn/datasets/authchain.py`). See "Deferred scope" for what is explicitly out-of-scope.
 >
-> **Related docs:** `docs/dataset-protocol.md` · `docs/experiment-protocol.md` · `docs/results-guide.md` · `docs/manuscript/main.tex` (AuthChain negative-result paper) · `README.md` + `README2.md` (folder inventory).
+> **Related docs:** [Dataset](dataset-protocol.md) · [Experiment](experiment-protocol.md) · [Results](results-guide.md) · [AuthChain manuscript](manuscript/main.tex) · [Project overview](../README.md) · [Repository map](repository-map.md).
 
 ---
 
@@ -436,7 +436,7 @@ Routes:
 |---|---|---|---|
 | `GET` | `/health` | Liveness | `api/app.py` |
 | `GET` | `/api/v1/runtime` | CUDA/device probe | `training/device.py` |
-| `GET` | `/api/v1/runs` | List all LANL runs (`RunInfo`) | `ArtifactRepository.list_runs()` |
+| `GET` | `/api/v1/runs` | List locally available runs referenced by the results manifest (`RunInfo`) | `ArtifactRepository.list_runs()` |
 | `GET` | `/api/v1/runs/{id}/summary` | Manifest + metrics + timing/memory | `summary()` |
 | `GET` | `/api/v1/runs/{id}/events?from_seconds&to_seconds&alerts_only&limit` | Deterministic event window `[from,to)` (default `2000`, max `5000`) | `events()` over `scores.parquet` |
 | `GET` | `/api/v1/runs/{id}/stream?alerts_only&limit` | SSE stream (`text/event-stream`) | `run_stream` |

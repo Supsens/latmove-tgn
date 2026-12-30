@@ -19,7 +19,6 @@ from pathlib import Path
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
-from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from scripts.ops_ingest import create_ingest_router
@@ -131,10 +130,6 @@ def create_app(*, db_path: Path = DEFAULT_DB, seed_path: Path = SEED,
                 raise HTTPException(404, "Archived study unavailable")
             html = path.read_text(encoding="utf-8")
             match = STUDY_CSP.search(html)
-            from fastapi.responses import HTMLResponse
-
-            html = path.read_text(encoding="utf-8")
-            match = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html)
             if match is None:
                 raise HTTPException(503, "Study build is incomplete")
             return HTMLResponse(html, headers={"Content-Security-Policy":
@@ -207,8 +202,6 @@ async def serve(port: int, db: Path, open_browser: bool, *, pilot_dir: Path | No
         if not atlas_available():
             raise ValueError("Atlas is missing or incomplete. Extract the full Atlas package.")
         url += "research/atlas"
-                pilot_consent: bool = False) -> int:
-    url = f"http://127.0.0.1:{port}/"
     pilot = pilot_dir is not None
     journal = db
     if pilot:
@@ -287,7 +280,6 @@ def main():
         return asyncio.run(serve(args.port, args.db, not args.no_browser,
                                  pilot_dir=args.pilot_dir,
                                  pilot_consent=args.accept_sanitized_input, atlas=args.atlas))
-                                 pilot_consent=args.accept_sanitized_input))
     except (OSError, ValueError) as exc:
         parser.exit(1, str(exc) + "\n")
     except KeyboardInterrupt:

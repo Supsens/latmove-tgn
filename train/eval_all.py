@@ -25,7 +25,7 @@ from src.detect.score import binary_metrics, choose_threshold
 from src.models.baselines import GraphSAGE, build_norm_adj, edge_table
 from src.models.tgn import TGN
 
-RES = ROOT / "results"
+RES = ROOT / "artifacts" / "lanl-slice"
 CKPT = ROOT / "checkpoints"
 
 

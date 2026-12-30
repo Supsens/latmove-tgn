@@ -18,7 +18,7 @@ from src.data.preprocess import load_slice
 from src.detect.paths import reconstruct_path
 from src.models.tgn import TGN
 
-OUT = ROOT / "results"
+OUT = ROOT / "artifacts" / "lanl-slice"
 CKPT = ROOT / "checkpoints" / "tgn.pt"
 N_TRIALS = 20
 HOPS = 5

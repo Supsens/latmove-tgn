@@ -63,6 +63,20 @@ def test_api_lists_runs_and_preserves_artifacts(tmp_path: Path) -> None:
     assert before == after
 
 
+def test_run_list_uses_published_results_and_validates_their_runs(tmp_path: Path) -> None:
+    client, manifest = client_with_run(tmp_path)
+    cache = manifest.run_dir.parent
+    (cache / "prior-run" / "checkpoint").mkdir(parents=True)
+    (cache / f"{manifest.run_id}.staging-test").mkdir()
+    runs = client.get("/api/v1/runs")
+    assert runs.status_code == 200
+    assert [row["run_id"] for row in runs.json()] == [manifest.run_id]
+
+    (manifest.run_dir / "event_metrics.json").unlink()
+    with pytest.raises(ValueError, match="invalid run artifact"):
+        client.get("/api/v1/runs")
+
+
 def test_event_window_is_half_open_and_scores_are_consistent(
     tmp_path: Path,
 ) -> None:

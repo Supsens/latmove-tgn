@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / "results"
+RES = ROOT / "artifacts" / "lanl-slice"
 FIG = RES / "figures"
 METRICS = RES / "metrics1.csv"
 SLICE = RES / "slice_meta.json"

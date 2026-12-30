@@ -26,6 +26,15 @@ runtime/analyst/
 runtime/tracepoint/
 .build/
 
+# Local checkpoints and scratch output; keep curated research ledgers in Git.
+/checkpoints/
+/paper/atlas/tmp/
+/paper/atlas/source/*.aux
+/paper/atlas/source/*.log
+/paper/atlas/source/*.out
+/paper/atlas/source/main.pdf
+/research/atlas_audit/torchinductor_*/
+
 # Downloaded source datasets are recovered from their recorded publishers.
 data/external/blind_greg/sim001.zip
 data/external/blind_pico/redlog.xlsx

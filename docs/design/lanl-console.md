@@ -1,4 +1,6 @@
-# DESIGN.md — LANL temporal graph IDS
+# LANL slice console design
+
+These notes apply to the [earlier console](../../web/). For the current Atlas interface see [demo/atlas](../../demo/atlas/).
 
 Selected from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md): **Warp** ([getdesign.md/warp](https://getdesign.md/warp/design-md)).
 

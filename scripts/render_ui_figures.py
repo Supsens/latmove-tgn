@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyBboxPatch, FancyArrowPatch, Rectangle
 
-FIG = Path(__file__).resolve().parents[1] / "results" / "figures"
+FIG = Path(__file__).resolve().parents[1] / "artifacts" / "lanl-slice" / "figures"
 
 CANVAS = "#161615"
 SURFACE = "#1c1c1b"

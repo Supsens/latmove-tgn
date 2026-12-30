@@ -11,7 +11,7 @@ Fair slice: red-team hosts, reservoir-sampled benign across time. Features for X
 
 Test: 212 attacks / 607,088 events (base rate **0.035%**). Random PR-AUC ≈ 0.00035. TGN PR-AUC 0.028 ≈ **80× random**.
 
-Figures: `results/figures/pr_kaggle.png` (use this in the paper), `results/figures/roc_kaggle.png`. Full PR *curves* need a Kaggle re-run (`notebooks/kaggle_run.py` now writes `pr.png`).
+Figures: [PR operating points](figures/pr_kaggle.png) and [ROC](figures/roc_kaggle.png). Full PR *curves* need a Kaggle re-run ([script](../../notebooks/kaggle_run.py) now writes `pr.png`).
 
 ## Alerts per day (viva sentence)
 
@@ -27,7 +27,7 @@ LANL labels are mostly isolated auths on C17693, so path quality is measured on 
 - Full ordered chain recovered **0.90**
 - Mean risk injected **0.44** vs decoys **0.03**
 
-Do not mix these with the Kaggle F1 table. See `results/inject_path_success.md`.
+Keep these separate from the Kaggle F1 table. See [injected path results](inject_path_success.md).
 
 ## Limitations
 
@@ -41,4 +41,4 @@ Do not mix these with the Kaggle F1 table. See `results/inject_path_success.md`.
 
 ## Architecture
 
-`results/figures/architecture.svg` — logs → timed graph → compact TGN → threshold + walk → analyst path.
+[Architecture](figures/architecture.svg) — logs → timed graph → compact TGN → threshold + walk → analyst path.

@@ -1,159 +1,63 @@
-# Getting started (plain language)
+# Earlier LANL research dashboard
 
-This project looks at **computer logins over time** and tries to spot unusual
-ones that might be an attacker moving from machine to machine. It is a
-research prototype, not a live security product.
+For the current project, open the [Tracepoint Atlas walkthrough](../START-HERE.md). This guide covers the earlier Next.js dashboard, its research API and the `latmove_tgn` experiment pipeline. See the [repository map](repository-map.md) for other applications.
 
-You do **not** need to understand graph neural networks to run it.
+## Start the dashboard on Windows
 
-## Why LANL F1 looks terrible (this is expected)
-
-The paper numbers are **not** a broken app. They come from a hard, sparse
-benchmark:
-
-- LANL `auth.txt` has hundreds of millions of logins. This project scores a
-  **research subset**: 25,000 train, 100,000 validation, and 100,000 test
-  events (`configs/paper.yaml`), plus every matched red-team login in that
-  horizon. That is still not all 58 days.
-- Alerts are capped at 10, 100, or 1,000 per million validation events. That
-  is a tiny budget on a sea of unlabelled logins.
-- **F1 and precision use that frozen budget.** If the few alerts you are
-  allowed to raise do not hit those 700 labelled attacks, F1 is 0 and
-  precision can be ~0.01. Average precision (ranking quality) is the honest
-  LANL metric, and even that stays modest (~0.20 for the best variant).
-
-The live jury prototype is different: you press **Launch lateral attack** and
-the detector scores a planted 3-hop path on a small corporate graph. Those
-demo F1/precision numbers can look excellent because the attack uses **new
-host pairs**. Do not mix them up with the LANL table.
-
-## What you will see
-
-1. Several models score each login.
-2. A threshold turns high scores into **alerts**.
-3. The dashboard compares models and replays those alerts on a host graph.
-
-The main ranking number is **average precision (AP)**. It asks: “if we rank
-logins from most suspicious to least, how well do the published attack logins
-rise to the top?”
-
-**F1 can be 0 and still be correct.** F1 only looks at logins that crossed the
-alert budget. If the budget is very tight (for example 10 alerts per million)
-and none of those alerts were published red-team events, F1 is exactly 0.
-Average precision can still be 0.18, 0.13, and so on. The dashboard now shows
-AP, precision, recall, and true/false/missed counts so a zero F1 is not
-mistaken for “the app is empty”.
-
-## Real paper results (LANL)
-
-The jury demo is not the paper. For the dissertation/paper:
+Install [uv](https://docs.astral.sh/uv/) and [Node.js with npm](https://nodejs.org/). From PowerShell at the repository root:
 
 ```powershell
-.\run_project.ps1 -ForcePreprocess -SkipDownload
-```
-
-That rebuilds the subset from the official `auth.txt.gz` (about 7.6 GB) using
-`configs/paper.yaml`: 25,000 train, 100,000 validation, 100,000 test events,
-10 neural epochs, three seeds, CUDA if available. Expect **overnight** on a
-laptop GPU (on the order of 8–16 hours). When it finishes, copy tables from
-`results/tables/paper_comparison.tex` and follow `docs/results-guide.md`.
-
-F1 may still be small. Report AP first, disclose the subset, and keep all
-seeds.
-
-## Start the dashboard
-
-From the project folder in PowerShell:
-
-```powershell
+uv sync --locked --extra dev
+npm --prefix dashboard ci
+.\.venv\Scripts\python.exe scripts\build_results.py --output results --validate-only
 .\start_app.ps1 -OpenBrowser
 ```
 
-Then open:
+- [Home](http://127.0.0.1:3000/) runs a controlled demonstration. Wait for background sign-ins and select **Launch lateral attack** to show the planted three-hop route. The demo generates its own events.
+- [Research lab](http://127.0.0.1:3000/research) uses saved experiment outputs. The replay selector lists locally available runs named in the [results manifest](../results/manifest.json). A fresh checkout lacks the ignored `artifacts/runs/` cache. You can still inspect the [saved comparison table](../results/tables/comparison.csv) directly.
+- [API documentation](http://127.0.0.1:8000/docs) describes the endpoints. Check [health](http://127.0.0.1:8000/health) if the dashboard cannot connect. Local logs are under `artifacts/app-logs/`.
 
-- Live attack demo: http://127.0.0.1:3000
-- LANL research lab: http://127.0.0.1:3000/research
-- API docs: http://127.0.0.1:8000/docs
+Run `.\stop_app.ps1` from the repository root to stop the recorded processes. Neither demonstration needs access to your network traffic.
 
-On the demo page, wait for normal logins, then click **Launch lateral attack**.
-The detector should flag WS-07 → JUMP-01 → DC-01 → FILES-01.
+## Read the results
 
-The research lab reads **saved experiment files**. The live stream there plays
-those saved LANL logins in time order. Neither view taps your real network.
+The [archived dataset](../results/dataset_statistics.csv) contains **5,000 training**, **100,000 validation** and **50,700 test** events. The 700 matched labels are counted across the selected data. The current [paper configuration](../configs/paper.yaml) uses different sampling caps of 25,000, 100,000 and 100,000. A new run with this configuration is a separate experiment. The [Atlas studies](../research/README.md) also have their own splits and labels.
 
-## Train models on your GPU
-
-`configs/paper.yaml` now uses `device: auto`. If PyTorch can see a CUDA GPU,
-TGN, GRU, and GraphSAGE train on it. If not, they stay on CPU.
-
-Check the device:
-
-```powershell
-.\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu')"
-```
-
-The dashboard header also shows **CPU** or the GPU name from `/api/v1/runtime`.
-
-This repo's default `uv sync` often installs **CPU-only PyTorch**. If
-`nvidia-smi` shows a GPU but `torch.cuda.is_available()` is false, install a
-CUDA wheel:
-
-```powershell
-uv pip install torch --index-url https://download.pytorch.org/whl/cu128
-```
-
-Confirm with:
-
-```powershell
-.\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu')"
-```
-
-Force CPU (useful for tests and matching old paper artifacts):
-
-```yaml
-experiment:
-  device: cpu
-```
-
-Force GPU (fails if none is present):
-
-```yaml
-experiment:
-  device: cuda
-```
-
-Run training:
-
-```powershell
-.\run_project.ps1
-```
-
-That command downloads data if needed, trains the configured models, and
-rebuilds `results/`. GPU training changes wall-clock time and can change
-scores slightly versus CPU, so treat a GPU rerun as a new experiment, not a
-bit-for-bit copy of the old paper snapshot.
-
-## How to read the dashboard
-
-| Area | Meaning |
+| Metric | How to interpret it |
 |---|---|
-| Average precision | How well the model ranks attacks. Higher is better. |
-| F1 | Quality of the frozen alert threshold. Can be 0 at tight budgets. |
-| True / false / missed | TP / FP / FN after that threshold. |
-| Live strip | Counts for events that have arrived in the current stream. |
-| Live on | Pulls a real-time event stream from the API and updates the graph as events arrive. |
-| Live off + Play | Manual replay through the same saved events. |
+| Average precision (AP) | How high the annotated sign-ins rank across thresholds. AP depends on the selected population. |
+| Alert budget | The validation target is 10, 100 or 1,000 alerts per million events. Score ties and the frozen threshold can change the number actually raised. |
+| Precision, recall and F1 | These use alerts at the frozen threshold. A model can rank some tags highly and still have zero F1 if none cross the cutoff. Untagged events can include unknown incidents. |
+| Paths | LANL provides event annotations. The dashboard connects alerts for inspection. The controlled demo has its own known route. |
 
-Pick a run with budget **1000 / 1M** if you want to see more alerts. Budget
-**10 / 1M** is supposed to be sparse.
+For a less sparse replay, select a run with the 1,000-per-million budget. Clear host filters and pause live playback to inspect a particular event. The [results guide](results-guide.md) describes the tables and confidence intervals.
 
-## If something looks wrong
+## Optional: run a separate experiment
 
-- Metrics all 0.0% in an old screenshot: that was F1 rounded to one decimal
-  percent. Open the updated dashboard; AP is shown as `0.1822`, not `0.0%`.
-- Empty graph: turn **Live off** or clear the host filter.
-- “Research API unavailable”: start `.\start_app.ps1` first.
-- GPU still unused: confirm `torch.cuda.is_available()` is true, then rerun
-  `.\run_project.ps1` so new artifacts record `execution_device: cuda`.
+**Keep the archive intact.** [run_project.ps1](../run_project.ps1) defaults to the shared run cache and `results/`. Set fresh paths for the runs, reports and processed data before launching it. This older pipeline has a different protocol from the [Atlas 30-day study](../research/atlas_continuous/PROTOCOL.md).
 
-More detail lives in `README.md` (research summary) and `README2.md` (folder map).
+For a LANL rerun, verify `data/raw/lanl/auth.txt.gz` and `data/raw/lanl/redteam.txt.gz` first. Copy the configuration, change `dataset.processed_dir` in the copy to `.build/lanl-01/processed`, and leave the source archives untouched:
+
+```powershell
+New-Item -ItemType Directory .build/lanl-01
+Copy-Item configs/paper.yaml .build/lanl-01/paper.yaml
+```
+
+After editing the copy, run the following commands. Training can take hours. Use a new directory for subsequent attempts.
+
+```powershell
+.\run_project.ps1 -Config .build/lanl-01/paper.yaml -SkipDownload -RunRoot .build/lanl-01/runs -ResultsPath .build/lanl-01/results
+.\.venv\Scripts\python.exe scripts\build_results.py --output .build/lanl-01/results --validate-only
+```
+
+Use the generated `dataset_statistics.csv`, `manifest.json` and comparison tables together. The default dashboard continues to use the archived package.
+
+## CPU and GPU selection
+
+Check the device visible in the project environment:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
+```
+
+`experiment.device: auto` lets supported neural models use CUDA when available. In your copied YAML, set `device: cpu` to force CPU or `device: cuda` to require CUDA. If the GPU is absent, check the driver and [PyTorch installation options](https://pytorch.org/get-started/locally/) for the installed Python version. Record the package versions and hardware with the new results.

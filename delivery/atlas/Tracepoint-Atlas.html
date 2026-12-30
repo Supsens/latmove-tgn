@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6+dkXDmtUHBMxgsOdExFfijbipmw5iwcJefjWO0wZSo='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B1AEzSwESyNlou2aMZLZzMRoLjdv6UNkeftIuxMH/9s='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tracepoint Atlas</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iOSIgZmlsbD0iIzAwNkM2NCIvPjxwYXRoIGQ9Im04IDIzLjUgNi02IDQuNCAzLjNMMjggMTAuMm0tNiAwaDZ2NiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjkiIGN5PSIxMC41IiByPSIyLjEiIGZpbGw9IiM5MURCQkMiLz48L3N2Zz4K"><style>/* Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font)
@@ -2238,7 +2238,7 @@ function endpointPanel(){
     ${select("endpoint-seed","Source replay seed",[42,43,44].map(s=>[s,"Seed "+s]),resolver.seed)}
     </div></div>
     <div id="endpoint-panel" aria-live="polite">${endpointResult()}</div>
-    <p>Across all 14 files, the 23 nonlocal labels were failed attempts with an unresolved workstation name. Four more labels corresponded to local events. None of the labeled records supplied two distinct addresses.</p>
+    <p>Across all 14 files, 23 labels corresponded to failed attempts with an unresolved workstation name. Four more appeared on local events. None of the labeled records supplied two distinct addresses.</p>
     <details><summary>How 12 independent host timelines were formed</summary>
       <p>We combined eight SSH files and six Windows exports. Two hosts contributed two Windows files each. Matching records across those files removed ${num(overlaps)} duplicate observations. The four additional files supplied 1,456 eligible events and no new stage labels.</p>
       <p>Another ${missing} distinct Windows logins labeled as lateral movement succeeded but lacked a usable source. Those records cannot form an edge. Separately, ${num(stage)} Windows failure records lacked a usable stage. Neither group entered the score table. A missing source differs from a recorded workstation alias without a known IP mapping.</p>

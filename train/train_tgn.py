@@ -19,7 +19,7 @@ from src.data.preprocess import load_slice
 from src.models.tgn import TGN
 
 OUT_CKPT = ROOT / "checkpoints" / "tgn.pt"
-OUT_HIST = ROOT / "results" / "tgn_history.json"
+OUT_HIST = ROOT / "artifacts" / "lanl-slice" / "tgn_history.json"
 
 
 def run_epoch(model: TGN, data: dict, split_id: int, opt: torch.optim.Optimizer | None, batch: int, device: torch.device) -> dict:
