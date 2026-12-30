@@ -1,0 +1,22 @@
+{
+  "run_id": "isolation_forest-s42-holdPassTheHash-b50000-c83fa57de7",
+  "model_name": "isolation_forest",
+  "seed": 42,
+  "held_out_technique": "PassTheHash",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.9515962924819773,
+  "test_event_count": 666,
+  "test_path_count": 30,
+  "alert_count": 45,
+  "path_count": 0,
+  "average_precision": 0.130410812123192,
+  "precision": 0.022222222222222223,
+  "recall": 0.009174311926605505,
+  "f1": 0.012987012987012988,
+  "false_alerts_per_million": 78994.61400359066,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

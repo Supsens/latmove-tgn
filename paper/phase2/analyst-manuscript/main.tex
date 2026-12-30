@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[a4paper,left=24mm,right=24mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array,xcolor,fancyhdr,microtype,graphicx}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{17253B}
+\definecolor{muted}{HTML}{4C5B6D}
+\definecolor{accent}{HTML}{176D70}
+\definecolor{tint}{HTML}{EEF5F5}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\headheight}{14pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted} TEMPORAL AUTHENTICATION GRAPHS}
+\fancyhead[R]{\footnotesize\sffamily\color{muted} PHASE 2 \enspace / \enspace ANALYST EDITION}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted} VNR VJIET \enspace / \enspace TEAM 05}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\hypersetup{pdftitle={Temporal Graph Models for Lateral-Movement Detection},pdfauthor={Ch. Pranava Sri; M. Bala Rohith; Supriyo Senapati; E. Deepak},pdfsubject={Journal-length Phase 2 research manuscript}}
+\newcommand{\paperdate}{24 November 2026}
+\newcommand{\unitpage}[1]{\clearpage{\small\sffamily\bfseries\color{accent}\MakeUppercase{#1}}\par}
+\newcommand{\tcap}[2]{\refstepcounter{table}\label{#1}\textbf{Table \thetable.} #2\par\vspace{2pt}}
+\newcommand{\fcap}[2]{\refstepcounter{figure}\label{#1}\textbf{Figure \thefigure.} #2\par}
+\newcommand{\boxstep}[2]{\colorbox{tint}{\parbox[c][.55in][c]{.17\linewidth}{\centering\small\sffamily\bfseries #1\\[-1pt]\scriptsize\mdseries #2}}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\na}{\textemdash}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{tables-generated.tex}
+\input{analyst-tables-generated.tex}
+\begin{document}
+\input{front-and-methods.tex}
+\input{results.tex}
+\input{analyst-results.tex}
+\input{calibrated-fusion.tex}
+\input{systems-and-discussion.tex}
+\appendix
+\input{appendices.tex}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

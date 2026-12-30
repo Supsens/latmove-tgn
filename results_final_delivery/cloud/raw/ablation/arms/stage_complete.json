@@ -1,0 +1,8 @@
+{
+  "stage": "ablation",
+  "arms": [
+    "tgn_no_time",
+    "tgn_no_memory",
+    "tgn_no_edge_features"
+  ]
+}

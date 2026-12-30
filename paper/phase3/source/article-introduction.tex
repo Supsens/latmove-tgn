@@ -1,0 +1,51 @@
+{\small\sffamily\color{accent}\bfseries REGISTERED MAJOR PROJECT \enspace / \enspace REVISION BUILT \paperdate\par}
+\vspace{6pt}
+{\raggedright\hyphenpenalty=10000 \fontsize{21}{24}\selectfont\bfseries Temporal Graph Neural Networks for Lateral Entry Attacks and Path Detection and Generalization to Unseen Attacks\par}
+\vspace{3pt}
+{\large\color{accent} Event ranking, route observability, and an offline analyst workstation\par}
+\vspace{8pt}
+{\bfseries Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, and E. Deepak\par}
+{\small Department of CSE (AIML \& IoT), R\&AI, VNR Vignana Jyothi Institute of Engineering \& Technology\\ Project guide: Ms. Ch. Divya\par}
+\vspace{8pt}
+
+\textbf{Abstract.}
+We ask whether temporal graph neural networks can retrieve internal authentication events and recover directed paths at a fixed workload. On prepared LANL data, the supervised graph ranked annotations better than a history-feature XGBoost baseline, but added only one annotation at the same realized queue size; a separate broader tree recovered more annotations in fewer reviews. On a published PicoDomain laboratory campaign, the graph, history tree, and graph--tree stack each missed the first hop and full path (\PicoAuthFirst\ and \PicoAuthFull\ in authentication; \PicoFlowFirst\ and \PicoFlowFull\ in TCP) at source thresholds and a retrospective 1\% event budget. Authentication lacked two transitions. TCP made the host/time route observable, but a retrospective path-first generator retained only a compatible prefix. On synthetic data, adding frozen TGNN channels to a matched tree path head found \PrefixHits\ exact two-hop prefixes versus zero under the same five-review budget. That is prefix recovery in one simulator, not full recovery or independently confirmed generalization. A local analyst workstation keeps observations and proposed routes separate from confirmation.
+
+{\small\textbf{Keywords:} temporal graph neural networks; lateral entry; authentication; directed paths; site holdout; analyst review.}
+
+\section{Question, scope, and threat model}\label{sec:opening}
+An internal login can be unusual because of what came before it, not because its type is rare in isolation. A host may receive legitimate remote administration just before the same administrator connects to another host. A similarly ordered sequence can appear when an actor uses existing access to move inside an organization. The two explanations are not distinguishable from mere graph connectivity. This study asks where the evidence and the detector actually help, and where neither supports the promised inference.
+
+We study a passive defender with time-stamped internal observations. The attacker may use otherwise ordinary accounts or services, and benign administration can produce the same kinds of records. Sensors may omit transitions, report outcomes late, report only a service endpoint, or fail to align across clocks. We assume a versioned sensor and site scope for admitted records; we do not assume that an alias always denotes one host worldwide, that a shared account identifies an actor, or that every background row is benign. The workstation makes suggestions for review. It neither blocks access nor diagnoses the initial point of enterprise compromise. \emph{Lateral entry} refers to the earliest annotated internal transition in a specified route.
+
+\textbf{Contributions.} First, we compare event ranking and frozen review counts with information-matched model controls and disclose a broader historical baseline separately. Second, we follow one independently documented held-out laboratory route through two types of telemetry and distinguish absent observations from unsuccessful selection. Third, we test candidate generation before alerting on the same already examined trace and on a synthetic control, which can diagnose a bottleneck without providing a new confirmatory site. Fourth, we document workstation behavior and the limits of its local verification independently of model quality.
+
+\section{Related work and what this study does not reproduce}\label{sec:related}
+\textbf{Temporal representation.} TGN models a sequence of timed interactions with persistent memory and graph operators \cite{rossi2020tgn}. TGAT uses a functional time representation with inductive temporal aggregation \cite{xu2020tgat}; GraphSAGE provides a precedent for shared aggregation on nodes that were not present during fitting \cite{hamilton2017graphsage}. Our supervised neighborhood model does not implement the original recurrent TGN or infer attack techniques. Earlier recurrent, sequence and fusion variants are retained in the supplement. The Temporal Graph Benchmark argues for strong simple controls and explicit data partitions \cite{huang2023tgb}; its general benchmarks are not authentication validation for this study.
+
+\textbf{From edges to login paths.} Bowman et al.\ construct authentication graphs and use link prediction to flag unusual activity \cite{bowman2020raid}. Hopper first infers candidate login paths and causal users, then combines path rules and anomaly scoring to prioritize review \cite{ho2021hopper}. Our later diagnostic also moves generation ahead of alert selection, but it does not replicate Hopper's causal-user inference or its enterprise protocol. Our route needs ordered compatible evidence; it does not claim two transitions are attributable to the same person solely because they join at one host. Nor do we compare Hopper's reported detection rates numerically with our case-level endpoint. MuSAR takes another direction, correlating event semantics and alerts across multiple lightweight log sources to reconstruct stages \cite{liu2025musar}. A stage sequence in an alert corpus is not a directed, successful, event-linked authentication route and does not yield a comparable numeric baseline.
+
+\textbf{Evaluation fairness.} Larroche shows that preprocessing and labeling differences can materially change the reported standing of graph-based lateral-movement detectors \cite{larroche2026}. Here the comparison between event scores is within each documented population, with a shared event inventory and positive definition whenever we call it matched. The observed prevalence and average precision (AP) \cite{saito2015precision} remain task-specific. A validation target in alerts per million is not a guarantee of either a later alert count or an analyst shift workload.
+
+\section{Evidence grades, data roles, and split boundaries}\label{sec:grades}
+The classification in Table~\ref{tab:grades} concerns the reference, not a scalar severity. Independently documented provenance and resolution are separate: one route can be well documented by an operator and still lack event-level attribution in the captured sensors. Synthetic event IDs are stronger for automated matching, but weaker evidence of deployment behavior. Network corroboration can accompany successful authentication; it cannot substitute for it.
+
+\begin{table}[!htbp]
+\tcap{tab:grades}{Reference types and permissible endpoints. A missing or unknown label is not a certified negative.}
+{\small\begin{tabularx}{\linewidth}{@{}P{.21\linewidth}P{.23\linewidth}Y@{}}
+\toprule
+Role & Reference & Permissible conclusion \\
+\midrule
+Prepared LANL & Publisher event annotation joined to an authentication & Retrieval of tagged events; no complete path accuracy. \\
+Development simulator & Generator event class or group & Event or group coverage in that simulator; no contiguous path unless every directed join is checked. \\
+AuthChain fixtures & Generated ordered event IDs, with outcome & Exact synthetic reconstruction if the returned path IDs are retained; historical index-only estimates are weaker. \\
+PicoDomain, direct NTLM & Independent operator account plus directed host/time compatibility & Match to an observed authentication in the reference window; not actor or session linkage. \\
+PicoDomain, TCP & Same operator account plus directed host/time compatibility & Network-only match, not a login. Both views are of the same campaign. \\
+Workstation & Generated/sanitized input and internal acceptance checks & Functionality or reliability in a specified local test; no independent accuracy or usability estimate. \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\textbf{Chronological event evaluation.} LANL releases a de-identified 58-day corporate capture and red-team records \cite{kent2015lanl}. The prepared study operates on an enriched sample of relative days 0--29 and separates training, validation, and test at days 14 and 21. It retains selected background and annotation matches; it does not support a deployed attack-rate estimate. The prior paper records one ambiguous annotation join excluded rather than duplicated and unmatched keys kept outside the measured positives. Appendix~\ref{sec:data} records the selection and clock policy. We keep the earlier explored test partition retrospective even when a specific configuration was not selected on test.
+
+\textbf{Two different notions of holdout.} The whole-site evaluation excludes the PicoDomain telemetry and its reference from prior vocabulary, weights, stacking, and cutoff fitting. It is an already executed single public lab campaign, not a prospective trial and not a controlled test of an unseen technique. Separately, AuthChain excludes families during its respective training and tuning runs, but has no independent operational sites. Family aliases, alternate releases of the same incident and insufficiently known family histories would prevent a stronger unseen-family claim; no source is assumed to pass that claim merely because its records are new to the model. The chronological replay, site exclusion and family exclusion should not be pooled into one test.

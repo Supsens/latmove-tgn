@@ -1,0 +1,50 @@
+{
+  "config_fingerprint": "3386e9106800aee5b2af0986b02020229e6f787022d4bfa10598f0b97453d82d",
+  "dataset_hash": "f087dcfa1e9a7a61f7378028e04f179186e9d9f574817353578632ace36c2d21",
+  "dataset_name": "lanl",
+  "expected_alert_budgets_per_million": [
+    10,
+    100,
+    1000
+  ],
+  "expected_models": [
+    "rarity",
+    "isolation_forest",
+    "gru",
+    "graphsage",
+    "tgn",
+    "tgn_no_time",
+    "tgn_no_memory",
+    "tgn_no_edge_features"
+  ],
+  "expected_run_ids": [
+    "graphsage-s42-b10-b2e8174c8b",
+    "graphsage-s42-b100-ebfae29b8d",
+    "graphsage-s42-b1000-7a7a427c51",
+    "gru-s42-b10-f26d35fa9c",
+    "gru-s42-b100-02df180e53",
+    "gru-s42-b1000-bed3b7ebc3",
+    "isolation_forest-s42-b10-9035aae532",
+    "isolation_forest-s42-b100-de8bdb61aa",
+    "isolation_forest-s42-b1000-66ac7bf47d",
+    "rarity-s42-b10-aa10481e75",
+    "rarity-s42-b100-e075a3fcae",
+    "rarity-s42-b1000-fe1d37055d",
+    "tgn-s42-b10-202cbbdfb6",
+    "tgn-s42-b100-905377936a",
+    "tgn-s42-b1000-64ec36fb7d",
+    "tgn_no_edge_features-s42-b10-dbb702b62e",
+    "tgn_no_edge_features-s42-b100-f0f33de584",
+    "tgn_no_edge_features-s42-b1000-f73e21df22",
+    "tgn_no_memory-s42-b10-20b39c9834",
+    "tgn_no_memory-s42-b100-4e6292c744",
+    "tgn_no_memory-s42-b1000-cc912cf9db",
+    "tgn_no_time-s42-b10-b14adecd73",
+    "tgn_no_time-s42-b100-f6523f80a2",
+    "tgn_no_time-s42-b1000-e5021e06ab"
+  ],
+  "expected_seeds": [
+    42
+  ],
+  "schema_version": 1
+}

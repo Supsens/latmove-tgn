@@ -1,0 +1,71 @@
+TRACEPOINT | Offline analyst workstation | Windows x64
+
+1. Extract the entire ZIP to a writable folder with a short path, e.g. C:\Tracepoint.
+2. Double-click OPEN-TRACEPOINT.cmd. Your default browser opens on 127.0.0.1:8025.
+3. Leave the console open while using the app. Press Ctrl+C there to stop it.
+
+No installation, internet, cloud login, GPU, or administrator rights are required
+on the tested Windows x64 system. The app includes its own Python runtime and CPU
+model. If 8025 is occupied by another workspace, run OPEN-TRACEPOINT.cmd --port 8031.
+Do not open the HTML directly: the browser needs the local case API.
+
+PRIVATE PASSIVE PILOT (OPTIONAL)
+Read PILOT-README.txt and run OPEN-PILOT.cmd with an explicitly approved,
+non-synced local directory. The pilot begins empty, reads only finalized
+sanitized exports, and does not use the archived demo or its detector.
+
+THREE-MINUTE WALKTHROUGH
+The clean workspace includes 87 anonymized LANL observations, 64 observed hosts and
+seven historical model flags. These are archive records, not devices on your LAN.
+Open the alert inbox, find 12428700, inspect C1737 -> C2106 and the trigger event.
+Choose Update review. Assign the case, set In review, record what you checked, and
+save. Reload the page; Activity and the case export both preserve the review.
+
+To demonstrate possible path evidence, search the alert inbox for 13438830.
+Open the case to see earlier linked observations that reach the source of the
+trigger within an hour. Each candidate uses distinct hosts and strictly later
+times for the second step. These are recorded links, not a confirmed actor,
+attack path or initial point of entry. Other cases can correctly have none.
+
+Choose Import log -> Preview five-record example -> Import 5 records to see the
+frozen model score a sanitized recorded fixture. Preview alone makes no changes.
+On a fresh local intake the five observations are visible, with zero alerts during
+warm-up. Reimporting the same file reports duplicates. Use a separate practice DB
+if you already submitted newer events; late historical records are quarantined.
+
+The Add event form, Import log and the scripts.tracepoint_import JSONL connector accept new
+local observations. Validation, the SQLite journal and the frozen TGN run locally.
+Three matching authentication failures in five minutes trigger a separate named
+rule; the model itself suppresses alerts for its first 1,000 warm-up observations.
+A flag is not proof of compromise. No endpoint is scanned or contained.
+
+OPTIONAL: SUPERVISED TEMPORAL GRAPH (SHADOW ONLY)
+In a Command Prompt in the extracted folder, run OPEN-SHADOW.cmd. It prints a
+summary of 96 pseudonymized archived training observations scored by a separate
+frozen model. It does not open cases, contact endpoints, or verify an incident.
+No flags in this small demonstration is a valid result. To inspect the private
+file interface run OPEN-SHADOW.cmd --help; only authorized, correctly formatted
+pseudonymized local JSONL inputs are accepted. Output requires a fresh directory
+on a non-synced local drive. The detector's frozen LANL cutoff missed almost
+all simulated positives on transfer; do not use it as an operational alarm.
+
+Have an existing authorized Event Viewer XML file? Select it in Import log.
+Security events 4624 and 4625 are converted to workspace-specific host/account
+aliases by the server on this PC; the raw XML is processed in memory, not saved.
+The preview shows skipped records. Only Import writes observations or opens cases.
+Binary EVTX and live Windows-log collection are not supported. Keep the same
+workspace database for repeatable aliases; do not place private logs in a synced
+folder unless your organization's policy permits it.
+
+Keep the whole runtime/tracepoint folder if moving cases. For a separate rehearsal,
+run OPEN-TRACEPOINT.cmd --db practice/cases.sqlite --port 8031. Do not include
+real identities, passwords or private notes in packages you share. This is a
+single-user research prototype, not a multi-user incident response system.
+
+REPRODUCIBILITY AND CREDITS
+RELEASE-MANIFEST.json lists packaged files, software versions and SHA-256 hashes.
+The LANL source is the Comprehensive, Multi-Source Cyber-Security Events dataset:
+https://csr.lanl.gov/data/cyber1/ . The seven source event IDs and archive provenance
+are in demo/ops-data/seed.json. The model bundle carries its own provenance.
+Third-party license notices are included with the Python runtime and wheel packages.
+Paper statistics, Kaggle credentials and private analyst journals are not shipped.

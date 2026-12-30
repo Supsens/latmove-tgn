@@ -1,0 +1,26 @@
+arm,budget,tagged_events,before_dedup_first,before_dedup_terminal,before_dedup_either,before_dedup_both_positions,after_dedup_first,after_dedup_terminal,after_dedup_either,reviewed_first,reviewed_terminal,reviewed_either,first_candidate_available_events,first_available_tag_proxy_ap,scope
+agreement,1,50,16,0,16,0,9,0,9,0,0,0,43520,0.0009714598878829404,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+agreement,5,50,16,0,16,0,9,0,9,0,0,0,43520,0.0009714598878829404,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+agreement,10,50,16,0,16,0,9,0,9,0,0,0,43520,0.0009714598878829404,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+agreement,25,50,16,0,16,0,9,0,9,0,0,0,43520,0.0009714598878829404,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+agreement,50,50,16,0,16,0,9,0,9,0,0,0,43520,0.0009714598878829404,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+continuity,1,50,16,0,16,0,9,0,9,0,0,0,43520,0.0016688075582375539,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+continuity,5,50,16,0,16,0,9,0,9,0,0,0,43520,0.0016688075582375539,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+continuity,10,50,16,0,16,0,9,0,9,1,0,1,43520,0.0016688075582375539,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+continuity,25,50,16,0,16,0,9,0,9,1,0,1,43520,0.0016688075582375539,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+continuity,50,50,16,0,16,0,9,0,9,1,0,1,43520,0.0016688075582375539,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+graph,1,50,16,0,16,0,9,0,9,0,0,0,43520,0.0011413990339644443,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+graph,5,50,16,0,16,0,9,0,9,0,0,0,43520,0.0011413990339644443,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+graph,10,50,16,0,16,0,9,0,9,0,0,0,43520,0.0011413990339644443,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+graph,25,50,16,0,16,0,9,0,9,0,0,0,43520,0.0011413990339644443,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+graph,50,50,16,0,16,0,9,0,9,0,0,0,43520,0.0011413990339644443,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+history,1,50,16,0,16,0,9,0,9,0,0,0,43520,0.0003676470588235294,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+history,5,50,16,0,16,0,9,0,9,0,0,0,43520,0.0003676470588235294,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+history,10,50,16,0,16,0,9,0,9,0,0,0,43520,0.0003676470588235294,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+history,25,50,16,0,16,0,9,0,9,0,0,0,43520,0.0003676470588235294,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+history,50,50,16,0,16,0,9,0,9,0,0,0,43520,0.0003676470588235294,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+rarity,1,50,16,0,16,0,9,0,9,0,0,0,43520,0.0005060403721486183,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+rarity,5,50,16,0,16,0,9,0,9,0,0,0,43520,0.0005060403721486183,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+rarity,10,50,16,0,16,0,9,0,9,0,0,0,43520,0.0005060403721486183,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+rarity,25,50,16,0,16,0,9,0,9,0,0,0,43520,0.0005060403721486183,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.
+rarity,50,50,16,0,16,0,9,0,9,1,0,1,43520,0.0005060403721486183,Post-hoc first/either endpoint sensitivity; same pre-annotation scored leads.

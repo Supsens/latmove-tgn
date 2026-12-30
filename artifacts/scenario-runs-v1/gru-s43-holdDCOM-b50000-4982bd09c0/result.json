@@ -1,0 +1,22 @@
+{
+  "run_id": "gru-s43-holdDCOM-b50000-4982bd09c0",
+  "model_name": "gru",
+  "seed": 43,
+  "held_out_technique": "DCOM",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.8149227499961853,
+  "test_event_count": 670,
+  "test_path_count": 30,
+  "alert_count": 32,
+  "path_count": 5,
+  "average_precision": 0.36186370458980816,
+  "precision": 0.53125,
+  "recall": 0.1504424778761062,
+  "f1": 0.23448275862068968,
+  "false_alerts_per_million": 26929.982046678637,
+  "scenario_detection_rate": 0.13333333333333333,
+  "true_edge_coverage": 0.07079646017699115,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.13333333333333333,
+  "first_alert_delay_seconds": 83.0
+}

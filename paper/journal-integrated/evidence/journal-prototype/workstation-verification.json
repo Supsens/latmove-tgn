@@ -1,0 +1,46 @@
+{
+  "artifact": "Tracepoint-Journal-Windows.zip",
+  "sha256": "aa87891dfd2618d3b34ffe89295664e497de7ae6fb4dfc3753705905f826cffe",
+  "bytes": 228424914,
+  "files_verified": 7947,
+  "embedded_runtime": {
+    "python": "3.11.15",
+    "torch": "2.11.0+cpu",
+    "sqlite": "3.50.4",
+    "polars": "1.43.2"
+  },
+  "platform_verified": "win32",
+  "external_python_path": "excluded",
+  "browser_flow": "desktop and mobile, import, review, persistence and export",
+  "shadow_demo": {
+    "format": "tracepoint-local-shadow-v1",
+    "state_initialization": "cold",
+    "events": 96,
+    "timestamp_groups": 34,
+    "flags": 0,
+    "model_sha256": "78ac5a52b6a1fb9949534a91ace2f908881cda51d814bca4c59a35a9e61bf021",
+    "model_metadata_sha256": "90a8a3ecca54250606e07b8f02ea2808ff7c9b9fc5817c287c395e92ad9b9f37",
+    "model_origin": "pinned release",
+    "threshold": 0.7659397125244141,
+    "threshold_semantics": "inclusive",
+    "interpretation": "Unadjudicated model flags; not incidents or detection metrics.",
+    "purpose": "historical LANL training-slice replay; not incident validation",
+    "archive_sha256": "38b5833a82ebf96405b63435dadeef2c222265656d370a8ea21f2fefbd6a5f52",
+    "demo_sha256_lf": "13ccf5d3e78fa4b02f677b9f9ed11c1bc9bf811a7cb2439bf631eb0158a14f82"
+  },
+  "shadow_case_store_writes": 0,
+  "status": "verified",
+  "observed_confirmation": "All candidates, ranks, annotator joins, per-block results and identity strata verified",
+  "journal_http_route_matches_release": true,
+  "journal_viewer_sha256": "ede487d7663b56ad0446420fc7b159eab6366a416555e853a982ac52906bb516",
+  "journal_offline_viewer": "Desktop and narrow Chromium, offline, including receipt IDs, study panels and imported queue",
+  "journal_recording_verification": "Verified 16 capture manifests, 48 blocks, 1536 receipt-linked transactions and all 144 five-review queues.",
+  "review_policy_verified": true,
+  "shortest_gap_at_five": {
+    "hits": 0,
+    "reviews": 60,
+    "blocks": 12
+  },
+  "windows_external_audit": "Both pinned archives reproduced all published aggregates and source receipts",
+  "rpc_external_replay": "Both pinned prefixes reproduced discovery, follow-up and stage-loss JSON"
+}

@@ -1,0 +1,19 @@
+/tmp/latmove-session-1795058486614953758/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+{"model": "STAR head", "epoch": 1, "selection_metric": 0.014466958021756909}
+{"model": "STAR head", "epoch": 2, "selection_metric": 0.01218811223800324}
+{"model": "STAR head", "epoch": 3, "selection_metric": 0.011541017732081297}
+{"model": "STAR head", "epoch": 4, "selection_metric": 0.011208601666811991}
+{"model": "STAR head", "epoch": 1, "selection_metric": 0.011563252506593224}
+{"model": "STAR head", "epoch": 2, "selection_metric": 0.011601518873845322}
+{"model": "STAR head", "epoch": 3, "selection_metric": 0.011316612304364081}
+{"model": "STAR head", "epoch": 4, "selection_metric": 0.011433528963471022}
+{"model": "STAR head", "epoch": 5, "selection_metric": 0.011374341792579413}
+{"model": "STAR head", "epoch": 1, "selection_metric": 0.015004997654310872}
+{"model": "STAR head", "epoch": 2, "selection_metric": 0.014385555379053208}
+{"model": "STAR head", "epoch": 3, "selection_metric": 0.012132751077922216}
+{"model": "STAR head", "epoch": 4, "selection_metric": 0.01162050473042773}
+{"model": "STAR head", "epoch": 1, "selection_metric": 0.015052450272893937}
+{"model": "STAR head", "epoch": 2, "selection_metric": 0.014763887350529576}
+{"model": "STAR head", "epoch": 3, "selection_metric": 0.012428597344713958}
+{"model": "STAR head", "epoch": 4, "selection_metric": 0.011941298792548485}

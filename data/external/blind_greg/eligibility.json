@@ -1,0 +1,93 @@
+{
+  "campaign_id": "ATK_70246",
+  "daily_members": 26,
+  "permissive_auth_rows": [
+    {
+      "destination_ip": "10.1.50.10",
+      "event_id": "4768",
+      "event_type": "kerberos_auth_success",
+      "hostname": "DC-01",
+      "source_ip": "10.2.33.216",
+      "stage_number": "4",
+      "timestamp": "2025-12-26 01:34:05"
+    },
+    {
+      "destination_ip": "10.1.50.76",
+      "event_id": "4624",
+      "event_type": "ntlm_auth_success",
+      "hostname": "DB-SRV-02",
+      "source_ip": "10.3.127.12",
+      "stage_number": "7",
+      "timestamp": "2025-12-31 04:14:04"
+    },
+    {
+      "destination_ip": "10.1.50.61",
+      "event_id": "4624",
+      "event_type": "oauth_token_success",
+      "hostname": "APP-SRV-02",
+      "source_ip": "10.3.146.232",
+      "stage_number": "9",
+      "timestamp": "2026-01-06 03:33:05"
+    },
+    {
+      "destination_ip": "10.1.50.61",
+      "event_id": "4624",
+      "event_type": "oauth_token_success",
+      "hostname": "APP-SRV-02",
+      "source_ip": "10.3.146.232",
+      "stage_number": "9",
+      "timestamp": "2026-01-06 04:04:03"
+    },
+    {
+      "destination_ip": "10.1.50.20",
+      "event_id": "4624",
+      "event_type": "certificate_auth_success",
+      "hostname": "WEB-SRV-01",
+      "source_ip": "10.3.253.248",
+      "stage_number": "14",
+      "timestamp": "2026-01-13 02:56:05"
+    }
+  ],
+  "remote_stage_types": {
+    "admin_action": 40,
+    "file_access": 4,
+    "file_create": 1,
+    "network_connection": 42,
+    "ntlm_auth_failure": 1,
+    "ntlm_auth_success": 1,
+    "oauth_token_failure": 4,
+    "oauth_token_success": 2,
+    "process_start": 4
+  },
+  "source_tagged_windows_types": {
+    "admin_action": 163,
+    "certificate_auth_failure": 1,
+    "certificate_auth_success": 1,
+    "file_access": 19,
+    "file_create": 11,
+    "file_delete": 3,
+    "file_modify": 1,
+    "kerberos_auth_failure": 2,
+    "kerberos_auth_success": 1,
+    "kerberos_service_ticket_success": 10,
+    "network_connection": 108,
+    "ntlm_auth_failure": 1,
+    "ntlm_auth_success": 1,
+    "oauth_token_failure": 4,
+    "oauth_token_success": 2,
+    "process_start": 13,
+    "system_event": 1
+  },
+  "totals": {
+    "candidates_with_distinct_source_destination_ip": 5,
+    "permissive_auth_candidates": 5,
+    "remote_stage_tagged_windows": 99,
+    "source_rows": 8062399,
+    "strictly_later_direction_compatible_pairs": 0,
+    "successful_4624_rows": 4,
+    "tagged_rows": 611,
+    "tagged_windows_rows": 342
+  },
+  "warning": "Remote-service protocols, permitted connections, and stage/identity changes alone do not prove successful host logons or an ordered pivot path.",
+  "zip_sha256": "b02f80fa9a2fb1c141a831cdbec2d92f301909b9292713190f2a1537f172e187"
+}

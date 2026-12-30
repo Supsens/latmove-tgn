@@ -1,0 +1,23 @@
+{
+  "observed_date": "2026-11-24",
+  "provider": "kaggle",
+  "dataset": "supsen/latmove-flow-core-s43-snapshots-20261124/2",
+  "visibility": "private",
+  "status": "ready",
+  "integrity_state": "manifest and both pointer files passed remote byte readback",
+  "package": "artifacts/portable/flow-core-s43-branches-v2",
+  "manifest_sha256": "17a1a4ffd2b99746b121c1c6c2f81e213c0a4f7a045692740668f1bc23da301b",
+  "primary_snapshot_sha256": "35337db3fdbe0cad12c2a4aabedb849c9ea2ab15fcf7cf92109aebe4c9ba276b",
+  "primary_snapshot_bytes": 190011879,
+  "primary_verified_members": 260,
+  "static_snapshot_sha256": "6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5",
+  "uploaded_files": 5,
+  "remote_readback_files": {
+    "branch-manifest.json": "17a1a4ffd2b99746b121c1c6c2f81e213c0a4f7a045692740668f1bc23da301b",
+    "core-s43-35337db3fdbe-latest.json": "498b352619d1d85292d942f5a3fca40292f74773dec651fb70969fd8f08629ad",
+    "static-s43-6b31d56c6855-latest.json": "e7f4c87d997bf3c5b9361bcd8abc3f6dc32473a9c30f2c7d3a674717def3358b"
+  },
+  "readback_directory": "artifacts/portable/flow-core-s43-dataset-readback-v2",
+  "resubmitted_kernel": "supsen/latmove-flow-core-s43-slice02-20261124/2",
+  "acceptance": "Remote JSON hashes match the package; hosted consumers additionally verify both opaque archive hashes, identity, and frozen seed-42 expert/head selections."
+}

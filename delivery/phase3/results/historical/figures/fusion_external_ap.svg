@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="559" viewBox="0 0 876 559" role="img" aria-labelledby="title description" data-prevalence="0.47" data-source-table="logistic_tgn_fusion/comparison.csv">
+  <title id="title">Frozen-score fusion: simulation test: average precision</title>
+  <desc id="description">90,000 events; 42,300 authored positives. Constant-score AP: 0.4700. XGBoost (raw): 0.9629041153376633; Meta: logistic + XGBoost: 0.9624598111970031; Meta: logistic + XGBoost + TGN: 0.9624477517953227; Logistic (raw): 0.7915196901326927; Meta: logistic: 0.7914795025386512; Meta: logistic + TGN: 0.7855187239299173; Base TGN (raw): 0.48270559084832204. Separate fits within this simulation; no transfer of fitted coefficients between domains. Both matched contrasts decrease when TGN is added. Raw XGBoost remains the strongest arm.</desc>
+  <rect x="0" y="0" width="876" height="559" fill="#ffffff" />
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="28" font-size="12" fill="#086660" font-weight="bold" letter-spacing="1.3">EXPLORATORY / PUBLIC AUTHENTICATION SIMULATION</text>
+    <text x="32" y="66" font-size="32" fill="#172932" font-weight="bold">Frozen-score fusion: simulation test</text>
+    <text x="33" y="94" font-size="18" fill="#465963">90,000 events  ·  42,300 authored positives</text>
+    <line x1="33" y1="121" x2="61" y2="121" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <text x="70" y="126" font-size="15" fill="#8b4910">Constant-score AP = prevalence (0.4700)</text>
+    <text x="32" y="161" font-size="15" fill="#465963" font-weight="bold">Model</text>
+    <text x="295" y="161" font-size="15" fill="#465963" font-weight="bold">Average precision (0–1)</text>
+    <text x="844" y="161" font-size="15" fill="#465963" text-anchor="end" font-weight="bold">AP</text>
+    <line x1="295.0" y1="174" x2="295.0" y2="409" stroke="#dae2e2" stroke-width="1" />
+    <text x="295.0" y="431" font-size="14" fill="#465963" text-anchor="middle">0</text>
+    <line x1="413.25" y1="174" x2="413.25" y2="409" stroke="#dae2e2" stroke-width="1" />
+    <text x="413.25" y="431" font-size="14" fill="#465963" text-anchor="middle">0.25</text>
+    <line x1="531.5" y1="174" x2="531.5" y2="409" stroke="#dae2e2" stroke-width="1" />
+    <text x="531.5" y="431" font-size="14" fill="#465963" text-anchor="middle">0.5</text>
+    <line x1="649.75" y1="174" x2="649.75" y2="409" stroke="#dae2e2" stroke-width="1" />
+    <text x="649.75" y="431" font-size="14" fill="#465963" text-anchor="middle">0.75</text>
+    <line x1="768.0" y1="174" x2="768.0" y2="409" stroke="#dae2e2" stroke-width="1" />
+    <text x="768.0" y="431" font-size="14" fill="#465963" text-anchor="middle">1</text>
+    <line x1="517.31000" y1="174" x2="517.31000" y2="409" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <g data-model="raw_xgb" data-ap="0.9629041153376633">
+      <text x="32" y="193" font-size="16" fill="#172932">XGBoost (raw)</text>
+      <line x1="295" y1="188" x2="750.45365" y2="188" stroke="#086660" stroke-width="3" />
+      <circle cx="750.45365" cy="188" r="4.7" fill="#086660" />
+      <text x="844" y="193" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.9629</text>
+    </g>
+    <g data-model="meta_lr_xgb" data-ap="0.9624598111970031">
+      <text x="32" y="226" font-size="16" fill="#172932">Meta: logistic + XGBoost</text>
+      <line x1="295" y1="221" x2="750.24349" y2="221" stroke="#086660" stroke-width="3" />
+      <circle cx="750.24349" cy="221" r="4.7" fill="#086660" />
+      <text x="844" y="226" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.9625</text>
+    </g>
+    <g data-model="meta_lr_xgb_tgn" data-ap="0.9624477517953227">
+      <text x="32" y="259" font-size="16" fill="#172932">Meta: logistic + XGBoost + TGN</text>
+      <line x1="295" y1="254" x2="750.23779" y2="254" stroke="#086660" stroke-width="3" />
+      <circle cx="750.23779" cy="254" r="4.7" fill="#086660" />
+      <text x="844" y="259" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.9624</text>
+    </g>
+    <g data-model="raw_lr" data-ap="0.7915196901326927">
+      <text x="32" y="292" font-size="16" fill="#172932">Logistic (raw)</text>
+      <line x1="295" y1="287" x2="669.38881" y2="287" stroke="#086660" stroke-width="3" />
+      <circle cx="669.38881" cy="287" r="4.7" fill="#086660" />
+      <text x="844" y="292" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7915</text>
+    </g>
+    <g data-model="meta_lr" data-ap="0.7914795025386512">
+      <text x="32" y="325" font-size="16" fill="#172932">Meta: logistic</text>
+      <line x1="295" y1="320" x2="669.36980" y2="320" stroke="#086660" stroke-width="3" />
+      <circle cx="669.36980" cy="320" r="4.7" fill="#086660" />
+      <text x="844" y="325" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7915</text>
+    </g>
+    <g data-model="meta_lr_tgn" data-ap="0.7855187239299173">
+      <text x="32" y="358" font-size="16" fill="#172932">Meta: logistic + TGN</text>
+      <line x1="295" y1="353" x2="666.55036" y2="353" stroke="#086660" stroke-width="3" />
+      <circle cx="666.55036" cy="353" r="4.7" fill="#086660" />
+      <text x="844" y="358" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.7855</text>
+    </g>
+    <g data-model="raw_tgn" data-ap="0.48270559084832204">
+      <text x="32" y="391" font-size="16" fill="#172932">Base TGN (raw)</text>
+      <line x1="295" y1="386" x2="523.31974" y2="386" stroke="#086660" stroke-width="3" />
+      <circle cx="523.31974" cy="386" r="4.7" fill="#086660" />
+      <text x="844" y="391" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.4827</text>
+    </g>
+    <line x1="32" y1="451" x2="844" y2="451" stroke="#dae2e2" stroke-width="1" />
+    <text x="32" y="475" font-size="15" fill="#465963">Separate fits within this simulation; no transfer of fitted coefficients between domains.</text>
+    <text x="32" y="495" font-size="15" fill="#465963">Both matched contrasts decrease when TGN is added. Raw XGBoost remains the strongest arm.</text>
+    <text x="32" y="540" font-size="13" fill="#465963">Source: logistic_tgn_fusion/comparison.csv (study: external)</text>
+  </g>
+</svg>

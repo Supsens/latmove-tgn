@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model comparison | Temporal Graph Lab</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/assets/workbench.css">
+  <script defer src="/assets/evidence.js"></script>
+</head>
+<body class="workbench">
+  <nav class="mast" aria-label="Workspace"><div class="mast-inner">
+    <a class="brand" href="/">Temporal Graph Lab</a>
+    <a href="/">Alert queue</a><a href="/results" aria-current="page">Research results</a><a href="/replay">Computer replay</a>
+    <span class="local">Local workspace</span>
+  </div></nav>
+  <main class="report">
+    <header class="intro"><div><h1>Model comparison</h1>
+      <p>Historical LANL authentication benchmark · five training seeds</p></div>
+      <a id="csv-benchmark" class="export" hidden>Export CSV</a>
+    </header>
+    <section class="spread" aria-labelledby="rank-title">
+      <div class="rank-main">
+        <h2 id="rank-title">Benchmark ranking</h2>
+        <div class="switch" role="group" aria-label="Ranking metric">
+          <button id="metric-ap" type="button" aria-pressed="true" disabled>Average precision</button>
+          <button id="metric-f1" type="button" aria-pressed="false" disabled>F1</button>
+        </div>
+        <div id="ranking" aria-live="polite"><p>Reading archived results…</p></div>
+      </div>
+      <aside class="reading" aria-labelledby="reading-title"><h2 id="reading-title">Reading the result</h2>
+        <p id="measure">Average precision measures how well a model ranks labeled events. F1 measures the balance of precision and recall at one alert threshold.</p>
+        <div id="interpretation"></div>
+      </aside>
+    </section>
+    <details class="disclosure" id="details-benchmark"><summary>Full comparison table &amp; sources</summary>
+      <div id="table-benchmark"></div><div id="sources-benchmark"></div>
+    </details>
+    <section class="substudy" aria-labelledby="paired-title">
+      <div class="subhead"><h2 id="paired-title">Paired validation experiment</h2>
+        <a class="quiet-link" id="csv-corrected_control" hidden>Export paired CSV</a></div>
+      <div class="subgrid"><div><p id="paired-desc">Checking the five paired TGN fits…</p>
+        <div id="paired"></div></div><aside class="reading"><h3>What changed?</h3>
+        <p>Only how features for negative training examples were constructed. Both columns are TGN, not two different model families.</p>
+        <p class="note">These are repeated fits on one validation slice, not five independent test sets. Do not rank these APs against the benchmark above.</p>
+      </aside></div>
+      <div class="recalc"><button id="recalculate" type="button" disabled>Recalculate from predictions</button>
+        <span id="recalc-status" role="status"></span></div>
+      <details class="inline-details"><summary>Validation sources</summary><div id="sources-corrected_control"></div></details>
+    </section>
+    <section class="substudy" aria-labelledby="fusion-title">
+      <div class="subhead"><h2 id="fusion-title">TGN + pair rarity: matched ablation</h2>
+        <a class="quiet-link" id="csv-fusion" hidden>Export hybrid CSV</a></div>
+      <p id="fusion-desc">Recomputing the pre-specified three-arm comparison…</p><div id="fusion"></div>
+      <p class="note">This is an offline ranking experiment: both score vectors were ranked across the full validation slice. The alert queue does not serve this hybrid.</p>
+      <details class="inline-details"><summary>Hybrid study sources</summary><div id="sources-fusion"></div></details>
+    </section>
+    <section class="substudy" aria-labelledby="flow-title">
+      <div class="subhead"><h2 id="flow-title">Authentication with network flow</h2>
+        <a class="quiet-link" id="csv-flow" hidden>Export flow CSV</a></div>
+      <p id="flow-desc">Checking the archived flow runs…</p>
+      <div class="flow-controls"><label for="flow-seed">Training seed</label><select id="flow-seed" disabled></select></div>
+      <div id="flow"></div><p id="flow-note" class="note"></p>
+      <details class="inline-details"><summary>Flow study sources</summary><div id="sources-flow"></div></details>
+    </section>
+    <section class="substudy" aria-labelledby="xgb-title">
+      <div class="subhead"><h2 id="xgb-title">Does TGN add to XGBoost?</h2>
+        <a class="quiet-link" id="csv-xgb_fusion" hidden>Export matched CSV</a></div>
+      <p id="xgb-desc">Checking the fixed three-arm test…</p><div id="xgb"></div>
+      <p class="note">One historical seed. The percentile mappings and alert thresholds are set on validation, not on the test distribution. The hybrid includes supervised XGBoost information.</p>
+      <details class="inline-details"><summary>XGBoost comparison sources</summary><div id="sources-xgb_fusion"></div></details>
+    </section>
+    <section class="substudy" aria-labelledby="kev-title">
+      <div class="subhead"><h2 id="kev-title">Kev: a different prediction task</h2>
+        <a class="quiet-link" id="csv-kev" hidden>Export proxy CSV</a></div>
+      <p id="kev-desc">Checking the annotation-membership pilot…</p><div id="kev"></div>
+      <details class="inline-details"><summary>Kev study sources</summary><div id="sources-kev"></div></details>
+    </section>
+    <footer>To see how the frozen model scores simulated activity on this computer, open <a href="/replay">Computer replay</a>. The simulation does not generate the research scores above.</footer>
+  </main>
+</body></html>

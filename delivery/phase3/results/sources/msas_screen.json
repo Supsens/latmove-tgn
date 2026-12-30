@@ -1,0 +1,10 @@
+{
+  "publisher": "MuSAR authors; RAID 2025",
+  "revision": "be4085b709f384d85a04a6db3bed1035673c4b5b",
+  "columns": ["alert_id","timestamp","proto","sip","sport","dip","dport","category","signature_id","signature","severity","label"],
+  "sources": {
+    "s1_connection.sql.gz": {"bytes":29630,"insert_rows":2304,"sha256":"253c3d709fd5d6b71a15108a3e5c6a82212e9996c8dd2ee15809843b5151647e"},
+    "s2_connection.sql.gz": {"bytes":21500,"insert_rows":1710,"sha256":"239c7469d16d6d7d2e17e2a5fb3ded180e90fd3949c1f2c6f593dc8165698fab"}
+  },
+  "decision": "Released alert table alone has no explicit authenticated-access outcome or ordered event-linked path identifier. Useful alert-correlation related work; no confirmed-login ranking on these tables. Does not rule out annotations in other artifacts."
+}

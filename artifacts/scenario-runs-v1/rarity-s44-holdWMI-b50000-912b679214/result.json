@@ -1,0 +1,22 @@
+{
+  "run_id": "rarity-s44-holdWMI-b50000-912b679214",
+  "model_name": "rarity",
+  "seed": 44,
+  "held_out_technique": "WMI",
+  "alert_budget_per_million": 50000,
+  "threshold": 1.0,
+  "test_event_count": 671,
+  "test_path_count": 30,
+  "alert_count": 0,
+  "path_count": 0,
+  "average_precision": 0.20814134964063835,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "false_alerts_per_million": 0.0,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

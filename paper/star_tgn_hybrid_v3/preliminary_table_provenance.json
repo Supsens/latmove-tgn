@@ -1,0 +1,2108 @@
+{
+  "status": "partial first-background descriptive summary",
+  "source": "saved run manifests; full prediction regeneration is cloud-only",
+  "independent_replicates": false,
+  "reference_warning": "first-background official reference results predate numerical memory-commit integration correction",
+  "sources": [
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\graphsage-s42\\manifest.json",
+      "sha256": "a01ec1bbc93681d80d6b4c1ed1666e7a5ad3b213d9b4f6ae22be9aefe36218a0",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\graphsage-s43\\manifest.json",
+      "sha256": "ccf8c29a401dafb3328d67d5a46c88e2d55e5ed2b563bc873cfcdb241189b096",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\graphsage-s44\\manifest.json",
+      "sha256": "86cac7ff785f6879b40f1f7c2cdd655be94238711a9f1e163a0d3f673cc08408",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\graphsage-s45\\manifest.json",
+      "sha256": "e2d4403c1895991b8024d176013bd3eff022dfa82f466f30d73ad6a41cf843e9",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\graphsage-s46\\manifest.json",
+      "sha256": "9bf06f23288a2ebe83b51f31dbc86aec9dfc77b0c57a544dddc04376530c754d",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\gru-s42\\manifest.json",
+      "sha256": "118a639694e801723ec7a09d5589a41460e85d686bbd75d811aa64bd5dafa1b0",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\gru-s43\\manifest.json",
+      "sha256": "e6c9b88f794384e6e23f5b38e2ff6d81d25c539b90c2eeb9b2dc7239f6ea3143",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\gru-s44\\manifest.json",
+      "sha256": "0079f0e42b93d5d423137331e936acc53692700538c946d1f53aab6ba49bc464",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\gru-s45\\manifest.json",
+      "sha256": "35c156f31f06bb55fdacad2d2c042aff7487ce58510eda35f6705cc0bfaf08a8",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\gru-s46\\manifest.json",
+      "sha256": "d88b2b620321ced006393fd3d8fca8761c0058525322e796ff7f2484f4e403a5",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\isolation_forest-s42\\manifest.json",
+      "sha256": "d48fcba40269e8df2e2f25d71c54cf98386b54efdcc22c193b3187e152b9638b",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\isolation_forest-s43\\manifest.json",
+      "sha256": "41dba8ae24d6430bebd61a7b4e2a78edf2a21efd8cbf217026e5aca83b3fa440",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\isolation_forest-s44\\manifest.json",
+      "sha256": "fbb4cdaad3ff73c8f2cfab72dcb4f18e22dde4f5de43b388f1573c79889e0f2b",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\isolation_forest-s45\\manifest.json",
+      "sha256": "8c5da5f619ffc2604f88972e09d6be9ccbffc6a3637e40b8d8f7e0cd1ba037e5",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\isolation_forest-s46\\manifest.json",
+      "sha256": "5426463740b6a0f9d54b2b6556bf3ce289f5af84d4db8d5d5847a33f943ea2c7",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\official_tgn-s42\\manifest.json",
+      "sha256": "e3f1dfb988163261630fb1eac8ad9c166a402b7a82cd79cd497f648eebb134b9",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\official_tgn-s43\\manifest.json",
+      "sha256": "78c288f8987e216c5aecc07a799b308bb7e5028750c128d11bba8d140cd5e577",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\official_tgn-s44\\manifest.json",
+      "sha256": "c3480aed1a1772306bd2379d6acae4c06d1cb1f3306da44cfb06b8a80f515dc9",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\official_tgn-s45\\manifest.json",
+      "sha256": "2535819c5913a9454a54ba6bbe9c78fcf36e103ce2e11df0c6bbe9bfeb6032ba",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\official_tgn-s46\\manifest.json",
+      "sha256": "3de4cfc9094dd300b3116b7f9b979df866680679183cffd0650d2216add9e36e",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\rarity-s42\\manifest.json",
+      "sha256": "ca8c463f4404341ae60b060c3d5b4c497e3c92a712eb4aeec051c139474efbc7",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\rarity-s43\\manifest.json",
+      "sha256": "a9bb43d2af1f5698454b266f931a6a47afb7af1e2c407559e1c87a123c2be4aa",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\rarity-s44\\manifest.json",
+      "sha256": "0e5e0c7ab3eadc708ebd480fa38894cf77d75648a821cf2a90141a8c915070b2",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\rarity-s45\\manifest.json",
+      "sha256": "033f197e5b6a4b7f7a6f5014e92cc8fddc84950ef912687ff9768743417cba2b",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\rarity-s46\\manifest.json",
+      "sha256": "325dbbe932013fc4da2fe152d79563fc57ee922420d0e5a404786e2a94939729",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn-s42\\manifest.json",
+      "sha256": "3d2633d48f4251ac4446157ff531783c10b5ded1166d04803c91fabcc21b04f4",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn-s43\\manifest.json",
+      "sha256": "c713fb2d05c66d8a2a6aa2e884f2775943311ea3144510a335b9ca0d22601571",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn-s44\\manifest.json",
+      "sha256": "f0886cd56d91d165cca83f901653a2687fd36673903f7e27e232dc0c321e11d5",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn-s45\\manifest.json",
+      "sha256": "39f895123956229fa512f8f834c6676c7a8b6a57e47d3d115511d9e63c895a39",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn-s46\\manifest.json",
+      "sha256": "9f0d24b728bb30987c3f33d5fdc7d3e20f4e111c4f2627326c8d0919d7a8de46",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid-s42\\manifest.json",
+      "sha256": "76ec9a1b122491595237d4369a650b007dc14602fbaeae616c1333df213ea1cc",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid-s43\\manifest.json",
+      "sha256": "1ca2de52ee1798c9974ad34c99cca7cb30235e7eb209cf5269eff6865783009e",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid-s44\\manifest.json",
+      "sha256": "7cb9b903e965b4b349072b4eebf308af2323ab5b49d63d4966547c5bd464bbdc",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid-s45\\manifest.json",
+      "sha256": "f9d2d0125d7c8c2d52ca3fe82f8710eabb5473935b98c79b3005cc5295b20e2f",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid-s46\\manifest.json",
+      "sha256": "d2ca75f3dd4195b9e0e5e6182a7158fb446cecd804a5d1de0c7f99f9d01bfd16",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_path-s42\\manifest.json",
+      "sha256": "053f99e231b31a1b595afd9b2b83bc0d4d38a4546ea262cb8da6e9aa50a8a11c",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_path-s43\\manifest.json",
+      "sha256": "c9d906eea9fd36c92b93216d896aaa34d7227f2bb7d9ad42de0ade61dbe5947f",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_path-s44\\manifest.json",
+      "sha256": "725f5d06d0915b1766066551cb818e2f21ae9ef51b4483698bb28c805d6f1d3d",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_path-s45\\manifest.json",
+      "sha256": "f23bc816436ee4d0ad545994d7910b38aa47bbdb7f7cf92ec1e52e02a0349cc0",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_path-s46\\manifest.json",
+      "sha256": "adb639aeff1e3497b08a66560f1eae208027b240c6344cd93066c6e3c8869128",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_risk-s42\\manifest.json",
+      "sha256": "4cad899e32767e8b756670930e21557d03c8b959467a4178656fb0d3def5119a",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_risk-s43\\manifest.json",
+      "sha256": "e8ab00f678c5c9003643504ed8369973d2eae32bd99494b61ef0238a70444baf",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_risk-s44\\manifest.json",
+      "sha256": "8dde3d1f09fd413acc61b7e6b6e601f1aaf85ae1e57de2ebdbbe7f3a6a4c1ed1",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_risk-s45\\manifest.json",
+      "sha256": "ef9336f49ac7b0ea6923ec120743929137eb377810ce332eb392d77ad2b8c85c",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_risk-s46\\manifest.json",
+      "sha256": "a7c39c1ecce2e65184ef8ff101aedcc9c1a4cd06ffd66bf86617a756f050eb4c",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_sequence-s42\\manifest.json",
+      "sha256": "79ddd4ed5b3955c96c1179aa49bc5d039a2a199da94dbbbb391650f9add145da",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_sequence-s43\\manifest.json",
+      "sha256": "700c708e8e8b83985191eddeb702e28e7f18bae5365bac9689d59b6c0a724da0",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_sequence-s44\\manifest.json",
+      "sha256": "94fd91a712173aa249c5f8c96b5e97b660fb73720b8d9aa2d5e90f7b934ef78c",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_sequence-s45\\manifest.json",
+      "sha256": "2f50263af57c863b1dbb7aca7492f695c9c031937f6d8cd08c39ba6292c45f45",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_hybrid_no_sequence-s46\\manifest.json",
+      "sha256": "f48fd04279290d2cd5b90738814d3cdf3657ee6e4dd8b96bb5f0c8be79ffa294",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_v2-s42\\manifest.json",
+      "sha256": "a6abb07d58868d45a5b0638fb36c898e9e35a32f5e8836e6f579cd7795b65b76",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_v2-s43\\manifest.json",
+      "sha256": "d0159ffd9ec3bb4d15e5e269313ffeab4591a818d7044f1fa43d958fb0049cdd",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_v2-s44\\manifest.json",
+      "sha256": "cdb25b294c7ab94a769523bfa7eb88abd30d9d386c95605a4d3fac5b3dceb778",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_v2-s45\\manifest.json",
+      "sha256": "c4768479d9e29010f65f354cd4ed22e575086aba90a60577abe711b843269fb7",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\star_tgn_v2-s46\\manifest.json",
+      "sha256": "2c04af527418d1f1a4d4d946a89b136740ba143567ad7a01a4562d02d4c2309f",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn-s42\\manifest.json",
+      "sha256": "a21d35384399015fe909e6edf479082bcd96fdbf274ba5b63a7bb8834bb300e0",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn-s43\\manifest.json",
+      "sha256": "3c3f6f7ee921a31184f1ca760fc687a0ef757b87fdea9c681fc0b9668a288876",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn-s44\\manifest.json",
+      "sha256": "4cf04a1e7f3dcea327e6da46c6fd108f934fbc526fa7638524294010626f9f7a",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn-s45\\manifest.json",
+      "sha256": "62bf4d9fc928832eae53df3dba87bd45d62fdfdfab70e0ff0f62254fc1143c4b",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn-s46\\manifest.json",
+      "sha256": "0e23056aa6907d24a6eefcacf4858ac883155bb465deb34fcb0d8ab375a0051d",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_attn-s42\\manifest.json",
+      "sha256": "fe4c2c7a4830892f58079b95e257edf45a4562252fe05706be5d780f080b593f",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_attn-s43\\manifest.json",
+      "sha256": "c3424518316a81b6b8d575eb5a0d517558f5d8ce7e1293811508145cd340593c",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_attn-s44\\manifest.json",
+      "sha256": "f768ec479c39c2fa4ed1c574775c117a67698333335626d77b20db89db12bb13",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_attn-s45\\manifest.json",
+      "sha256": "359eddcbd765658cd4014c3dc96ea9b123671ced51530d90ed6573a8da861f69",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_attn-s46\\manifest.json",
+      "sha256": "e4ae6898d463c9dd9c7056529eb8825f5702cc2c7d16494b1ddaa5efa52106bb",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_gru_mean-s42\\manifest.json",
+      "sha256": "bd48bb8f6d8d6f579bd5e6a548b5dc0a86b4284018c8d6333c94dfad9775fd8b",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_gru_mean-s43\\manifest.json",
+      "sha256": "e99aca6a1d22d653bf9117e4a63048c16c779991c773501886c4835ea1315b1b",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_gru_mean-s44\\manifest.json",
+      "sha256": "03c19375c6e44163b27e9d56666e133a40ec4d6d9630ddd9b8feaaf1ec6d3875",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_gru_mean-s45\\manifest.json",
+      "sha256": "a0f6a20f90a9a6d86b3b18494a8a65e6b5a0d0a04f535ae59feb6f45a072622a",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\tgn_gru_mean-s46\\manifest.json",
+      "sha256": "33b769a09708cf81f7f2c6f63d19273fc5e3f372e1771fa3caa7cc067d2312cd",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\xgboost_supervised-s42\\manifest.json",
+      "sha256": "cf97aee9385614b50325f32d1ab5a687a8ece0ba984163a75d493e5c68610ba6",
+      "seed": 42,
+      "technique": "DCOM",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\xgboost_supervised-s43\\manifest.json",
+      "sha256": "502573cda50b8c5ef4105092a548cf9f1112c6831336e25a84ffd08416c64964",
+      "seed": 43,
+      "technique": "DCOM",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\xgboost_supervised-s44\\manifest.json",
+      "sha256": "0b2e6e7870a5615ea6d305542ee49e47f6faf72f4a762ba66ad440ddf953a982",
+      "seed": 44,
+      "technique": "DCOM",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\xgboost_supervised-s45\\manifest.json",
+      "sha256": "42c19269575064713bb0d9adb6a27d9e982fd80cfe64417a7b91e0b6bb62203b",
+      "seed": 45,
+      "technique": "DCOM",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-DCOM\\runs\\xgboost_supervised-s46\\manifest.json",
+      "sha256": "3c467faab2a0453d04dc473f76687078fe0edc6c6302ada958315b789deebe8e",
+      "seed": 46,
+      "technique": "DCOM",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\graphsage-s42\\manifest.json",
+      "sha256": "29ac93201626fe667f95a329ce4bf9ffb25f6d2ebc1fe347824448242f7a9b2a",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\graphsage-s43\\manifest.json",
+      "sha256": "8bac7bebcda39ed286623bc0c5b850511e91b15c2c2141021c7b4385f832478d",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\graphsage-s44\\manifest.json",
+      "sha256": "bf1ca5005d5edbb65495f178fb097fb67c005334122d1aff433eef0018239100",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\graphsage-s45\\manifest.json",
+      "sha256": "113f7cdb7add2fb3670104ec8c909828dc8c332162e4d79bb0fa4cb6249747fd",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\graphsage-s46\\manifest.json",
+      "sha256": "c2eb08a89a07fb2c0c89d5beee98597ba61f1e9d5df699867cd3ea23a2f5eb5f",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\gru-s42\\manifest.json",
+      "sha256": "e7fae96c6bd4c82d6659b74cdaa6abcb7e06ce8f01ae4c0a9dee4d37165de7af",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\gru-s43\\manifest.json",
+      "sha256": "19cd99bd6cf7d39db2d3b9c0fd32bdcceb4a426a8ee2cdb8fd3c5564131d4a36",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\gru-s44\\manifest.json",
+      "sha256": "edebd2b3c404506420c584a6f4d99f6e360ebcee4dbd0b5cce37300078c349f7",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\gru-s45\\manifest.json",
+      "sha256": "e235c207b31bbdfd0bf8556f39c1486cbec51fccc7f08561f06362523cd38858",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\gru-s46\\manifest.json",
+      "sha256": "6c093a29a1aafd6d50f70f5be8b6dca23518f77e915c02ed95f81df576b7dbcd",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\isolation_forest-s42\\manifest.json",
+      "sha256": "176b155ee9e0c6e54b71232a11e91886e99144a7f5b2b5246ca12bd5c0e6c3ea",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\isolation_forest-s43\\manifest.json",
+      "sha256": "271b2a0f37b4c8056eac4caf6d7d0d4781bc22de785d6ec0107ee49b86a971f5",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\isolation_forest-s44\\manifest.json",
+      "sha256": "1e01608da1947dffd51f9d95988e85a4492bd5f5c497ff3edc06573aae293487",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\isolation_forest-s45\\manifest.json",
+      "sha256": "b18cbf93c33aa4afbf64472fad8aa640a5cb7eb6de11e58844b684cc13473d79",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\isolation_forest-s46\\manifest.json",
+      "sha256": "5f3a9643083285dd5bda04ceec4c62d2ebf54368c7f95a58ec6e8c04c4c6f578",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\official_tgn-s42\\manifest.json",
+      "sha256": "0ef9c057c00d3c7aed88a904f7b3f7abf3d66742695310b12b530565d5e50d06",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\official_tgn-s43\\manifest.json",
+      "sha256": "f4146ca1c4e32b884c08ab47e83f6db26778fa3740d6c7cf8e06137e2a6d6048",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\official_tgn-s44\\manifest.json",
+      "sha256": "f2d2be18aae7489f6dda19fea5879e29e82379d1f1fd0bbda2610f9eeff69243",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\official_tgn-s45\\manifest.json",
+      "sha256": "57c8a210c7b512a24e65173a1703d2552a4136409799e9912cbf584cf423ee5e",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\official_tgn-s46\\manifest.json",
+      "sha256": "550e2354404ea8a0aed1b8362f6615ae3d71ae00daec961ac0078c9e2c379633",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\rarity-s42\\manifest.json",
+      "sha256": "fd52b66321656db722c99322f5a064a66fc951b7a6aae187d442a1d31ffc6e89",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\rarity-s43\\manifest.json",
+      "sha256": "9063f59c6688f31293c45e60b0c6bc7767ce7b46993208718a431a61d99b0211",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\rarity-s44\\manifest.json",
+      "sha256": "3cf0b317e75d3c6f5f24ca8b6abe3b7ad14ba9a4db811d3a063610ce66144777",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\rarity-s45\\manifest.json",
+      "sha256": "50f7e823bd23787ce9cf948db5e943fc8712a8b690fd56cc298da4379e4037df",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\rarity-s46\\manifest.json",
+      "sha256": "d7c32b4f53a903a9a26d059d4caf6fcf56c2faf66c36a31a78cfa2062ab3f8ae",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn-s42\\manifest.json",
+      "sha256": "31ea3515b04791c441c37367cecd42c9fbbd4fd973f770574b6ba5779665b586",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn-s43\\manifest.json",
+      "sha256": "2ebb9f54ebacac88eded5ad622f39b22148d644df210a4ce185d6a32077457bb",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn-s44\\manifest.json",
+      "sha256": "a16f221fff2b279a08adcc47ab61b8aa33089f43372ac11dae5042d1a83299ac",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn-s45\\manifest.json",
+      "sha256": "395ce548fd61058974ccba929ceee0e763f8503b8302af86dae0d5342f247dcf",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn-s46\\manifest.json",
+      "sha256": "972bb2bdd94fa2f1005ebbdbe51e2bac4cfae31692311159f3636155e2dfc98c",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid-s42\\manifest.json",
+      "sha256": "6c57dea19f99cf527e46b78a4d892584852a087113dc406c236e0617e8af2c8e",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid-s43\\manifest.json",
+      "sha256": "2df1a9e3f82fe0e834b37f8a8a4135d6c174abdaee94abc98aff617b820002e9",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid-s44\\manifest.json",
+      "sha256": "398adc240d622e0b3a42b6a22fb2a05d355174e2c1f1cfb488317ab7b7c4de8b",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid-s45\\manifest.json",
+      "sha256": "2b221a7e825ce1067afdfd662052085f4ab74795585a1f950d9b65d206509bc9",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid-s46\\manifest.json",
+      "sha256": "3fb24f0dab6bf844095bee998daf1087a8d9417dab37d2671c9a7e81fcf1a0cc",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_path-s42\\manifest.json",
+      "sha256": "53547cab73f14ae1eb87935be5f8a51101bfcfc3e32b444100db69fc4dd1e6b1",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_path-s43\\manifest.json",
+      "sha256": "7fa899777e8e18688ad83fb4a7e06328bcfbd3ae7f08ee3f9c6fc87eb96f1528",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_path-s44\\manifest.json",
+      "sha256": "04ce34331577f058ad732315e36f8569bed3c05b7e9ff89c246ff013fad3524b",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_path-s45\\manifest.json",
+      "sha256": "e1622592ab099fa216ed6fe33e7025c23357f8e76c41ec2ad95ba09263376e0d",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_path-s46\\manifest.json",
+      "sha256": "bdf1b3ca0a70bf74f4357fafd9f2f58ec0fda4ae6cc2b902049acd19294b9e8d",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_risk-s42\\manifest.json",
+      "sha256": "4e2a173867219cd4bf53daaa9406ffca3c6d81a6d26305aa44651b853008a039",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_risk-s43\\manifest.json",
+      "sha256": "7a30fe97ebf08cb765835b57c7630bd993663fe694949ca0de60d061c370cafc",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_risk-s44\\manifest.json",
+      "sha256": "18659f8a9122994541a90c7e6473ddac387e90ec93e6d0d984c2722845d2feea",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_risk-s45\\manifest.json",
+      "sha256": "0e978e1b7f2d4811bf39d0f29b35aa793b24bc87a5087fed6751d9f6ea08a24c",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_risk-s46\\manifest.json",
+      "sha256": "4d771be2bde99898e8fc21f8c3f166d34c277b32b513bbefb0b0ba7ffa0eeded",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_sequence-s42\\manifest.json",
+      "sha256": "5bd7da8ce33c64bd35a83c4f3e274a819ee7227910a6c31bd3f8f989992aa695",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_sequence-s43\\manifest.json",
+      "sha256": "bb5601bbc293ad5c3e5b020bafc952b4f32e64a28b1f6a7ed291c08234b410c6",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_sequence-s44\\manifest.json",
+      "sha256": "522681f9b66b194e7cfe868cf72614c46cbde52d109bebcb0cec124b048ff069",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_sequence-s45\\manifest.json",
+      "sha256": "fd610315367370a075f9896d1decd22ac2ea15a9b7fcc4b9090bdba06b888cc7",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_hybrid_no_sequence-s46\\manifest.json",
+      "sha256": "0eb176a6b533d04c6cb8fb7f0707632b8b1b07f54495963cbff9a743f1f1ae2a",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_v2-s42\\manifest.json",
+      "sha256": "378982a69b28d00568d7532a683f1e22027e15e7734b7745e669c077743dd306",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_v2-s43\\manifest.json",
+      "sha256": "852bc35e8d7a324095713a7cd106ab9390ac41b9552ecaeb1cb52b6b8aba6b3c",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_v2-s44\\manifest.json",
+      "sha256": "0324b6b49d8b3b80868e3bcdcdde8da49106baed404f0e8365a6e80098df070f",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_v2-s45\\manifest.json",
+      "sha256": "da84d3bac143a0c60274173c073bea1d2a18f6114ee6c94e1315c793eb07ec22",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\star_tgn_v2-s46\\manifest.json",
+      "sha256": "1cce75b7f3691863095db8509edb34efee0dcd14b0fa07a32f3b44badc029761",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn-s42\\manifest.json",
+      "sha256": "822763c8a06ce1210e2cf3453a86ab7798326de699e1c705b6d0e19340c948b8",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn-s43\\manifest.json",
+      "sha256": "4cf4c9f3e3e701869a88b2f54c00d604b6571981833ba3d4e141ad0d728c085e",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn-s44\\manifest.json",
+      "sha256": "055bcb6c6d3feb867027458c53dc3b645d61c69b0ed2014f2192d0a8b94ac4ca",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn-s45\\manifest.json",
+      "sha256": "f8901207dd8a9795b8c54e6113fd6d8bee52bbd959db6dca3e81048c8968f3b7",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn-s46\\manifest.json",
+      "sha256": "162dc1a232e7a6a2a5fcdb7d4254b830f8434b4e9682e315d3d3a4908ef3f7b3",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_attn-s42\\manifest.json",
+      "sha256": "b99854a855d459dc2dbbec738c25dd5831ea105db951a6480c41b0051f7b4ef2",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_attn-s43\\manifest.json",
+      "sha256": "c9dab91d932d6ce5c4612994f2275eeb83d60287271e6380666fa83e6be5c305",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_attn-s44\\manifest.json",
+      "sha256": "e51c2c66e539bc88d472e0cc9c1f57d4fdea878ad2981a145c24e9286615c67a",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_attn-s45\\manifest.json",
+      "sha256": "e171370df2d52767bef13d8f6072dbd52afbf36277251944dd9e5f5ba4586037",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_attn-s46\\manifest.json",
+      "sha256": "5c3cc9f7713d89b1a69a503d46a3b07e9b7d16a01f0e61470282d929293b0ba6",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_gru_mean-s42\\manifest.json",
+      "sha256": "950f55d8e4135381c7eac34a6b51d8a9f16564ab2f27c108e8df0b97f20330e5",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_gru_mean-s43\\manifest.json",
+      "sha256": "1f05f1a443af026e841d0d60b10eca3193ddfe74eb7d55c6c6f8ba3e1e716499",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_gru_mean-s44\\manifest.json",
+      "sha256": "3fc7db65c89a45f30f7efccea1d39c9be65d97f3a6359b25ec8809098dcd7bfb",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_gru_mean-s45\\manifest.json",
+      "sha256": "627a85580c7c475b27a21361e46ef6888b7709a719be48b666ca1fec3e5576fb",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\tgn_gru_mean-s46\\manifest.json",
+      "sha256": "20947ee76dc825cfb614a7b31f0cd4336c98b679b15f740db615fd35cc3b9493",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\xgboost_supervised-s42\\manifest.json",
+      "sha256": "f6d2eda25c2beb23f08ba6bf966c7a0bbb3080d4c6f31849a8b4bbad978e3f72",
+      "seed": 42,
+      "technique": "PassTheHash",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\xgboost_supervised-s43\\manifest.json",
+      "sha256": "2c9e8a9360621239ec9cb63cb0d8bb57d9dd2bb73ca1b32afd282508d8d4e53e",
+      "seed": 43,
+      "technique": "PassTheHash",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\xgboost_supervised-s44\\manifest.json",
+      "sha256": "227f8fd2a4a3697547b778ba3f258644b7ce94435c8dc7ac5e9f253ce3227fbc",
+      "seed": 44,
+      "technique": "PassTheHash",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\xgboost_supervised-s45\\manifest.json",
+      "sha256": "5f137a449d91d69be09de966e3d7858ccd993247eaf0860e5806912f8d657ae0",
+      "seed": 45,
+      "technique": "PassTheHash",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-PassTheHash\\runs\\xgboost_supervised-s46\\manifest.json",
+      "sha256": "61d773e3cffb4eedd39a9e0401abc15001e82b6881334d87c01b18945590f594",
+      "seed": 46,
+      "technique": "PassTheHash",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\graphsage-s42\\manifest.json",
+      "sha256": "26ded38b8110a8c72efaec66bd3670ffa9378ede043527721fb682dcdffad1e2",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\graphsage-s43\\manifest.json",
+      "sha256": "c23949631b71ffd5d81c83f663c3a87120e126fc5c13ac6c8b7fe280b223ccdb",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\graphsage-s44\\manifest.json",
+      "sha256": "58499a4ca0551a136fbb9cd7aeda9d8ebdf64ef1fa563242b381ec6c07c5a1f2",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\graphsage-s45\\manifest.json",
+      "sha256": "9eb746c15b7d73d514fc93a7f80571df744cf0719656e2c393e67711522f03cf",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\graphsage-s46\\manifest.json",
+      "sha256": "1ceee85deca649a629edcec172a12ebbb45baec052727e136ea5e755524f6992",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\gru-s42\\manifest.json",
+      "sha256": "f19ae310c796410e899406e4784807422845ff57cfc008a98ac97982185bb941",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\gru-s43\\manifest.json",
+      "sha256": "62c3b37f6692e5d912791f006d27c35b53a0e1a4e1a46f8771fff7c3c4ecf5ca",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\gru-s44\\manifest.json",
+      "sha256": "052d946034c7b4bfc29524ff7c074944ab0bfcbd9198ac7da72ce2cc69b32f17",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\gru-s45\\manifest.json",
+      "sha256": "9c93543eff743ed786208e97937a443bc318324a32a9bc14a4cc38e1b8801d47",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\gru-s46\\manifest.json",
+      "sha256": "5bf29b38e9c4bcc124f71aa92b9476763dc0a80c2bd8d01711ef10bff1c493c1",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\isolation_forest-s42\\manifest.json",
+      "sha256": "2793ec01d3927e3efb61893f8e25e41bf3ebcfa7a43e436af9ce6cef00b0c950",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\isolation_forest-s43\\manifest.json",
+      "sha256": "74bb05fa58728b18ea37b92b6e8fa8eadbf569799de2e21f4f88f42be91ef79d",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\isolation_forest-s44\\manifest.json",
+      "sha256": "b96e512a3a5b7109ec8d093bb610f6f0822346c7790c3a4c40452627abd3591c",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\isolation_forest-s45\\manifest.json",
+      "sha256": "74c75f4960689453a827f105d79d2e64816a41eae539144ae8ce43e2f553a5e4",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\isolation_forest-s46\\manifest.json",
+      "sha256": "7e56d46a78893f50f6b8e1bc4405717dc8c8f236862c05997ce34ffe34299c0e",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\official_tgn-s42\\manifest.json",
+      "sha256": "c4f884d02500d8097ad02fb4284485ce9514f6107053b9130aab02246248ba0e",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\official_tgn-s43\\manifest.json",
+      "sha256": "cab9f06ac64f94dbd667f18693d9c937a808f8461dd5cf186947c05c7a5fc4a1",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\official_tgn-s44\\manifest.json",
+      "sha256": "c8448b6234c9ea9528b0019bc9b094a70ea88b47afac465b74e7eb200d4be098",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\official_tgn-s45\\manifest.json",
+      "sha256": "8531bb8f92dbb129d7d00ccf0f487001e2cd2e92058e6c7b79e01f8b4717aac2",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\official_tgn-s46\\manifest.json",
+      "sha256": "8107a15c8d4ad19310a66ef9631a6a26fb4d36aa196755ad1948017ab2894f58",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\rarity-s42\\manifest.json",
+      "sha256": "672d5400f244a9a1234453822295e8f11939fd4260af65e6ac7e47211e984660",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\rarity-s43\\manifest.json",
+      "sha256": "b723ec22fe63bd0556bae5aa2bf80bfc3b049d5a58799abe5d504919f8e9b814",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\rarity-s44\\manifest.json",
+      "sha256": "feb4bd668c284e75196dc4faeccd0e96a38eb2f41ff20082fcc8c3b8f31e6909",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\rarity-s45\\manifest.json",
+      "sha256": "dabcc332c9ab72b61050b69cea2f5e93ec5c512635fa8ea9dce3fcb0f25214ec",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\rarity-s46\\manifest.json",
+      "sha256": "bb5b9c58047505ef3c71d3725ca38763d1a2f1c5b6b288f00c193937833d3cf2",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn-s42\\manifest.json",
+      "sha256": "75fe0cf2462d8abb6f3b951b86cec7af038a9d927701b7d8e63e29c337e19028",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn-s43\\manifest.json",
+      "sha256": "7329a72af8189c88e89f3d14d1122f4476661b2bff17f8b17a4d229f2f5ca810",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn-s44\\manifest.json",
+      "sha256": "d9a9e08d56b70b647dcdfee8dba3958439d477f55222b058c20fafea6eff9e2f",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn-s45\\manifest.json",
+      "sha256": "cb89839422b58d1a8adf4981e5fb639919cdfe463e422df1492ebc28065706df",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn-s46\\manifest.json",
+      "sha256": "ef707f1a92722dc6e140f75ead9e4a947e0e2d4f46b871d14483bc18d27606df",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid-s42\\manifest.json",
+      "sha256": "729c5e5e0274d12984afad0d576783702abcbe6a40bf51f6792fb4b488937f76",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid-s43\\manifest.json",
+      "sha256": "4859be87b9fc73a27d64541132d4414ae7890690519d77c7821e1029eaefc2a3",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid-s44\\manifest.json",
+      "sha256": "21498ddee7a6ab68672b8d89733b27b244d2e504aa279a2a995e55c88bd5a2c4",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid-s45\\manifest.json",
+      "sha256": "3ee8bd302b8258cb8f61331b24a3146067c752623b4381e7ea34eec94595c8ea",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid-s46\\manifest.json",
+      "sha256": "c05c18c1b666ce366bc97bd32000d1a3520ceef350e4fa50b59993923ca580bc",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_path-s42\\manifest.json",
+      "sha256": "fdef62021583d25c436453933275710cd54926c49b0b5da01d56375ad1ea5e96",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_path-s43\\manifest.json",
+      "sha256": "7e0cb4a872fda417d2476bbeb76da8a90755a3a54c3d04bef87a6a974dfc5b41",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_path-s44\\manifest.json",
+      "sha256": "a94bc35bc4781f0b44465379281574a8cca5516b48c3a69fe831b64a8c791d15",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_path-s45\\manifest.json",
+      "sha256": "23b824132809dd10f07b08ec04bee3648019b2def97f0f0fba9e193c295a229d",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_path-s46\\manifest.json",
+      "sha256": "df68db9d344dfc98883fa5f5f3affdbf002cdbb20fb0086ea5fb024681bc6994",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_risk-s42\\manifest.json",
+      "sha256": "2cf7ec53e8b527a4166c09f92889259f2617e788c9609ded12cb2363a223d7eb",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_risk-s43\\manifest.json",
+      "sha256": "49d8169ab8dc3d6ccfd964eccde53d8b87fe9737ad7ea4d9f2dce4c7f2031c05",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_risk-s44\\manifest.json",
+      "sha256": "6e1d2a990ff1a9e0fceb865c54188f69bf5d91cc2f0db645431a4d1eaaef81a7",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_risk-s45\\manifest.json",
+      "sha256": "981744d7564c6c437ad307906da062423be3660266e94c0227310548f53eae81",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_risk-s46\\manifest.json",
+      "sha256": "c68a0c8331dfd8a63feb70097e23f2495d788a5d06a510824e383d07e9d58024",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_sequence-s42\\manifest.json",
+      "sha256": "f2a6c8a9fe31b314d577c4c18a34f7daf5efd6db0f6a8899f205170676a03e62",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_sequence-s43\\manifest.json",
+      "sha256": "934cf4f683edee962c7848f873c6174ed32ca56a3ac969e8b03e59c11453a2e3",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_sequence-s44\\manifest.json",
+      "sha256": "ed3b7dad99a32bff87c027d62728b4373d5ad9464a4f5f05024f3f589bd4bb11",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_sequence-s45\\manifest.json",
+      "sha256": "d0be7277429b2b694277517b306732c6ac0b03ef70ee5615e6efaff81d2ec2aa",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_hybrid_no_sequence-s46\\manifest.json",
+      "sha256": "6ea963102d1536ce42cba30137aa73425d8a8dd3dfee9bef039843f85c62ba92",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_v2-s42\\manifest.json",
+      "sha256": "8351772390b3435d5e9bf8e7918fbcdc6dbbc86b15c81ecbc5122b704abb6695",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_v2-s43\\manifest.json",
+      "sha256": "d102db101179c543bd1afd7abd77c48fe832dde5b8a4cce82cb311562a8bbab9",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_v2-s44\\manifest.json",
+      "sha256": "1ebf6fac58a33644f304a9cbb16210f49b68e23a999042ec9c0118603641405c",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_v2-s45\\manifest.json",
+      "sha256": "90060e7574cb5e1924607fa8bee3aafea16c57d2900b0218ca9f1f904b312811",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\star_tgn_v2-s46\\manifest.json",
+      "sha256": "06382a923144afe3b0791b33240f42b7f3f3fc909d7404192958bada4267a489",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn-s42\\manifest.json",
+      "sha256": "e9f88007a4e58a3f3ab8878e0d59a808afc8247baf373d9d7bbbc8dfb403d9f6",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn-s43\\manifest.json",
+      "sha256": "e535b53c26032dba06e8a089e5f02bcde626e162272293633f828300816946b9",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn-s44\\manifest.json",
+      "sha256": "32314448809f39d53d7cf14eb631450c9bcbd8bc54c9882fdbe4292191dcc935",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn-s45\\manifest.json",
+      "sha256": "3921d62765c8607514805c430832b71792d931156336a1cd010540e8e5c4485d",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn-s46\\manifest.json",
+      "sha256": "1c47bddae074ee7f2644b1f2f02c92b9e9d01b37c13cce8fcc4b0f972bf5d6e1",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_attn-s42\\manifest.json",
+      "sha256": "6490e320ea8d7b4513403be711fd458d84490071d4d4110920a497171e949897",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_attn-s43\\manifest.json",
+      "sha256": "906ab13197e48b514ef3e99c44b8927ecbfc2ddb5ce1f916cb6ddb6e764acacd",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_attn-s44\\manifest.json",
+      "sha256": "2add6d126f522db33d7eedeccd5fcaee8e415dfd4a8089134482be160cf00589",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_attn-s45\\manifest.json",
+      "sha256": "5f7045b57521184ecf26196f7aea06fa1da1ec82cb0a12997bbad653dc2fcdd1",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_attn-s46\\manifest.json",
+      "sha256": "38e43f7d78785d86d05f95b37ff74dd265bff57f62b2f00d3ce08c1c71c9bb13",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_gru_mean-s42\\manifest.json",
+      "sha256": "3e810c5f659be48794f5e2c02fb32db740d4dfa48cfd50b18ae20f9a124998e4",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_gru_mean-s43\\manifest.json",
+      "sha256": "ecf578eca1eef01e1b5234b3aa9080d5ba4c71997fc70d3b49f45af4f446647f",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_gru_mean-s44\\manifest.json",
+      "sha256": "7951b72c618a1a2c5e2828177b4728b0279e0b0bdd156008e85b4c40618ecf2b",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_gru_mean-s45\\manifest.json",
+      "sha256": "74c1d7945c62d1a6fe91d356df2d04f28f4aaeca50c84a57fc7c0574f13d4552",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\tgn_gru_mean-s46\\manifest.json",
+      "sha256": "f766275524f1c0f82ef4bf3bd2c8473019699966845635b557c0bced8c4a163f",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\xgboost_supervised-s42\\manifest.json",
+      "sha256": "bae6d3c8cd5e413fbf2dc0cc3f8e2453effd7e505ce0d88045a87c86063f56ae",
+      "seed": 42,
+      "technique": "SSH",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\xgboost_supervised-s43\\manifest.json",
+      "sha256": "3291fae1b9bff45e5f1d00f8aa2a0a69ef142a6c9dafbd89f802694f88699f18",
+      "seed": 43,
+      "technique": "SSH",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\xgboost_supervised-s44\\manifest.json",
+      "sha256": "bfeaac13b7ee9feb92824fe13f3b87382a68f41faedfbd24fbc58ef9f367a9dd",
+      "seed": 44,
+      "technique": "SSH",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\xgboost_supervised-s45\\manifest.json",
+      "sha256": "e62de3c827f24f9b548f081645828bd0aa9d069148400c4c2fb43bf08818a6ce",
+      "seed": 45,
+      "technique": "SSH",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-SSH\\runs\\xgboost_supervised-s46\\manifest.json",
+      "sha256": "dbc5004a4307ff861cacca3899a38394427ad0f90ff0ff1b3708aec67e1a3481",
+      "seed": 46,
+      "technique": "SSH",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\graphsage-s42\\manifest.json",
+      "sha256": "37cb8f843ff05fe4aafddddafea0f6fd90a1763e11fe7ea33e2088be3868c2d0",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\graphsage-s43\\manifest.json",
+      "sha256": "a89f6acf25a4bc72535e222772260182b10bfc9d167524101da5e73cd3f20dd7",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\graphsage-s44\\manifest.json",
+      "sha256": "29ee2566a4c8ae9381b9f4bc3881d3dbcbf94c7894fba4b9600a159502e914d3",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\graphsage-s45\\manifest.json",
+      "sha256": "f4951acbfb47343fbde229e178002e4e3ac465427f6990fc8d01582973090afb",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\graphsage-s46\\manifest.json",
+      "sha256": "1abd743c1446857df23a6fddfa9601f84d60920133ad21e5deab2c287ed028b2",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "graphsage"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\gru-s42\\manifest.json",
+      "sha256": "4d36e18ecec689e4854b67fab55ef6e619ff398d5a949bea39b6348f6871ffbe",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\gru-s43\\manifest.json",
+      "sha256": "860b9911a9bc9161581f3a8b255aa563d09dde031210a51048eac856661c45bc",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\gru-s44\\manifest.json",
+      "sha256": "60ec2530dd5e0b4eb72c726447577c148344627eb0349f95225f9cd64489c9d4",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\gru-s45\\manifest.json",
+      "sha256": "a232cc2b7bbce74d99e211c77d803fb35b39677c1cf0dfccddb6b94f2e1f9f7a",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\gru-s46\\manifest.json",
+      "sha256": "12fbcc4820bedd709798f6003486cb82c5722f46946ba31c27436d67e391c0c2",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "gru"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\isolation_forest-s42\\manifest.json",
+      "sha256": "0c767e6e7b73d4a4131f5fb0787bf2549b4b811435e8cae154ad67003dbf98cf",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\isolation_forest-s43\\manifest.json",
+      "sha256": "bdc499728d8750d15d26c8f1ebcfe5aa59dfbe5634db20e6b32434564e451e4a",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\isolation_forest-s44\\manifest.json",
+      "sha256": "22cbf26ac3e9e1eeb31cefbb8971b5d951dda0de1f56750df7cd54ef8eec54ea",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\isolation_forest-s45\\manifest.json",
+      "sha256": "fa4074d643a907fd7046bacaf4be238f167f37016f93a4e6b083ad97d67eafb9",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\isolation_forest-s46\\manifest.json",
+      "sha256": "076dbb56b32ed41e5e316af1c516f951ce26f11f7e46ac585450fb58ddd43c21",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "isolation_forest"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\official_tgn-s42\\manifest.json",
+      "sha256": "6519aea954f82c1e312d03988bcd6686c2f4e0e122fbc3f2902b630346048299",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\official_tgn-s43\\manifest.json",
+      "sha256": "de54c658c1ab7eb0805e9d144de1c834f0995e21226d2f8d6e22cbf2bf28e265",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\official_tgn-s44\\manifest.json",
+      "sha256": "be27b3f27b929b0ec25ffbb34e4ccd6867c18afefb23e98093d9c15c9487668b",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\official_tgn-s45\\manifest.json",
+      "sha256": "2edf37c66d1d4d2c209add0d90bb6211e98f2d5df9d1de836ef66b757f80719c",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\official_tgn-s46\\manifest.json",
+      "sha256": "6678d0a850a906c26724e1bae43aa6d523d421fc4e49c8fb0c6d6cc76c7a6cc1",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "official_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\rarity-s42\\manifest.json",
+      "sha256": "0b0664c28a29c282b4b56470c6d5df07c82fcffa6ba9a56c3784d4bccd7697a3",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\rarity-s43\\manifest.json",
+      "sha256": "23ebde483153464302c38f4beaeb5c1f2380b44e6f62e9040f28cd0fbb994977",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\rarity-s44\\manifest.json",
+      "sha256": "af1dbf5fa6d9202ca825f7bd3e5887eb4dd7f3a591bafed4ad6b7a97b9126d7c",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\rarity-s45\\manifest.json",
+      "sha256": "c1db43b9183a7be6097ea4ca11e5b12ad99bd850c85087b4d3629dc6a1539ea8",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\rarity-s46\\manifest.json",
+      "sha256": "dbd3873489d801d8bee77dd5619c4036c7a8e8196101363b3dd8094884cc5354",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "rarity"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn-s42\\manifest.json",
+      "sha256": "db658a27756962604337e9a8488716577bff5997a5aa6499f6c1a2c277fabc39",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn-s43\\manifest.json",
+      "sha256": "53eb83fea655d58d873c6553399f4a215d6ada0a4f804cb80b23508709ace9f5",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn-s44\\manifest.json",
+      "sha256": "f19dd0503e7c84cca4245da653d9ec8e1fb259e1536cd3ed53eb0dee9d6efab8",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn-s45\\manifest.json",
+      "sha256": "8892dc8e7b90e7f941a962110042042cff89f49d1156847d3051d8dae247b02c",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn-s46\\manifest.json",
+      "sha256": "1b37c6152729f4a4951464aee3fd86027d1a6f5ac3fc03cb73a4e92c023737a2",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "star_tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid-s42\\manifest.json",
+      "sha256": "40c24db931ba02d04e623610f0f64a58cf417e6cf1f81f37424a09be17f601f5",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid-s43\\manifest.json",
+      "sha256": "7f13203e2a60ad3a3816dc3531118304c8c0b7df1cb9864d439766b0f65b4dff",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid-s44\\manifest.json",
+      "sha256": "211766f9cd1368e2cd4e982c8f331251564973f94398f0468f3207dd2024ad09",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid-s45\\manifest.json",
+      "sha256": "14a770e543f3fbbcde04a6abe30f13bd1bb1cf3f4d1b8294aa489215b10c8bb9",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid-s46\\manifest.json",
+      "sha256": "2737e5db849186a11753e9e64bbe3f31c252656e8dbeaf3349c196b6a2e38153",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_path-s42\\manifest.json",
+      "sha256": "80697831647f0726174467f396ee9fa355a32e32dba8d557d848b1e801a19725",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_path-s43\\manifest.json",
+      "sha256": "e29368aa9b9147b6ecd886e84274f6aa1399664ddc4cdba7e5cb4d786d4c58af",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_path-s44\\manifest.json",
+      "sha256": "c29f9f6b40c3e1d044bffd3375e4a2c48739220debc91f0b7191570bc50c7f9f",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_path-s45\\manifest.json",
+      "sha256": "962ade9ffcb75ae649e130b20a53ca116952b6c1fc30f3901b32eb088e671109",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_path-s46\\manifest.json",
+      "sha256": "845e1447b8ee23127831a22a73d9e6bbd9a3ab73936462398116c454b4d5287a",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_path"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_risk-s42\\manifest.json",
+      "sha256": "2f2784c5de38ed46728df386e7e25c4bb10e2ec8c21260a96371b4c65f21ba56",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_risk-s43\\manifest.json",
+      "sha256": "1461c9c0c813e842a88932c25fdec500ee127bfaa43cb5bec55b37bcf627f84d",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_risk-s44\\manifest.json",
+      "sha256": "38dff3262777d7b138f40370d0cc0f1c89cddf10c1eade91a51dc0986baa3cdf",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_risk-s45\\manifest.json",
+      "sha256": "10ecee136b3355a8313da229491686cfb859f2a19aeabb38c4f36fe9fc145ea8",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_risk-s46\\manifest.json",
+      "sha256": "3793fbe46778384a077fb6d9cbf95312c894b3bf12d802f8ce40ae3f115f01c5",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_risk"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_sequence-s42\\manifest.json",
+      "sha256": "6aa1eb7452ed47143690884772d5816a32466e028b17d1f081ceb87ca6c90085",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_sequence-s43\\manifest.json",
+      "sha256": "1f13c280be5a9e057c5440052e827bfaadc496e431290479ee204d27fbd2eb9c",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_sequence-s44\\manifest.json",
+      "sha256": "6ec80563b88786144c1d5d5852b1c9ac2bf1e4f2426cf5cc28244afa7cdf93b6",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_sequence-s45\\manifest.json",
+      "sha256": "7e4bc0f45e8d4772caacde805536d0106cc998ee0658e0336d8b8aee15f9d968",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_hybrid_no_sequence-s46\\manifest.json",
+      "sha256": "5f509f48cd2e9c02ec2bc76a4a2e1ede45b505510f55a82637777aac399827f9",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "star_tgn_hybrid_no_sequence"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_v2-s42\\manifest.json",
+      "sha256": "c3c9a3e30e2ed1c96d4d43bb8307a2736d4455b02c7827cde633a8af4eafb2af",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_v2-s43\\manifest.json",
+      "sha256": "1dfdff96557e4a0fff0a86157e9d997b6abf711966077402b2d80e3beb5df497",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_v2-s44\\manifest.json",
+      "sha256": "8d7564063bc0aa4bd2902ed657587e46b4e2074e24ca9209b50cdcd8ce96e815",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_v2-s45\\manifest.json",
+      "sha256": "9a96cee32d478058d8ce0955f4e3e6b2be7643d849ef24a244477b213aa21a0f",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\star_tgn_v2-s46\\manifest.json",
+      "sha256": "97fdc9d6f04b537939127aa0ba20fb2075118303408565c8e284073c06b7171c",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "star_tgn_v2"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn-s42\\manifest.json",
+      "sha256": "9ae183f7c50eb98d59cbe8d89e10b3089b71506b0e5f8153cc51cb7e990fb88f",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn-s43\\manifest.json",
+      "sha256": "2fcdc6e0e0924d0a50e0c5c32e1efed1263a3b6bc4c8f8a206497d2854446835",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn-s44\\manifest.json",
+      "sha256": "797272167ba0705b661abdd2e2ea43ac8630b0af0f9a93f454f753c5522f356f",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn-s45\\manifest.json",
+      "sha256": "ea0d4e8e831e68edfa7a920819cf1fcb3d5d088b5f3bd8c26fa79430fbe1d438",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn-s46\\manifest.json",
+      "sha256": "739d595327dc8669f8db86b5934ac10895a310ea2b3805beaaee0ee458b2fc04",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "tgn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_attn-s42\\manifest.json",
+      "sha256": "64426431007b7942bd6cc10cf62e052c64a06105aeec45c6835306c7619afac2",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_attn-s43\\manifest.json",
+      "sha256": "ed1bcc40983d75c31c281e352b541df39d2fc7fc2775f14dce16f13609cbf1be",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_attn-s44\\manifest.json",
+      "sha256": "31c4c15e2e9ef78ec8d7aea2dd1fc189604610d604bd6fb9097c54da247b125d",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_attn-s45\\manifest.json",
+      "sha256": "5102f1291dce6766db0660764867e530121ddc6a003f5931120eb7d033ec3ad7",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_attn-s46\\manifest.json",
+      "sha256": "d4df2ed039a68dd39c665e7b8c382f0671cbab7d01aaab65be45ea1f3cc66863",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "tgn_attn"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_gru_mean-s42\\manifest.json",
+      "sha256": "0e20e808e90b4b174516b23e3d47bd503fde72433eec2cdeec340daa510636dd",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_gru_mean-s43\\manifest.json",
+      "sha256": "d5dc929d29a70cd4085fc6dce961a8a1c155d266ffaf70e820307d5886c0e959",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_gru_mean-s44\\manifest.json",
+      "sha256": "366162278b188f893f1b60dbc47eb768b6120a8e656516c926bdd31a2ff58cea",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_gru_mean-s45\\manifest.json",
+      "sha256": "fb751425cfd165f18ce2dba83d87cf9ecf05b8263c405cf0fe880c2a40842661",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\tgn_gru_mean-s46\\manifest.json",
+      "sha256": "89cbcff60700227808a8e168aab51f7a25a490aa8790e2dec68171eed73933f0",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "tgn_gru_mean"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\xgboost_supervised-s42\\manifest.json",
+      "sha256": "f1e0ceb246f8bfe11fcae7f31ff586572cb6bdde3195fa2b3d874bbe377dbe8e",
+      "seed": 42,
+      "technique": "WMI",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\xgboost_supervised-s43\\manifest.json",
+      "sha256": "5d4ea28dd72bc4e8ad45ce42e800797e72fa00c475738018d8772c6f01d2e3e2",
+      "seed": 43,
+      "technique": "WMI",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\xgboost_supervised-s44\\manifest.json",
+      "sha256": "1a45b1397a15fda3d9606bc7ddc33a47353a094a06978a2f1ca428fe471a1bc4",
+      "seed": 44,
+      "technique": "WMI",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\xgboost_supervised-s45\\manifest.json",
+      "sha256": "6e49b2cb6ecd5558df2e3f2ba4b1f2f0f40cfd43d5a6c5981eb75b3bfc3b47be",
+      "seed": 45,
+      "technique": "WMI",
+      "model": "xgboost_supervised"
+    },
+    {
+      "path": "artifacts\\star-v3\\004-synthetic\\background-20261106-WMI\\runs\\xgboost_supervised-s46\\manifest.json",
+      "sha256": "f4c4df5f1b36936ea0713f0530448cddd4c9eb3d7180c9df7c41c292be7e50c3",
+      "seed": 46,
+      "technique": "WMI",
+      "model": "xgboost_supervised"
+    }
+  ]
+}

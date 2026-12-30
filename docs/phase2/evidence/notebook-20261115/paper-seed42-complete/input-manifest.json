@@ -1,0 +1,18 @@
+{
+  "main.tex": "02abee0a41b5df83b6c88f4224c341ddbcfe6161584319655060ea2e7096982f",
+  "references.bib": "ddddb09207daec161689724291dddd2bcb99a461bb3e0fb39857456fee8f6500",
+  "canonical-results.tex": "fd1a2664379e244d04d3abb04bbbfdbf6d9bfd5220b4e5692902698adcb122e6",
+  "notebook-results.tex": "3bc2a9971f260a7dcc9ac07bca93d9ee1790e9f60f9445abe450f2c353959f79",
+  "evidence/stream-30min/receipt.json": "12cb1eabd3cfba73ea0f6684d3e9490737631363b0355d1927dbd63df0848703",
+  "evidence/stream-30min/artifact-manifest.json": "67ec5b5a32107cbf3a4f97d79613faa963dcb8d9700658e247134e6d47741c9e",
+  "evidence/stream-30min/transfer-receipt.json": "b2ca2b829ff0260a43fee774d517261b14c1a4afa6d9225263e29844c4d16204",
+  "evidence/flow-report/summary.md": "d671153a404bc09aa39127eb3dc92552aadb6f25a980187ad0237ce982ad4ab5",
+  "evidence/flow-report/operating-points.csv": "babd52cbe82f8a16bdf6a942cc0cf25205044a4542cabd05416c84fd5c19ef63",
+  "evidence/flow-report/result-audit.json": "9f4964f49aeedab3741d340707fe5fb504785cbc535374d03914a3ffb9527d91",
+  "evidence/flow-report/report-manifest.json": "c300246bee516278ada78041fc3d7ec24fcee158131c4afc580aa0930ccea5a0",
+  "evidence/flow-report/hybrid-minus-mean.json": "b8e484aad64ac75f29de5a096e1c608ee6b9efaaa2f3f26e86c586014e1187be",
+  "evidence/flow-report/selection-audit.json": "9ca912f697448b74da5cfe108c221fced5aab6615f4a1cc76f0f531a3edda171",
+  "flow-comparison.tex": "4821fa328017d7dcb7a513f3f3db152fa5fa672f7e3c05af7f19c1793fabc0ff",
+  "evidence/research-protocol.md": "f79a43a88157cc63c3f9c78822031eb6c1f1189636f13d0f1488855b53424107",
+  "evidence/runtime-amendment-2026-11-15.md": "a1e57f10087f3907d6c32b679b3c31a4047d724346df348da873d07b7e3859b4"
+}

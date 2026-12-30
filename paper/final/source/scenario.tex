@@ -1,0 +1,49 @@
+\section{Lateral entry and path recovery for held-out attack families}\label{sec:authchain}
+The registered project asks about multi-stage movement and unseen attacks. LANL cannot answer the first question directly because it does not supply complete ordered paths. A distinct, historical experiment used two versions of the project's own AuthChain simulator, with 5,077 and 7,055 events respectively. Each version designated four scenario families for separate chronological holdouts, with 30 labeled paths in each family test. Relative time cutoffs were 115,200 seconds for training and 147,600 for validation. The same five training seeds were used across families. Twenty family--seed cells for an arm are repeated uses of one fixture, not 20 independent networks. The validation target was 50,000 alerts per million, fifty times the primary LANL target.
+
+Here a path is counted as detected if any event on a true held-out path appears in the predicted paths. Exact recovery is stricter: the ordered sequence of event identifiers must match one of the predicted paths. These definitions explain why a model can rank individual events well without reconstructing a chain. Neither definition turns a withheld simulator family into an unseen real-world attack.
+
+\subsection{From a scored event to a candidate path}
+The archived benchmark applies the alert cutoff chosen on validation before reconstructing test paths. Each crossing supplies a directed edge with its recorded time and score. A candidate can extend only if the next edge starts at the previous destination, advances strictly in time, stays inside the configured inter-event gap, and introduces a host not already on that path. Bounded beam search retains high-scoring candidates at each depth; exact duplicates and strict contiguous subpaths of retained longer candidates are removed. A valid observed chain can therefore be missed because an edge failed to cross threshold, because no permitted extension exists, or because pruning removed the sequence. A matched edge is necessary for overlap, but is not by itself a recovered path.
+
+For a held-out true path $P=(e_1,\ldots,e_L)$, let $\mathcal{Q}$ be the returned candidate paths. Entry coverage asks whether $e_1$ appears anywhere in a candidate; any-edge coverage asks whether \emph{some} $e_j$ appears; ordered two-edge prefix coverage asks whether one candidate starts with $(e_1,e_2)$ consecutively and in that order. Exact recovery requires some $Q\in\mathcal{Q}$ to equal $P$ as a whole ordered event sequence. These are tests against recorded fixture identities, not judgements that a host was compromised. In particular, entry coverage concerns the first \emph{annotated} transition visible in the fixture, not the attacker's original point of access. Repeating fits on the same 30 paths measures model variation, not 30 new incidents per seed.
+
+\begin{table}[!htbp]
+\tcap{tab:authchain}{Historical AuthChain means across four family holdouts and five seeds per arm and fixture. AP is event-level; held-out path recall and exact ordered recovery are fractions at the 50,000/M validation target. A dash is withheld, not zero.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Event AP} & \multicolumn{2}{c}{Held-out path recall} & \multicolumn{2}{c}{Exact recovery} \\
+Arm & v1 & v2 & v1 & v2 & v1 & v2 \\
+\midrule
+Base TGN & .363476 & .211115 & .03333 & .03000 & .00000 & .00333 \\
+GRU & .362484 & .214319 & .04833 & .04333 & .00000 & .00000 \\
+XGBoost & .302282 & .229531 & .05000 & .03333 & .00000 & .00000 \\
+Pair rarity & .204375 & .144963 & .00000 & .00000 & .00000 & .00000 \\
+STAR-TGN & \na & \na & \na & \na & \na & \na \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The base TGN's v1 AP is less than .001 above GRU's, and its v2 AP is below both GRU and XGBoost. On v2 its held-out path recall is .03000 and exact recovery .00333. Those scores are evidence about two controlled generators, not evidence of reliable recovery of unseen enterprise incidents.
+
+\subsection{Entry, ordered-prefix and full-path evidence by technique}
+We audited 80 model--family--seed cells for base TGN and GRU: two fixtures, four excluded families and five seeds per model. Every family contained 30 labeled paths. For seeds 42--44, 48 cells retained the predicted paths themselves, allowing event-ID matching against ordered fixture truth. For seeds 45--46, 32 cells had pinned summary records only. We retain those historical counts with an explicit source grade; no first-entry or prefix metric is imputed for them. This audit does not rate the frozen-expert STAR hybrid on these paths. Its event-ranking results concern a different experiment.
+
+\begin{table}[!htbp]
+\tcap{tab:pathfamily}{Base TGN on each held-out family. Entries are v1 / v2 counts. Direct columns use only the three seeds with saved path identifiers. Any overlap and exact recovery also include two index-only seeds. Each family has 30 distinct truth paths per fixture.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Family held out & Any overlap & Entry, direct & Prefix, direct & Exact \\
+Denominator per fixture & 150 & 90 & 90 & 150 \\ \midrule
+DCOM & 4 / 6 & 1 / 1 & 1 / 1 & 0 / 1 \\
+PassTheHash & 6 / 4 & 1 / 0 & 1 / 0 & 0 / 1 \\
+SSH & 4 / 5 & 0 / 2 & 0 / 1 & 0 / 0 \\
+WMI & 6 / 3 & 3 / 1 & 3 / 1 & 0 / 0 \\ \midrule
+Total (four families) & 20 / 18 & 5 / 4 & 5 / 3 & 0 / 2 \\
+\bottomrule\end{tabularx}}
+\end{table}
+
+On v1, TGN covered 37 of 2,230 true event-edge replays in returned paths, compared with 51 for GRU. On v2, TGN covered 37 of 2,040, compared with 45 for GRU. GRU touched 29/600 and 26/600 paths respectively, with no exact recoveries on either fixture. The directly checked first-entry results for GRU were 7/360 and 6/360; its two-edge prefix counts were also 7/360 and 6/360. The two v2 TGN exact recoveries in Table~\ref{tab:pathfamily} occur \emph{only in the index-only seeds}. None of the 48 directly reconstructable cells produced an exact match. The positive historical counts therefore cannot be presented as independently verified paths. Results are repeated evaluations of fixed fixture paths; the 600 denominator is not 600 independent incidents.
+
+On v2 the TGN generated 164 true event alerts across the five seeds and four families, yet just 37 true event-edge replays appeared in returned paths. Thresholding, connectivity and the minimum chain length prevent isolated true event alerts from establishing a trace. The fixture measures this loss; LANL does not have equivalent path ground truth with which to confirm it.
+
+\textbf{Why an entire arm is withheld.} The historical index contains 200 cells. Of 96 retained precision--recall curves reintegrated for this audit, 72 agree with the indexed AP while 24 STAR-TGN curves disagree despite matching run identifiers. Both STAR-TGN fixture means are therefore withheld. For base TGN, GRU and rarity, 12 of 20 indexed cells per fixture have corroborating curves; XGBoost has no retained versioned curves in this audit and is index-only. Reintegration cross-checks AP, not the underlying path counts or training. The source archive includes the aggregate comparison with these evidence grades.

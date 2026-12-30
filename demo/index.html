@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>latmove-tgn — SOC triage mock (fake UI, real v3 numbers)</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; }
+  header { background: #1e293b; padding: 14px 24px; border-bottom: 3px solid #38bdf8; }
+  header h1 { margin: 0; font-size: 20px; }
+  .honest { background: #713f12; color: #fde68a; padding: 8px 24px; font-size: 13px; }
+  main { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; padding: 16px 24px; }
+  .card { background: #1e293b; border-radius: 10px; padding: 16px; }
+  .card h2 { margin-top: 0; font-size: 15px; color: #38bdf8; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #334155; }
+  tr.best td { color: #4ade80; font-weight: bold; }
+  .bar { height: 10px; background: #334155; border-radius: 5px; overflow: hidden; }
+  .bar > div { height: 100%; background: #38bdf8; }
+  .path { font-family: Consolas, monospace; font-size: 13px; line-height: 2; }
+  .hop-bad { color: #f87171; font-weight: bold; }
+  .hop-ok { color: #94a3b8; }
+  button { background: #0ea5e9; color: white; border: 0; border-radius: 6px; padding: 6px 14px; margin-right: 8px; cursor: pointer; }
+  button.active { background: #4ade80; color: #052e16; }
+  .note { font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<header><h1>SOC Triage — lateral-movement alerts (MOCK UI · REAL v3 MATRIX NUMBERS)</h1></header>
+<div class="honest">Honesty banner for reviewers: this screen is a static mock. Every number below is from the real 72-run AWS matrix (docs/design-review.md §1).</div>
+<main>
+  <div class="card">
+    <h2>Model leaderboard — mean test AP (3 seeds)</h2>
+    <table id="board"><tr><th>Model</th><th>Mean AP</th><th>95% CI</th><th></th></tr></table>
+    <h2 style="margin-top:18px">Alert budget (operating point)</h2>
+    <div>
+      <button data-b="10" class="active">10 / M</button><button data-b="100">100 / M</button><button data-b="1000">1000 / M</button>
+    </div>
+    <p class="note" id="budgetNote"></p>
+    <p class="note">AP is threshold-independent: the budget moves the operating point, never the ranking. That is why AP — not F1 — is the primary metric.</p>
+  </div>
+  <div class="card">
+    <h2>TGN seed instability (the Phase-1 target)</h2>
+    <div id="seeds"></div>
+    <p class="note">Per-seed test AP: 0.013 / 0.072 / 0.364. Collapse fixed on all seeds (60k–90k unique scores each); variance is the open problem.</p>
+    <h2 style="margin-top:18px">Example reconstructed attack path (illustrative)</h2>
+    <div class="path">
+      <div class="hop-ok">C-1842 → C-1977 · kerberos · t+0s · score 0.31</div>
+      <div class="hop-bad">C-1977 → DC-01 · kerberos · t+214s · score 0.97 ★ ALERT</div>
+      <div class="hop-bad">DC-01 → C-2204 · smb · t+301s · score 0.93 ★ ALERT</div>
+      <div class="hop-ok">C-2204 → C-2204 · ntlm · t+309s · score 0.22</div>
+    </div>
+    <p class="note">Hosts anonymised; path shape mirrors real reconstructed alert chains. Path ranking itself is out of scope (Phase 3 cut).</p>
+  </div>
+</main>
+<script>
+const DATA = {
+  models: [
+    {name:"gru", ap:0.1533, lo:0.1080, hi:0.1974},
+    {name:"tgn", ap:0.1496, lo:0.0126, hi:0.3640},
+    {name:"tgn_no_edge_features", ap:0.1070, lo:0.0913, hi:0.1214},
+    {name:"tgn_no_memory", ap:0.0482, lo:0.0354, hi:0.0605},
+    {name:"graphsage", ap:0.0321, lo:0.0311, hi:0.0331},
+    {name:"tgn_no_time", ap:0.0321, lo:0.0055, hi:0.0669},
+    {name:"isolation_forest", ap:0.0296, lo:0.0274, hi:0.0330},
+    {name:"rarity", ap:0.0179, lo:0.0179, hi:0.0179}
+  ],
+  seeds: [{s:42,ap:0.0126},{s:43,ap:0.0723},{s:44,ap:0.3640}],
+  budgets: {10:"1 alert per 100k validation events — only the single most suspicious edge fires.",
+            100:"10 alerts — the realistic SOC triage load.",
+            1000:"100 alerts — high-recall sweep, false alerts rise steeply."}
+};
+const board = document.getElementById('board');
+DATA.models.forEach((m,i)=>{
+  const tr = document.createElement('tr');
+  if(i<2) tr.className='best';
+  const w = Math.round(m.ap/0.4*100);
+  tr.innerHTML = `<td>${m.name}</td><td>${m.ap.toFixed(4)}</td><td>[${m.lo.toFixed(4)}, ${m.hi.toFixed(4)}]</td><td style="min-width:90px"><div class="bar"><div style="width:${w}%"></div></div></td>`;
+  board.appendChild(tr);
+});
+const seedDiv = document.getElementById('seeds');
+DATA.seeds.forEach(({s,ap})=>{
+  const w = Math.round(ap/0.4*100);
+  seedDiv.innerHTML += `<div style="font-size:13px;margin:4px 0">seed ${s} — AP ${ap.toFixed(4)}<div class="bar"><div style="width:${w}%;background:${ap>0.2?'#4ade80':'#f87171'}"></div></div></div>`;
+});
+const note = document.getElementById('budgetNote');
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  note.textContent = `Budget ${b.dataset.b}/M: ${DATA.budgets[b.dataset.b]}`;
+});
+note.textContent = `Budget 10/M: ${DATA.budgets[10]}`;
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+regime,arm,test_events,test_alerts,chains,first_edge_alerted,first_edge_denominator,any_edge_alerted,all_members_alerted,all_alerted_strict_order,strict_order_denominator,multi_edge_all_alerted_strict_order,multi_edge_strict_order_denominator,strict_host_contiguous_denominator,strict_host_contiguous_all_members_alerted,missed_chains,macro_edge_overlap,median_hit_delay_seconds,delay_denominator
+multi_source,tgnn,90000,574,10637,182,10637,557,8,8,10637,1,10249,0,,10080,0.017047413117733695,6072,557
+multi_source,no_neighbors,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0
+multi_source,logistic,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0
+multi_source,history_xgb,90000,565,10637,186,10637,557,9,9,10637,1,10249,0,,10080,0.017423458995330765,6699,557
+multi_source,tgnn_xgb_stack,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0
+multi_source,tree_only_stack,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0
+lanl_only,tgnn,90000,19,10637,1,10637,5,0,0,10637,0,10249,0,,10632,0.00014101720409890006,16834,5
+lanl_only,no_neighbors,90000,19621,10637,6282,10637,9740,2258,2258,10637,2013,10249,0,,897,0.5892560559054871,0.0,9740
+lanl_only,logistic,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0
+lanl_only,history_xgb,90000,1465,10637,396,10637,1159,23,23,10637,4,10249,0,,9478,0.03702485036507787,3833,1159
+lanl_only,tgnn_xgb_stack,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0
+lanl_only,tree_only_stack,90000,0,10637,0,10637,0,0,0,10637,0,10249,0,,10637,0.0,,0

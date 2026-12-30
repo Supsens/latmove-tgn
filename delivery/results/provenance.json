@@ -1,0 +1,406 @@
+{
+  "external_stage_receipt": {
+    "reference": "results_final_delivery/cloud/external_classical_graph_ablation_attention_v1/cloud_audit.json",
+    "reference_sha256": "278b820a0d735daae00a87296eccdf121480906af5e3c4ebf406159f523c3595"
+  },
+  "figures": {
+    "figures/external_synthetic_full_ap.svg": "33d2ecd2d0f6d4a4e16deb75e63546d127d72748e677b2d9a6eb3481c06acd8d",
+    "figures/external_synthetic_panel_ap.svg": "7d4ad3308f112c0b96aeb5cdfd7ca42770345c26c36618501f5932dfae6cf20b",
+    "figures/fusion_external_ap.svg": "f4f93dff54d7eebfa438caaa38bd5c149cd2ff233da0f7744156a2a8cc597271",
+    "figures/fusion_lanl_ap.svg": "5d54d517a64f2b3a598375461d079a457679dc2ae2cfc38d76a53076a0847764",
+    "figures/lanl_full_ap.svg": "3bcaf2d51bf4476cd67eb98ca03fbb5e2310c28b76c5e22db56849ec7d5b4b7e",
+    "figures/lanl_kev_panel_ap.svg": "2d794cbc917e9ff8d44614fa0817948d0a1e2e460e64a985e646efbb19db7302",
+    "figures/lanl_kev_queue_test_ap.svg": "535ee8d66482d54686d4dece0fa8cac72f5f93578d399b2a3543676feb532793",
+    "figures/lanl_kev_queue_validation_ap.svg": "47e2395c2de384eabd81565a68dcd2941188add790dc229a48c2384e1ef76d3f",
+    "figures/new_dataset_ranks.svg": "6ea06e1b3f78a263c59dc8a73b15f251b5b2ae1ea9a8d0da21c0970894cc8966"
+  },
+  "panel_uses_fresh_external_scorecard": true,
+  "recipes": {
+    "authchain": {
+      "command_arguments": [
+        "-m",
+        "results_final_delivery.audit_scenario_holdouts",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/authchain_holdouts_v1/receipt.json",
+      "reference_sha256": "8b81a359a45754c1cbcd674940fbfe09d5ddf6129e2b9c31b59ec5c4185990ab"
+    },
+    "controls": {
+      "command_arguments": [
+        "results_final_delivery/cloud/audit_lanl.py",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/cloud/lanl_logistic_scorecard/receipt.json",
+      "reference_sha256": "19a4cbd200b98472b7535df189de6c9bf721ac54ed1aeddc0b83efd664b6f990"
+    },
+    "external": {
+      "command_arguments": [
+        "results_final_delivery/cloud/audit_external.py",
+        "--stages",
+        "classical",
+        "graph",
+        "ablation",
+        "attention",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/cloud/external_classical_graph_ablation_attention_v1/receipt.json",
+      "reference_sha256": "022fab117ec0461c797bb53eb003a45c68cb93f837553f542da4ea8d727b2e5f"
+    },
+    "fresh": {
+      "command_arguments": [
+        "-m",
+        "scripts.fresh_transfer_publication",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/fresh_auth_publication_v1/receipt.json",
+      "reference_sha256": "3db4e289c3871db71fe9c1015a498641b16b031e9edb81b26245ee07567b3d83"
+    },
+    "fusion": {
+      "command_arguments": [
+        "-m",
+        "results_final_delivery.logistic_tgn_fusion.experiment",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/logistic_tgn_fusion_v1/receipt.json",
+      "reference_sha256": "c99c3946e52eb7555b61446b2c87d36685f7b9bd3a81302502ce2680ab964023"
+    },
+    "multisite": {
+      "command_arguments": [
+        "-m",
+        "scripts.multisite_publication",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/multisite_publication_v1/receipt.json",
+      "reference_sha256": "8d1f2c62717aa1a0ffb2d25c0d2bbeac0aa81d590ac78f6a23e902729b489b35"
+    },
+    "multisite_paths": {
+      "command_arguments": [
+        "-m",
+        "results_final_delivery.multisite_paths.audit",
+        "--decisions",
+        "results_final_delivery/multisite_eval_v1",
+        "--canonical",
+        "results_final_delivery/cloud/raw/prep/synthetic-auth",
+        "--output",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/multisite_paths/comparison-receipt.json",
+      "reference_sha256": "434f98a6f68f18c8a7ae9a6d59554c546c236e64c5aa660eb8ff54fd3b29cf94"
+    },
+    "offline": {
+      "command_arguments": [
+        "-m",
+        "results_final_delivery.rebuild_final_results",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/offline/provenance.json",
+      "reference_sha256": "8f69b02d5eca79c5fe2cf6461a32d2be73aabe6837a094acc2a88d2a67cba40f"
+    },
+    "panel": {
+      "command_arguments": [
+        "results_final_delivery/cloud/external_cpu_panel/score_panel.py",
+        "--full-scorecard",
+        "<fresh-external-scorecard>",
+        "--kev",
+        "results_final_delivery/cloud/raw/cpu_panel_v2/kev_panel",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/cloud/external_cpu_panel/accepted_v2/receipt.json",
+      "reference_sha256": "d27a1b505f9dda1ce57072ef37b139dddc84a59f132a70297b6a3caac597f650"
+    },
+    "paths": {
+      "command_arguments": [
+        "-m",
+        "results_final_delivery.path_generalization.audit",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/path_generalization_v1/receipt.json",
+      "reference_sha256": "ef88f34beed071060dfe421bd1dc9f1d90800ddf147c42710dca2ed2ce554e4d"
+    },
+    "queue": {
+      "command_arguments": [
+        "results_final_delivery/lanl_kev_queue_v1/queue_audit.py",
+        "rebuild",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/lanl_kev_queue_v1/receipt.json",
+      "reference_sha256": "f3baffbccfb71180606d600fd0520ada7b9839de8b169c353e576e435581c611"
+    },
+    "shadow": {
+      "command_arguments": [
+        "-m",
+        "scripts.shadow_publication",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/supervised_shadow_publication_v1/receipt.json",
+      "reference_sha256": "798652afff128e56d32fe25735ae1b2c6e8891cb41f5fba4372979fcd995456b"
+    },
+    "time": {
+      "command_arguments": [
+        "-m",
+        "results_final_delivery.external_time_sensitivity",
+        "--out",
+        "<new-private-directory>"
+      ],
+      "reference": "results_final_delivery/external_time_sensitivity/provenance.json",
+      "reference_sha256": "c1e853725da6f5966ab11de5001f22f308625806738071031e7794096d718f4c"
+    }
+  },
+  "release_policy": "Fixed source snapshot; every listed table is mandatory.",
+  "schema": "presentation-result-tables/v4",
+  "tables": {
+    "authchain/heldout_techniques.csv": {
+      "method": "Historical synthetic holdout index; 96 PR curves reintegrated. Conflicting means withheld.",
+      "product": "comparison.csv",
+      "recipe": "authchain",
+      "rows": 10,
+      "sha256": "6f5c5a6851aba3e8e572fb888e92078abc6744f0d3d7365d4ac8e3eb17b680e5"
+    },
+    "authchain_path/family_comparison.csv": {
+      "method": "Four held-out families, base TGN and GRU on two fixtures. Five repeated seeds; first-event and prefix checks restricted to the three retained seeds.",
+      "product": "family_comparison.csv",
+      "recipe": "paths",
+      "rows": 16,
+      "sha256": "cf6988bf5c0e601e3730fd7bbb08a77d53a606a2ed3dd1ca3033505c8730571b"
+    },
+    "authchain_path/paired_family.csv": {
+      "method": "Eight matched TGN-minus-GRU family comparisons within fixture. Replays are not independent incidents.",
+      "product": "paired_family.csv",
+      "recipe": "paths",
+      "rows": 8,
+      "sha256": "ce8bbea83aed94cad6feb131b8d7b37885a0ca12c80ad6507dfadca01f43ce3a"
+    },
+    "authchain_path/seed_cells.csv": {
+      "method": "80 aggregate seed cells; original chains confirm 48, remaining 32 index-only. No first-event or prefix imputation.",
+      "product": "seed_cells.csv",
+      "recipe": "paths",
+      "rows": 80,
+      "sha256": "019af45a168d98115216c82459eaecbc5db347446f03da013f372c6de35d5301"
+    },
+    "external_synthetic/daily_ap.csv": {
+      "method": "AP recalculated within each of 15 natural days for four prespecified arms.",
+      "product": "daily_average_precision.csv",
+      "recipe": "time",
+      "rows": 15,
+      "sha256": "1a88bb4749788339caed41abb2a7c50fb581e97d783abb22897f0ae0700f7f0d"
+    },
+    "external_synthetic/day_draws.csv": {
+      "method": "Day multiplicities and AP recomputed from the same held-out synthetic predictions.",
+      "product": "whole_day_draws.csv",
+      "recipe": "time",
+      "rows": 500,
+      "sha256": "43387f222db23b75fd0dd0b92276cbbb6742e7d93573a6449e442563c280286f"
+    },
+    "external_synthetic/full_test.csv": {
+      "method": "All available registered arms in the pinned hosted release, rescored on 90,000 test rows.",
+      "product": "comparison.csv",
+      "recipe": "external",
+      "rows": 18,
+      "sha256": "49ff40a0f3f8c53758aeba0081a7330f58731bde8f05e3ebad5294c53f02c30f"
+    },
+    "external_synthetic/kev_uniform_panel.csv": {
+      "method": "All 20 scores evaluated on identical label-blind sampled keys, 512 test rows; no operating point or full-test Kev AP.",
+      "product": "comparison.csv",
+      "recipe": "panel",
+      "rows": 20,
+      "sha256": "adba479c6fa5534617084687c65394e1d915235d947f4abc87a63eee15f863b3"
+    },
+    "external_synthetic/paired_day_sensitivity.csv": {
+      "method": "Three paired contrasts across 500 day reweightings; not confidence intervals.",
+      "product": "paired_ap_sensitivity.csv",
+      "recipe": "time",
+      "rows": 3,
+      "sha256": "332925931df4e972d583a1b7df426bd2f85a81ee32b97cccfea262f79951020e"
+    },
+    "lanl_flow/coverage.csv": {
+      "method": "Registered-versus-verified availability; unavailable is not zero.",
+      "product": "lanl_flow_coverage.csv",
+      "recipe": "offline",
+      "rows": 55,
+      "sha256": "26e92901ae812007986c5cd0faef2e97303976705480df84d841d95fa8041f84"
+    },
+    "lanl_flow/hosted_logistic_controls.csv": {
+      "method": "Both logistic controls rescored on canonical keys; not replications across networks.",
+      "product": "comparison.csv",
+      "recipe": "controls",
+      "rows": 2,
+      "sha256": "dc9a8951f59ad607e9ead970542a1b5b9de9521f9f2351d6f800f3cf70c049bc"
+    },
+    "lanl_flow/matched_full.csv": {
+      "method": "Full-cohort XGBoost/TGN fusion reconstructed; aligned logistic scores rescored.",
+      "product": "lanl_flow_matched_full.csv",
+      "recipe": "offline",
+      "rows": 5,
+      "sha256": "34688c4235a0317789106e436382e1284889122b780792671ff75ae307e4f4e8"
+    },
+    "lanl_flow/paired_hybrid.csv": {
+      "method": "Paired seed differences reconstructed from audited run summaries.",
+      "product": "lanl_flow_paired_hybrid.csv",
+      "recipe": "offline",
+      "rows": 2,
+      "sha256": "dcf69555f67ec6f814382282f918de63d7688862a36f650759f91c4e6ec11005"
+    },
+    "lanl_flow/verified_runs.csv": {
+      "method": "Pinned run summaries and confusion arithmetic, not complete prediction rescoring.",
+      "product": "mentor/focused_flow.csv",
+      "recipe": "offline",
+      "rows": 19,
+      "sha256": "5c155d23d19e818a0d64b43eee58dbc8a91dbc83c9359541ea9395d9e5c299a2"
+    },
+    "lanl_historical/means.csv": {
+      "method": "Five-seed means recalculated from archived metrics; not a new prediction rescore.",
+      "product": "mentor/historical_benchmark.csv",
+      "recipe": "offline",
+      "rows": 8,
+      "sha256": "5d0551c20ccce2cb203ef197bbc5be8f9ef5570d465077ca7d3fb29bb269f47b"
+    },
+    "lanl_historical/per_seed.csv": {
+      "method": "40 archived run metrics extracted at a fixed validation budget.",
+      "product": "lanl_historical_per_seed.csv",
+      "recipe": "offline",
+      "rows": 40,
+      "sha256": "c5011dadd1d84e2167de86d5841a97c293e97f219c9d3b4685bd11f24033f717"
+    },
+    "lanl_kev/frozen_queue.csv": {
+      "method": "Within-queue AP for four rerankers; validation and test queues independently reconstructed from the frozen XGBoost gate.",
+      "product": "comparison.csv",
+      "recipe": "queue",
+      "rows": 8,
+      "sha256": "fdf76046c65d6b557da4bb7bf04ad8a238e67e6a2b1ca98c9fcaf144f158bbda"
+    },
+    "lanl_kev/test_panel.csv": {
+      "method": "AP rescored on the same 1,050 test-panel keys for all seven arms, without weights.",
+      "product": "kev_lanl_panel.csv",
+      "recipe": "offline",
+      "rows": 7,
+      "sha256": "53e42decef9cd7ac32afd0835612e3cc2b9db15c1611f97ea38478c2e6c54b88"
+    },
+    "lanl_kev/validation_pilot.csv": {
+      "method": "Archived annotation-membership scores verified on 104 balanced validation rows.",
+      "product": "mentor/kev_annotation_proxy.csv",
+      "recipe": "offline",
+      "rows": 3,
+      "sha256": "e7867a59dee6dae6211405cbd7c7d5bdc722a02896d2cb397215469d2b54898e"
+    },
+    "lanl_validation/tgn_feature_correction.csv": {
+      "method": "AP recomputed on paired one-epoch validation predictions; no test set.",
+      "product": "mentor/paired_validation.csv",
+      "recipe": "offline",
+      "rows": 5,
+      "sha256": "5e842b3b172cb20d3c6e59957ae71693b098f10b1ec96aeb60a214519068cc71"
+    },
+    "lanl_validation/tgn_rarity_fusion.csv": {
+      "method": "Matched rank-fusion comparison verified against retained five-seed evidence.",
+      "product": "mentor/matched_tgn_fusion.csv",
+      "recipe": "offline",
+      "rows": 5,
+      "sha256": "f6169019367b56dc2eb765ee2a96829b13b4636097fd51291b984a9016da94a9"
+    },
+    "logistic_tgn_fusion/coefficients.csv": {
+      "method": "All prefix-only fitted input coefficients, scaling parameters, intercepts and denominators.",
+      "product": "coefficients.csv",
+      "recipe": "fusion",
+      "rows": 16,
+      "sha256": "7abec064d76a0d1ce662fb275a7ba1013f2177c73de96f6e74ac2ad576ad6cd5"
+    },
+    "logistic_tgn_fusion/comparison.csv": {
+      "method": "Seven locked arms per domain, fitted and evaluated separately. Three raw score baselines and four prespecified logistic meta-heads.",
+      "product": "comparison.csv",
+      "recipe": "fusion",
+      "rows": 14,
+      "sha256": "e57b03e1c82da5611aa82aabf67a5735a14ac0739a1b7a5e2cfa898aae3a2aa5"
+    },
+    "logistic_tgn_fusion/contrasts.csv": {
+      "method": "Two prespecified paired AP differences per domain; whole-day reweighting is descriptive, not a confidence interval.",
+      "product": "contrasts.csv",
+      "recipe": "fusion",
+      "rows": 4,
+      "sha256": "b88b84a3a2616a6c69fb352542a244c1665657511cb29ceaf095b2dba7e0dfef"
+    },
+    "logistic_tgn_fusion/day_contrasts.csv": {
+      "method": "Paired differences by natural test day; days without annotation matches retain undefined AP.",
+      "product": "day_contrasts.csv",
+      "recipe": "fusion",
+      "rows": 48,
+      "sha256": "c7f5a63daa6f807e1b779f518991085e46e721192ddfd22939b0a675fcb29e2f"
+    },
+    "multisite/chain_coverage.csv": {
+      "method": "Steps and groups covered by a fixed event queue; no continuous multi-edge paths in this publisher test denominator.",
+      "product": "comparison.csv",
+      "recipe": "multisite_paths",
+      "rows": 12,
+      "sha256": "af892037a259fcd35482a2ff9ae34fc7e23436c20a551338b915e12b66c84064"
+    },
+    "multisite/contrasts.csv": {
+      "method": "Within-endpoint paired descriptive AP and count differences for the extra source and graph contribution to stacking.",
+      "product": "contrasts.csv",
+      "recipe": "multisite",
+      "rows": 25,
+      "sha256": "88d37b0f38d8f2a7a76974cfc844651ed796e3c46f5466a6a68fe55811fef2e3"
+    },
+    "multisite/neural_seeds.csv": {
+      "method": "All three individual neural seeds, not three independent test sites or a best-seed selection.",
+      "product": "neural_seeds.csv",
+      "recipe": "multisite",
+      "rows": 60,
+      "sha256": "0fbb9f0a694adfdca6a53efeb1708c94dca7cd94a2f62dfcec8b42d5955216b3"
+    },
+    "multisite/ranking.csv": {
+      "method": "Two training regimes, six matched arms, five evaluation endpoints; AP plus actual frozen alert counts. Two previously unused publishers.",
+      "product": "ranking.csv",
+      "recipe": "multisite",
+      "rows": 60,
+      "sha256": "f781ab2cbf17ff3169bcb5b0aef90236032d114bcf5ffee4a1421c457ff756cd"
+    },
+    "new_datasets/coverage.csv": {
+      "method": "Source-specific event populations, publisher targets and exclusions. Missing labels and excluded files are not counted as negatives.",
+      "product": "coverage.csv",
+      "recipe": "fresh",
+      "rows": 29,
+      "sha256": "b43b029b204c73b71505f3f008f83fa7c1d4fa0fc8abcfa1ecf7c6c74b7aeaf2"
+    },
+    "new_datasets/ranking.csv": {
+      "method": "Independent score-ledger AP and cutoff counts on three new external authentication sources, with subgroup and competition ranks.",
+      "product": "ranking.csv",
+      "recipe": "fresh",
+      "rows": 60,
+      "sha256": "e12750f3d2c9561852f728c4ecfff281d3782e86fe9602d9f64a216bff34d7bd"
+    },
+    "new_datasets/workload.csv": {
+      "method": "All five frozen cutoffs on real SSH logs for two sites; label rules are circular so no accuracy rank is computed.",
+      "product": "workload.csv",
+      "recipe": "fresh",
+      "rows": 10,
+      "sha256": "ce47b5e8d4a84dc07d1575f33b340d15644870bb66066032afd76ef8b3a6bbd6"
+    },
+    "supervised_shadow/comparison.csv": {
+      "method": "Three populations, five arms each; independent AP and alert counts on the archived predictions.",
+      "product": "comparison.csv",
+      "recipe": "shadow",
+      "rows": 15,
+      "sha256": "2a57d49d794056827b5cdad401ad27a475a60a2d9564ac8c34394e132f564124"
+    },
+    "supervised_shadow/daily.csv": {
+      "method": "Day-level sensitivity on the same events with the frozen LANL validation rules.",
+      "product": "daily.csv",
+      "recipe": "shadow",
+      "rows": 155,
+      "sha256": "1438856714a5ceef7159d579642f0c3154a7aa7c4455b01ed36ec9f7439442a1"
+    }
+  },
+  "unavailable_external_full_test_primary_arms": [
+    "kev_released",
+    "kev_frozen_lanl"
+  ]
+}

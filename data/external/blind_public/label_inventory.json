@@ -1,0 +1,31 @@
+{
+  "step_files": 74,
+  "labeled_rows": 2121,
+  "reporting_hosts": 7,
+  "unique_trials": 29,
+  "column_schemas": [
+    [
+      "RecordId",
+      "EventID",
+      "TimeCreated"
+    ]
+  ],
+  "event_id_counts": {
+    "4648": 4,
+    "4656": 359,
+    "4658": 706,
+    "4663": 23,
+    "4673": 233,
+    "4674": 368,
+    "4688": 245,
+    "4689": 166,
+    "4703": 14,
+    "5158": 3
+  },
+  "success_logon_ids": 0,
+  "failure_logon_ids": 0,
+  "explicit_credential_attempt_ids": 4,
+  "has_directed_host_pairs": false,
+  "archive_sha256": "73a8b2bc9a70738085ce95a70636333c7e993b379b95f0749c45472682fef64f",
+  "source": "https://doi.org/10.4224/40003589"
+}

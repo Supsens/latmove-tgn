@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authentication Lab | Temporal Graph Monitor</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/workbench.css">
+  <link rel="icon" href="data:,">
+  <script defer src="/assets/lab.js"></script>
+</head>
+<body>
+  <nav class="mast" aria-label="Workspace"><div class="mast-inner">
+    <a class="brand" href="/">Temporal Graph Lab</a>
+    <a href="/">Alert queue</a><a href="/results">Research results</a><a href="/replay" aria-current="page">Computer replay</a>
+    <span class="local">Local workspace</span>
+  </div></nav>
+  <main>
+    <header>
+      <div>
+        <h1>Computer replay</h1>
+        <p>A frozen TGN scores simulated authentications locally. Select a host to inspect its connections.</p>
+      </div>
+      <div class="status" id="status" role="status">Scoring local replay…</div>
+    </header>
+    <section class="metrics" aria-label="Lab metrics">
+      <div><span>Simulated computers</span><strong id="host-count">—</strong></div>
+      <div><span>Events scored</span><strong id="scored">—</strong></div>
+      <div><span>Threshold alerts</span><strong id="alerts">—</strong></div>
+      <div><span>Scoring p95</span><strong id="latency">—</strong></div>
+    </section>
+    <section class="topology" aria-labelledby="net-title">
+      <div class="section-head">
+        <div><h2 id="net-title">Computer network</h2><p>Select a computer to filter its connections and events.</p></div>
+        <button id="all" type="button" disabled>All computers</button>
+      </div>
+      <div class="topology-body">
+        <div id="network-wrap"><canvas id="network" width="800" height="300"
+          role="img" aria-label="Computers and recent authentication connections. Use the computer filter to select a host."></canvas></div>
+        <div id="hosts" class="hosts" role="group" aria-label="Computer filter"></div>
+      </div>
+      <div class="legend"><span><i></i> Authentication</span><span><i class="warning"></i> Threshold alert</span><span id="model">Loading frozen model</span></div>
+    </section>
+    <section class="replay" aria-labelledby="replay-title">
+      <div class="section-head">
+        <div><h2 id="replay-title">Event replay</h2><p id="progress" aria-live="off">Preparing the first batch.</p></div>
+        <div class="controls">
+          <button id="restart" type="button" disabled>Restart replay</button>
+          <button id="pause" type="button" disabled>Pause</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-label"><label for="timeline-seek">Replay position</label><time id="timeline-time">Before first event</time></div>
+        <input id="timeline-seek" type="range" min="0" max="0" step="1" value="0" aria-describedby="timeline-help" disabled>
+        <p id="timeline-help">Seek by event. The clock uses the recorded UTC timestamp, which several events may share.</p>
+      </div>
+      <section class="inspector" id="event-inspector" aria-labelledby="inspector-title">
+        <div class="inspector-head">
+          <div><h3 id="inspector-title">Event inspector</h3><p id="inspector-status" aria-live="polite">Choose an event from the list to see the recorded decision.</p></div>
+          <button id="inspect-latest" type="button" disabled>Inspect latest</button>
+        </div>
+        <dl id="event-details" hidden>
+          <div><dt>Source</dt><dd id="event-source"></dd></div>
+          <div><dt>Destination</dt><dd id="event-destination"></dd></div>
+          <div><dt>Score</dt><dd id="event-score"></dd></div>
+          <div><dt>Alert rule</dt><dd id="event-threshold"></dd></div>
+          <div><dt>Decision</dt><dd id="event-decision"></dd></div>
+        </dl>
+      </section>
+      <div class="feed" aria-label="Recent scored authentications">
+        <table><thead><tr><th scope="col">Event</th><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Score</th><th scope="col">Decision</th></tr></thead>
+          <tbody id="events"><tr><td colspan="5">Waiting for scores.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Local demonstration using synthetic authentication records and the verified frozen TGN. Scores are uncalibrated. A threshold crossing is a review signal.</footer>
+  </main>
+</body>
+</html>

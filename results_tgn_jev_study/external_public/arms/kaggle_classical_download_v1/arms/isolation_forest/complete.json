@@ -1,0 +1,8 @@
+{
+  "arm": "isolation_forest",
+  "manifest_sha256": "d70feb0deaa6ae266a55d1c1fdec5bcf108bfda423fdc3e19e0730165d1d9084",
+  "sha256": {
+    "validation_predictions.parquet": "66ea60fee8b0d636b8d44c804f0f9eda05a0ede0b68b8103df621e95485d12ed",
+    "test_predictions.parquet": "167ce5e0f62df3bf2faaecc52f4f4cf951ab7ef0295e17736fe2f71b4e97cac2"
+  }
+}

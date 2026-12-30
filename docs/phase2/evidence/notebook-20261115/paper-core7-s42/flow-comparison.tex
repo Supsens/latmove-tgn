@@ -1,0 +1,22 @@
+\begin{table}[t]
+\caption{Audited seed-42 flow comparison. Recall and false alerts use the validation-selected 1{,}000/M threshold.}
+\label{tab:flow-results}
+\centering\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Model & AP & Recall & FP & FP/M neg. \\
+\midrule
+Attention-TGN & 0.016255 & 0.26 & 566 & 2264 \\
+GRU & 0.011733 & 0.12 & 284 & 1136 \\
+Exact expert mean & 0.022882 & 0.28 & 268 & 1072 \\
+Learned hybrid & 0.023353 & 0.32 & 328 & 1312 \\
+Hybrid: no risk & 0.023300 & 0.32 & 327 & 1308 \\
+Hybrid: no path & 0.022923 & 0.32 & 335 & 1340 \\
+Hybrid: no sequence & 0.016255 & 0.26 & 566 & 2264 \\
+Rarity & 0.000309 & 0.00 & 0 & 0 \\
+Isolation Forest & 0.001504 & 0.00 & 55 & 220 \\
+\midrule
+XGBoost (supervised) & 0.631668 & 0.74 & 115 & 460 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,386 @@
+[
+  {
+    "source": "Unraveled (10/14 exports)",
+    "dir": "unraveled_shadow_v1",
+    "reference": "https://gitlab.com/asu22/unraveled/-/tree/d2ea90055d82fa448ab20588a13e3ec8bfd74816",
+    "table": "comparison.csv",
+    "score_ledger": "score_ledger.parquet",
+    "pins": {
+      "comparison.csv": "7ac30a23b53d9f3338bb6592e54310c15a4e6126b5cdfbf7ce2e8fe2692267d1",
+      "score_ledger.parquet": "85ec204691293b054c4bc64345040ce9515cab84d10ac7b2db8bbd9ab75e4dd7",
+      "intake.json": "1f1bec81d9c51d371775ef30e38ad3b6d6ceed76b1c176ea9da02c9feb0fc970",
+      "metrics.json": "372a34318e0cf665cb22da6a31d2c18e4703e732eea80c53442620de72113db7"
+    },
+    "cohorts": [
+      {
+        "cohort": "all",
+        "eligible": 1992,
+        "positives": 27,
+        "status": "ranked",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "10 of 14 files, nine capture hosts, independent site clocks. Stage annotations are not path truth.",
+        "filter": {
+          "scope": "all"
+        }
+      },
+      {
+        "cohort": "nonloop",
+        "eligible": 1079,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Explicit source address and unequal endpoints only. None of 27 stage-positive events qualifies.",
+        "filter": {
+          "scope": "nonloop"
+        }
+      },
+      {
+        "cohort": "loop",
+        "eligible": 22,
+        "positives": 4,
+        "status": "ranked",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Confirmed self-logons only; not lateral hops.",
+        "filter": {
+          "scope": "loop"
+        }
+      },
+      {
+        "cohort": "unequal_tokens",
+        "eligible": 1970,
+        "positives": 23,
+        "status": "ranked",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Unequal tokens only; hostnames and IPs may refer to same host.",
+        "filter": {
+          "scope": "unequal_tokens"
+        }
+      },
+      {
+        "cohort": "source_kind_unresolved",
+        "eligible": 891,
+        "positives": 23,
+        "status": "ranked",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Unequal tokens lacking proof of distinct hosts.",
+        "filter": {
+          "scope": "source_kind_unresolved"
+        }
+      },
+      {
+        "cohort": "SSH",
+        "eligible": 1083,
+        "positives": 3,
+        "status": "ranked",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH"
+        }
+      },
+      {
+        "cohort": "Windows",
+        "eligible": 909,
+        "positives": 24,
+        "status": "ranked",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "Windows"
+        }
+      },
+      {
+        "cohort": "SSH-01",
+        "eligible": 140,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH-01"
+        }
+      },
+      {
+        "cohort": "SSH-02",
+        "eligible": 191,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH-02"
+        }
+      },
+      {
+        "cohort": "SSH-03",
+        "eligible": 205,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH-03"
+        }
+      },
+      {
+        "cohort": "SSH-04",
+        "eligible": 123,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH-04"
+        }
+      },
+      {
+        "cohort": "SSH-05",
+        "eligible": 144,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH-05"
+        }
+      },
+      {
+        "cohort": "SSH-06",
+        "eligible": 77,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH-06"
+        }
+      },
+      {
+        "cohort": "SSH-07",
+        "eligible": 96,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH-07"
+        }
+      },
+      {
+        "cohort": "SSH-08",
+        "eligible": 107,
+        "positives": 3,
+        "status": "ranked",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "SSH-08"
+        }
+      },
+      {
+        "cohort": "Windows-12",
+        "eligible": 909,
+        "positives": 24,
+        "status": "ranked",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Subset of the same nine capture hosts; no new independent incident population.",
+        "filter": {
+          "scope": "Windows-12"
+        }
+      },
+      {
+        "cohort": "four excluded Windows exports",
+        "eligible": null,
+        "positives": null,
+        "status": "not_evaluated",
+        "endpoint": "publisher lateral-movement stage",
+        "basis": "Inline label format needs reprocessing; publisher rate-limited the re-read. Not reported as zero eligible."
+      }
+    ]
+  },
+  {
+    "source": "AIT-LDS v2.1",
+    "dir": "ssh_field_transfer_v1",
+    "reference": "https://zenodo.org/records/19483937",
+    "pins": {
+      "ait-fox.json": "11a48907c486984c5d7046f19a0a49a69d6c7db7695e77f67989aa18c6272e12"
+    },
+    "cohorts": [
+      {
+        "cohort": "fox matched auth file",
+        "eligible": 1,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher-labeled remote SSH outcome",
+        "basis": "24 auth logs; only one paired to publisher line labels; none of the 12 annotated lines was a remote SSH decision. One scoreable normal event. Not a finding about the remaining sites."
+      }
+    ]
+  },
+  {
+    "source": "UWF-ZeekData22 / UWF-HostData25",
+    "dir": "ssh_field_transfer_v1",
+    "reference": "https://datasets.uwf.edu/data/",
+    "pins": {
+      "uwf_schema.json": "b6561738dfc55ae91b0c28f76c404fc603c2f2786dd0cd537cc7de0a6e6d2aea"
+    },
+    "cohorts": [
+      {
+        "cohort": "two weekly Parquet schema screens",
+        "eligible": null,
+        "positives": null,
+        "status": "schema_screen_only",
+        "endpoint": "no verified typed authentication decision",
+        "basis": "Weekly conn/flow and mixed conn/syslog footers checked. No rows scored; no inference about unexamined files."
+      }
+    ]
+  },
+  {
+    "source": "Web Server Log Dataset",
+    "dir": "ssh_field_transfer_v1",
+    "reference": "https://zenodo.org/records/20001206",
+    "pins": {
+      "site-x.json": "ad1a84e3bcc4de96b165f7a46780f61a3db2ced518f37b44aa5bbd647ede06f3",
+      "site-y.json": "feae26d700a0fbe8300ee5cb2a4a6054d7f1fa8b89302900fe2f31412d000998"
+    },
+    "cohorts": [
+      {
+        "cohort": "Organization X",
+        "eligible": 1,
+        "positives": null,
+        "status": "workload_only",
+        "endpoint": "review workload on directed SSH",
+        "basis": "1 scored; publisher SSH rules use login outcome, also a model input. No independent incident label.",
+        "workload_receipt": "site-x.json"
+      },
+      {
+        "cohort": "Organization Y",
+        "eligible": 777624,
+        "positives": null,
+        "status": "workload_only",
+        "endpoint": "review workload on directed SSH",
+        "basis": "100000 scored; publisher SSH rules use login outcome, also a model input. No independent incident label.",
+        "workload_receipt": "site-y.json"
+      }
+    ]
+  },
+  {
+    "source": "Rushan authentication samples",
+    "dir": "rushan_shadow_v1",
+    "score_ledger": "predictions.parquet",
+    "reference": "https://github.com/rushan-2024/AI-Driven_Network_Traffic_Analysis_and_Intrusion_Detection_System/tree/c61909095db9d8dca7bb09157cccfc170e86f2fb/data/samples",
+    "pins": {
+      "comparison.csv": "33d60f06404d18c23099bc43756a564db44dee539d4890ae1c463974e2956981",
+      "predictions.parquet": "d40d028e9beaa64976178d87a137eeec591773ac77827e346d73479cf084e35e",
+      "receipt.json": "b8011c7b9bb2433cacd4883594e444f81397d91fd51e07f91f0af023b2ac9596"
+    },
+    "table": "comparison.csv",
+    "cohorts": [
+      {
+        "cohort": "pooled",
+        "eligible": 511,
+        "positives": 131,
+        "status": "ranked",
+        "endpoint": "publisher-labeled malicious authentication",
+        "basis": "Generated auth logs only; reset histories at each scenario. Pooled and individual rows overlap.",
+        "filter": {
+          "cohort": "pooled"
+        }
+      },
+      {
+        "cohort": "scenario1_benign",
+        "eligible": 60,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher-labeled malicious authentication",
+        "basis": "Generated auth logs only; reset histories at each scenario. Pooled and individual rows overlap.",
+        "filter": {
+          "cohort": "scenario1_benign"
+        }
+      },
+      {
+        "cohort": "scenario2_port_scan",
+        "eligible": 60,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher-labeled malicious authentication",
+        "basis": "Generated auth logs only; reset histories at each scenario. Pooled and individual rows overlap.",
+        "filter": {
+          "cohort": "scenario2_port_scan"
+        }
+      },
+      {
+        "cohort": "scenario3_dos",
+        "eligible": 60,
+        "positives": 0,
+        "status": "single_class",
+        "endpoint": "publisher-labeled malicious authentication",
+        "basis": "Generated auth logs only; reset histories at each scenario. Pooled and individual rows overlap.",
+        "filter": {
+          "cohort": "scenario3_dos"
+        }
+      },
+      {
+        "cohort": "scenario4_auth_failures",
+        "eligible": 179,
+        "positives": 119,
+        "status": "ranked",
+        "endpoint": "publisher-labeled malicious authentication",
+        "basis": "Generated auth logs only; reset histories at each scenario. Pooled and individual rows overlap.",
+        "filter": {
+          "cohort": "scenario4_auth_failures"
+        }
+      },
+      {
+        "cohort": "scenario5_ambiguous",
+        "eligible": 152,
+        "positives": 12,
+        "status": "ranked",
+        "endpoint": "publisher-labeled malicious authentication",
+        "basis": "Generated auth logs only; reset histories at each scenario. Pooled and individual rows overlap.",
+        "filter": {
+          "cohort": "scenario5_ambiguous"
+        }
+      }
+    ]
+  },
+  {
+    "source": "Security-Gym v4.1",
+    "dir": "security_gym_shadow_v1",
+    "score_ledger": "verification/label_scores_only.parquet",
+    "reference": "https://doi.org/10.5281/zenodo.21763493",
+    "pins": {
+      "comparison.csv": "a154a8f72b979be0891309e2ea8e22b8aa07c77b04759db154ae1229724b16bf",
+      "verification/label_scores_only.parquet": "6686042163111072e04c37bfdc55dd3133b20ee50ebc15ad543dff5dd14a0d94",
+      "receipt.json": "bc7ffabb8fa990c3896171afe7405f73c3f7f8710a2d0f692d6d3e9eb6da9405"
+    },
+    "table": "comparison.csv",
+    "cohorts": [
+      {
+        "cohort": "full SSH",
+        "eligible": 246,
+        "positives": 199,
+        "status": "ranked",
+        "endpoint": "publisher campaign membership",
+        "basis": "Nine sources; one normalized target; one controlled SSH campaign. No multi-host path truth."
+      }
+    ]
+  },
+  {
+    "source": "COMISET REAL",
+    "dir": "real_shadow_workload",
+    "reference": "https://zenodo.org/records/15375146",
+    "pins": {
+      "selection.json": "a8f67b5bb68a532c4f15848ce67acd8f032e07668f58f8fa662fdb515a692ebd"
+    },
+    "cohorts": [
+      {
+        "cohort": "fixed archive prefix",
+        "eligible": 0,
+        "positives": null,
+        "status": "no_eligible_events",
+        "endpoint": "not labeled for this task",
+        "basis": "57,970 complete records in fixed prefix; none event 4624/4625. Model not run."
+      }
+    ]
+  }
+]

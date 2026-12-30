@@ -1,0 +1,22 @@
+{
+  "scope": "Retrospective validation only; fixed 50:50 offline score-rank fusion",
+  "training_events": 3000,
+  "validation_events": 3064,
+  "validation_positives": 52,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "mean": {
+    "corrected_tgn_ap": 0.21433569575839634,
+    "pair_rarity_ap": 0.020783373301358914,
+    "hybrid_ap": 0.21759645463579552,
+    "hybrid_minus_tgn_ap": 0.003260758877399178
+  },
+  "improved_seeds": 5,
+  "tied_seeds": 0,
+  "worse_seeds": 0
+}

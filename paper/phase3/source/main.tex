@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array,xcolor,fancyhdr,microtype,graphicx}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{17253B}
+\definecolor{muted}{HTML}{4C5B6D}
+\definecolor{accent}{HTML}{176D70}
+\definecolor{tint}{HTML}{EEF5F5}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\headheight}{14pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted} TEMPORAL AUTHENTICATION GRAPHS}
+\fancyhead[R]{\footnotesize\sffamily\color{muted} TRACEPOINT \enspace / \enspace PHASE 3}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted} VNR VJIET \enspace / \enspace TEAM 05}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\hypersetup{pdftitle={Temporal Graph Neural Networks for Lateral Entry Attacks and Path Detection and Generalization to Unseen Attacks},pdfauthor={Ch. Pranava Sri; M. Bala Rohith; Supriyo Senapati; E. Deepak},pdfsubject={Lateral-entry ranking, ordered path recovery, external telemetry and analyst review}}
+\newcommand{\tcap}[2]{\refstepcounter{table}\label{#1}\textbf{Table \thetable.} #2\par\vspace{2pt}}
+\newcommand{\fcap}[2]{\refstepcounter{figure}\label{#1}\textbf{Figure \thefigure.} #2\par}
+\newcommand{\boxstep}[2]{\colorbox{tint}{\parbox[c][.55in][c]{.17\linewidth}{\centering\small\sffamily\bfseries #1\\[-1pt]\scriptsize\mdseries #2}}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\na}{\textemdash}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{build-date.tex}
+\input{phase3-tables.tex}
+\input{external-rows.tex}
+\input{tables-generated.tex}
+\input{analyst-tables-generated.tex}
+\begin{document}
+\input{article-introduction.tex}
+\input{article-event-results.tex}
+\input{article-pico.tex}
+\input{article-path-first.tex}
+\input{article-workstation.tex}
+\input{article-interpretation.tex}
+\input{article-discussion.tex}
+\par\bigskip
+\begingroup\small
+\setlength{\parskip}{0pt}
+\bibliographystyle{unsrt}
+\bibliography{references,phase3-references}
+\endgroup
+\clearpage
+\appendix
+\section*{Indexed supplement}
+\addcontentsline{toc}{section}{Indexed supplement}
+This supplement retains audited earlier experiments, system measurements, and evidence grades. It is not a second test of the Phase~3 workstation. Section~\ref{sec:data} supplies the detailed historical data preparation and methods; Section~\ref{sec:canonical} reports architecture and threshold ablations; Sections~\ref{sec:historical}--\ref{app:kevproxy} collect historical comparisons and the Kev sensitivity work; Sections~\ref{sec:external}--\ref{sec:authchain} specify earlier transfer experiments and fixture audits; Sections~\ref{sec:engresults}--\ref{sec:analyst} describe prior systems; Appendix~\ref{app:canon} onward contains the seed and evidence register. Bibliography numbering is shared with the main article.
+\input{legacy-methods.tex}
+\input{results.tex}
+\input{analyst-results.tex}
+\input{calibrated-fusion.tex}
+\input{kev-proxy.tex}
+\input{external.tex}
+\input{supervised-shadow.tex}
+\input{multisite.tex}
+\input{scenario.tex}
+\input{engineering.tex}
+\input{analyst-workflow.tex}
+\input{appendices.tex}
+\end{document}

@@ -1,0 +1,30 @@
+[
+  {
+    "path_id": "path-0cd03b13d0d76c28",
+    "event_ids": [
+      "6014",
+      "6023"
+    ],
+    "nodes": [
+      "WS-115",
+      "WS-085",
+      "WS-087"
+    ],
+    "score": 0.8691911877552326,
+    "aggregation": "geometric_mean"
+  },
+  {
+    "path_id": "path-edc7453c2b37cfe4",
+    "event_ids": [
+      "6063",
+      "6073"
+    ],
+    "nodes": [
+      "WS-038",
+      "WS-108",
+      "WS-078"
+    ],
+    "score": 0.7354846867328457,
+    "aggregation": "geometric_mean"
+  }
+]

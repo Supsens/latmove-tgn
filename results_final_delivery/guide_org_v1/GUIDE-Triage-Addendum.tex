@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{booktabs,xcolor,tabularx}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{162C3E}
+\definecolor{accent}{HTML}{126357}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\kicker}[1]{\textsf{\small\bfseries\color{accent}#1}}
+\newcommand{\topic}[1]{\vspace{5pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\topruleline}{\par\noindent{\color{accent}\rule{\linewidth}{1.2pt}}\par}
+\begin{document}
+\color{ink}
+\kicker{RESEARCH ADDENDUM \enspace / \enspace MICROSOFT GUIDE \enspace / \enspace 01}
+\topruleline
+{\huge\bfseries Can graph history prioritize real incidents at an unseen organization?\par}
+\medskip
+{\large A retrospective test of analyst triage across 614 held-out organizations.}
+
+\topic{Finding}
+Logistic regression ranked first on pooled AP (0.3196). Prediction scores were fixed before the held-out incident verdicts were joined. The test contained \textbf{45,393 labeled incidents}; 8,723 were true positives (19.22\%). Average precision (AP), our primary measure, summarizes the ranking across all review thresholds. Higher is better.
+
+\topic{Five models, the same incidents}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Model & Pooled AP & AUROC & Site-macro AP & Queue hits/reviews\\
+\midrule
+Logistic regression & 0.3196 & 0.6544 & 0.5522 & 1,600/6,200 \\
+Static neural & 0.2997 & 0.6554 & 0.5649 & 1,583/6,200 \\
+Static XGBoost & 0.2914 & 0.6299 & 0.5514 & 1,567/6,200 \\
+Temporal graph neural & 0.2846 & 0.6590 & 0.5595 & 1,571/6,200 \\
+History XGBoost & 0.2832 & 0.6445 & 0.5442 & 1,575/6,200 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\small Site-macro AP weights each of the 215 sites containing both classes equally. The final column simulates up to five reviews per organization per UTC eight-hour shift, counting only competitive queues (more than five labeled candidates). These are end-of-shift selections, not real-time detections.}
+
+\topic{What the graph adds}
+The prespecified interval for the graph versus the history tree includes zero; this test does not distinguish their pooled AP. The graph and the history tree receive the same earlier-neighbor summaries. The static neural arm has the same architecture as the graph arm, with the history inputs set to zero. The intervals below resample whole test organizations together across models (500 paired draws).
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Matched contrast & Difference in pooled AP & 95\% interval\\
+\midrule
+Temporal graph neural minus History XGBoost & +0.0014 & [-0.0307, +0.0238] \\
+Temporal graph neural minus Static neural & -0.0151 & [-0.0804, +0.0281] \\
+History XGBoost minus Static XGBoost & -0.0082 & [-0.0785, +0.0469] \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vfill
+{\small\itshape Interpretation: This endpoint measures which existing incidents an analyst should open, not which computer an attacker reached next.}
+\newpage
+\kicker{RESEARCH ADDENDUM \enspace / \enspace METHODS AND BOUNDARIES \enspace / \enspace 02}
+\topruleline
+{\huge\bfseries What the test can defend\par}
+\medskip
+\topic{Data and decision time}
+Microsoft GUIDE is a public release of security incidents annotated by customer analysts [1,2]. We retained the first 1,000,000 evidence records from version 2 of the publisher's training CSV, without selecting rows by grade. Each observation is the earliest alert \emph{seen in this slice} for an organization--incident pair. Only evidence from that alert in the same reported second is used. A row-order slice can omit older alerts and other evidence.
+
+\topic{Cold start at each new organization}
+A fixed hash assigns each organization to one partition. Organization, incident, device and account identifiers are not model features. An earlier incident can supply context only if it shares a qualifying device or account, is at the same site, and falls in the preceding 24 hours. Simultaneous incidents cannot see one another. Up to four earlier incidents per linked entity contribute to each relation-specific, time-decayed mean.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Partition & Incidents observed & Labeled & Labeled sites & With any history\\
+\midrule
+Train & 212,419 & 210,742 & 2,988 & 17,462 \\
+Validation & 47,564 & 47,244 & 635 & 2,630 \\
+Test & 47,517 & 45,393 & 614 & 4,274 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\small History counts include observations without an eligible grade. Validation selects the neural training epoch; it is not used to report final performance.}
+
+\topic{Lateral-movement alerts are not labeled paths}
+The held-out lateral-category subset contained 277 incidents, of which 69 were graded true positive. The graph selected 122 subset incidents in the overall shift queues, including 34 true positives; it did not get a separate budget. The subset is defined by the first alert's category, not a verified sequence of host transitions. A true-positive grade applies to the whole incident. GUIDE does not answer first-hop recovery or full-path reconstruction.
+
+\topic{Limits for deployment}
+This is a retrospective holdout of organizations at the same publisher, not a live network pilot, withheld attack family or globally forward-time test. Reported alert times are perturbed, incident grouping is supplied, and evidence availability has no separate clock. Historical review queues exclude incidents without an eligible verdict. Neither the fixed budget nor a score threshold has been validated for production.
+
+\vfill
+{\footnotesize\textbf{Sources.} [1] S. Freitas et al., \emph{AI-Driven Guided Response for Security Operation Centers with Microsoft Copilot for Security}, 2024. \href{https://arxiv.org/abs/2407.09017}{arXiv:2407.09017}.
+[2] Microsoft, \href{https://www.kaggle.com/datasets/Microsoft/microsoft-security-incident-prediction/versions/2}{\emph{GUIDE: Microsoft Security Incident Prediction}, version 2}.\\
+\textbf{Replication.} See the companion protocol, run receipt, comparison tables, per-site results and prediction checksum in the project.}
+\end{document}

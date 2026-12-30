@@ -1,0 +1,682 @@
+[
+  {
+    "path_id": "path-7752de20acaa012d",
+    "event_ids": [
+      "204846860",
+      "204979750"
+    ],
+    "nodes": [
+      "C10697",
+      "C612",
+      "C586"
+    ],
+    "score": 0.9929907806407953,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "204846860",
+        "timestamp": 2473423,
+        "source": "C10697",
+        "destination": "C612",
+        "score": 0.9962544441223145,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "204979750",
+        "timestamp": 2474540,
+        "source": "C612",
+        "destination": "C586",
+        "score": 0.9897378087043762,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-20c0ec1bc0a27275",
+    "event_ids": [
+      "204911241",
+      "204979750"
+    ],
+    "nodes": [
+      "C5120",
+      "C612",
+      "C586"
+    ],
+    "score": 0.9929049600771549,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "204911241",
+        "timestamp": 2473950,
+        "source": "C5120",
+        "destination": "C612",
+        "score": 0.9960822463035583,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "204979750",
+        "timestamp": 2474540,
+        "source": "C612",
+        "destination": "C586",
+        "score": 0.9897378087043762,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-f238da669d14bd3e",
+    "event_ids": [
+      "213911158",
+      "213983650"
+    ],
+    "nodes": [
+      "C22210",
+      "C612",
+      "C586"
+    ],
+    "score": 0.9915144637106434,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "213911158",
+        "timestamp": 2567934,
+        "source": "C22210",
+        "destination": "C612",
+        "score": 0.9854152798652649,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "213983650",
+        "timestamp": 2568769,
+        "source": "C612",
+        "destination": "C586",
+        "score": 0.9976513981819153,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-06a4c2a9f339e7f0",
+    "event_ids": [
+      "204820019",
+      "204979750"
+    ],
+    "nodes": [
+      "C13146",
+      "C612",
+      "C586"
+    ],
+    "score": 0.9894334205817522,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "204820019",
+        "timestamp": 2473210,
+        "source": "C13146",
+        "destination": "C612",
+        "score": 0.9891291260719299,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "204979750",
+        "timestamp": 2474540,
+        "source": "C612",
+        "destination": "C586",
+        "score": 0.9897378087043762,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-f29d4a8553c18661",
+    "event_ids": [
+      "186658177",
+      "186811038"
+    ],
+    "nodes": [
+      "C9244",
+      "C1065",
+      "C586"
+    ],
+    "score": 0.987128662839368,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "186658177",
+        "timestamp": 2284378,
+        "source": "C9244",
+        "destination": "C1065",
+        "score": 0.9773679375648499,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "186811038",
+        "timestamp": 2285670,
+        "source": "C1065",
+        "destination": "C586",
+        "score": 0.9969868659973145,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-88966142d0ef43e3",
+    "event_ids": [
+      "186658177",
+      "186807410"
+    ],
+    "nodes": [
+      "C9244",
+      "C1065",
+      "C586"
+    ],
+    "score": 0.9868565354080844,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "186658177",
+        "timestamp": 2284378,
+        "source": "C9244",
+        "destination": "C1065",
+        "score": 0.9773679375648499,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "186807410",
+        "timestamp": 2285639,
+        "source": "C1065",
+        "destination": "C586",
+        "score": 0.9964372515678406,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-62c687c99f1f946d",
+    "event_ids": [
+      "197357029",
+      "197525875"
+    ],
+    "nodes": [
+      "C11578",
+      "C1065",
+      "C586"
+    ],
+    "score": 0.9862869381478923,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "197357029",
+        "timestamp": 2392440,
+        "source": "C11578",
+        "destination": "C1065",
+        "score": 0.9902716279029846,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "197525875",
+        "timestamp": 2394009,
+        "source": "C1065",
+        "destination": "C586",
+        "score": 0.9823182821273804,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-fa474150ffa3ecc2",
+    "event_ids": [
+      "204720455",
+      "204739338"
+    ],
+    "nodes": [
+      "C13600",
+      "C457",
+      "C467"
+    ],
+    "score": 0.9848433131574209,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "204720455",
+        "timestamp": 2472376,
+        "source": "C13600",
+        "destination": "C457",
+        "score": 0.9936685562133789,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "204739338",
+        "timestamp": 2472532,
+        "source": "C457",
+        "destination": "C467",
+        "score": 0.9760964512825012,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-bf276d8b9cbe6b12",
+    "event_ids": [
+      "213954097",
+      "213983650"
+    ],
+    "nodes": [
+      "C795",
+      "C612",
+      "C586"
+    ],
+    "score": 0.9842078003362188,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "213954097",
+        "timestamp": 2568424,
+        "source": "C795",
+        "destination": "C612",
+        "score": 0.9709453582763672,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "213983650",
+        "timestamp": 2568769,
+        "source": "C612",
+        "destination": "C586",
+        "score": 0.9976513981819153,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-effb452b0c80dc71",
+    "event_ids": [
+      "202453470",
+      "202487424"
+    ],
+    "nodes": [
+      "C2666",
+      "C467",
+      "C586"
+    ],
+    "score": 0.9827585164402014,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "202453470",
+        "timestamp": 2452923,
+        "source": "C2666",
+        "destination": "C467",
+        "score": 0.9679669141769409,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "202487424",
+        "timestamp": 2453207,
+        "source": "C467",
+        "destination": "C586",
+        "score": 0.9977761507034302,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-8f543aed2b3312f7",
+    "event_ids": [
+      "204908268",
+      "204979750"
+    ],
+    "nodes": [
+      "C1509",
+      "C612",
+      "C586"
+    ],
+    "score": 0.9821683692523225,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "204908268",
+        "timestamp": 2473923,
+        "source": "C1509",
+        "destination": "C612",
+        "score": 0.9746568202972412,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "204979750",
+        "timestamp": 2474540,
+        "source": "C612",
+        "destination": "C586",
+        "score": 0.9897378087043762,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-3d48f74da6a2dfc5",
+    "event_ids": [
+      "213228998",
+      "213413803"
+    ],
+    "nodes": [
+      "C3851",
+      "C1065",
+      "C625"
+    ],
+    "score": 0.9781758656209529,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "213228998",
+        "timestamp": 2561555,
+        "source": "C3851",
+        "destination": "C1065",
+        "score": 0.966130793094635,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "213413803",
+        "timestamp": 2563143,
+        "source": "C1065",
+        "destination": "C625",
+        "score": 0.9903711080551147,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-802f2161317ade01",
+    "event_ids": [
+      "202426564",
+      "202487424"
+    ],
+    "nodes": [
+      "C9812",
+      "C467",
+      "C586"
+    ],
+    "score": 0.9741482978106645,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "202426564",
+        "timestamp": 2452675,
+        "source": "C9812",
+        "destination": "C467",
+        "score": 0.9510799646377563,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "202487424",
+        "timestamp": 2453207,
+        "source": "C467",
+        "destination": "C586",
+        "score": 0.9977761507034302,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-b7a74d3fb3b9332f",
+    "event_ids": [
+      "202394257",
+      "202487424"
+    ],
+    "nodes": [
+      "C5592",
+      "C467",
+      "C586"
+    ],
+    "score": 0.9712269317299927,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "202394257",
+        "timestamp": 2452400,
+        "source": "C5592",
+        "destination": "C467",
+        "score": 0.94538414478302,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "202487424",
+        "timestamp": 2453207,
+        "source": "C467",
+        "destination": "C586",
+        "score": 0.9977761507034302,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-81d3c3a7b48ad448",
+    "event_ids": [
+      "202429023",
+      "202487424"
+    ],
+    "nodes": [
+      "C18483",
+      "C467",
+      "C586"
+    ],
+    "score": 0.9703938535107689,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "202429023",
+        "timestamp": 2452697,
+        "source": "C18483",
+        "destination": "C467",
+        "score": 0.943763017654419,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "202487424",
+        "timestamp": 2453207,
+        "source": "C467",
+        "destination": "C586",
+        "score": 0.9977761507034302,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-971f134edc44e83d",
+    "event_ids": [
+      "202435962",
+      "202487424"
+    ],
+    "nodes": [
+      "C9072",
+      "C467",
+      "C586"
+    ],
+    "score": 0.968887793525583,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "202435962",
+        "timestamp": 2452766,
+        "source": "C9072",
+        "destination": "C467",
+        "score": 0.9408358335494995,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "202487424",
+        "timestamp": 2453207,
+        "source": "C467",
+        "destination": "C586",
+        "score": 0.9977761507034302,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-ca4d1e439d40d46f",
+    "event_ids": [
+      "189780328",
+      "189832978"
+    ],
+    "nodes": [
+      "C2677",
+      "C1065",
+      "C586"
+    ],
+    "score": 0.9682250025073071,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "189780328",
+        "timestamp": 2312538,
+        "source": "C2677",
+        "destination": "C1065",
+        "score": 0.9553369879722595,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "189832978",
+        "timestamp": 2313209,
+        "source": "C1065",
+        "destination": "C586",
+        "score": 0.981286883354187,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-3aca8f29c3a1e82f",
+    "event_ids": [
+      "190828146",
+      "190831351"
+    ],
+    "nodes": [
+      "C23670",
+      "C612",
+      "C586"
+    ],
+    "score": 0.9656453229152897,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "190828146",
+        "timestamp": 2325905,
+        "source": "C23670",
+        "destination": "C612",
+        "score": 0.9417052865028381,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "190831351",
+        "timestamp": 2325936,
+        "source": "C612",
+        "destination": "C586",
+        "score": 0.9901939630508423,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-63ff8a87650640a3",
+    "event_ids": [
+      "186739123",
+      "186811038"
+    ],
+    "nodes": [
+      "C7605",
+      "C1065",
+      "C586"
+    ],
+    "score": 0.9637038627566236,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "186739123",
+        "timestamp": 2285066,
+        "source": "C7605",
+        "destination": "C1065",
+        "score": 0.9315319657325745,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "186811038",
+        "timestamp": 2285670,
+        "source": "C1065",
+        "destination": "C586",
+        "score": 0.9969868659973145,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  },
+  {
+    "path_id": "path-874961e9cff93962",
+    "event_ids": [
+      "186739123",
+      "186807410"
+    ],
+    "nodes": [
+      "C7605",
+      "C1065",
+      "C586"
+    ],
+    "score": 0.9634381929745958,
+    "aggregation": "geometric_mean",
+    "edges": [
+      {
+        "event_id": "186739123",
+        "timestamp": 2285066,
+        "source": "C7605",
+        "destination": "C1065",
+        "score": 0.9315319657325745,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      },
+      {
+        "event_id": "186807410",
+        "timestamp": 2285639,
+        "source": "C1065",
+        "destination": "C586",
+        "score": 0.9964372515678406,
+        "threshold": 0.9224364757537842,
+        "threshold_semantics": "inclusive"
+      }
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Tracepoint · Review budget explorer</title>
+<style>
+:root{--paper:#f5f4ed;--panel:#fffef8;--ink:#193833;--muted:#53685f;--line:#ccd4c9;--green:#006d59;--coral:#a24a2e;--soft:#e0ebe0;--sans:"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}button,a{font:inherit}a{color:var(--green)}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid #2278a0;outline-offset:4px}
+.frame{max-width:1240px;margin:auto;padding:0 clamp(18px,4.8vw,72px)}header{border-bottom:1px solid var(--line)}.bar{min-height:71px;display:flex;gap:16px;align-items:center}.brand{font:700 23px/1 var(--sans);letter-spacing:-1.1px}.brandmark{display:inline-flex;align-items:center;gap:9px}.brandmark svg{width:26px;height:26px}.edition{border-left:1px solid var(--line);padding-left:16px;color:var(--muted);font-size:14px}.download{margin-left:auto;background:transparent;border:1px solid #879c90;border-radius:5px;padding:7px 12px;font-weight:600;color:var(--ink);font-size:13px}.download:hover{background:var(--soft)}
+.intro{margin:37px 0 25px;max-width:920px}.intro h1{font:normal clamp(38px,5.1vw,68px)/1.02 var(--serif);letter-spacing:-.054em;margin:0 0 13px}.intro p{font-size:clamp(16px,1.4vw,19px);max-width:775px;margin:0;color:var(--muted)}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;border-top:1px solid var(--line);padding:18px 0}.toolbar fieldset{padding:0;margin:0;border:0;display:flex;align-items:center;flex-wrap:wrap;gap:12px}.toolbar legend{float:left;margin:7px 2px 7px 0;padding:0;font-weight:600;font-size:14px}.segments{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.segments label{position:relative;cursor:pointer}.segments input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.segments span{display:block;padding:5px 11px;min-width:35px;text-align:center;border-radius:3px;font-weight:650;font-size:15px}.segments input:checked+span{background:var(--ink);color:white}.segments input:hover:not(:checked)+span{background:var(--soft)}.primary{font-size:13px;color:var(--muted);margin-left:auto}
+.figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr);background:var(--panel)}.plotbox{padding:22px 22px 10px}.figure h2,.results h2{font:normal clamp(25px,2.5vw,34px)/1.15 var(--serif);letter-spacing:-.035em;margin:0}.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:12px 0 4px;font-size:13px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:9px;height:9px;background:var(--green);border-radius:50%}.legend .base{background:transparent;border:2px solid var(--coral);border-radius:0}.plot{display:block;width:100%;height:auto;min-height:150px;margin-top:6px}.plot text{font-family:var(--sans);fill:var(--muted);font-size:13px}.plot .grid{stroke:var(--line);stroke-width:1}.plot .cursor{stroke:var(--ink);stroke-dasharray:2 4}.plot .trend{fill:none;stroke-width:3}.plot .tree{stroke:var(--coral);stroke-dasharray:6 4}.plot .graph{stroke:var(--green)}
+.readout{background:var(--ink);color:#f7f8ec;padding:24px clamp(19px,2.5vw,34px);display:flex;flex-direction:column;justify-content:center}.readout h3{font:normal 18px var(--serif);margin:0 0 12px;color:#e4e9d8}.big{font:normal clamp(43px,4.6vw,66px)/1 var(--serif);margin:0;letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums}.big small{font:normal clamp(15px,1.7vw,23px) var(--serif);letter-spacing:0;color:#ccddce}.readout .metricname{margin:5px 0 0;font-size:14px}.readout .contrast{margin:13px 0 0;border-top:1px solid #507068;padding-top:12px;font-size:14px;color:#e2e9db}.contrast strong{color:white}.results{margin:32px 0 28px}.results-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.results-head p{margin:0;color:var(--muted);font-size:14px}.tablewrap{margin-top:16px;border-top:2px solid var(--ink)}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead th{font-weight:650;font-size:13px;color:var(--muted)}tbody th{font-family:var(--sans);font-weight:600}.delta{font-weight:650}.gain{color:var(--green)}.loss{color:var(--coral)}.anchor{padding:13px 0;color:var(--muted);font-size:14px;margin:0}.anchor b{color:var(--ink)}details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 34px}summary{cursor:pointer;font-weight:600;width:fit-content}details p{max-width:830px;margin:9px 0;color:var(--muted)}footer{border-top:1px solid var(--line);padding:16px 0 25px;font-size:13px;color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.clear{clear:both}
+@media(max-width:720px){.figure{grid-template-columns:1fr}.plotbox{padding:17px 14px 0}.readout{padding:18px 20px}.readout h3{margin-bottom:6px}.readout .contrast{margin-top:8px;padding-top:8px}.results{margin-top:22px}.primary{margin-left:0}.intro{margin-top:24px}.bar{min-height:58px;gap:10px}.edition{padding-left:10px}.toolbar{gap:5px;padding:12px 0}th,td{padding:8px 5px}thead th{font-size:12px}}
+@media(max-width:420px){.edition{display:none}.toolbar legend{float:none}.toolbar fieldset{display:block}.segments{margin:4px 0}.primary{width:100%}table{font-size:13px}}
+@media print{body{background:white}.frame{max-width:none;padding:0 12pt}.bar{min-height:38px}.intro{margin:16px 0}.download,.segments,.primary,details{display:none}.figure{break-inside:avoid}.readout{background:white;color:var(--ink);border-left:1px solid var(--line)}.readout h3,.readout .contrast,.readout .contrast strong,.big small{color:var(--ink)}.intro h1{font-size:34pt}.plot{max-height:185px}.results{margin:16px 0}th,td{padding:3px}.figure{grid-template-columns:2fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="frame bar"><span class="brandmark"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5" fill="#193833"/><path d="M6 18h5v-8h6v5h5" fill="none" stroke="#e2efb9" stroke-width="2.3"/><circle cx="22" cy="15" r="1.8" fill="#e2efb9"/></svg><b class="brand">Tracepoint</b></span><span class="edition">Research companion</span><button type="button" class="download" id="download">Download figure data</button></div></header>
+<main class="frame">
+<div class="intro"><h1>The review budget</h1><p>How many two-hop prefixes can an analyst recover in a short queue? Compare the same tree model with and without temporal graph scores on eight new synthetic shifts.</p></div>
+<noscript>Enable JavaScript to explore the measured results. The paper and the prefix_budgets.csv file in the evidence folder contain the same measurements.</noscript>
+<section class="toolbar" aria-label="Figure controls"><fieldset><legend>Reviews per shift</legend><div class="segments" id="budgets"></div></fieldset><span class="primary">Five reviews was the primary endpoint.</span></section>
+<div id="status" class="sr" role="status"></div>
+<section class="figure" aria-labelledby="figure-title"><div class="plotbox"><h2 id="figure-title">Recovered prefixes by budget</h2><div class="legend"><span><i></i>Tree + graph scores</span><span><i class="base"></i>Tree only</span></div><svg id="chart" class="plot" viewBox="0 0 560 215" role="img" aria-labelledby="chart-title chart-desc"></svg></div>
+<div class="readout"><h3 id="selected-budget"></h3><p class="big" id="total"></p><p class="metricname">reference prefixes recovered with graph scores</p><p class="contrast" id="comparison"></p></div></section>
+<section class="results" aria-labelledby="seeds-title"><div class="results-head"><h2 id="seeds-title">Results by simulation seed</h2><p id="direction"></p></div><p id="overlap"></p><div class="tablewrap"><table><caption class="sr" id="table-cap"></caption><thead><tr><th scope="col">Seed</th><th scope="col">Reference prefixes</th><th scope="col">Tree only</th><th scope="col">Tree + graph</th><th scope="col">Difference</th></tr></thead><tbody id="seed-rows"></tbody></table></div><p id="anchor" class="anchor"></p></section>
+<details><summary>How the comparison works</summary><p>Each seed produces one evaluation shift from the same simulator. Both frozen models score the same eligible two-hop sequences. Each distinct host route contributes its highest-ranked sequence to the queue. A match requires the first two event identifiers of a completed reference incident in order.</p><p>The chart sums exact matches across the eight additional seeds. The counts describe retrospective review after the shift closes. Each row compares the two models at equal workload. The historical seed is shown separately. Five reviews was fixed in advance. The remaining budgets describe sensitivity to workload.</p></details>
+</main><footer><div class="frame">Tracepoint · AuthChain synthetic prefix replication · November 2026</div></footer>
+<script id="measurements" type="application/json">[{"seed":2027,"budget":1,"reviewed":1,"refs":101,"tree":0,"graph":1,"common":0,"neither":100},{"seed":2027,"budget":5,"reviewed":5,"refs":101,"tree":0,"graph":4,"common":0,"neither":97},{"seed":2027,"budget":10,"reviewed":10,"refs":101,"tree":2,"graph":6,"common":0,"neither":93},{"seed":2027,"budget":25,"reviewed":25,"refs":101,"tree":6,"graph":11,"common":1,"neither":85},{"seed":2027,"budget":50,"reviewed":50,"refs":101,"tree":13,"graph":25,"common":6,"neither":69},{"seed":2028,"budget":1,"reviewed":1,"refs":100,"tree":0,"graph":1,"common":0,"neither":99},{"seed":2028,"budget":5,"reviewed":5,"refs":100,"tree":2,"graph":2,"common":0,"neither":96},{"seed":2028,"budget":10,"reviewed":10,"refs":100,"tree":3,"graph":4,"common":0,"neither":93},{"seed":2028,"budget":25,"reviewed":25,"refs":100,"tree":4,"graph":9,"common":0,"neither":87},{"seed":2028,"budget":50,"reviewed":50,"refs":100,"tree":8,"graph":18,"common":1,"neither":75},{"seed":2029,"budget":1,"reviewed":1,"refs":105,"tree":1,"graph":1,"common":0,"neither":103},{"seed":2029,"budget":5,"reviewed":5,"refs":105,"tree":2,"graph":2,"common":0,"neither":101},{"seed":2029,"budget":10,"reviewed":10,"refs":105,"tree":5,"graph":6,"common":1,"neither":95},{"seed":2029,"budget":25,"reviewed":25,"refs":105,"tree":6,"graph":11,"common":2,"neither":90},{"seed":2029,"budget":50,"reviewed":50,"refs":105,"tree":14,"graph":22,"common":6,"neither":75},{"seed":2030,"budget":1,"reviewed":1,"refs":97,"tree":1,"graph":1,"common":0,"neither":95},{"seed":2030,"budget":5,"reviewed":5,"refs":97,"tree":2,"graph":3,"common":0,"neither":92},{"seed":2030,"budget":10,"reviewed":10,"refs":97,"tree":4,"graph":5,"common":0,"neither":88},{"seed":2030,"budget":25,"reviewed":25,"refs":97,"tree":6,"graph":8,"common":1,"neither":84},{"seed":2030,"budget":50,"reviewed":50,"refs":97,"tree":16,"graph":14,"common":6,"neither":73},{"seed":2031,"budget":1,"reviewed":1,"refs":94,"tree":0,"graph":1,"common":0,"neither":93},{"seed":2031,"budget":5,"reviewed":5,"refs":94,"tree":1,"graph":3,"common":0,"neither":90},{"seed":2031,"budget":10,"reviewed":10,"refs":94,"tree":2,"graph":5,"common":1,"neither":88},{"seed":2031,"budget":25,"reviewed":25,"refs":94,"tree":5,"graph":8,"common":1,"neither":82},{"seed":2031,"budget":50,"reviewed":50,"refs":94,"tree":11,"graph":12,"common":5,"neither":76},{"seed":2032,"budget":1,"reviewed":1,"refs":96,"tree":1,"graph":0,"common":0,"neither":95},{"seed":2032,"budget":5,"reviewed":5,"refs":96,"tree":1,"graph":1,"common":0,"neither":94},{"seed":2032,"budget":10,"reviewed":10,"refs":96,"tree":3,"graph":2,"common":0,"neither":91},{"seed":2032,"budget":25,"reviewed":25,"refs":96,"tree":4,"graph":10,"common":0,"neither":82},{"seed":2032,"budget":50,"reviewed":50,"refs":96,"tree":10,"graph":18,"common":4,"neither":72},{"seed":2033,"budget":1,"reviewed":1,"refs":102,"tree":1,"graph":0,"common":0,"neither":101},{"seed":2033,"budget":5,"reviewed":5,"refs":102,"tree":2,"graph":2,"common":0,"neither":98},{"seed":2033,"budget":10,"reviewed":10,"refs":102,"tree":7,"graph":5,"common":0,"neither":90},{"seed":2033,"budget":25,"reviewed":25,"refs":102,"tree":10,"graph":11,"common":1,"neither":82},{"seed":2033,"budget":50,"reviewed":50,"refs":102,"tree":17,"graph":21,"common":5,"neither":69},{"seed":2034,"budget":1,"reviewed":1,"refs":88,"tree":0,"graph":0,"common":0,"neither":88},{"seed":2034,"budget":5,"reviewed":5,"refs":88,"tree":0,"graph":2,"common":0,"neither":86},{"seed":2034,"budget":10,"reviewed":10,"refs":88,"tree":2,"graph":3,"common":0,"neither":83},{"seed":2034,"budget":25,"reviewed":25,"refs":88,"tree":4,"graph":8,"common":1,"neither":77},{"seed":2034,"budget":50,"reviewed":50,"refs":88,"tree":8,"graph":16,"common":2,"neither":66},{"seed":2035,"budget":1,"reviewed":1,"refs":97,"tree":1,"graph":0,"common":0,"neither":96},{"seed":2035,"budget":5,"reviewed":5,"refs":97,"tree":2,"graph":1,"common":0,"neither":94},{"seed":2035,"budget":10,"reviewed":10,"refs":97,"tree":4,"graph":3,"common":0,"neither":90},{"seed":2035,"budget":25,"reviewed":25,"refs":97,"tree":10,"graph":11,"common":1,"neither":77},{"seed":2035,"budget":50,"reviewed":50,"refs":97,"tree":17,"graph":19,"common":5,"neither":66}]</script>
+<script>
+"use strict";
+const data=JSON.parse(document.querySelector("#measurements").textContent);
+const budgets=[1,5,10,25,50];
+const trials=data.filter(row=>row.seed>2027);
+const find=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US");
+const delta=n=>n>0?"+"+n:n<0?"−"+Math.abs(n):"0";
+const sum=(rows,key)=>rows.reduce((total,row)=>total+row[key],0);
+const curves=budgets.map(budget=>{
+  const rows=trials.filter(row=>row.budget===budget);
+  return {budget,tree:sum(rows,"tree"),graph:sum(rows,"graph")};
+});
+function svgPlot(budget){
+  const left=47,right=542,top=15,bottom=158;
+  const maxVal=Math.max(1,...curves.flatMap(row=>[row.tree,row.graph]));
+  const stepBase=10**Math.floor(Math.log10(maxVal/4));
+  const tickStep=([1,2,5,10].find(t=>t*stepBase>=maxVal/4)||10)*stepBase;
+  const topTick=Math.ceil(maxVal/tickStep)*tickStep;
+  const x=b=>left+(b-1)/49*(right-left);
+  const y=n=>bottom-n/topTick*(bottom-top);
+  let drawing='<title id="chart-title">Exact prefix recoveries across eight synthetic shifts</title>';
+  drawing+='<desc id="chart-desc">'+curves.map(r=>r.budget+' reviews per shift, tree only '+r.tree+', tree plus graph '+r.graph).join('. ')+'.</desc>';
+  for(let value=0;value<=topTick;value+=tickStep){
+    drawing+='<line class="grid" x1="'+left+'" x2="'+right+'" y1="'+y(value)+'" y2="'+y(value)+'"/><text x="'+(left-9)+'" y="'+(y(value)+4)+'" text-anchor="end">'+value+'</text>';
+  }
+  drawing+='<line class="cursor" x1="'+x(budget)+'" x2="'+x(budget)+'" y1="'+top+'" y2="'+bottom+'"/>';
+  for(const key of ["tree","graph"]){
+    const points=curves.map(r=>x(r.budget)+','+y(r[key])).join(' ');
+    drawing+='<polyline class="trend '+key+'" points="'+points+'"/>';
+    for(const row of curves){
+      const cx=x(row.budget),cy=y(row[key]);
+      if(key==="tree")drawing+='<rect x="'+(cx-4)+'" y="'+(cy-4)+'" width="8" height="8" fill="#fffef8" stroke="#a24a2e" stroke-width="2"/>';
+      else drawing+='<circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="#006d59"/>';
+    }
+  }
+  for(const b of budgets)drawing+='<text x="'+x(b)+'" y="'+(bottom+21)+'" text-anchor="middle" style="'+(b===budget?'font-weight:700;fill:#193833':'')+'">'+b+'</text>';
+  drawing+='<text x="'+((left+right)/2)+'" y="204" text-anchor="middle">Reviews per shift</text>';
+  find("chart").innerHTML=drawing;
+}
+function render(budget){
+  const rows=trials.filter(row=>row.budget===budget);
+  const anchor=data.find(row=>row.seed===2027&&row.budget===budget);
+  const graph=sum(rows,"graph"),tree=sum(rows,"tree"),diff=graph-tree;
+  const wins=rows.filter(r=>r.graph>r.tree).length,losses=rows.filter(r=>r.graph<r.tree).length;
+  find("selected-budget").textContent="At "+budget+(budget===1?" review":" reviews")+" per shift";
+  find("total").innerHTML=fmt(graph)+' <small>/ '+fmt(sum(rows,"refs"))+'</small>';
+  find("comparison").innerHTML='<strong>'+fmt(tree)+'</strong> recovered with the tree alone across the same '+fmt(sum(rows,"reviewed"))+' reviews per model.';
+  find("direction").textContent="Graph scores led in "+wins+" · tied in "+(rows.length-wins-losses)+" · trailed in "+losses;
+  const common=sum(rows,"common");
+  find("overlap").innerHTML="Matching individual event pairs shows <b>"+(tree-common)+"</b> prefixes found only by the tree, <b>"+(graph-common)+"</b> only by the graph-augmented model, and <b>"+common+"</b> by both. Both missed "+fmt(sum(rows,"neither"))+".";
+  find("table-cap").textContent="Matched exact prefix counts at "+budget+" reviews per shift";
+  find("seed-rows").innerHTML=rows.map(r=>'<tr><th scope="row">'+r.seed+'</th><td>'+r.refs+'</td><td>'+r.tree+'</td><td>'+r.graph+'</td><td class="delta '+(r.graph>r.tree?'gain':r.graph<r.tree?'loss':'')+'">'+delta(r.graph-r.tree)+'</td></tr>').join("");
+  find("anchor").innerHTML='<b>Historical comparison · seed 2027.</b> At this budget, the tree recovered '+anchor.tree+' of '+anchor.refs+' prefixes and the tree with graph scores recovered '+anchor.graph+'. The chart and totals above cover seeds 2028–2035.';
+  svgPlot(budget);
+  find("status").textContent=budget+" reviews per shift. Tree with graph scores "+graph+", tree alone "+tree+", difference "+delta(diff)+".";
+}
+for(const b of budgets){
+  const label=document.createElement("label"),input=document.createElement("input"),span=document.createElement("span");
+  input.type="radio";input.name="budget";input.value=b;input.checked=b===5;span.textContent=b;
+  input.addEventListener("change",()=>{if(input.checked)render(b)});
+  label.append(input,span);find("budgets").append(label);
+}
+find("download").addEventListener("click",()=>{
+  const header=["seed","budget","reviewed_per_model","reference_prefixes","tree_hits","tree_plus_graph_hits","found_by_both","missed_by_both"];
+  const lines=data.map(r=>[r.seed,r.budget,r.reviewed,r.refs,r.tree,r.graph,r.common,r.neither].join(","));
+  const url=URL.createObjectURL(new Blob([[header.join(","),...lines,""].join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="Tracepoint-Figure-Data.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+render(5);
+</script>
+</body>
+</html>

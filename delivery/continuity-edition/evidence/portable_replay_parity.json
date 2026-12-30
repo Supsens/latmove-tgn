@@ -1,0 +1,31 @@
+{
+  "isolated": true,
+  "results": [
+    {
+      "budget": 50,
+      "candidates": 2946,
+      "events": 1255,
+      "exact_scores_and_ranked_identities_sha256": {
+        "agreement": "07d7669a44aafc0cc1964a59b6363d8fd676873d9637cf6c31eaa7f4db6ea78d",
+        "continuity": "5c93f898808c63a6d257c75205ce71f47b39c98cc5e4ac0d3c46bc6dc388e24c",
+        "graph": "6fc4c8179fc50010a186bf917155b35421caf3b3131edf9ad7c6227ff039ab58",
+        "history": "6505db35f987198b116d3461b50a089d2021e99ca336afb338a5a0b487672ff9"
+      },
+      "site": "authchain-v2"
+    },
+    {
+      "budget": 50,
+      "candidates": 5708,
+      "events": 8882,
+      "exact_scores_and_ranked_identities_sha256": {
+        "agreement": "ebe630d45546b717d47a7149be319a8c880b67e4cc749414ca964a7b93831b72",
+        "continuity": "dc3541f4ab15824ceae734020724a08be95a572fa439c21e21618c399e7a8e8b",
+        "graph": "a54b7c5985a74278a79bf1b62354d72e36f0600f384a8595b3677f2cfc4a8ddd",
+        "history": "711073f60cd05d3a9abfcd0b44139aab84461143eb4f89d048b4af6e590b17f9"
+      },
+      "site": "lanl"
+    }
+  ],
+  "torch": "2.11.0+cpu",
+  "xgboost_absent": true
+}

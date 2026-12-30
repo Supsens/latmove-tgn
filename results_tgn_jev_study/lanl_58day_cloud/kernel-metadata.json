@@ -1,0 +1,14 @@
+{
+  "id": "supsen/latmove-lanl-58day-coverage-20261124",
+  "title": "LatMove LANL 58 Day Coverage 20261124",
+  "code_file": "run_lanl_58day.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["omniaayman1/comprehensive-multi-source-cyber-security-events"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

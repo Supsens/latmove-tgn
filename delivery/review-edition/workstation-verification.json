@@ -1,0 +1,33 @@
+{
+  "artifact": "Tracepoint-Windows-x64.zip",
+  "sha256": "b71b4884101c1a64a6f77dada08b7ba73aa2bbfb832de6efde15c36e060b5b3a",
+  "bytes": 213456502,
+  "files_verified": 7845,
+  "embedded_runtime": {
+    "python": "3.11.15",
+    "torch": "2.11.0+cpu",
+    "sqlite": "3.50.4",
+    "polars": "1.43.2"
+  },
+  "platform_verified": "win32",
+  "external_python_path": "excluded",
+  "browser_flow": "desktop and mobile, import, review, persistence and export",
+  "shadow_demo": {
+    "format": "tracepoint-local-shadow-v1",
+    "state_initialization": "cold",
+    "events": 96,
+    "timestamp_groups": 34,
+    "flags": 0,
+    "model_sha256": "78ac5a52b6a1fb9949534a91ace2f908881cda51d814bca4c59a35a9e61bf021",
+    "model_metadata_sha256": "90a8a3ecca54250606e07b8f02ea2808ff7c9b9fc5817c287c395e92ad9b9f37",
+    "model_origin": "pinned release",
+    "threshold": 0.7659397125244141,
+    "threshold_semantics": "inclusive",
+    "interpretation": "Unadjudicated model flags; not incidents or detection metrics.",
+    "purpose": "historical LANL training-slice replay; not incident validation",
+    "archive_sha256": "38b5833a82ebf96405b63435dadeef2c222265656d370a8ea21f2fefbd6a5f52",
+    "demo_sha256_lf": "13ccf5d3e78fa4b02f677b9f9ed11c1bc9bf811a7cb2439bf631eb0158a14f82"
+  },
+  "shadow_case_store_writes": 0,
+  "status": "verified"
+}

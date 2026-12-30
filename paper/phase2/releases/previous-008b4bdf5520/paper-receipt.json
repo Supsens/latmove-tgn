@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "analysis_manifest_sha256": "9cc01c2acefe88eed13630c6999abc2e0605a048b5c15d6af7285aba199a0837",
+  "source_archive_sha256": "8f06826e2b636ad18531839289a689fd7f0f8776fff58f267d14bafc0fbdbcc4",
+  "artifact_hashes": {
+    "compile2.log": "bf7178d2f096cbb9fbdbc9268d321867b2612fa426d1ad13f5a1e292773282c0",
+    "canonical-results.tex": "fd1a2664379e244d04d3abb04bbbfdbf6d9bfd5220b4e5692902698adcb122e6",
+    "missfont.log": "eabe133fc8ae72700398b3b46ddcd2f2dbb8e65a0c038bbc6d4216a335c92513",
+    "page-3.png": "9dd7a237a0906d822e9cf75c391f41b5e7db960850eb0f364556a87a759d58af",
+    "main.tex": "885b3ca4324fdec669ed3342833d7336f93b0c4ee3662ef0d19780a9345d965f",
+    "compile3.log": "825e921fe1a2bb3acc94dd033e10a1d68b64955144f2a049ea89de9b341429f7",
+    "pdfinfo.txt": "b49f1fd3b14431fdee678ed171c6b59964da667d979fd66afa2d2a0a31318ccd",
+    "main.aux": "697497e4c8ff7478ec3f7f6d8ebf0f7870a85f96419ea6d199181124301e95d3",
+    "references.bib": "ddddb09207daec161689724291dddd2bcb99a461bb3e0fb39857456fee8f6500",
+    "main.pdf": "008b4bdf552092dc8ca6e3de321932f9dfdec286f98d44e0a651df073eb564db",
+    "page-1.png": "fb26e8b19f9aa816098d154f9827a1d8f58b76fc5c6369479f4a6e4b5cda3a96",
+    "main.out": "eb8ad31ce4ccf1e1a0766638d95dadfefea164725991a90cc16fc3cf79c8c408",
+    "main.log": "12f9f351a8fca7426f0ea9a87c1267972dabf8b3ef5fcff77e4d3fdd02fb108d",
+    "bib.log": "a66609b85f85561b238effa0e0fab3b85e683d8f6b32166cc132819a79311de3",
+    "page-2.png": "af32c658cd2e3f3df28d1ab7a2ba80513023ed026048e27e89231251b3809e0b",
+    "main.bbl": "b66b6321d5467e0ccdb9134e69cce1760687739bf792843bc9d73055ba9790bb",
+    "compile1.log": "4eae0eeaa1141a6d3c251ec856e9303ba79a02d1bc5af628335eb931e28b1ab5",
+    "extracted.txt": "6c18f75263dd8bd67bb54d7c90ea61fff323a086dddf06029fcea4d54e0b2a00",
+    "main.blg": "60b54b1f79b038c0a3414ad97ff9f9c54fa4882bcbc3be88b084fb7888a97387"
+  },
+  "checks": [
+    "three XeLaTeX passes and BibTeX",
+    "audited analysis hashes",
+    "PDF text contains primary AP and paired difference",
+    "multiplicity conclusion present"
+  ],
+  "scope": "staged manuscript engineering verification; independent held-out efficacy pending"
+}

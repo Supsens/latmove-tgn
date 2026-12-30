@@ -1,0 +1,22 @@
+{
+  "python": "3.11.15 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cpu_count": 16,
+  "execution_device": "cpu",
+  "cuda_available": true,
+  "cuda_version": "12.8",
+  "cuda_device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "git_revision": "712a116a054d619068dd9f66568f520da5c49aa8",
+  "packages": {
+    "duckdb": "1.5.5",
+    "fastapi": "0.141.1",
+    "numpy": "2.4.6",
+    "polars": "1.43.2",
+    "pyarrow": "25.0.1",
+    "scikit-learn": "1.9.0",
+    "torch": "2.11.0+cu128",
+    "torch-geometric": "2.8.0.post1",
+    "xgboost": "3.2.0"
+  }
+}

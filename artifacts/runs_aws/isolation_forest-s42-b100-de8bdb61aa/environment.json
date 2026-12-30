@@ -1,0 +1,22 @@
+{
+  "python": "3.12.15 (main, Oct  1 2026, 15:41:07) [GCC 11.4.0]",
+  "platform": "Linux-6.8.0-1066-aws-x86_64-with-glibc2.35",
+  "processor": "x86_64",
+  "cpu_count": 2,
+  "execution_device": "cpu",
+  "cuda_available": false,
+  "cuda_version": null,
+  "cuda_device_name": null,
+  "git_revision": "712a116a054d619068dd9f66568f520da5c49aa8",
+  "packages": {
+    "duckdb": "1.5.6",
+    "fastapi": "0.143.0",
+    "numpy": "2.5.3",
+    "polars": "2.0.0",
+    "pyarrow": "26.0.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cpu",
+    "torch-geometric": "2.8.0.post1",
+    "xgboost": "3.4.1"
+  }
+}

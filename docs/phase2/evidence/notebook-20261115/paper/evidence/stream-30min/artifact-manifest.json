@@ -1,0 +1,15 @@
+{
+  "provider": "kaggle",
+  "input_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+  "files": {
+    "decisions.json": "c1d2f9a7dbd6ced06074b0f73611ce6a8ecd4174a5a733a4a670b581057088ac",
+    "monitor.json": "337b38df06eac8f60ed56ca215a8bb554add7907a41392012adf7ebde238446d",
+    "receipt.json": "12cb1eabd3cfba73ea0f6684d3e9490737631363b0355d1927dbd63df0848703",
+    "reference.sqlite": "5e89b95fb43b8de1e38223a35af8a3451027b1494b01f1473ce070056c414581",
+    "reference.sqlite.owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "service.log": "67973ea53271855c5363667411dbc10520c07c9a5c42f4f8b6a45814467574d5",
+    "stream.sqlite": "623818d203efe15e8c2bc7176a2856c3fc6b0e6059cb8c837548b7d9a79bb196",
+    "stream.sqlite.owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "generated load; 1800-second notebook engineering measurement"
+}

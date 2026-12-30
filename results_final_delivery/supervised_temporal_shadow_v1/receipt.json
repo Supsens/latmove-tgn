@@ -1,0 +1,96 @@
+{
+  "format": "supervised-temporal-shadow-study-v1",
+  "plan_sha256": "44b285d39323af79800653e133cac239c4d54d6b98ecf84acd6821e5897afea9",
+  "source_sha256": {
+    "network.py": "9e333ef85bdb47e0684dc95ec8cbfc7796c385af38dfca828d9316cfcd5cfcef",
+    "study.py": "ea60e3df1a6990613161dc187ef9a72b2ee4f16a79e7891f10989592398a8e37"
+  },
+  "inputs": {
+    "portable_lanl_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+    "lanl_partitions": {
+      "train": "c91ef36b9c0f95b6c3bf572ade49680b128c795da72fa617f266092c321d4c88",
+      "validation": "5d43aeb0c0d662801f90f0c47612faae3b0a638e30a2225cd7d893078354df7c",
+      "test": "644cf132276de2179da515ea50f0e4dd4cae530d8cc042c76aec47878ad88132"
+    },
+    "synthetic_partitions": {
+      "train": "bf7c7120565eb570e996a31b02c99c7bf82044161288fb59b05ac223e45cb00d",
+      "validation": "92eae08b6d8bb10b48e97a01de7e81039f6c897f4795a7723b8588e127c0355a",
+      "test": "fea7b88340dd7605fe524139d3deb649137ce8bf43a950f0c3e4bc3f1e81481e"
+    }
+  },
+  "model_protocol": {
+    "seed": 42,
+    "epochs": 8,
+    "batch": 512,
+    "hidden": 32,
+    "history_slots": 4,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "pos_weight": 12.931515002796791,
+    "train_loss": {
+      "graph": [
+        0.2649049551256509,
+        0.03549987546827483,
+        0.019131889480940224,
+        0.016790778605868167,
+        0.014962788234469102,
+        0.01530190052878579,
+        0.014127962787277031,
+        0.013807172722565944
+      ],
+      "neural_no_graph": [
+        0.40911242042508056,
+        0.16238586296686044,
+        0.1363292608083725,
+        0.13035557166255324,
+        0.12833297978116043,
+        0.12730349402626376,
+        0.12680143743351124,
+        0.12655914643043842
+      ]
+    },
+    "torch_threads": 2,
+    "logistic": "current one-hot metadata and self loop; C=1 lbfgs unweighted; no continuous learned scaling",
+    "xgb": {
+      "n_estimators": 200,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "tree_method": "hist",
+      "eval_metric": "logloss",
+      "random_state": 42,
+      "n_jobs": 2
+    },
+    "xgb_history": "current + per-endpoint sum/K of same signed, timed, one-hot messages and slot availability",
+    "neural_control": "same topology/seed/schedule as graph, endpoint message pools fixed at zero"
+  },
+  "implementation": {
+    "python": "3.11.15",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "polars": "1.43.2",
+    "sklearn": "1.9.0",
+    "xgboost": "3.2.0"
+  },
+  "protocol": "Train only original LANL train; frozen LANL validation threshold at 1000/M with ties unsplit. Synthetic train and validation are unlabelled warm-up only, after independent cold reset.",
+  "archive_limits": "Previously examined; label-dependent retention strongly enriches LANL history. Not deployment performance. Independent simulation is not an incident source. No queue promotion.",
+  "train_rows": 100598,
+  "train_positives": 598,
+  "warmup_synthetic_rows": 90000,
+  "parity": {
+    "lanl_test_rows_checked": 512,
+    "scores_abs_tolerance": 2e-07,
+    "all_flags_identical": true
+  },
+  "files": {
+    "comparison.csv": "019a1f6cbed009a4edb084ee205364203339d48647d313ce8b74b422eb385c1f",
+    "contrasts.json": "5ced7441e535d6dd187788c851799a9796415aed7496f3cabff02cc7ca7ed1a3",
+    "daily.csv": "98ce5ac313c8f8fef3d2b7f0f61ad47eae78d6692c74175be5cfdcf33a8e17d8",
+    "lanl_test.parquet": "577ee0e800cab7bd8d9d64d1d84a95abd54babeef1240246a7186764552e27af",
+    "lanl_validation.parquet": "63e12ba1a7b72cfd7466a09b9e750bfac59fe26baeb080ef1149bc663fac1ebf",
+    "model/model.json": "90a8a3ecca54250606e07b8f02ea2808ff7c9b9fc5817c287c395e92ad9b9f37",
+    "model/weights.npz": "78ac5a52b6a1fb9949534a91ace2f908881cda51d814bca4c59a35a9e61bf021",
+    "rules.json": "0348c7da2db5324db71c245a2eb87966878e56c7d7093ffb78d068288ee3c50b",
+    "synthetic_transfer.parquet": "26eeda11f2a7d471a3ab3d49d4d5c6efec7cf1339e19b1364be984c3023d1cfe"
+  }
+}

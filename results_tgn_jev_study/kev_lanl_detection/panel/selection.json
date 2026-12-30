@@ -1,0 +1,22 @@
+{
+  "schema": "kev_lanl_panel_selection/v1",
+  "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+  "method": "all 50 matched annotations plus 1000 uniformly sampled unmatched test rows, PCG64(42), without replacement",
+  "row_order": "timestamp,event_id ascending",
+  "overlap": {
+    "train": {
+      "train": 256,
+      "validation": 0,
+      "test": 0
+    },
+    "validation": {
+      "train": 0,
+      "validation": 104,
+      "test": 0
+    }
+  },
+  "selected_rows": 1050,
+  "selected_annotated": 50,
+  "sha256": "8e2b9d4dd4b09def927355c47f12bc2118c7f766551aa11b9ea9538b67e1190b",
+  "input_sha256": "644cf132276de2179da515ea50f0e4dd4cae530d8cc042c76aec47878ad88132"
+}

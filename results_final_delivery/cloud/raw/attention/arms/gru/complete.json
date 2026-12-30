@@ -1,0 +1,8 @@
+{
+  "arm": "gru",
+  "manifest_sha256": "908cad21cc92900fe835807c03d10a6b949372efb30597fbf9885663c2f78eb4",
+  "sha256": {
+    "validation_predictions.parquet": "63d3f6370fe90e0cebdecba5bd844227f7baa4150f4e5e581ec00afec387bdd2",
+    "test_predictions.parquet": "99fc0cd5b80da21c4af4b2a19dc0a1575798750f818adb2e47c76b167dec4cf4"
+  }
+}

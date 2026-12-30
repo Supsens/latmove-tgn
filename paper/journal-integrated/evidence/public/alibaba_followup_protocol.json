@@ -1,0 +1,8 @@
+{
+  "source": "MSCallGraph_12.tar.gz, first 1048576 compressed bytes, no alternative unless the publisher returns a missing-file response",
+  "sampling": "Discard the tar header and incomplete final CSV record. Parse every complete row in the first CSV member. Check trace IDs in every source row in both prefixes. Exclude all traces observed anywhere in shard 0 from shard 12 before constructing either observations or references. Report overlap counts without re-selection.",
+  "admission": "Same as the first test: rpctype rpc, positive numeric rt (caller-side round-trip measurement), two fully identified non-self service names. Hash public file name and ordinal into an opaque observation key. Compare trace+rpc-key overlap as well as trace overlap. File-local row numbers are not cross-file event keys.",
+  "scores": "Use the same frozen native and calibrated functions, and shortest positive gap, one representative per directed three-service route, five reviews per fixed 30-second floor(timestamp_ms/30000) block. All score ties resolved by candidate ID. Do not fill timestamps, identities or causal parent references. Project admitted calls into the required success gate with unknown authentication type and null principal.",
+  "reference": "Same-trace unique direct hierarchical parent RPC, after excluding missing/duplicate eligible records. Require three distinct services, endpoint continuity, same block, strictly positive child minus parent recorded-start timestamp. Publish every score, including reversals.",
+  "claims": "Temporal or file-slice transfer in the same organization. No independent-enterprise/authentication claim."
+}

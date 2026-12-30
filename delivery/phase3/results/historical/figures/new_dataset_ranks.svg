@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="335" viewBox="0 0 920 335" role="img" aria-labelledby="title desc">
+  <title id="title">How five LANL-frozen models rank on new sources</title>
+  <desc id="desc">Within each source: competition rank followed by average precision. Darker teal marks a first rank. Populations and labels differ. The remote-only Unraveled row is a subset.</desc>
+  <rect width="920" height="335" fill="#ffffff" />
+  <g font-family="Arial, sans-serif">
+    <text x="22" y="33" font-size="25" fill="#172932" font-weight="bold">Frozen-model transfer: rank within each cohort</text>
+    <text x="22" y="56" font-size="15" fill="#465963">Ranks use unrounded average precision within each row. Ties share rank. No target refitting.</text>
+    <text x="292" y="85" font-size="15" fill="#172932" text-anchor="middle" font-weight="bold">Temporal GNN</text>
+    <text x="427" y="85" font-size="15" fill="#172932" text-anchor="middle" font-weight="bold">No neighbors</text>
+    <text x="562" y="85" font-size="15" fill="#172932" text-anchor="middle" font-weight="bold">Logistic</text>
+    <text x="697" y="85" font-size="15" fill="#172932" text-anchor="middle" font-weight="bold">XGB current</text>
+    <text x="832" y="85" font-size="15" fill="#172932" text-anchor="middle" font-weight="bold">XGB history</text>
+    <text x="22" y="116" font-size="15" fill="#172932" font-weight="bold">Rushan · all scenarios</text>
+    <text x="22" y="136" font-size="13" fill="#465963">511 events / 131 positive</text>
+    <g data-cohort="pooled" data-arm="graph" data-rank="5" data-ap="0.19599616328118324">
+      <rect x="230" y="95" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="292" y="117" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#5</text>
+      <text x="292" y="137" font-size="13" fill="#172932" text-anchor="middle">AP 0.195996</text>
+    </g>
+    <g data-cohort="pooled" data-arm="neural_no_graph" data-rank="2" data-ap="0.2544282416015989">
+      <rect x="365" y="95" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="427" y="117" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#2</text>
+      <text x="427" y="137" font-size="13" fill="#172932" text-anchor="middle">AP 0.254428</text>
+    </g>
+    <g data-cohort="pooled" data-arm="logistic" data-rank="3" data-ap="0.25442512992752403">
+      <rect x="500" y="95" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="562" y="117" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#3</text>
+      <text x="562" y="137" font-size="13" fill="#172932" text-anchor="middle">AP 0.254425</text>
+    </g>
+    <g data-cohort="pooled" data-arm="xgb_current" data-rank="3" data-ap="0.25442512992752403">
+      <rect x="635" y="95" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="697" y="117" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#3</text>
+      <text x="697" y="137" font-size="13" fill="#172932" text-anchor="middle">AP 0.254425</text>
+    </g>
+    <g data-cohort="pooled" data-arm="xgb_history" data-rank="1" data-ap="0.43085846597945837">
+      <rect x="770" y="95" width="124" height="51" rx="5" fill="#155f62" />
+      <text x="832" y="117" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">#1</text>
+      <text x="832" y="137" font-size="13" fill="#ffffff" text-anchor="middle">AP 0.430858</text>
+    </g>
+    <text x="22" y="176" font-size="15" fill="#172932" font-weight="bold">Security-Gym · eligible SSH</text>
+    <text x="22" y="196" font-size="13" fill="#465963">246 events / 199 positive</text>
+    <g data-cohort="full SSH" data-arm="graph" data-rank="5" data-ap="0.6188806116850308">
+      <rect x="230" y="155" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="292" y="177" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#5</text>
+      <text x="292" y="197" font-size="13" fill="#172932" text-anchor="middle">AP 0.618881</text>
+    </g>
+    <g data-cohort="full SSH" data-arm="neural_no_graph" data-rank="1" data-ap="0.8089430894308943">
+      <rect x="365" y="155" width="124" height="51" rx="5" fill="#155f62" />
+      <text x="427" y="177" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">#1</text>
+      <text x="427" y="197" font-size="13" fill="#ffffff" text-anchor="middle">AP 0.808943</text>
+    </g>
+    <g data-cohort="full SSH" data-arm="logistic" data-rank="1" data-ap="0.8089430894308943">
+      <rect x="500" y="155" width="124" height="51" rx="5" fill="#155f62" />
+      <text x="562" y="177" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">#1</text>
+      <text x="562" y="197" font-size="13" fill="#ffffff" text-anchor="middle">AP 0.808943</text>
+    </g>
+    <g data-cohort="full SSH" data-arm="xgb_current" data-rank="1" data-ap="0.8089430894308943">
+      <rect x="635" y="155" width="124" height="51" rx="5" fill="#155f62" />
+      <text x="697" y="177" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">#1</text>
+      <text x="697" y="197" font-size="13" fill="#ffffff" text-anchor="middle">AP 0.808943</text>
+    </g>
+    <g data-cohort="full SSH" data-arm="xgb_history" data-rank="4" data-ap="0.7411184235501428">
+      <rect x="770" y="155" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="832" y="177" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#4</text>
+      <text x="832" y="197" font-size="13" fill="#172932" text-anchor="middle">AP 0.741118</text>
+    </g>
+    <text x="22" y="236" font-size="15" fill="#172932" font-weight="bold">Unraveled · all logons</text>
+    <text x="22" y="256" font-size="13" fill="#465963">1,992 events / 27 positive</text>
+    <g data-cohort="all" data-arm="graph" data-rank="5" data-ap="0.007597115252498562">
+      <rect x="230" y="215" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="292" y="237" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#5</text>
+      <text x="292" y="257" font-size="13" fill="#172932" text-anchor="middle">AP 0.007597</text>
+    </g>
+    <g data-cohort="all" data-arm="neural_no_graph" data-rank="1" data-ap="0.013367619170044172">
+      <rect x="365" y="215" width="124" height="51" rx="5" fill="#155f62" />
+      <text x="427" y="237" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">#1</text>
+      <text x="427" y="257" font-size="13" fill="#ffffff" text-anchor="middle">AP 0.013368</text>
+    </g>
+    <g data-cohort="all" data-arm="logistic" data-rank="2" data-ap="0.013199762324163502">
+      <rect x="500" y="215" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="562" y="237" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#2</text>
+      <text x="562" y="257" font-size="13" fill="#172932" text-anchor="middle">AP 0.013200</text>
+    </g>
+    <g data-cohort="all" data-arm="xgb_current" data-rank="3" data-ap="0.011899189464766416">
+      <rect x="635" y="215" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="697" y="237" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#3</text>
+      <text x="697" y="257" font-size="13" fill="#172932" text-anchor="middle">AP 0.011899</text>
+    </g>
+    <g data-cohort="all" data-arm="xgb_history" data-rank="4" data-ap="0.010252757278678817">
+      <rect x="770" y="215" width="124" height="51" rx="5" fill="#eff4f5" />
+      <text x="832" y="237" font-size="19" fill="#172932" text-anchor="middle" font-weight="bold">#4</text>
+      <text x="832" y="257" font-size="13" fill="#172932" text-anchor="middle">AP 0.010253</text>
+    </g>
+    <text x="22" y="318" font-size="13" fill="#465963">Source: new_datasets/ranking.csv  |  Workload and missed annotations are reported separately in the CSV.</text>
+  </g>
+</svg>

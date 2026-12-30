@@ -1,0 +1,1738 @@
+[
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "graphsage"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "gru"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "isolation_forest"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "official_tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "rarity"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "star_tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "star_tgn_hybrid_no_path"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "star_tgn_hybrid_no_risk"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "star_tgn_hybrid_no_sequence"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "star_tgn_v2"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "tgn_attn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "tgn_gru_mean"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "064fc9303d405f70655eaf67ed310313640710e708cd55cd7ec2350622b70224",
+    "comparator": "xgboost_supervised"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "graphsage"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "gru"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "isolation_forest"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "official_tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "rarity"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "star_tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "star_tgn_hybrid_no_path"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "star_tgn_hybrid_no_risk"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "star_tgn_hybrid_no_sequence"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "star_tgn_v2"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "tgn_attn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "tgn_gru_mean"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "3cb688d02bc7a99b26abd4b264d31b37d99f320b5c8ff8b811ba3452ea1682bb",
+    "comparator": "xgboost_supervised"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "graphsage"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "gru"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "isolation_forest"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "official_tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "rarity"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": -0.013333333333333332,
+        "ci95": [
+          -0.06000000000000001,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": -0.0035714285714285713,
+        "ci95": [
+          -0.01621990171990172,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "star_tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "star_tgn_hybrid_no_path"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "star_tgn_hybrid_no_risk"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "star_tgn_hybrid_no_sequence"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "star_tgn_v2"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "tgn_attn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "tgn_gru_mean"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "44dbc372cafe936f068d0f96c4c644615ab25746792beb347ab7da8c13244c0b",
+    "comparator": "xgboost_supervised"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "graphsage"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "gru"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "isolation_forest"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "official_tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "rarity"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "star_tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "star_tgn_hybrid_no_path"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "star_tgn_hybrid_no_risk"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "star_tgn_hybrid_no_sequence"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "star_tgn_v2"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "tgn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "tgn_attn"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "tgn_gru_mean"
+  },
+  {
+    "method": "paired scenario and training-seed percentile bootstrap",
+    "scenario_count": 30,
+    "seed_count": 5,
+    "replicates": 2000,
+    "differences": {
+      "scenario_detection_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "true_edge_coverage": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_path_recovery": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dataset_hash": "6c90deb4757a813c2dbc323d70bd9d81d41101651d1c3eddd57f666c9c541239",
+    "comparator": "xgboost_supervised"
+  }
+]

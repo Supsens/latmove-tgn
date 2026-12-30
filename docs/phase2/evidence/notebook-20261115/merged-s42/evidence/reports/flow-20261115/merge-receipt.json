@@ -1,0 +1,46 @@
+{
+  "inputs": [
+    {
+      "pointer": "/kaggle/working/latmove-output/latest.json",
+      "snapshot_sha256": "b131e85ec021b0f58f6e12a378cd7a41a8d41ac0808a9d280b6858caf722b0fa"
+    },
+    {
+      "pointer": "/kaggle/input/datasets/supsen/latmove-flow-branches-20261121/static-latest.json",
+      "snapshot_sha256": "6b31d56c6855d9020e4999a3ea7483b4272f82f9246518ae412db98f786f73a5"
+    }
+  ],
+  "identity": {
+    "input_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+    "training_source_sha256": "a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489",
+    "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+    "device": "cpu",
+    "requirements_sha256": "ccb04e85cf0bcd3a76690d6087f5f09cc707053128c16100e2e5b416e2fe2566",
+    "constraints_sha256": "56594e0a6ba7c275e0bc5348bfa1f88866a246fe50210af86442e11ffbd591f1",
+    "research_protocol_sha256": "f79a43a88157cc63c3f9c78822031eb6c1f1189636f13d0f1488855b53424107",
+    "runtime_amendment_sha256": "a1e57f10087f3907d6c32b679b3c31a4047d724346df348da873d07b7e3859b4",
+    "python": "3.12.3"
+  },
+  "merged_file_count": 185,
+  "expected_seed42_models": [
+    "tgn_attn-s42",
+    "gru-s42",
+    "tgn_gru_mean-s42",
+    "star_tgn_hybrid-s42",
+    "star_tgn_hybrid_no_risk-s42",
+    "star_tgn_hybrid_no_path-s42",
+    "star_tgn_hybrid_no_sequence-s42",
+    "rarity-s42",
+    "isolation_forest-s42",
+    "xgboost_supervised-s42"
+  ],
+  "completed_markers_present": [
+    "tgn_attn-s42",
+    "gru-s42",
+    "tgn_gru_mean-s42",
+    "star_tgn_hybrid-s42",
+    "rarity-s42",
+    "isolation_forest-s42",
+    "xgboost_supervised-s42"
+  ],
+  "scope": "byte-verified snapshot merge; model audit and report execute online next"
+}

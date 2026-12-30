@@ -1,0 +1,18 @@
+{
+  "format": "portable-flow-pointer-v1",
+  "file": "snapshot-1794746569606235303-8244585fd3fd.bin",
+  "sha256": "8244585fd3fd04ec09186ad15167c7062aef42e6a4e442887df5bd550bf7aa56",
+  "identity": {
+    "input_sha256": "7ff3e790787144889eb1e8e291fed4ee525e24c04dfc4be9f0fdc7fb84300f08",
+    "training_source_sha256": "a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489",
+    "dataset_hash": "57abf56c908e13c03de517c7ebc82d44968d901d0880c35ff4402d43ff62b85f",
+    "device": "cpu",
+    "requirements_sha256": "ccb04e85cf0bcd3a76690d6087f5f09cc707053128c16100e2e5b416e2fe2566",
+    "constraints_sha256": "56594e0a6ba7c275e0bc5348bfa1f88866a246fe50210af86442e11ffbd591f1",
+    "research_protocol_sha256": "f79a43a88157cc63c3f9c78822031eb6c1f1189636f13d0f1488855b53424107",
+    "runtime_amendment_sha256": "a1e57f10087f3907d6c32b679b3c31a4047d724346df348da873d07b7e3859b4",
+    "python": "3.12.3"
+  },
+  "created_unix": 1794746566.84462,
+  "file_count": 67
+}

@@ -1,0 +1,31 @@
+{
+  "windows": 50,
+  "events": 85986,
+  "candidates": 27921,
+  "tagged_terminals": 50,
+  "arms": {
+    "native": {
+      "generated_tagged": 2,
+      "represented_tagged": 2,
+      "reviewed_tagged": 0,
+      "reviews": 231,
+      "routes": 9324,
+      "generated_tagged_terminals": 2,
+      "represented_tagged_terminals": 2,
+      "reviewed_tagged_terminals": 0
+    },
+    "calibrated": {
+      "generated_tagged": 2,
+      "represented_tagged": 2,
+      "reviewed_tagged": 0,
+      "reviews": 231,
+      "routes": 9324,
+      "generated_tagged_terminals": 2,
+      "represented_tagged_terminals": 2,
+      "reviewed_tagged_terminals": 0
+    }
+  },
+  "exact_path_references": null,
+  "score_receipt_sha256": "e30dc1ba71af03759209ef66aa57d26ab652da959005c8845d55ebff880bc2e5",
+  "interpretation": "Tag-selected dense prefixes with cold state. Distinct tagged terminal retrieval; causal predecessor unknown."
+}

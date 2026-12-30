@@ -1,0 +1,30 @@
+{
+  "stages": {
+    "classical": {
+      "kernel": "supsen/latmove-synthetic-auth-classical-20261124",
+      "version": 1,
+      "receipt_sha256": "8d4df079615d5448c624f91290fced24a326050da625597cba0ddda79b28e734"
+    },
+    "graph": {
+      "kernel": "supsen/latmove-synthetic-auth-graph-20261124",
+      "version": 1,
+      "receipt_sha256": "077254a17c2a796a05a196e59e9f481964a948dbf853a929b549182c3c0e1b1f"
+    }
+  },
+  "split_counts": {
+    "train": 71891,
+    "validation": 18109,
+    "test": 90000
+  },
+  "positive_counts": {
+    "train": 14037,
+    "validation": 8523,
+    "test": 42300
+  },
+  "checked": "Hashes, strict split chronology, unique and disjoint split IDs, exact ordered prediction IDs/time/labels, recomputed AP, validation cutoff rule and confusion counts.",
+  "comparison_sha256": "0e100a7d3058d022499599d7a2f2a83d648bb5dde00abd7166ca56c2c63e4934",
+  "missing_primary_arms": [
+    "kev_released",
+    "kev_frozen_lanl"
+  ]
+}

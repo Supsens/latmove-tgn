@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alert review | Temporal Graph Lab</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/workbench.css"><link rel="stylesheet" href="/assets/analyst.css">
+  <script defer src="/assets/analyst.js"></script>
+</head><body class="workbench">
+<nav class="mast" aria-label="Workspace"><div class="mast-inner">
+  <a class="brand" href="/">Temporal Graph Lab</a><a href="/" aria-current="page">Alert queue</a>
+  <a href="/results">Research results</a><a href="/replay">Computer replay</a><span class="local">Local workspace</span>
+</div></nav>
+<main class="report">
+  <header class="intro"><div><h1>Alert review</h1><p>Archived LANL authentication alerts · retrospective investigation</p></div></header>
+  <div class="case-layout">
+    <section class="case-list" aria-labelledby="cases-title">
+      <div class="case-header"><h2 id="cases-title">Cases</h2>
+        <label class="sr" for="case-filter">Filter cases by status</label>
+        <select id="case-filter"><option value="">All statuses</option><option value="open">Open</option><option value="in_review">In review</option><option value="benign">Closed as benign</option><option value="escalated">Escalated</option></select>
+      </div>
+      <p id="queue-summary" role="status">Verifying archived TGN decisions…</p>
+      <div id="cases" aria-label="Cases from the archived run"></div>
+    </section>
+    <section class="case-detail" aria-labelledby="case-title">
+      <div class="case-header"><h2 id="case-title">Case evidence</h2><span id="case-state"></span></div>
+      <div id="empty">Select an alert to inspect its evidence.</div>
+      <div id="case-body" hidden>
+        <div class="endpoints" aria-label="Authentication direction"><span id="source"></span><i aria-hidden="true"></i><span id="dest"></span></div>
+        <dl id="case-facts"></dl>
+        <details class="feature-detail"><summary>Archived feature context &amp; run provenance</summary><p id="case-proof"></p><p class="note">Context is linked by event identity. Its archived feature version differs from the scorer manifest (v2 vs v3); it is not an exact model input or a feature attribution.</p><dl id="features"></dl></details>
+        <section class="decision"><h3>Analyst review</h3>
+          <form id="case-form"><label for="disposition">Disposition</label>
+            <select id="disposition" required><option value="">Select disposition</option><option value="in_review">Investigating</option><option value="benign">Close as benign</option><option value="escalated">Escalate for follow-up</option></select>
+            <label for="case-note">Note</label><textarea id="case-note" maxlength="1000" rows="3" placeholder="Record the evidence behind your decision." required></textarea>
+            <div class="save"><span role="status" id="save-status"></span><button id="save-review" type="submit">Save review</button></div>
+          </form>
+        </section>
+        <section class="history"><h3>Review history</h3><div id="history"></div></section>
+      </div>
+    </section>
+  </div>
+  <footer>These are saved threshold crossings on anonymized authentication records, not live traffic from your network. A model flag is not a confirmed attack. Reviews stay in a local SQLite journal and do not change the model or the paper results.</footer>
+</main></body></html>

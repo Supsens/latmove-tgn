@@ -1,0 +1,10 @@
+{
+  "commands": [
+    "date -u",
+    "systemctl status phase2-export-lab-v2 --no-pager -l || true",
+    "docker ps --format '{{.Names}} {{.Status}}'",
+    "docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}'",
+    "tail -n 30 /opt/phase2/evidence/lab-session01/wazuh-logs/ossec.log 2>/dev/null || true",
+    "df -h /opt/phase2"
+  ]
+}

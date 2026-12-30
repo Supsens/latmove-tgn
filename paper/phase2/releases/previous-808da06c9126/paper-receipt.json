@@ -1,0 +1,17 @@
+{
+  "provider": "kaggle",
+  "status": "passed",
+  "kernel": "supsen/latmove-paper-20261115/2",
+  "evidence_directory": "docs/phase2/evidence/notebook-20261115/paper",
+  "hosted_receipt_sha256": "d73eadf294579465048da45ba90d5aaa682ddd85373845eaa7fe3fab417256d6",
+  "artifact_hashes": {
+    "main.pdf": "808da06c9126d653c0939a4c302e4d5603e8921aa906b256be584ede17a906bd",
+    "main.tex": "15ec68fef75c589603d68e560d59cd712651e6a3fe0f6ca77d366e364845fcd1",
+    "notebook-results.tex": "c702e451e07bee683b998e30d537df14735c4edda55c7d6fa008b7e27a8bed79",
+    "canonical-results.tex": "fd1a2664379e244d04d3abb04bbbfdbf6d9bfd5220b4e5692902698adcb122e6",
+    "references.bib": "ddddb09207daec161689724291dddd2bcb99a461bb3e0fb39857456fee8f6500"
+  },
+  "preceding_pdf_sha256": "008b4bdf552092dc8ca6e3de321932f9dfdec286f98d44e0a651df073eb564db",
+  "preceding_release": "paper/phase2/releases/previous-008b4bdf5520",
+  "scope": "staged manuscript with distinct historical and notebook engineering evidence; incomplete flow and held-out efficacy disclosed"
+}

@@ -1,0 +1,25 @@
+{
+  "ImageId": "ami-0d6dd9e8265d48906",
+  "InstanceType": "c7i.xlarge",
+  "MinCount": 1,
+  "MaxCount": 1,
+  "ClientToken": "flow-20261115-session02-source-pinned-core-first",
+  "SubnetId": "subnet-0e9e23f4ef023bd55",
+  "SecurityGroupIds": ["sg-0e5b012459bab15e7"],
+  "IamInstanceProfile": {"Name": "latmove-worker"},
+  "InstanceInitiatedShutdownBehavior": "terminate",
+  "MetadataOptions": {"HttpTokens": "required", "HttpEndpoint": "enabled"},
+  "BlockDeviceMappings": [{
+    "DeviceName": "/dev/sda1",
+    "Ebs": {"VolumeSize": 40, "VolumeType": "gp3", "Encrypted": true, "DeleteOnTermination": true}
+  }],
+  "TagSpecifications": [{
+    "ResourceType": "instance",
+    "Tags": [
+      {"Key": "Name", "Value": "flow-source-pinned-session02"},
+      {"Key": "Project", "Value": "latmove-flow"},
+      {"Key": "BudgetCeilingUSD", "Value": "4"},
+      {"Key": "MaximumRuntimeMinutes", "Value": "360"}
+    ]
+  }]
+}

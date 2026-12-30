@@ -1,0 +1,61 @@
+\unitpage{Operational lifecycle}
+\section{From an engineering bundle to an evaluation candidate}\label{sec:lifecycle}
+Having a runnable frozen scorer is necessary for operational evaluation, but it is not equivalent to selecting or validating a detector. The registered selection policy first requires authentication-only compatibility. Among candidates within .01 absolute validation AP of the best, it prefers lower measured p95 inference latency, then smaller peak RSS and fewer parameters. Resource comparisons require the same hardware and timing boundary. The exported base-TGN bundle demonstrates the serving contract; the current evidence does not claim that this bundle won that selection policy.
+
+\subsection{Operational gates and failure handling}
+A bundle export packages weights, mappings, threshold semantics and identities. Missing or changed required files fail readiness; the scorer's read-only browser cannot submit authentication events or reset service state. The connector commits its source offset only after acceptance. A crash in between causes safe redelivery. Locally verified replay does not certify a site's log-rotation or timestamp behavior: missing unread generations and unsupported rotation patterns remain explicit errors.
+
+\tcap{tab:lifecycle}{Proposed operational review gates. Passed engineering checks do not imply that the deployment-efficacy gate has been met.}
+{\small\begin{tabularx}{\linewidth}{@{}P{.21\linewidth}YY@{}}
+\toprule
+Stage & Check before proceeding & Evidence at this cutoff \\
+\midrule
+Freeze candidate & Pin source, weights, mapping, threshold rule and warm-up; compare candidate efficiency on one platform. & Serving identity verified; no final detector selection claimed. \\
+Register collector & Authorize scope, authenticate writer/reader, track event IDs, timestamps, mapping and missing data. & One real development session and a local fixture check. \\
+Exercise recovery & Check same decisions after crash/restart and repeated input; observe backlog and output latency. & Two paced loads; short browser pilot and exact Windows fixture recovery. \\
+Evaluate independently & Collect disjoint sessions with frozen inputs, separately annotate outcomes; report recall and burden. & Five-session target outstanding. \\
+Review changes & Treat model, schema, threshold or state semantics changes as a new version and record their reason. & Immutable engineering inputs; not a production retraining policy. \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{What a prospective session should preserve}
+The planned evaluation freezes the bundle and mappings before collection, keeps annotations outside the scorer, and separates development from holdout. Include normal activity, failed authentication and benign multi-host administration. Retain late/quarantined records, warm-up status, realized alert burden and unknown-label counts. Aggregate by independent sessions, not individual authentication records.
+
+\unitpage{Local demonstration evidence}
+\section{Sixteen-computer synthetic replay}\label{sec:computers}
+The local computer-lab interface is a separate demonstration of the same frozen authentication-only `tgn' bundle. It serves a deterministic synthetic stream representing routine interactions among 16 simulated computers. The replay does not contact or control those computers; they are identifiers for generated events. The dashboard visualizes the recorded score and host association. The demonstration answers whether the local interface can expose a substantial working history using the real model, not whether those scores separate genuine attacks from routine activity.
+
+The Windows verification checked the launcher, the local replay API, and the browser controls. All 1,160 event records were scored, of which 160 are after the bundle's 1,000-event warm-up. All 16 simulated identities participate. The verification checks event identities, finite scores, host coverage, the warm-up boundary, and threshold equivalence. No post-warm-up event crossed the frozen inclusive threshold (approximately .8579) in this routine synthetic input. Since there are no labeled attack events, this evaluation cannot measure recall or establish a general false-alert rate.
+
+\tcap{tab:democompare}{Three deployment-facing checks exercise different inputs and timing boundaries.}
+{\small\begin{tabularx}{\linewidth}{@{}P{.23\linewidth}YY@{}}
+\toprule
+Check & Evidence exercised & What it does not establish \\
+\midrule
+Hosted Wazuh development & Five genuinely collected auth records through collector, scorer, and read-only output. & Independent detection efficacy or post-warm-up behavior. \\
+Windows production-dashboard fixture & Exact hosted-score replay, restart and duplicate safety, plus first browser row on a separate 100-event load. & 30-minute Windows capacity or new Wazuh integration. \\
+Sixteen-computer local lab & 1,160 routine simulated auth records, 160 post-warm-up, all simulated identities in the model's scored history. & Live endpoint monitoring or out-of-sample attack detection. \\
+\bottomrule
+\end{tabularx}}
+
+The replay's reported post-warm-up p95 scoring time is 4.38 ms. This value is the timestamp-group scoring time exposed for each event, so the percentile is event-weighted; it is not a first-render or SSE delay. It is not comparable to a latency from a differently timed or paced run. Browser verification checked a host filter, reduction to that host's displayed edges and events, pause stopping progression, and restart resetting the replay. These interface checks explain how a reader can inspect a frozen decision without mistaking a replay cursor for new live authentication.
+
+The lab complements the independent Windows production-dashboard fixture in Section~\ref{sec:engresults}. Neither demo is used to retune the threshold. A prospective site must provide real authorized telemetry, an independently declared holdout, and a way to adjudicate ambiguous observations. No result from the interface is used to select a detector or infer future alert burden.
+
+\input{analyst-workflow.tex}
+
+\unitpage{Validity and interpretation}
+\section{Discussion, threats to validity, and conclusions}\label{sec:discussion}
+\subsection{Internal validity and observability}
+Content hashes and aligned predictions help detect mismatched checkpoints or events. Causal ordering cannot remove artifacts of benchmark construction: the preparation selects history as well as examples. Fingerprints do not replace missing historical optimizer or cache logs. The official reference adapter historically allocated state using the full roster; it is not unrestricted inductive serving. We omit its historical numbers because training provenance was not independently resolved.
+
+\subsection{Construct and statistical validity}
+Lateral movement is broader than suspicious authentication, and labels cover only matched annotations. Connected alerts are analyst aids, not confirmed chains. AP and counts refer to the enriched sample. A score in $[0,1]$ is not a calibrated probability. More seeds supply neither a calibration curve nor representative prevalence. Shared days and training draws remain dependence sources; paired resampling addresses the three registered canonical contrasts, not every exploratory result.
+
+\subsection{External validity and outstanding comparisons}
+The flow join matches less than one percent of test records. Comparing canonical and flow tables would mix model, source and feature protocol; the aligned authentication-only counterpart is outstanding. Only seeds 42 and 43 provide aligned gate--mean pairs. Supervised XGBoost uses additional labeled information. The selected-validation feature pilot does not establish a temporal-model ranking. The separate Kev probe predicts published annotation membership and is not comparable to temporal detection (Appendix~\ref{app:kevproxy}).
+
+One real development session and fixture replays do not meet the five-session held-out target. Engineering measurements are conditioned on their endpoints and traffic. A new site needs permission to collect, reviewed feature mappings, disjoint evaluation sessions and independently adjudicated positive and benign activity.
+
+\subsection{Conclusions}
+The canonical result identifies a descriptive no-edge AP and workload advantage but does not resolve any prespecified component contrast under family-wise uncertainty. The historical benchmark separates a GRU AP lead from a base-TGN F1 lead, with marked seed instability. A learned flow gate's advantage reverses across two seeds. The fixed rarity blend gains a little on shared validation, while the TGN--XGBoost blend loses to XGBoost on retrospective test. Neither blend ran in the prototype. The analyst interface provides traceable review of archived threshold crossings, not adjudicated incident outcomes. Prospective evaluation needs frozen candidates, independent sessions and independent labels.

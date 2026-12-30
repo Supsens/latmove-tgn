@@ -1,0 +1,36 @@
+dataset:
+  auth_path: data\fixtures\auth_small.txt
+  name: fixture
+  processed_dir: data\processed\fixture
+  redteam_path: data\fixtures\redteam_small.txt
+  scenario_path: data\scenarios\controlled_auth.csv
+experiment:
+  ablations: []
+  alert_budgets_per_million:
+  - 100000
+  bootstrap_samples: 200
+  device: cpu
+  max_epochs: 5
+  models:
+  - tgn_attn
+  patience: 2
+  seeds:
+  - 42
+  - 43
+  - 44
+feature_version: causal-case-control-v3
+path:
+  beam_width: 10
+  edge_threshold: 0.6
+  max_gap_seconds: 30
+  max_hops: 5
+  min_hops: 2
+split:
+  train_end: 15
+  validation_end: 20
+subset:
+  benign_stride: 1
+  end_time_seconds: 41
+  max_test_events: 1000
+  max_train_events: 1000
+  max_validation_events: 1000

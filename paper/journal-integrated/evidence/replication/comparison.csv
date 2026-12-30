@@ -1,0 +1,13 @@
+routes,pace,arm,references,reviews,hits,routes_reviewed
+confirm,primary,all-occurrences,384,60,19,52
+confirm,primary,calibrated,384,60,18,60
+confirm,primary,native,384,60,10,60
+confirm,slow,all-occurrences,384,60,21,51
+confirm,slow,calibrated,384,60,21,60
+confirm,slow,native,384,60,8,60
+primary,primary,all-occurrences,384,60,30,49
+primary,primary,calibrated,384,60,27,60
+primary,primary,native,384,60,13,60
+primary,slow,all-occurrences,384,60,26,44
+primary,slow,calibrated,384,60,25,60
+primary,slow,native,384,60,9,60

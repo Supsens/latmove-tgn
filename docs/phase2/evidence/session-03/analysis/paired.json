@@ -1,0 +1,71 @@
+[
+  {
+    "model_a": "tgn_no_memory",
+    "model_b": "tgn",
+    "mean_ap_difference": -0.0007080458760836087,
+    "ci95": [
+      -0.010925548968283632,
+      0.0007686645240537424
+    ],
+    "familywise_ci95": [
+      -0.01932252000280042,
+      0.000959112359312925
+    ],
+    "family_size": 3,
+    "replicates": 2000,
+    "requested_replicates": 2000,
+    "no_positive_replicates": 0,
+    "block_seconds": 86400,
+    "temporal_block_count": 9,
+    "seed_count": 5,
+    "bootstrap_seed": 20261106,
+    "method": "paired temporal-block and training-seed percentile bootstrap",
+    "multiplicity": "Bonferroni-adjusted percentile bounds; approximate bootstrap coverage"
+  },
+  {
+    "model_a": "tgn_no_time",
+    "model_b": "tgn",
+    "mean_ap_difference": 0.004759158213309995,
+    "ci95": [
+      -0.00581893962077839,
+      0.017181822722320765
+    ],
+    "familywise_ci95": [
+      -0.013130047959870154,
+      0.020974380064196062
+    ],
+    "family_size": 3,
+    "replicates": 2000,
+    "requested_replicates": 2000,
+    "no_positive_replicates": 0,
+    "block_seconds": 86400,
+    "temporal_block_count": 9,
+    "seed_count": 5,
+    "bootstrap_seed": 20261106,
+    "method": "paired temporal-block and training-seed percentile bootstrap",
+    "multiplicity": "Bonferroni-adjusted percentile bounds; approximate bootstrap coverage"
+  },
+  {
+    "model_a": "tgn_no_edge_features",
+    "model_b": "tgn",
+    "mean_ap_difference": 0.01711756957338201,
+    "ci95": [
+      0.0005728445895372971,
+      0.05426642243875002
+    ],
+    "familywise_ci95": [
+      -0.0022683535962454092,
+      0.0633757572386433
+    ],
+    "family_size": 3,
+    "replicates": 2000,
+    "requested_replicates": 2000,
+    "no_positive_replicates": 0,
+    "block_seconds": 86400,
+    "temporal_block_count": 9,
+    "seed_count": 5,
+    "bootstrap_seed": 20261106,
+    "method": "paired temporal-block and training-seed percentile bootstrap",
+    "multiplicity": "Bonferroni-adjusted percentile bounds; approximate bootstrap coverage"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "state": "failed",
+  "started_at": 1794373683.893129,
+  "finished_at": 1794373685.8121386,
+  "returncode": 1,
+  "command": [
+    "/opt/phase2/venv/bin/python",
+    "-m",
+    "cloud.phase2.export_bundle",
+    "/opt/phase2/runtime/trained",
+    "/opt/phase2/runtime/prepared",
+    "/opt/phase2/evidence/trained-bundle",
+    "--warm-up-events",
+    "1000"
+  ]
+}

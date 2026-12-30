@@ -1,0 +1,9 @@
+hidden_dim: 32
+epochs: 20
+learning_rate: 0.01
+neighbor_limit: 10
+negative_count: 1
+risk_decay_seconds: 1800.0
+risk_propagate: 0.9
+novelty_seed: 1.0
+technique_mask_probability: 0.5

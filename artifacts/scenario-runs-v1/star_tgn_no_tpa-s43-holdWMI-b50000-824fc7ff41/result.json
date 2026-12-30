@@ -1,0 +1,22 @@
+{
+  "run_id": "star_tgn_no_tpa-s43-holdWMI-b50000-824fc7ff41",
+  "model_name": "star_tgn_no_tpa",
+  "seed": 43,
+  "held_out_technique": "WMI",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.5863426923751831,
+  "test_event_count": 671,
+  "test_path_count": 30,
+  "alert_count": 29,
+  "path_count": 0,
+  "average_precision": 0.2726155981278524,
+  "precision": 0.13793103448275862,
+  "recall": 0.03508771929824561,
+  "f1": 0.05594405594405594,
+  "false_alerts_per_million": 44883.30341113106,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

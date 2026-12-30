@@ -1,0 +1,22 @@
+{
+  "conflicts": 0,
+  "delivered": 18000,
+  "duplicates": 0,
+  "event_seconds": 1800,
+  "events": 18000,
+  "hosts": 64,
+  "limits": "One local backlogged synthetic run and orderly restart using an in-process HTTP test client. Not a paced field deployment, browser-latency benchmark or attacker detection rate.",
+  "min_poll_gap_seconds": 0.5,
+  "observed_events_per_second": 428.7,
+  "os": "Windows-10-10.0.26200-SP0",
+  "pilot_module_sha256": "25efc8fa8f95f93284b113b3d4f44e103c89ca58e34c213cfd118ce9150211e6",
+  "python": "3.11.15",
+  "rejects": 0,
+  "rows_per_poll": 256,
+  "rows_seen": 18000,
+  "rule_id": "repeated-auth-failure-v1",
+  "rule_leads_after_restart": 12,
+  "source": "generated fictional aliases",
+  "unique_events_after_restart": 18000,
+  "wall_clock_seconds_to_observed_drain": 41.985
+}

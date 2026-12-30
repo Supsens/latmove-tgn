@@ -1,0 +1,961 @@
+{
+  "target": "Publisher Stage=Lateral Movement; all other nonmissing, nonsentinel stages are reference.",
+  "release_scope": "partial_10_of_14_source_files",
+  "ranking": "Event average precision descending, competition ranks; absolute AP tie tolerance 1e-12.",
+  "class_policy": "AP/AUC null for zero positives OR zero references. Flags still reported.",
+  "graph_scope": "Cold, within one capture host at a time; clock offsets undocumented. Not a reconstructed global network.",
+  "model_receipt_sha256": "0bebe3c8938ca46a3dfb962da0fbb1ee8e8b881686108b676bee57bfcdb099cc",
+  "controls_receipt_sha256": "718d6d5d29c0b426f7c570a282703dea2c2b5b0611059c1026e4aa8b3e3f539d",
+  "scoring_helper_sha256": "6442eacc0bc08a186dedfd88ca718d848bacc14ee06fb769b0ed4f605168c12f",
+  "adapter_sha256": "6a5506d34afbb66c5daddebafbddff8eb2ab1da1feb97bd12d1215662dcdc58e",
+  "readout_sha256": "156ccdc1ae856df3a67d99c21d5c30f8f1d2ec6ee3b424ca17fbf3eb24673cf8",
+  "intake_sha256": "1f1bec81d9c51d371775ef30e38ad3b6d6ceed76b1c176ea9da02c9feb0fc970",
+  "results": {
+    "all": {
+      "events": 1992,
+      "positives": 27,
+      "reference": 1965,
+      "positive_prevalence": 0.01355421686746988,
+      "unique_hosts": 17,
+      "arms": {
+        "graph": {
+          "average_precision": 0.007597115252498562,
+          "roc_auc": 0.08206578079351617,
+          "flagged": 259,
+          "flagged_positive": 0,
+          "flagged_reference": 259,
+          "best_positive_rank_low": 1724,
+          "best_positive_rank_high": 1724,
+          "competition_rank_by_ap": 5
+        },
+        "neural_no_graph": {
+          "average_precision": 0.013367619170044172,
+          "roc_auc": 0.1234944868532655,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1706,
+          "best_positive_rank_high": 1709,
+          "competition_rank_by_ap": 1
+        },
+        "logistic": {
+          "average_precision": 0.013199762324163502,
+          "roc_auc": 0.11024408632551125,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1706,
+          "best_positive_rank_high": 1744,
+          "competition_rank_by_ap": 2
+        },
+        "xgb_current": {
+          "average_precision": 0.011899189464766416,
+          "roc_auc": 0.06080482518141548,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1706,
+          "best_positive_rank_high": 1970,
+          "competition_rank_by_ap": 3
+        },
+        "xgb_history": {
+          "average_precision": 0.010252757278678817,
+          "roc_auc": 0.18985015549901046,
+          "flagged": 213,
+          "flagged_positive": 0,
+          "flagged_reference": 213,
+          "best_positive_rank_low": 1444,
+          "best_positive_rank_high": 1445,
+          "competition_rank_by_ap": 4
+        }
+      }
+    },
+    "nonloop": {
+      "events": 1079,
+      "positives": 0,
+      "reference": 1079,
+      "positive_prevalence": 0.0,
+      "unique_hosts": 14,
+      "arms": {
+        "graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "neural_no_graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "logistic": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_current": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_history": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        }
+      }
+    },
+    "loop": {
+      "events": 22,
+      "positives": 4,
+      "reference": 18,
+      "positive_prevalence": 0.18181818181818182,
+      "unique_hosts": 2,
+      "arms": {
+        "graph": {
+          "average_precision": 0.7589285714285714,
+          "roc_auc": 0.8472222222222222,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1,
+          "best_positive_rank_high": 1,
+          "competition_rank_by_ap": 1
+        },
+        "neural_no_graph": {
+          "average_precision": 0.6079545454545454,
+          "roc_auc": 0.7361111111111112,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1,
+          "best_positive_rank_high": 4,
+          "competition_rank_by_ap": 2
+        },
+        "logistic": {
+          "average_precision": 0.6079545454545454,
+          "roc_auc": 0.7361111111111112,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1,
+          "best_positive_rank_high": 4,
+          "competition_rank_by_ap": 2
+        },
+        "xgb_current": {
+          "average_precision": 0.15795454545454546,
+          "roc_auc": 0.4027777777777778,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1,
+          "best_positive_rank_high": 20,
+          "competition_rank_by_ap": 5
+        },
+        "xgb_history": {
+          "average_precision": 0.25106837606837606,
+          "roc_auc": 0.5902777777777778,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 5,
+          "best_positive_rank_high": 6,
+          "competition_rank_by_ap": 4
+        }
+      }
+    },
+    "unequal_tokens": {
+      "events": 1970,
+      "positives": 23,
+      "reference": 1947,
+      "positive_prevalence": 0.011675126903553299,
+      "unique_hosts": 17,
+      "arms": {
+        "graph": {
+          "average_precision": 0.006534891815508084,
+          "roc_auc": 0.07268707710859518,
+          "flagged": 259,
+          "flagged_positive": 0,
+          "flagged_reference": 259,
+          "best_positive_rank_low": 1726,
+          "best_positive_rank_high": 1726,
+          "competition_rank_by_ap": 5
+        },
+        "neural_no_graph": {
+          "average_precision": 0.013188073394495414,
+          "roc_auc": 0.12018489984591679,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1706,
+          "best_positive_rank_high": 1744,
+          "competition_rank_by_ap": 1
+        },
+        "logistic": {
+          "average_precision": 0.013188073394495414,
+          "roc_auc": 0.12018489984591679,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1706,
+          "best_positive_rank_high": 1744,
+          "competition_rank_by_ap": 1
+        },
+        "xgb_current": {
+          "average_precision": 0.011675126903553299,
+          "roc_auc": 0.062146892655367214,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1706,
+          "best_positive_rank_high": 1970,
+          "competition_rank_by_ap": 3
+        },
+        "xgb_history": {
+          "average_precision": 0.009341859977469372,
+          "roc_auc": 0.17971907728724235,
+          "flagged": 213,
+          "flagged_positive": 0,
+          "flagged_reference": 213,
+          "best_positive_rank_low": 1496,
+          "best_positive_rank_high": 1496,
+          "competition_rank_by_ap": 4
+        }
+      }
+    },
+    "source_kind_unresolved": {
+      "events": 891,
+      "positives": 23,
+      "reference": 868,
+      "positive_prevalence": 0.025813692480359147,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": 0.015788917953129845,
+          "roc_auc": 0.16304347826086957,
+          "flagged": 259,
+          "flagged_positive": 0,
+          "flagged_reference": 259,
+          "best_positive_rank_low": 647,
+          "best_positive_rank_high": 647,
+          "competition_rank_by_ap": 5
+        },
+        "neural_no_graph": {
+          "average_precision": 0.03458646616541353,
+          "roc_auc": 0.2695852534562212,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 665,
+          "competition_rank_by_ap": 1
+        },
+        "logistic": {
+          "average_precision": 0.03458646616541353,
+          "roc_auc": 0.2695852534562212,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 665,
+          "competition_rank_by_ap": 1
+        },
+        "xgb_current": {
+          "average_precision": 0.025813692480359147,
+          "roc_auc": 0.13940092165898615,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 891,
+          "competition_rank_by_ap": 3
+        },
+        "xgb_history": {
+          "average_precision": 0.020845406571053583,
+          "roc_auc": 0.19294730514926867,
+          "flagged": 213,
+          "flagged_positive": 0,
+          "flagged_reference": 213,
+          "best_positive_rank_low": 608,
+          "best_positive_rank_high": 608,
+          "competition_rank_by_ap": 4
+        }
+      }
+    },
+    "SSH": {
+      "events": 1083,
+      "positives": 3,
+      "reference": 1080,
+      "positive_prevalence": 0.002770083102493075,
+      "unique_hosts": 14,
+      "arms": {
+        "graph": {
+          "average_precision": 0.001848715929608677,
+          "roc_auc": 0.000617283950617257,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1080,
+          "best_positive_rank_high": 1080,
+          "competition_rank_by_ap": 5
+        },
+        "neural_no_graph": {
+          "average_precision": 0.002770083102493075,
+          "roc_auc": 0.0004629629629629428,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1080,
+          "best_positive_rank_high": 1083,
+          "competition_rank_by_ap": 1
+        },
+        "logistic": {
+          "average_precision": 0.002770083102493075,
+          "roc_auc": 0.0004629629629629428,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1080,
+          "best_positive_rank_high": 1083,
+          "competition_rank_by_ap": 1
+        },
+        "xgb_current": {
+          "average_precision": 0.002770083102493075,
+          "roc_auc": 0.0004629629629629428,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 1080,
+          "best_positive_rank_high": 1083,
+          "competition_rank_by_ap": 1
+        },
+        "xgb_history": {
+          "average_precision": 0.0026201591611400015,
+          "roc_auc": 0.18070987654320986,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 875,
+          "best_positive_rank_high": 876,
+          "competition_rank_by_ap": 4
+        }
+      }
+    },
+    "Windows": {
+      "events": 909,
+      "positives": 24,
+      "reference": 885,
+      "positive_prevalence": 0.026402640264026403,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": 0.016280517793756718,
+          "roc_auc": 0.1731638418079096,
+          "flagged": 259,
+          "flagged_positive": 0,
+          "flagged_reference": 259,
+          "best_positive_rank_low": 647,
+          "best_positive_rank_high": 647,
+          "competition_rank_by_ap": 5
+        },
+        "neural_no_graph": {
+          "average_precision": 0.0342454734195224,
+          "roc_auc": 0.2718220338983051,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 665,
+          "competition_rank_by_ap": 1
+        },
+        "logistic": {
+          "average_precision": 0.0342454734195224,
+          "roc_auc": 0.27182203389830506,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 665,
+          "competition_rank_by_ap": 1
+        },
+        "xgb_current": {
+          "average_precision": 0.025838231971345285,
+          "roc_auc": 0.14945856873822977,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 891,
+          "competition_rank_by_ap": 3
+        },
+        "xgb_history": {
+          "average_precision": 0.02110902223558634,
+          "roc_auc": 0.20357815442561206,
+          "flagged": 213,
+          "flagged_positive": 0,
+          "flagged_reference": 213,
+          "best_positive_rank_low": 612,
+          "best_positive_rank_high": 612,
+          "competition_rank_by_ap": 4
+        }
+      }
+    },
+    "SSH-01": {
+      "events": 140,
+      "positives": 0,
+      "reference": 140,
+      "positive_prevalence": 0.0,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "neural_no_graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "logistic": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_current": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_history": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        }
+      }
+    },
+    "SSH-02": {
+      "events": 191,
+      "positives": 0,
+      "reference": 191,
+      "positive_prevalence": 0.0,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "neural_no_graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "logistic": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_current": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_history": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        }
+      }
+    },
+    "SSH-03": {
+      "events": 205,
+      "positives": 0,
+      "reference": 205,
+      "positive_prevalence": 0.0,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "neural_no_graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "logistic": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_current": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_history": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        }
+      }
+    },
+    "SSH-04": {
+      "events": 123,
+      "positives": 0,
+      "reference": 123,
+      "positive_prevalence": 0.0,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "neural_no_graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "logistic": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_current": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_history": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        }
+      }
+    },
+    "SSH-05": {
+      "events": 144,
+      "positives": 0,
+      "reference": 144,
+      "positive_prevalence": 0.0,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "neural_no_graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "logistic": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_current": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_history": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        }
+      }
+    },
+    "SSH-06": {
+      "events": 77,
+      "positives": 0,
+      "reference": 77,
+      "positive_prevalence": 0.0,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "neural_no_graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "logistic": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_current": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_history": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        }
+      }
+    },
+    "SSH-07": {
+      "events": 96,
+      "positives": 0,
+      "reference": 96,
+      "positive_prevalence": 0.0,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "neural_no_graph": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "logistic": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_current": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        },
+        "xgb_history": {
+          "average_precision": null,
+          "roc_auc": null,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": null,
+          "best_positive_rank_high": null,
+          "competition_rank_by_ap": null
+        }
+      }
+    },
+    "SSH-08": {
+      "events": 107,
+      "positives": 3,
+      "reference": 104,
+      "positive_prevalence": 0.028037383177570093,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": 0.01890012894685792,
+          "roc_auc": 0.0064102564102563875,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 104,
+          "best_positive_rank_high": 104,
+          "competition_rank_by_ap": 5
+        },
+        "neural_no_graph": {
+          "average_precision": 0.028037383177570093,
+          "roc_auc": 0.004807692307692291,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 104,
+          "best_positive_rank_high": 107,
+          "competition_rank_by_ap": 1
+        },
+        "logistic": {
+          "average_precision": 0.028037383177570093,
+          "roc_auc": 0.004807692307692291,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 104,
+          "best_positive_rank_high": 107,
+          "competition_rank_by_ap": 1
+        },
+        "xgb_current": {
+          "average_precision": 0.028037383177570093,
+          "roc_auc": 0.004807692307692291,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 104,
+          "best_positive_rank_high": 107,
+          "competition_rank_by_ap": 1
+        },
+        "xgb_history": {
+          "average_precision": 0.023710792131844766,
+          "roc_auc": 0.0849358974358974,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 94,
+          "best_positive_rank_high": 95,
+          "competition_rank_by_ap": 4
+        }
+      }
+    },
+    "Windows-12": {
+      "events": 909,
+      "positives": 24,
+      "reference": 885,
+      "positive_prevalence": 0.026402640264026403,
+      "unique_hosts": 3,
+      "arms": {
+        "graph": {
+          "average_precision": 0.016280517793756718,
+          "roc_auc": 0.1731638418079096,
+          "flagged": 259,
+          "flagged_positive": 0,
+          "flagged_reference": 259,
+          "best_positive_rank_low": 647,
+          "best_positive_rank_high": 647,
+          "competition_rank_by_ap": 5
+        },
+        "neural_no_graph": {
+          "average_precision": 0.0342454734195224,
+          "roc_auc": 0.2718220338983051,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 665,
+          "competition_rank_by_ap": 1
+        },
+        "logistic": {
+          "average_precision": 0.0342454734195224,
+          "roc_auc": 0.27182203389830506,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 665,
+          "competition_rank_by_ap": 1
+        },
+        "xgb_current": {
+          "average_precision": 0.025838231971345285,
+          "roc_auc": 0.14945856873822977,
+          "flagged": 0,
+          "flagged_positive": 0,
+          "flagged_reference": 0,
+          "best_positive_rank_low": 627,
+          "best_positive_rank_high": 891,
+          "competition_rank_by_ap": 3
+        },
+        "xgb_history": {
+          "average_precision": 0.02110902223558634,
+          "roc_auc": 0.20357815442561206,
+          "flagged": 213,
+          "flagged_positive": 0,
+          "flagged_reference": 213,
+          "best_positive_rank_low": 612,
+          "best_positive_rank_high": 612,
+          "competition_rank_by_ap": 4
+        }
+      }
+    }
+  },
+  "private_predictions_sha256": "4031fd1281b1d2f13cce05fd6fe74fed7b7254eb1b486184bb93e51626da1faf",
+  "score_ledger_sha256": "85ec204691293b054c4bc64345040ce9515cab84d10ac7b2db8bbd9ab75e4dd7"
+}

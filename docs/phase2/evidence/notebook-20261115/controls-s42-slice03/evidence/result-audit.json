@@ -1,0 +1,72 @@
+{
+  "verified_runs": [
+    {
+      "run_id": "tgn-s42",
+      "model": "tgn",
+      "seed": 42,
+      "complete_sha256": "8ac3115675b6174926705d34e363bbd1529e07768ecc6916e8643f9f1ca557b6",
+      "tp": 0,
+      "fp": 776,
+      "fn": 50,
+      "tn": 249224,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.0018706191257306611,
+      "false_alerts_per_million": 3104.0,
+      "detection_delay_seconds": null
+    },
+    {
+      "run_id": "xgboost_supervised-s42",
+      "model": "xgboost_supervised",
+      "seed": 42,
+      "complete_sha256": "6fd3af7234a240d4efeb832886dd29d0fcd1639635f9ee894eef3744ec4dfd9f",
+      "tp": 37,
+      "fp": 115,
+      "fn": 13,
+      "tn": 249885,
+      "precision": 0.24342105263157895,
+      "recall": 0.74,
+      "f1": 0.36633663366336633,
+      "average_precision": 0.6316677708218162,
+      "false_alerts_per_million": 460.0,
+      "detection_delay_seconds": 30.0
+    },
+    {
+      "run_id": "rarity-s42",
+      "model": "rarity",
+      "seed": 42,
+      "complete_sha256": "68e289b1a47853ec81c8c28144809cd9cd7831c071aea7be58448f3e2e07bfb4",
+      "tp": 0,
+      "fp": 0,
+      "fn": 50,
+      "tn": 250000,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.00030934036611196503,
+      "false_alerts_per_million": 0.0,
+      "detection_delay_seconds": null
+    },
+    {
+      "run_id": "isolation_forest-s42",
+      "model": "isolation_forest",
+      "seed": 42,
+      "complete_sha256": "9c082a74d0104d85543fce1075e2eaeb93a0f58b3809ff2bd1bad908f7f9f452",
+      "tp": 0,
+      "fp": 55,
+      "fn": 50,
+      "tn": 249945,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.001503509640064301,
+      "false_alerts_per_million": 220.0,
+      "detection_delay_seconds": null
+    }
+  ],
+  "complete_count": 4,
+  "expected_count": 4,
+  "pending": [],
+  "scope": "descriptive flow evidence; five-seed paired inference remains pending"
+}

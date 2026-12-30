@@ -1,0 +1,3 @@
+# Limitations
+
+LANL has sparse event-level red-team labels from one simulated intrusion and no attack-family ground truth. LANL has no complete path truth; `paths.json` contains unvalidated reconstructed alert sequences for exploratory inspection, not measured path recovery. The production experiment matrix does not run the controlled scenario; its code and fixtures remain optional standalone protocol assets. The enriched case-control subset is not prevalence-preserving, label-0 events are not confirmed benign, and published label keys unmatched among eligible `LogOn` rows in the fixed horizon or matching multiple rows are excluded with reconciliation counts in `dataset_statistics.csv`. Runtime is device-specific, and anomaly scores do not guarantee zero-day detection.

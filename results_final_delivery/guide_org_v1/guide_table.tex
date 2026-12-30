@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\hline
+Model & AP & AUROC & Macro AP & Comp. P & Comp. R \\
+\hline
+Logistic regression & 0.3196 & 0.6544 & 0.5522 & 0.2581 & 0.2529 \\
+Static neural & 0.2997 & 0.6554 & 0.5649 & 0.2553 & 0.2502 \\
+Static XGBoost & 0.2914 & 0.6299 & 0.5514 & 0.2527 & 0.2477 \\
+Temporal graph neural & 0.2846 & 0.6590 & 0.5595 & 0.2534 & 0.2483 \\
+History XGBoost & 0.2832 & 0.6445 & 0.5442 & 0.2540 & 0.2490 \\
+\hline
+\end{tabular}
+\caption{GUIDE retrospective triage on 45,393 labeled held-out incidents in 614 organizations. Macro AP weights equally the organizations with both classes. Competitive precision (P) and recall (R) use organization--UTC shifts with more than five candidates. This is incident triage, not path reconstruction.}
+\label{tab:guide-org-v1}
+\end{table}

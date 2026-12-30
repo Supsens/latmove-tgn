@@ -1,0 +1,48 @@
+\unitpage{Analyst prototype workflow}
+\section{Reviewing archived authentication alerts}\label{sec:analyst}
+
+The local analyst workbench opens one archived base-TGN seed-42 run rather
+than taking alerts from the synthetic computer-lab feed. The designated run,
+\texttt{tgn-s42-b1000-64ec36fb7d}, applies its inclusive, validation-selected
+threshold of \AnalystThreshold{} unchanged to 100,700 test events. Seven cross it;
+none is among the 700 events with a published positive label. The result is a
+workload example for the review interface, not a successful detection example.
+
+\tcap{tab:analystcounts}{Label status versus threshold outcome in the designated historical run.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Published annotation status & Crossed & Below & Total \\
+\midrule
+\AnalystCounts
+\bottomrule
+\end{tabularx}}%
+
+The annotations do not establish that the seven unmatched crossings are benign,
+or that unmatched below-threshold records are true negatives. Test recall
+against published positives is zero at this threshold. The workbench does not
+write back labels, alter thresholds, train a model, or trigger a response.
+
+\tcap{tab:analyststeps}{Illustrated review sequence and the boundary on each step.}
+{\small\begin{tabularx}{\linewidth}{@{}P{.21\linewidth}YY@{}}
+\toprule
+Step & What an analyst inspects or records & Interpretation boundary \\
+\midrule
+Open the case & An event identity, observed timestamp, directed host pair,
+score and inclusive threshold; then the recorded run identity. & A threshold
+crossing is a triage cue, not an incident. \\
+Inspect context & Recorded authentication outcome and linked archived event
+context: pair count, recency, connectivity, and failure context. & The eleven
+values come from v2 context; the scoring manifest declares v3. They are neither
+the exact scorer inputs nor feature attributions. \\
+Record follow-up & Leave a note with supporting evidence and set a disposition,
+such as in review, close as benign or escalate for follow-up. & Dispositions are
+local analyst judgments; they neither adjudicate the benchmark nor act on hosts. \\
+\bottomrule
+\end{tabularx}}%
+
+\vspace{3pt} The archived run, score stream and alert stream remain immutable.
+Notes and dispositions are kept in a separate local SQLite review journal. This workflow illustrates
+how a reviewer could corroborate an event with approved telemetry. It is not a
+user study, a confirmed benign or malicious finding, a SOC deployment, or a
+measurement of triage time or detection efficacy. No experimental rank-fused
+model is served in the workbench.

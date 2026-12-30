@@ -1,0 +1,18 @@
+[
+  {
+    "path_id": "path-6b9bdef94bbd9ed5",
+    "event_ids": [
+      "4385",
+      "4391",
+      "4393"
+    ],
+    "nodes": [
+      "WS-052",
+      "WS-080",
+      "SRV-05",
+      "WS-020"
+    ],
+    "score": 0.6521766220260455,
+    "aggregation": "geometric_mean"
+  }
+]

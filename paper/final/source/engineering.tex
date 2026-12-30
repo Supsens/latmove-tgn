@@ -1,0 +1,29 @@
+\section{Streaming integration, workload and recovery}\label{sec:engresults}
+\textbf{Export parity.} The frozen base-TGN engineering bundle was checked on 4,458 training events in 4,387 timestamp groups. Feature reconstruction error was 0 and maximum score error was $1.19\times10^{-7}$ against a declared $10^{-6}$ float32 tolerance. The check read no labels and did not update learned weights. Bundle parity verifies that the same feature and score calculations can be reproduced; it does not verify useful detection on new domains.
+
+\textbf{Real development events.} One isolated Wazuh 4.9.2 deployment enrolled three endpoint agents and collected five authorized authentication events. The exercise included ordinary login, benign administration, a failed-password control and multi-host account use. A versioned adapter passed these events into the scorer and decisions reached the reader interface. No scenario annotation entered the scored records. All five decisions were in warm-up. This was a development integration exercise, not an independent efficacy evaluation.
+
+\begin{table}[!htbp]
+\tcap{tab:workloads}{Two separately attributed generated-load measurements: 18,000 events over 30 minutes, paced at 10/s, with 17,000 post-warm-up scoring and SSE observations per run.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Measure & Historical cloud worker & Kaggle notebook \\
+\midrule
+Events scored / final backlog & 18,000 / 0 & 18,000 / 0 \\
+Scoring p50 / p95 / p99 (ms) & .44 / .60 / .97 & 1.11 / 1.28 / 2.12 \\
+Scoring maximum (ms) & 2.31 & 3.52 \\
+Receive-to-SSE p50 / p95 / p99 (s) & 2.365 / 2.615 / 2.677 & 2.461 / 2.991 / 3.306 \\
+Receive-to-SSE maximum (s) & 4.782 & 5.992 \\
+HTTP ingest p95 (ms) & 29.7 & 193.7 \\
+Mean backlog, first / second half & 21.06 / 21.18 & 21.16 / 22.03 \\
+Peak resident set (MiB) & 412.5 & 363.4 \\
+Restart score absolute error & 0 & 0 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Both generated-load runs pass the p95 scoring (250 ms) and receive-to-SSE (5 s) targets, with no extra transition on duplicate delivery. The Kaggle maximum exceeds five seconds. SSE receipt is not browser rendering; the deliberate event-time buffer contributes to message delay. These measurements use eight reported logical CPUs in the historical environment and four in the notebook and should not be read as a hardware-normalized speed advantage or a production capacity measurement.
+
+\textbf{Windows CPU and first render.} A loopback replay of the fixture produces five exact hosted scores (maximum error 0) and the same alert on event 5. Restart and duplicate redelivery preserve decisions, alerts and the state epoch. In a separate 100-event benign load at 10/s, p95 feature-plus-score is 2.385 ms and p95 server receipt to the first browser DOM row is 3.584 s. The two-second allowance is active; all records are within warm-up. Unlike the 30-minute measurements, this endpoint includes a browser row update. It is a short engineering check, not a production performance or detection result.
+
+A separate, earlier Windows demonstration ran 1,160 synthetic routine authentications over 16 simulated hosts. Only 160 events fell after the 1,000-event warm-up and none of those crossed the frozen threshold. No endpoint was contacted and there were no labeled attacks. This is a model-backed interface exercise, not the external publisher simulation (Section~\ref{sec:external}) or the current Tracepoint case workspace.

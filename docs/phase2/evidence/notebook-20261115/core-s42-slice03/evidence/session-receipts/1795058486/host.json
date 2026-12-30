@@ -1,0 +1,13 @@
+{
+  "provider": "kaggle",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "ram_bytes": 33658159104,
+  "free_disk_bytes": 2700001046528,
+  "thread_limit": 1,
+  "device": "cpu",
+  "work_deadline_unix": 1795068386.8609412,
+  "outer_minutes": 180,
+  "export_reserve_seconds": 900
+}

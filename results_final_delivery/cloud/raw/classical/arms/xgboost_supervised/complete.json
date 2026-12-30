@@ -1,0 +1,8 @@
+{
+  "arm": "xgboost_supervised",
+  "manifest_sha256": "27009b44137ac40d1e9b8a00c62f3569a5aeb856ed2ea27e1d2c51009ffc5ece",
+  "sha256": {
+    "validation_predictions.parquet": "a92ac2d07c451ab0c99584e91479d6adbf80963e39cf03ef2c2c829377760280",
+    "test_predictions.parquet": "413f1a0512aa595438135d3456b706fbb1aaead8fd16d8906349c3757b09101f"
+  }
+}

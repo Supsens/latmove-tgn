@@ -1,0 +1,9 @@
+{
+  "scope": "byte integrity of online reports; no local model or statistical execution",
+  "source_manifest_sha256": "77a2838aaa3f931bae363d64c67f5142e7d29a84407fd31be4b48586592ce682",
+  "verified_files": 1,
+  "files": {
+    "stream-viewer.html": "c5d7a1663a71dd0bea6825df76987fbedff2e6c6e0ad8f1bbb86f70847ddeb0d",
+    "viewer-receipt.json": "77a2838aaa3f931bae363d64c67f5142e7d29a84407fd31be4b48586592ce682"
+  }
+}

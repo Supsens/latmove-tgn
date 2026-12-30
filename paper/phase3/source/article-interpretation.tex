@@ -1,0 +1,27 @@
+\section{What to change when the path is absent}\label{sec:interpretation}
+An investigation system has several chances to lose a route. The incident reference may include a transition whose sensor does not report an admissible observation. All hops may exist but not in a compatible order. A bounded search can discard a viable predecessor before building the full route. Deduplication may retain a different evidence sequence for the same host route. Finally, a fixed review budget can leave the best remaining representation unread. We use this order to diagnose unobserved versus unreviewed evidence; the last category is the only one a larger review budget can address without changing the detector.
+
+\begin{table}[!htbp]
+\tcap{tab:decisionaudit}{Auditable diagnosis by failure stage. The illustrated diagnostics use different reference grades; none implies that an unseen live incident was detectable.}
+{\small\begin{tabularx}{\linewidth}{@{}P{.23\linewidth}YY@{}}
+\toprule
+First failed stage & Distinguishing check & What the system can report \\
+\midrule
+Admission or observation & No compatible directed observation inside an independent reference interval; check outcome, sensor scope and clock provenance. & Missing or unassigned evidence; partial route only. \\
+Generation & One compatible ordered sequence exists before the beam, but no exact sequence survives. & Finite-search loss, not a model ranking failure. \\
+Representation & The common candidate set has an exact sequence, but the arm's preferred evidence for that host route does not match it. & Alternative compatible evidence can remain without counting as a reviewed hit. \\
+Review & An exact representative is ranked but falls outside the realized case cap. & Workload-limited miss; retain the missed reference in the denominator. \\
+Adjudication & The displayed evidence gives only a host/time match or conflicting attribution. & Reviewable lead, not a confirmed login or incident. \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Route representation is not truth}
+A distinct directed host route can have many candidate evidence sequences. This multiplicity makes unconstrained evaluation misleading: a detector could produce many near-duplicate guesses about the same route and allow a later matcher to choose whichever guess agrees with a reference. The retrospective policy commits to one primary evidence sequence per host route per shift, with its rank and tie rule fixed. The one-to-one exact matcher is applied after that commitment. An alternate route can be useful during manual review but cannot earn additional primary hits. The synthetic prefix result tests whether changing the score channels changes the committed evidence, not whether a human reader could have found the right alternative manually.
+
+A network trace also cannot define a reference by itself merely because its directed edges look convincing. The positive denominator comes from completed operator or simulator references; it is not the number of paths the program happens to draw. End-to-end recall uses that denominator. Given ordered observability, conditional recall can instead use only truly observable completed references. Restricting a denominator after looking at model outputs would inflate apparent performance, so eligibility and matching have to remain independent of scores; unknown cases and sensor gaps are reported separately. The published artifacts retain unobservable and unmatched outcomes without imposing a benign or attack label.
+
+\subsection{Product default and stop condition}
+A prospective decision would have to be made before the remaining shift's inputs arrive. Retrospective top-$k$ ranking uses the entire shift and is therefore a capacity comparison after the fact. Replacing it with a live implementation requires a validated policy for when to emit, whether to revise a case, how to reserve capacity for later evidence and how to report a silent or stale source. A zero-review shift with unresolved sensor coverage is not proof of safety. A known cutoff may leave a queue empty even on a labeled positive cohort, as the frozen comparisons show. Performance should be evaluated at the realized workload, not just an intended cutoff.
+
+In this revision, the defensible product action is to expose candidate evidence and gaps, preserve the route's provenance, and leave confirmation to the analyst. The external case and matched synthetic tests do not justify promoting a learned path head to operational alerts. Before pilot efficacy testing, confirm authorized data access, fix eligible cohorts, deploy a pinned replayable policy, and independently adjudicate both candidates and some non-reviewed activity. Only then can an observed false-alert estimate and a paired comparison at a time-bounded workload be interpreted for that site.

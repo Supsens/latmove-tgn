@@ -1,0 +1,19 @@
+{
+  "schema": "tracepoint-phase3-paper-build/1",
+  "revision_build_date": "2026-11-25",
+  "draft": false,
+  "pages": 44,
+  "main_article_pages": 16,
+  "sha256": {
+    "Tracepoint-Paper.pdf": "d62bbf93584a29cfbb3c8691574f24ba3bfb4c539450f26a4fc67ef3b7ad772c",
+    "Tracepoint-LaTeX-Source.zip": "3061889719601cca0f2b29cc71a38cefc69a0c2f72e6aed762d2d3d18b74b340"
+  },
+  "source_date_epoch": 1795608000,
+  "evidence_index_sha256": "d9fbdba4a0caf83b8adb3f986f518d50b00afb68cc10d98969658e573f626656",
+  "checks": [
+    "standalone ZIP extraction",
+    "aggregate originals and table regeneration",
+    "BibTeX and three pdfLaTeX passes",
+    "reference warnings and PDF text bounds"
+  ]
+}

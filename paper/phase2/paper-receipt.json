@@ -1,0 +1,18 @@
+{
+  "provider": "kaggle",
+  "status": "passed",
+  "kernel": "supsen/latmove-paper-20261124",
+  "evidence_directory": "docs/phase2/evidence/notebook-20261115/paper-seed42-complete",
+  "hosted_receipt_sha256": "c14d0d88a3a8543c2d2f5080c8ba64ff142e27a7bf4b9012f299de328d1b304f",
+  "artifact_hashes": {
+    "main.pdf": "6e1724e3528401c0e519ea6c73e9b696fcd6f9cb54c2d87336e78ec8e2b7c9e6",
+    "main.tex": "02abee0a41b5df83b6c88f4224c341ddbcfe6161584319655060ea2e7096982f",
+    "notebook-results.tex": "3bc2a9971f260a7dcc9ac07bca93d9ee1790e9f60f9445abe450f2c353959f79",
+    "canonical-results.tex": "fd1a2664379e244d04d3abb04bbbfdbf6d9bfd5220b4e5692902698adcb122e6",
+    "references.bib": "ddddb09207daec161689724291dddd2bcb99a461bb3e0fb39857456fee8f6500",
+    "flow-comparison.tex": "4821fa328017d7dcb7a513f3f3db152fa5fa672f7e3c05af7f19c1793fabc0ff"
+  },
+  "preceding_pdf_sha256": "90a3e9fccfa621bf6bf264339d5287948dd82c2ea023a186bac7c08c640d85aa",
+  "preceding_release": "paper/phase2/releases/previous-90a3e9fccfa6",
+  "scope": "staged manuscript with audited seed-42 flow comparison and separately attributed engineering evidence; five-seed and held-out efficacy pending"
+}

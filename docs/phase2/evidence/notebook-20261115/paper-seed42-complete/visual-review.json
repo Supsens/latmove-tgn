@@ -1,0 +1,20 @@
+{
+  "reviewed_date": "2026-11-24",
+  "kernel": "supsen/latmove-paper-20261124/1",
+  "render_provider": "kaggle",
+  "status": "pass for staged release",
+  "pdf_sha256": "6e1724e3528401c0e519ea6c73e9b696fcd6f9cb54c2d87336e78ec8e2b7c9e6",
+  "pages_reviewed": [1, 2, 3, 4, 5],
+  "checks": [
+    "All five original online-rendered page images opened and visually inspected",
+    "No clipping, overlap, missing glyphs or unreadable table cells observed",
+    "Complete eleven-method flow table includes the base-TGN control and supervised XGBoost",
+    "Thirty-three budget rows and pending five-seed uncertainty are stated in the text",
+    "Historical and Kaggle streaming measurements retain their provider attribution",
+    "Final compilation has no overfull boxes or unresolved references/citations"
+  ],
+  "notes": [
+    "Font fallback warnings and a sparse final page are accepted for this staged manuscript",
+    "Publication uses the verified hosted PDF; no local compilation or rendering"
+  ]
+}

@@ -1,0 +1,6 @@
+{"event_id":"e01","timestamp":80,"source_host":"desk-12","destination_host":"relay-3","authentication_type":"Kerberos","logon_type":"Network","success":true,"source_user":"ops@example"}
+{"event_id":"e02","timestamp":90,"source_host":"desk-17","destination_host":"relay-3","authentication_type":"Kerberos","logon_type":"Network","success":true,"source_user":"?"}
+{"event_id":"e03","timestamp":90,"source_host":"desk-20","destination_host":"relay-3","authentication_type":"NTLM","logon_type":"Network","success":true,"source_user":null}
+{"event_id":"e04","timestamp":130,"source_host":"relay-3","destination_host":"share-1","authentication_type":"Kerberos","logon_type":"Network","success":true,"source_user":"EXAMPLE\\ops"}
+{"event_id":"e05","timestamp":140,"source_host":"share-1","destination_host":"files-4","authentication_type":"Kerberos","logon_type":"Network","success":true,"source_user":"ops@example"}
+{"event_id":"e06","timestamp":28900,"source_host":"files-4","destination_host":"desk-12","authentication_type":"Kerberos","logon_type":"Network","success":true}

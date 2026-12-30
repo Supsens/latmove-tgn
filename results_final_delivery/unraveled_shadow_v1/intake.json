@@ -1,0 +1,294 @@
+{
+  "source": "https://gitlab.com/asu22/unraveled",
+  "commit": "d2ea90055d82fa448ab20588a13e3ec8bfd74816",
+  "release_scope": "partial_10_of_14_source_files",
+  "all_files_initially_git_verified": true,
+  "full_inventory_files": 14,
+  "included_files": 10,
+  "included_capture_hosts": 9,
+  "excluded_capture_hosts": [
+    {
+      "cohort": "Windows-09",
+      "status": "not_evaluated_inline_annotation_requires_reprocessing",
+      "files": [
+        {
+          "path": "data/host-logs/windows/10_1_1_15-windows-securityevents_labeled.csv",
+          "git_blob": "5d59d80b0c004d7eee83df18b781477d03e68516",
+          "sha256": "d5c866caf66dbbf969db59723b467e422c7fdba86cefce087b01af8048506ad5",
+          "byte_count": 27365132,
+          "csv_records": 24946,
+          "windows_login_id_counts": {
+            "4624": 7570,
+            "4625": 407
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "Windows-10",
+      "status": "not_evaluated_inline_annotation_requires_reprocessing",
+      "files": [
+        {
+          "path": "data/host-logs/windows/10_1_2_21-windows-securityevents-ansible_labeled.csv",
+          "git_blob": "f8fa5b5bc54ff14ca4d6a819109b3d446a9b77d5",
+          "sha256": "03c78a57452090b500c07d76c96c9fc96dd0a76973cf9611302a68654395e17c",
+          "byte_count": 20980618,
+          "csv_records": 19116,
+          "windows_login_id_counts": {
+            "4624": 5975,
+            "4625": 87
+          }
+        },
+        {
+          "path": "data/host-logs/windows/10_1_2_21-windows-securityevents-user_labeled.csv",
+          "git_blob": "b18096dae14a37eda9f7e65560c10ceccaeaed57",
+          "sha256": "2fe49fcdc12550ba6339278db5cab632669563e66e104e2dc26b0b7f72e4a36d",
+          "byte_count": 27065465,
+          "csv_records": 24708,
+          "windows_login_id_counts": {
+            "4624": 7676,
+            "4625": 166
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "Windows-11",
+      "status": "not_evaluated_inline_annotation_requires_reprocessing",
+      "files": [
+        {
+          "path": "data/host-logs/windows/10_1_2_8-windows-securityevents_labeled.csv",
+          "git_blob": "dbf901c935c6ddc868e5fd4d0d35b646d37e7729",
+          "sha256": "e771d108ec83e36a4765e2f0ae414b8115768e260e2e030b102642c09a1c2ebb",
+          "byte_count": 27760290,
+          "csv_records": 24360,
+          "windows_login_id_counts": {
+            "4624": 8222,
+            "4625": 48
+          }
+        }
+      ]
+    }
+  ],
+  "reason": "Four Windows files store publisher labels inside quoted messages. Publisher HTTP 429 blocked corrected reprocessing; scope not selected by scores.",
+  "original_full_inventory_receipt_sha256": "6114069eaf858c9fa0f9820aedba415d6c6a18ec05495ccbca95737b44a47a95",
+  "cohorts": [
+    {
+      "cohort": "SSH-01",
+      "os": "auth",
+      "events": 140,
+      "positives": 0,
+      "overlapping_duplicates_removed": 0,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/auth/10_1_1_11-auth_labeled",
+          "git_blob": "d2fc126b037ef0a9d3d7ef38a6399c7433a59bc9",
+          "sha256": "dfefae34e4d6c260a7785e11467b192af1af0756e57dbdf894dcc9379ec7afaa",
+          "byte_count": 632892,
+          "csv_records": 4579,
+          "eligible_pre_dedup": 140,
+          "eligible_positives_pre_dedup": 0,
+          "windows_login_id_counts": {}
+        }
+      ],
+      "token_unequal_positives": 0,
+      "confirmed_nonloop_positives": 0
+    },
+    {
+      "cohort": "SSH-02",
+      "os": "auth",
+      "events": 191,
+      "positives": 0,
+      "overlapping_duplicates_removed": 0,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/auth/10_1_1_12-auth_labeled",
+          "git_blob": "a41df999be57ba3d7f3e75b9a9e4cc9d8eebb3f5",
+          "sha256": "179a1d520070278785040da2ada070924d49eb98a728495587df317dfd8d0c2e",
+          "byte_count": 1649039,
+          "csv_records": 11730,
+          "eligible_pre_dedup": 191,
+          "eligible_positives_pre_dedup": 0,
+          "windows_login_id_counts": {}
+        }
+      ],
+      "token_unequal_positives": 0,
+      "confirmed_nonloop_positives": 0
+    },
+    {
+      "cohort": "SSH-03",
+      "os": "auth",
+      "events": 205,
+      "positives": 0,
+      "overlapping_duplicates_removed": 0,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/auth/10_1_1_4-auth_labeled",
+          "git_blob": "0125edafa8e4814fd4c9e6b570e2e814255e489f",
+          "sha256": "253608e3571bfc36a21211eb04700d3b31fd46960402740b272657eeb7510dda",
+          "byte_count": 1854013,
+          "csv_records": 15293,
+          "eligible_pre_dedup": 205,
+          "eligible_positives_pre_dedup": 0,
+          "windows_login_id_counts": {}
+        }
+      ],
+      "token_unequal_positives": 0,
+      "confirmed_nonloop_positives": 0
+    },
+    {
+      "cohort": "SSH-04",
+      "os": "auth",
+      "events": 123,
+      "positives": 0,
+      "overlapping_duplicates_removed": 0,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/auth/10_1_2_10-auth_labeled",
+          "git_blob": "5ac5e7edbf40d0ecec0385106c91d75f6b256610",
+          "sha256": "a7233a6cda2317648140fd03d20ba565472ca1c5077e132c65514584b4c357f5",
+          "byte_count": 2025377,
+          "csv_records": 16447,
+          "eligible_pre_dedup": 123,
+          "eligible_positives_pre_dedup": 0,
+          "windows_login_id_counts": {}
+        }
+      ],
+      "token_unequal_positives": 0,
+      "confirmed_nonloop_positives": 0
+    },
+    {
+      "cohort": "SSH-05",
+      "os": "auth",
+      "events": 144,
+      "positives": 0,
+      "overlapping_duplicates_removed": 0,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/auth/10_1_2_17-auth_labeled",
+          "git_blob": "25de7b857a1cb96a8d522b56129fd2ef4c5e069d",
+          "sha256": "b93950a8167252c5b83956e4ce80c478df17e43cb59ff91d14d843cb269b9ed3",
+          "byte_count": 647462,
+          "csv_records": 4875,
+          "eligible_pre_dedup": 144,
+          "eligible_positives_pre_dedup": 0,
+          "windows_login_id_counts": {}
+        }
+      ],
+      "token_unequal_positives": 0,
+      "confirmed_nonloop_positives": 0
+    },
+    {
+      "cohort": "SSH-06",
+      "os": "auth",
+      "events": 77,
+      "positives": 0,
+      "overlapping_duplicates_removed": 0,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/auth/10_1_3_11-auth_labeled",
+          "git_blob": "eeeac74d5d93b6df09d81c0cd6f08f3f0e05e931",
+          "sha256": "254f4095a59e9a9a42af62502eb8073fc3a787ce4f1f88345ccb28e1aa5988f5",
+          "byte_count": 1798552,
+          "csv_records": 14730,
+          "eligible_pre_dedup": 77,
+          "eligible_positives_pre_dedup": 0,
+          "windows_login_id_counts": {}
+        }
+      ],
+      "token_unequal_positives": 0,
+      "confirmed_nonloop_positives": 0
+    },
+    {
+      "cohort": "SSH-07",
+      "os": "auth",
+      "events": 96,
+      "positives": 0,
+      "overlapping_duplicates_removed": 0,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/auth/10_1_3_12-auth_labeled",
+          "git_blob": "5eb954dc30aa211e713debf97fdbf4fcd109dca7",
+          "sha256": "214354d8ce418c2bcf9496055ed8b1eac7698f37e521da91e582ea1957bd8da2",
+          "byte_count": 2058676,
+          "csv_records": 16377,
+          "eligible_pre_dedup": 96,
+          "eligible_positives_pre_dedup": 0,
+          "windows_login_id_counts": {}
+        }
+      ],
+      "token_unequal_positives": 0,
+      "confirmed_nonloop_positives": 0
+    },
+    {
+      "cohort": "SSH-08",
+      "os": "auth",
+      "events": 107,
+      "positives": 3,
+      "overlapping_duplicates_removed": 0,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/auth/10_1_3_8-auth_labeled",
+          "git_blob": "e7fdc5659c45cd4a95a6bf8cde0ba6a0ccc0ded7",
+          "sha256": "6c4a7bdda17fa617b45300433cefe052d89e31deaa63a11f1cb52a307acf4f6e",
+          "byte_count": 706206,
+          "csv_records": 5178,
+          "eligible_pre_dedup": 107,
+          "eligible_positives_pre_dedup": 3,
+          "windows_login_id_counts": {}
+        }
+      ],
+      "token_unequal_positives": 0,
+      "confirmed_nonloop_positives": 0
+    },
+    {
+      "cohort": "Windows-12",
+      "os": "windows",
+      "events": 909,
+      "positives": 24,
+      "overlapping_duplicates_removed": 888,
+      "conflicting_physical_keys_removed": 0,
+      "files": [
+        {
+          "path": "data/host-logs/windows/10_1_3_17-windows-securityevents-ansible_labeled.csv",
+          "git_blob": "fa23b9cd1277bbd140e76bc3d754174c041629d7",
+          "sha256": "77163e82a16b5cfcaacf69143a53ac35d3e755b53141ff5bf1448118371ca33b",
+          "byte_count": 27331150,
+          "csv_records": 25169,
+          "eligible_pre_dedup": 904,
+          "eligible_positives_pre_dedup": 23,
+          "windows_login_id_counts": {
+            "4624": 7245,
+            "4625": 266
+          }
+        },
+        {
+          "path": "data/host-logs/windows/10_1_3_17-windows-securityevents-user_labeled.csv",
+          "git_blob": "c92ff69d4476a534c2681b9a8995883c4a91a0f1",
+          "sha256": "e6654875e279506ce5c9345bb3544cad2b6b2715ddf4a1c06230e0b0b35f1bdc",
+          "byte_count": 27316884,
+          "csv_records": 25174,
+          "eligible_pre_dedup": 893,
+          "eligible_positives_pre_dedup": 24,
+          "windows_login_id_counts": {
+            "4624": 7239,
+            "4625": 263
+          }
+        }
+      ],
+      "token_unequal_positives": 23,
+      "confirmed_nonloop_positives": 0
+    }
+  ],
+  "normalized_parquet_sha256": "5bec762f94655882d71b2da0d901f9a0ea67307c7236f80133d8787ca47f6c43",
+  "total_events": 1992,
+  "positives": 27
+}

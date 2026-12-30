@@ -1,0 +1,15 @@
+{
+  "verified_runs": [],
+  "complete_count": 0,
+  "expected_count": 7,
+  "pending": [
+    "tgn_attn-s42",
+    "gru-s42",
+    "tgn_gru_mean-s42",
+    "star_tgn_hybrid-s42",
+    "star_tgn_hybrid_no_risk-s42",
+    "star_tgn_hybrid_no_path-s42",
+    "star_tgn_hybrid_no_sequence-s42"
+  ],
+  "scope": "descriptive flow evidence; five-seed paired inference remains pending"
+}

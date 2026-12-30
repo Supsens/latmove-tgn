@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>STAR-TGN Hybrid | Live Lateral Movement Console (Demo)</title>
+<style>
+  :root{
+    --bg:#060b14; --panel:#0c1626; --panel2:#101d31; --line:#1c2c45;
+    --ink:#e6edf7; --muted:#8fa3bd; --faint:#5c708c;
+    --cyan:#22d3ee; --teal:#2dd4bf; --amber:#f5a524; --red:#f05252;
+    --green:#34d399; --violet:#a78bfa; --blue:#4f8cff;
+    --shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(1000px 500px at 95% 0%, rgba(167,139,250,.08), transparent 55%),
+      var(--bg);
+    color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    font-size:14px; line-height:1.35;
+  }
+  .app{max-width:1680px;margin:0 auto;padding:18px 22px 28px}
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:330px}
+  .logo{
+    width:42px;height:42px;border-radius:12px;position:relative;
+    background:linear-gradient(145deg,#0e7490,#155e75 55%,#0f172a);
+    box-shadow:inset 0 0 0 1px rgba(34,211,238,.35),0 8px 24px rgba(34,211,238,.18);
+    display:grid;place-items:center;font-weight:800;font-size:18px;color:#cffafe;
+  }
+  .brand h1{font-size:19px;margin:0;letter-spacing:.2px}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+  .tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .tab{padding:8px 14px;border-radius:9px;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;border:0;background:transparent}
+  .tab.active{background:#122138;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35)}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .select{
+    background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;outline:none
+  }
+  .status-pill{
+    display:flex;align-items:center;gap:8px;background:rgba(52,211,153,.08);
+    border:1px solid rgba(52,211,153,.35);color:#a7f3d0;border-radius:999px;
+    padding:7px 13px;font-size:12px;font-weight:700
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.15);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .demo-pill{border:1px solid rgba(245,165,36,.4);background:rgba(245,165,36,.08);color:#fbd38d;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.4px}
+  /* ---------- context strip ---------- */
+  .context{display:flex;gap:18px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12.5px;margin:2px 0 14px}
+  .context b{color:#cfe0f5;font-weight:600}
+  .context .sep{width:1px;height:12px;background:var(--line)}
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px}
+  .kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 15px;box-shadow:var(--shadow)}
+  .kpi .label{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .kpi .value{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:.3px}
+  .kpi .sub{font-size:11.5px;color:var(--faint);margin-top:3px}
+  .kpi .value.cyan{color:var(--cyan)} .kpi .value.amber{color:var(--amber)}
+  .kpi .value.red{color:var(--red)} .kpi .value.green{color:var(--green)}
+  .kpi .value.violet{color:var(--violet)}
+  .kpi .spark{height:4px;border-radius:3px;background:#16263d;margin-top:10px;overflow:hidden}
+  .kpi .spark i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--blue));width:0%;transition:width .5s}
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:1.32fr 1.18fr .92fr;gap:12px;align-items:start}
+  .panel{background:linear-gradient(180deg,rgba(16,29,49,.96),rgba(12,22,38,.96));border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .panel-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);gap:10px}
+  .panel-h h2{font-size:13px;margin:0;letter-spacing:.5px;text-transform:uppercase;color:#b9cbe2}
+  .panel-h .hint{font-size:11px;color:var(--faint)}
+  .panel-b{padding:12px 14px}
+  /* ---------- feed ---------- */
+  .feed{max-height:326px;overflow:auto;scrollbar-width:thin}
+  .row{
+    display:grid;grid-template-columns:58px 1fr 74px 96px 78px;gap:8px;align-items:center;
+    padding:8px 6px;border-bottom:1px solid rgba(28,44,69,.55);font-size:12.3px;
+    cursor:pointer;border-radius:8px;transition:background .15s
+  }
+  .row:hover{background:rgba(34,211,238,.05)}
+  .row.sel{background:rgba(34,211,238,.09);box-shadow:inset 3px 0 0 var(--cyan)}
+  .row .t{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11.5px}
+  .pair{display:flex;align-items:center;gap:7px;min-width:0}
+  .pair .a{color:#dbeafe;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pair .arrow{color:var(--faint)}
+  .pair .b{color:#c7d7ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .atype{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scorebar{height:6px;background:#16263d;border-radius:4px;overflow:hidden;margin-bottom:3px}
+  .scorebar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#2dd4bf,#f5a524)}
+  .score{font-variant-numeric:tabular-nums;font-weight:700;font-size:12px}
+  .badge{font-size:10.5px;font-weight:800;letter-spacing:.4px;padding:4px 8px;border-radius:999px;text-align:center;text-transform:uppercase}
+  .badge.crit{background:rgba(240,82,82,.14);color:#fca5a5;border:1px solid rgba(240,82,82,.35)}
+  .badge.high{background:rgba(245,165,36,.13);color:#fcd34d;border:1px solid rgba(245,165,36,.32)}
+  .badge.med{background:rgba(79,140,255,.12);color:#93c5fd;border:1px solid rgba(79,140,255,.3)}
+  .badge.low{background:rgba(143,163,189,.1);color:#b6c6da;border:1px solid rgba(143,163,189,.22)}
+  .badge.ok{background:rgba(52,211,153,.12);color:#6ee7b7;border:1px solid rgba(52,211,153,.3)}
+  /* ---------- graph ---------- */
+  .graph-wrap{position:relative;background:
+    radial-gradient(700px 340px at 50% 40%, rgba(34,211,238,.06), transparent 70%),
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(28,44,69,.22) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(28,44,69,.22) 40px);
+    border-radius:10px;overflow:hidden}
+  svg{display:block;width:100%;height:auto}
+  .node-label{font:600 11px "Segoe UI",sans-serif;fill:#dbeafe}
+  .node-sub{font:500 9px "Segoe UI",sans-serif;fill:#7f93ad}
+  .edge{stroke:#2a3f5c;stroke-width:1.4;fill:none;opacity:.75}
+  .edge.active{stroke:var(--amber);stroke-width:2.6;stroke-dasharray:7 6;animation:dash 1.2s linear infinite;filter:drop-shadow(0 0 5px rgba(245,165,36,.55))}
+  .edge.critical{stroke:var(--red);stroke-width:3;stroke-dasharray:7 6;animation:dash 1s linear infinite;filter:drop-shadow(0 0 6px rgba(240,82,82,.6))}
+  @keyframes dash{to{stroke-dashoffset:-26}}
+  .node circle.node-bg{fill:#0b1524;stroke:#2c4160;stroke-width:1.6}
+  .node.risk circle.node-bg{fill:#1a1016;stroke:var(--red);stroke-width:2}
+  .node.warm circle.node-bg{fill:#1a1710;stroke:var(--amber);stroke-width:2}
+  .node.safe circle.node-bg{fill:#0b1a17;stroke:#1f6f5c;stroke-width:1.7}
+  .node .halo{fill:none;stroke:var(--cyan);stroke-width:1;opacity:0;r:19}
+  .node.active .halo{opacity:.8;animation:halo 1.8s ease-out infinite}
+  .node.active circle.node-bg{stroke:var(--amber);stroke-width:2.4}
+  @keyframes halo{0%{r:18;opacity:.65}100%{r:34;opacity:0}}
+  .graph-legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 10px;color:var(--faint);font-size:11px}
+  .lg{display:flex;align-items:center;gap:6px}
+  .lg i{width:18px;height:0;border-top:3px solid var(--amber);display:inline-block}
+  .lg i.red{border-color:var(--red)} .lg i.grey{border-color:#2a3f5c;border-top-width:2px}
+  /* ---------- evidence ---------- */
+  .evidence{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:12px}
+  .ev label{display:block;color:var(--faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+  .ev b{color:#e2ecf9;font-weight:700}
+  .bar{height:7px;background:#16263d;border-radius:4px;overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+  .reason{margin-top:8px;padding:9px 11px;border-radius:9px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.18);color:#b9d7e8;font-size:11.5px}
+  /* ---------- risk list ---------- */
+  .risk-list{display:flex;flex-direction:column;gap:9px}
+  .risk{display:grid;grid-template-columns:86px 1fr 44px;gap:9px;align-items:center;font-size:11.5px}
+  .risk .host{font-weight:700;color:#dbeafe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .risk .track{height:7px;background:#16263d;border-radius:4px;overflow:hidden}
+  .risk .track i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#f5a524,#f05252)}
+  .risk .val{text-align:right;color:#fcd34d;font-weight:700;font-variant-numeric:tabular-nums}
+  /* ---------- model bars ---------- */
+  .model-row{display:grid;grid-template-columns:116px 1fr 46px;gap:9px;align-items:center;font-size:11.4px;margin-bottom:8px}
+  .model-row .name{color:#c7d7ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .model-row .track{height:7px;background:#16263d;border-radius:4px;overflow:hidden}
+  .model-row .track i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#155e75,#22d3ee)}
+  .model-row.best .track i{background:linear-gradient(90deg,#0e7490,#2dd4bf)}
+  .model-row .val{color:#9fd8e8;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  /* ---------- bottom ---------- */
+  .bottom{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+  .timeline{position:relative;height:56px;margin-top:2px}
+  .tl-track{position:absolute;left:0;right:0;top:18px;height:8px;background:#16263d;border-radius:5px;overflow:hidden}
+  .tl-fill{height:100%;width:0%;background:linear-gradient(90deg,#155e75,#22d3ee);transition:width .25s}
+  .tl-mark{position:absolute;top:9px;width:2px;height:26px;background:rgba(240,82,82,.7)}
+  .tl-mark::after{content:"";position:absolute;top:-5px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(240,82,82,.8)}
+  .tl-label{position:absolute;top:38px;font-size:10px;color:var(--faint);transform:translateX(-50%);white-space:nowrap}
+  .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .btn{background:#13243b;border:1px solid #27405f;color:#dbeafe;border-radius:9px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{border-color:rgba(34,211,238,.55);background:#16304d}
+  .btn.primary{background:linear-gradient(180deg,#0e7490,#155e75);border-color:#22d3ee;color:#ecfeff}
+  .btn.primary:hover{background:#0e7490}
+  .control-group{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600}
+  input[type=range]{accent-color:#22d3ee;width:150px}
+  .check{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11.5px;font-weight:600}
+  .legend-note{font-size:11px;color:var(--faint);margin-top:6px}
+  .path-card{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(12,22,38,.6);margin-bottom:7px;font-size:11.5px}
+  .path-card .pid{font-weight:800;color:var(--cyan);min-width:52px}
+  .path-card .hops{color:#c7d7ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+  .path-card .meta{color:var(--faint);font-size:10.5px;min-width:78px;text-align:right}
+  .path-card.bad{border-color:rgba(240,82,82,.3);background:rgba(240,82,82,.05)}
+  .path-card.bad .pid{color:#fca5a5}
+  /* ---------- modal + auth-log explainer ---------- */
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
+  .modal.open{display:flex}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(2,6,14,.84);backdrop-filter:blur(7px)}
+  .modal-card{position:relative;z-index:1;width:min(1180px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#0d192b,#091321);border:1px solid #27405f;border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.65);padding:20px 22px 24px}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:13px}
+  .modal-kicker{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#22d3ee;text-transform:uppercase;margin-bottom:4px}
+  .modal-head h2{margin:0;font-size:22px;letter-spacing:.2px;color:#e6edf7}
+  .modal-sub{color:var(--muted);font-size:12px;line-height:1.45;margin:5px 0 0;max-width:860px}
+  .modal-close{width:36px;height:36px;border-radius:10px;border:1px solid #27405f;background:#101d31;color:#c7d7ec;font-size:23px;line-height:1;cursor:pointer;flex:none}
+  .modal-close:hover{border-color:rgba(34,211,238,.55);background:#16304d}
+  .res-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .res-tab{padding:7px 12px;border-radius:999px;border:1px solid #27405f;background:#101d31;color:#9fb3cb;font-size:11.5px;font-weight:700;cursor:pointer}
+  .res-tab:hover{color:#e6edf7;border-color:rgba(34,211,238,.4)}
+  .res-tab.active{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.6);color:#cffafe}
+  .res-section{display:none}
+  .res-section.on{display:block}
+  .res-section h3{font-size:13px;margin:12px 0 7px;color:#bae6fd;letter-spacing:.3px}
+  .res-table{width:100%;border-collapse:collapse;font-size:11.2px;margin:5px 0 9px}
+  .res-table th{background:#0f2744;color:#dbeafe;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.45px;padding:7px 8px;border:1px solid #27405f;white-space:nowrap}
+  .res-table td{padding:6px 8px;border:1px solid #1c2c45;color:#c7d7ec;vertical-align:top}
+  .res-table tr:nth-child(even) td{background:rgba(16,29,49,.55)}
+  .res-table td.num,.res-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .res-table tr.best td{background:rgba(45,212,191,.09);color:#ccfbf1;font-weight:700}
+  .res-table tr.warnrow td{color:#fca5a5}
+  .res-note{border-left:3px solid #0e7490;background:rgba(34,211,238,.06);border-radius:0 9px 9px 0;padding:8px 11px;font-size:11.5px;color:#b9d7e8;margin:9px 0 12px;line-height:1.5}
+  .res-note.warn{border-left-color:#d97706;background:rgba(245,165,36,.07);color:#fde68a}
+  .res-note.danger{border-left-color:#dc2626;background:rgba(240,82,82,.07);color:#fecaca}
+  .res-note b{color:#e6edf7}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 12px}
+  .stat{border:1px solid #27405f;border-radius:11px;background:rgba(16,29,49,.65);padding:10px 12px;min-width:0}
+  .stat .n{font-size:21px;font-weight:800;color:#22d3ee;line-height:1.1}
+  .stat .l{font-size:10.5px;color:var(--muted);line-height:1.3;margin-top:3px}
+  .src-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:10.5px;color:var(--muted);margin-top:5px}
+  .src-list code{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#93c5fd}
+  /* auth-log explainer */
+  .auth-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:13px}
+  .rawlog{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:11.3px;line-height:1.75;background:#06101d;border:1px solid #1c2c45;border-radius:11px;padding:13px 14px;overflow:auto;color:#9fb3cb}
+  .rawlog .ln{color:#3d5574;display:inline-block;width:22px;user-select:none}
+  .rawlog .tok{transition:background .35s,color .35s;border-radius:3px;padding:1px 2px}
+  .rawlog .tok.lit{background:rgba(34,211,238,.12);color:#a5f3fc}
+  .rawlog .tok.hot{background:rgba(245,165,36,.18);color:#fcd34d}
+  .parsed{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;padding:11px;border:1px solid #1c2c45;border-radius:10px;background:rgba(16,29,49,.5);transition:border-color .3s,background .3s}
+  .parsed.active{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.06)}
+  .parsed .p{font-size:10.5px;color:#5c708c;text-transform:uppercase;letter-spacing:.45px}
+  .parsed .v{font-size:12px;color:#dbeafe;font-weight:700;margin-top:2px;word-break:break-word}
+  .feature-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .feature{padding:5px 8px;border:1px solid #27405f;border-radius:999px;background:#0d1a2b;font-size:10.5px;color:#8fa3bd;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .feature.on{opacity:1;color:#cffafe;border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.07)}
+  .stage-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+  .stage-item{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:center;padding:7px 8px;border:1px solid transparent;border-radius:9px;cursor:pointer;transition:background .25s,border-color .25s}
+  .stage-item:hover{background:rgba(34,211,238,.04)}
+  .stage-item .sn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid #27405f;color:#5c708c;font-size:10px;font-weight:800}
+  .stage-item .st{font-size:12px;color:#c7d7ec;font-weight:700;line-height:1.25}
+  .stage-item .sd{font-size:10.5px;color:#5c708c;line-height:1.3}
+  .stage-item.active{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.08)}
+  .stage-item.active .sn{border-color:#22d3ee;background:#0e7490;color:#ecfeff}
+  .stage-item.active .st{color:#e6edf7}
+  .stage-item.done .sn{border-color:rgba(45,212,191,.55);color:#5eead4}
+  .stage-detail{margin-top:9px;min-height:48px;border:1px solid #1c2c45;border-radius:10px;padding:10px 12px;background:rgba(6,16,29,.55);font-size:11.3px;color:#b9d7e8;line-height:1.5}
+  .auth-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+  .am{border:1px solid #1c2c45;border-radius:9px;padding:8px 9px;background:rgba(16,29,49,.55)}
+  .am label{display:block;font-size:9.5px;color:#5c708c;text-transform:uppercase;letter-spacing:.45px;margin-bottom:3px}
+  .am b{font-size:13px;color:#dbeafe;font-variant-numeric:tabular-nums}
+  .am .track{height:5px;background:#16263d;border-radius:4px;overflow:hidden;margin-top:5px}
+  .am .track i{display:block;height:100%;width:0%;border-radius:4px;background:linear-gradient(90deg,#155e75,#22d3ee);transition:width .45s}
+  .auth-decision{margin-top:9px;border:1px solid #27405f;border-radius:10px;padding:9px 11px;background:rgba(16,29,49,.6);font-size:12px;color:#9fb3cb;min-height:38px;display:flex;align-items:center;gap:8px}
+  .auth-decision.alert{border-color:rgba(240,82,82,.6);background:rgba(240,82,82,.08);color:#fecaca}
+  .auth-decision.ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.06);color:#a7f3d0}
+  .auth-controls{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .auth-note{font-size:10.5px;color:#5c708c;margin-top:7px;line-height:1.4}
+  .modal .panel{background:rgba(12,22,38,.7);box-shadow:none}
+  @media(max-width:900px){
+    .auth-grid{grid-template-columns:1fr}
+    .stat-grid{grid-template-columns:1fr 1fr}
+    .src-list{grid-template-columns:1fr}
+  }
+  /* ---------- footer ---------- */
+  .footer{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;color:var(--faint);font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  .footer b{color:#93a9c4}
+  .warn{color:#fcd34d}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#1e3350;border-radius:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  @media(max-width:1250px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .grid{grid-template-columns:1fr 1fr}
+    .bottom{grid-template-columns:1fr}
+  }
+  @media(max-width:860px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr}
+    .brand{min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= TOP BAR ================= -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>STAR-TGN Hybrid</h1>
+        <p>Lateral Movement Evidence Console</p>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="alerts">Alerts</button>
+      <button class="tab" data-tab="paths">Paths</button>
+      <button class="tab" data-tab="models">Models</button>
+    </div>
+    <div class="top-right">
+      <select class="select" id="runSelect" aria-label="Run selector">
+        <option>star_tgn_hybrid · seed 42 · b1000</option>
+        <option>tgn_attn · seed 42 · b1000</option>
+        <option>gru · seed 42 · b1000</option>
+        <option>graphsage · seed 42 · b1000</option>
+      </select>
+      <button class="btn" id="authLogBtn" type="button">▸ Auth log</button>
+      <button class="btn primary" id="resultsBtn" type="button">All results</button>
+      <span class="demo-pill">DEMO · SIMULATED</span>
+      <span class="status-pill"><span class="dot"></span> Replay engine ready</span>
+    </div>
+  </div>
+
+  <!-- ================= CONTEXT ================= -->
+  <div class="context">
+    <span>Dataset <b>LANL authentication</b></span><span class="sep"></span>
+    <span>Protocol <b>causal temporal · train/val/test</b></span><span class="sep"></span>
+    <span>Alert budget <b>1,000 / million validation events</b></span><span class="sep"></span>
+    <span>Experts <b>TGN-attention + GRU</b></span><span class="sep"></span>
+    <span>Risk decay <b>τ = 1,800 s</b></span><span class="sep"></span>
+    <span class="warn">All values on this page are simulated for the demo.</span>
+  </div>
+
+  <!-- ================= KPI ================= -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Events scored</div>
+      <div class="value cyan" id="kpiEvents">0</div>
+      <div class="sub">of 60 demo events</div>
+      <div class="spark"><i id="sparkEvents"></i></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Alerts raised</div>
+      <div class="value amber" id="kpiAlerts">0</div>
+      <div class="sub">above current threshold</div>
+      <div class="spark"><i id="sparkAlerts"></i></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Tracked hosts</div>
+      <div class="value violet" id="kpiHosts">0</div>
+      <div class="sub">nodes with stored state</div>
+      <div class="spark"><i id="sparkHosts"></i></div>
+    </div>
+    <div class="kpi">
+      <div class="label">First-alert delay</div>
+      <div class="value red">9.4 s</div>
+      <div class="sub">first malicious edge → first alert</div>
+      <div class="spark"><i style="width:64%"></i></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Scoring latency</div>
+      <div class="value green" id="kpiLatency">12 ms</div>
+      <div class="sub">simulated per-event budget</div>
+      <div class="spark"><i style="width:22%"></i></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Best LANL AP</div>
+      <div class="value cyan">0.199</div>
+      <div class="sub">TGN no-edge · latest 3-seed package</div>
+      <div class="spark"><i style="width:20%"></i></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN GRID ================= -->
+  <div class="grid">
+
+    <!-- LIVE FEED -->
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Live authentication feed</h2>
+        <span class="hint" id="feedHint">newest first · click a row</span>
+      </div>
+      <div class="panel-b" style="padding-top:6px">
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+
+    <!-- GRAPH -->
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Suspicious path graph</h2>
+        <span class="hint">directed · time-respecting</span>
+      </div>
+      <div class="graph-wrap">
+        <svg viewBox="0 0 960 420" id="graph" role="img" aria-label="Host authentication graph">
+          <defs>
+            <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 z" fill="#2a3f5c"/>
+            </marker>
+            <marker id="arrowHot" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#f5a524"/>
+            </marker>
+            <marker id="arrowCrit" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#f05252"/>
+            </marker>
+          </defs>
+          <g id="edges"></g>
+          <g id="nodes"></g>
+        </svg>
+      </div>
+      <div class="graph-legend">
+        <span class="lg"><i></i> confirmed alert edge</span>
+        <span class="lg"><i class="red"></i> critical risk edge</span>
+        <span class="lg"><i class="grey"></i> observed context edge</span>
+        <span class="lg"><span style="width:8px;height:8px;border-radius:50%;background:#f05252;display:inline-block"></span> high host risk</span>
+      </div>
+    </div>
+
+    <!-- EVIDENCE -->
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Why this alert?</h2>
+        <span class="hint" id="evId">E-000000</span>
+      </div>
+      <div class="panel-b">
+        <div class="evidence">
+          <div class="ev"><label>Source</label><b id="evSrc">—</b></div>
+          <div class="ev"><label>Destination</label><b id="evDst">—</b></div>
+          <div class="ev"><label>Relative time</label><b id="evTime">—</b></div>
+          <div class="ev"><label>Auth type</label><b id="evType">—</b></div>
+          <div class="ev"><label>Graph expert pG</label><b id="evPg">—</b>
+            <div class="bar"><i id="evPgBar" style="width:0%"></i></div></div>
+          <div class="ev"><label>Sequence expert pS</label><b id="evPs">—</b>
+            <div class="bar"><i id="evPsBar" style="width:0%;background:linear-gradient(90deg,#2dd4bf,#22d3ee)"></i></div></div>
+          <div class="ev"><label>Learned gate a</label><b id="evGate">—</b>
+            <div class="bar"><i id="evGateBar" style="width:0%;background:linear-gradient(90deg,#a78bfa,#4f8cff)"></i></div></div>
+          <div class="ev"><label>Risk evidence</label><b id="evRisk">—</b>
+            <div class="bar"><i id="evRiskBar" style="width:0%;background:linear-gradient(90deg,#f5a524,#f05252)"></i></div></div>
+          <div class="ev"><label>Final score</label><b id="evScore" style="color:#fcd34d">—</b></div>
+          <div class="ev"><label>Threshold</label><b id="evThr">—</b></div>
+        </div>
+        <div class="reason" id="evReason">Select an event to inspect the supporting evidence. The panel shows the two expert scores, the learned gate, stored risk, and the threshold decision.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SECOND ROW ================= -->
+  <div class="bottom">
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Replay timeline</h2>
+        <span class="hint" id="clock">T+00:00:00</span>
+      </div>
+      <div class="panel-b">
+        <div class="timeline">
+          <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+          <div id="tlMarks"></div>
+        </div>
+        <div class="controls">
+          <button class="btn primary" id="playBtn">▶ Play</button>
+          <button class="btn" id="stepBtn">⏭ Step</button>
+          <button class="btn" id="resetBtn">↺ Reset</button>
+          <div class="control-group">Speed
+            <select class="select" id="speed" style="padding:6px 9px">
+              <option value="2000">0.5×</option>
+              <option value="1000" selected>1×</option>
+              <option value="500">2×</option>
+              <option value="200">5×</option>
+            </select>
+          </div>
+          <div class="control-group">Alert threshold
+            <input type="range" id="threshold" min="0.30" max="0.90" value="0.62" step="0.01">
+            <b id="thrVal" style="color:#fcd34d">0.62</b>
+          </div>
+          <label class="check"><input type="checkbox" id="alertsOnly"> alerts only</label>
+        </div>
+        <div class="legend-note">Red markers are labelled malicious events in this simulated replay. The system raises an alert when the fused score crosses the validation-selected threshold.</div>
+        <div id="pathSummary" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Risk leaderboard</h2>
+        <span class="hint">decayed host risk</span>
+      </div>
+      <div class="panel-b">
+        <div class="risk-list" id="riskList"></div>
+        <div style="border-top:1px solid var(--line);margin:13px 0 11px"></div>
+        <div class="panel-h" style="padding:0 0 9px;border:0">
+          <h2 style="font-size:11.5px">LANL mean AP · latest package</h2>
+          <span class="hint">3 seeds</span>
+        </div>
+        <div id="modelBars"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <div class="footer">
+    <span><b>Demo disclaimer:</b> simulated records, scores, and risk values. This page does not inspect live traffic and is not a production IDS.</span>
+    <span>Network flow context is <b>Phase II</b> · Paths are <b>hypotheses</b>, not confirmed compromise · No automatic response.</span>
+  </div>
+</div>
+
+<!-- ================= AUTH LOG EXPLAINER ================= -->
+<div class="modal" id="authLogModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="authLogModal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authLogTitle">
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker">How it works · one record</div>
+        <h2 id="authLogTitle">From an authentication log to an alert</h2>
+        <p class="modal-sub">A single simulated LANL-style record passes through five stages. The values match the highlighted demo event; this is an explanation, not a live feed.</p>
+      </div>
+      <button class="modal-close" type="button" data-close="authLogModal" aria-label="Close">×</button>
+    </div>
+    <div class="auth-grid">
+      <div class="panel">
+        <div class="panel-h">
+          <h2>Raw authentication record</h2>
+          <span class="hint">simulated</span>
+        </div>
+        <div class="panel-b">
+          <pre class="rawlog" id="rawLog"><span class="ln">1</span>time,user,source,destination,auth_type,logon_type,outcome
+<span class="ln">2</span><span class="tok" data-tok="time">2026-03-14T09:41:07Z</span>,<span class="tok" data-tok="user">svc_web</span>,<span class="tok" data-tok="src">EXT-01</span>,<span class="tok" data-tok="dst">WEB-01</span>,<span class="tok" data-tok="auth">Kerberos</span>,<span class="tok" data-tok="type">Logon</span>,<span class="tok" data-tok="outcome">Success</span></pre>
+          <div class="parsed" id="parsedEvent">
+            <div><div class="p">time</div><div class="v">09:41:07Z</div></div>
+            <div><div class="p">user</div><div class="v">svc_web</div></div>
+            <div><div class="p">source</div><div class="v">EXT-01</div></div>
+            <div><div class="p">destination</div><div class="v">WEB-01</div></div>
+            <div><div class="p">auth</div><div class="v">Kerberos</div></div>
+            <div><div class="p">logon</div><div class="v">Logon · Success</div></div>
+          </div>
+          <div class="feature-row" id="featureRow">
+            <span class="feature">src_out_degree 14</span>
+            <span class="feature">dst_in_degree 3</span>
+            <span class="feature">pair_seen 0</span>
+            <span class="feature">Δt_since_pair 864s</span>
+            <span class="feature">auth Kerberos</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h">
+          <h2>Pipeline</h2>
+          <span class="hint" id="authStageCount">1 / 5</span>
+        </div>
+        <div class="panel-b">
+          <div class="stage-list" id="stageList">
+            <div class="stage-item" data-stage="0">
+              <div class="sn">01</div>
+              <div><div class="st">Ingest</div><div class="sd">Raw CSV record arrives</div></div>
+            </div>
+            <div class="stage-item" data-stage="1">
+              <div class="sn">02</div>
+              <div><div class="st">Parse</div><div class="sd">Validate fields and outcome</div></div>
+            </div>
+            <div class="stage-item" data-stage="2">
+              <div class="sn">03</div>
+              <div><div class="st">Featurize</div><div class="sd">Past-only graph + pair features</div></div>
+            </div>
+            <div class="stage-item" data-stage="3">
+              <div class="sn">04</div>
+              <div><div class="st">Score</div><div class="sd">Frozen experts + learned gate</div></div>
+            </div>
+            <div class="stage-item" data-stage="4">
+              <div class="sn">05</div>
+              <div><div class="st">Decide</div><div class="sd">Threshold and evidence</div></div>
+            </div>
+          </div>
+          <div class="stage-detail" id="stageDetail">A raw authentication record arrives. This is what the SOC actually sees: one row with time, user, source, destination, auth type, logon type, and outcome.</div>
+          <div class="auth-metrics">
+            <div class="am"><label>Graph expert · pG</label><b id="authPg">—</b><div class="track"><i id="authPgBar"></i></div></div>
+            <div class="am"><label>Sequence expert · pS</label><b id="authPs">—</b><div class="track"><i id="authPsBar"></i></div></div>
+            <div class="am"><label>Learned gate · w</label><b id="authGate">—</b><div class="track"><i id="authGateBar"></i></div></div>
+            <div class="am"><label>Risk state</label><b id="authRisk">—</b><div class="track"><i id="authRiskBar"></i></div></div>
+          </div>
+          <div class="auth-decision" id="authDecision">Waiting for score…</div>
+          <div class="auth-controls">
+            <button class="btn primary" id="authPlay" type="button">❚❚ Pause</button>
+            <button class="btn" id="authStep" type="button">⏭ Step</button>
+            <button class="btn" id="authReset" type="button">↺ Reset</button>
+            <span class="hint" id="authStageName">Ingest</span>
+          </div>
+          <div class="auth-note">Stage values are illustrative and match the highlighted demo event. The alert threshold is selected on validation only; no future event is used.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ALL RESULTS ================= -->
+<div class="modal" id="resultsModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="resultsModal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker">Preliminary results · all packages</div>
+        <h2 id="resultsTitle">Every result, with its source</h2>
+        <p class="modal-sub">The report's 5-seed matrix is authoritative. The latest 3-seed package uses a separate protocol and is never merged with the 5-seed table. AuthChain is synthetic.</p>
+      </div>
+      <button class="modal-close" type="button" data-close="resultsModal" aria-label="Close">×</button>
+    </div>
+    <div class="res-tabs" role="tablist">
+      <button class="res-tab active" type="button" data-res="authchain">AuthChain · 5 seeds</button>
+      <button class="res-tab" type="button" data-res="lanl">LANL · 5 seeds</button>
+      <button class="res-tab" type="button" data-res="latest">Latest 3-seed</button>
+      <button class="res-tab" type="button" data-res="mechanism">Fusion &amp; ablations</button>
+      <button class="res-tab" type="button" data-res="protocol">Protocol</button>
+    </div>
+
+    <section class="res-section on" data-res-panel="authchain">
+      <div class="res-note"><b>Protocol:</b> 5 seeds × 4 held-out techniques = 20 evaluation cells. Values are means with 95% intervals; the report matrix is the authoritative package.</div>
+      <table class="res-table">
+        <thead><tr><th>Model</th><th class="num">Mean AP</th><th class="num">95% CI</th><th class="num">Recall</th><th class="num">F1</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>TGN</td><td class="num">0.3635</td><td class="num">[0.3314, 0.3943]</td><td class="num">0.0333</td><td class="num">0.1400</td></tr>
+          <tr><td>GRU</td><td class="num">0.3625</td><td class="num">[0.3496, 0.3752]</td><td class="num">0.0483</td><td class="num">0.1900</td></tr>
+          <tr><td>XGBoost (scenario)</td><td class="num">0.3023</td><td class="num">[0.2429, 0.3611]</td><td class="num">0.0500</td><td class="num">0.1411</td></tr>
+          <tr><td>STAR-TGN v2, no risk gate</td><td class="num">0.2933</td><td class="num">[0.2835, 0.3033]</td><td class="num">0.0367</td><td class="num">0.1096</td></tr>
+          <tr><td>STAR-TGN v2</td><td class="num">0.2878</td><td class="num">[0.2770, 0.2989]</td><td class="num">0.0233</td><td class="num">0.0891</td></tr>
+          <tr><td>STAR-TGN v2, no GRL</td><td class="num">0.2845</td><td class="num">[0.2739, 0.2950]</td><td class="num">0.0233</td><td class="num">0.1122</td></tr>
+          <tr><td>STAR-TGN v2, no hard negatives</td><td class="num">0.2782</td><td class="num">[0.2691, 0.2874]</td><td class="num">0.0350</td><td class="num">0.1178</td></tr>
+          <tr><td>STAR-TGN legacy</td><td class="num">0.2789</td><td class="num">[0.2703, 0.2880]</td><td class="num">0.0250</td><td class="num">0.1013</td></tr>
+          <tr><td>Pair rarity</td><td class="num">0.2044</td><td class="num">[0.2034, 0.2054]</td><td class="num">0.0000</td><td class="num">0.0000</td></tr>
+          <tr><td>Isolation Forest</td><td class="num">0.1516</td><td class="num">[0.1449, 0.1583]</td><td class="num">0.0100</td><td class="num">0.0669</td></tr>
+          <tr><td>GraphSAGE</td><td class="num">0.1473</td><td class="num">[0.1429, 0.1523]</td><td class="num">0.0517</td><td class="num">0.0419</td></tr>
+        </tbody>
+      </table>
+      <div class="res-note warn"><b>Exploratory fusion:</b> raw TGN + GRU mean AP = <b>0.3934</b>; isotonic = <b>0.4015</b> over the same 20 cells. This is motivation, not the proposed learned gate.</div>
+    </section>
+
+    <section class="res-section" data-res-panel="lanl">
+      <div class="res-note"><b>Protocol:</b> 5 seeds; budget 1,000 alerts per million validation events; threshold selected on validation only. Legacy STAR had no recomputed interval, shown as —.</div>
+      <table class="res-table">
+        <thead><tr><th>Model</th><th class="num">Mean AP</th><th class="num">95% CI</th><th class="num">Recall</th><th class="num">F1</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>GRU</td><td class="num">0.1458</td><td class="num">[0.1197, 0.1723]</td><td class="num">0.0140</td><td class="num">0.0264</td></tr>
+          <tr><td>TGN, no edge features</td><td class="num">0.1039</td><td class="num">[0.0909, 0.1162]</td><td class="num">0.0023</td><td class="num">0.0045</td></tr>
+          <tr><td>TGN</td><td class="num">0.1009</td><td class="num">[0.0211, 0.2354]</td><td class="num">0.0506</td><td class="num">0.0789</td></tr>
+          <tr><td>STAR-TGN legacy</td><td class="num">0.0543</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>TGN, no memory</td><td class="num">0.0420</td><td class="num">[0.0335, 0.0525]</td><td class="num">0.0266</td><td class="num">0.0451</td></tr>
+          <tr><td>GraphSAGE</td><td class="num">0.0362</td><td class="num">[0.0319, 0.0406]</td><td class="num">0.0171</td><td class="num">0.0295</td></tr>
+          <tr><td>Isolation Forest</td><td class="num">0.0288</td><td class="num">[0.0269, 0.0310]</td><td class="num">0.0000</td><td class="num">0.0000</td></tr>
+          <tr><td>TGN, no time encoding</td><td class="num">0.0236</td><td class="num">[0.0075, 0.0460]</td><td class="num">0.0063</td><td class="num">0.0116</td></tr>
+          <tr><td>Pair rarity</td><td class="num">0.0179</td><td class="num">[0.0179, 0.0179]</td><td class="num">0.0000</td><td class="num">0.0000</td></tr>
+        </tbody>
+      </table>
+      <div class="res-note warn"><b>Key ablation:</b> removing edge features reaches 0.1039 AP but only 0.0023 recall at 1,000. Full TGN keeps 0.0506 recall and the best F1 (0.0789) on this package.</div>
+    </section>
+
+    <section class="res-section" data-res-panel="latest">
+      <div class="res-note"><b>Separate package:</b> 3 seeds and a different protocol from the report matrix. Do not merge these rankings with the 5-seed table.</div>
+      <table class="res-table">
+        <thead><tr><th>Model</th><th class="num">Mean AP</th><th class="num">SD</th><th>Reading</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>TGN, no edge features</td><td class="num">0.1986</td><td class="num">0.0036</td><td>Best AP, but not full TGN</td></tr>
+          <tr><td>GRU</td><td class="num">0.1065</td><td class="num">0.0194</td><td>Strongest primary baseline</td></tr>
+          <tr><td>TGN</td><td class="num">0.0912</td><td class="num">0.0461</td><td>Full TGN</td></tr>
+          <tr><td>GraphSAGE</td><td class="num">0.0812</td><td class="num">0.0065</td><td>Graph baseline</td></tr>
+          <tr><td>TGN, no time encoding</td><td class="num">0.0615</td><td class="num">0.0606</td><td>Best F1 0.0569; unstable</td></tr>
+          <tr><td>TGN, no memory</td><td class="num">0.0369</td><td class="num">0.0017</td><td>Memory ablation</td></tr>
+          <tr><td>Isolation Forest</td><td class="num">0.0308</td><td class="num">0.0078</td><td>Classical baseline</td></tr>
+          <tr><td>Pair rarity</td><td class="num">0.0304</td><td class="num">0.0000</td><td>Degenerate ranking</td></tr>
+        </tbody>
+      </table>
+      <h3>Runtime · latest 3-seed package</h3>
+      <table class="res-table">
+        <thead><tr><th>Model</th><th class="num">Mean runtime</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Pair rarity</td><td class="num">31.40 s</td><td>Fastest</td></tr>
+          <tr><td>GraphSAGE</td><td class="num">87.08 s</td><td>Graph baseline</td></tr>
+          <tr><td>GRU</td><td class="num">157.09 s</td><td>Sequence baseline</td></tr>
+          <tr><td>TGN</td><td class="num">474.93 s</td><td>Full model</td></tr>
+          <tr><td>Isolation Forest</td><td class="num">675.29 s</td><td>Slowest</td></tr>
+        </tbody>
+      </table>
+      <div class="res-note">Single-run mean on this machine. Do not present this as production latency.</div>
+    </section>
+
+    <section class="res-section" data-res-panel="mechanism">
+      <div class="res-note"><b>Signal context:</b> the fusion and prototype rows are exploratory. The report's claim is the gated TGN, not raw fusion or a verified hybrid.</div>
+      <table class="res-table">
+        <thead><tr><th>Signal</th><th class="num">Mean AP</th><th>Context</th></tr></thead>
+        <tbody>
+          <tr><td>TGN + GRU raw mean</td><td class="num">0.3934</td><td>20 AuthChain cells; exploratory</td></tr>
+          <tr><td>TGN + GRU isotonic</td><td class="num">0.4015</td><td>Same cells; calibration</td></tr>
+          <tr><td>STAR-TGN v2, no risk gate</td><td class="num">0.2933</td><td>AuthChain 5-seed</td></tr>
+          <tr><td>STAR-TGN v2</td><td class="num">0.2878</td><td>AuthChain 5-seed</td></tr>
+          <tr><td>STAR-TGN v2, no GRL</td><td class="num">0.2845</td><td>AuthChain 5-seed</td></tr>
+          <tr><td>STAR-TGN legacy</td><td class="num">0.2789</td><td>AuthChain 5-seed</td></tr>
+          <tr><td>Prototype hybrid</td><td class="num">0.2393</td><td>Small synthetic; not report-scale</td></tr>
+          <tr><td>Prototype plain fusion</td><td class="num">0.2365</td><td>Small synthetic</td></tr>
+          <tr><td>Prototype TGN</td><td class="num">0.2623</td><td>Small synthetic</td></tr>
+        </tbody>
+      </table>
+      <div class="res-note danger"><b>Legacy gate verdict:</b> G1 fail · G2 fail · G3 risk propagation pass · G4 fail. The hybrid claim is Phase II; do not imply it is already validated.</div>
+    </section>
+
+    <section class="res-section" data-res-panel="protocol">
+      <div class="stat-grid">
+        <div class="stat"><div class="n">155,700</div><div class="l">selected LANL events</div></div>
+        <div class="stat"><div class="n">700</div><div class="l">matched labelled events</div></div>
+        <div class="stat"><div class="n">715</div><div class="l">unique labels from 749 raw rows</div></div>
+        <div class="stat"><div class="n">5 seeds</div><div class="l">report matrix</div></div>
+        <div class="stat"><div class="n">3 seeds</div><div class="l">latest separate package</div></div>
+        <div class="stat"><div class="n">10 / 100 / 1k</div><div class="l">LANL alert budgets per million</div></div>
+      </div>
+      <div class="res-note"><b>Protocol rules:</b> thresholds are selected on validation only; test labels are never used for tuning; paths are hypotheses, not confirmed compromise; no automated response.</div>
+      <div class="res-note danger"><b>Not a result:</b> the dashboard is simulated. It does not inspect live traffic, measure production latency, or prove real-time detection.</div>
+      <h3>Source files</h3>
+      <div class="src-list">
+        <div><code>results_final_matrix/scenario/scenario_table_5seed.csv</code></div>
+        <div><code>results_final_matrix/lanl/lanl_final_summary.csv</code></div>
+        <div><code>results/tables/paper_comparison.csv</code></div>
+        <div><code>results/per_seed/metrics.csv</code></div>
+        <div><code>results_final_matrix/scenario/gate_verdict_5seed_final.json</code></div>
+        <div><code>START_HERE.md</code></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   STAR-TGN DEMO DASHBOARD
+   Everything is simulated in-browser. No API, no network calls.
+   ============================================================ */
+
+const HOSTS = {
+  "EXT-01":      {x:80,  y:220, risk:0.0, role:"external"},
+  "WEB-01":      {x:215, y:140, risk:0.0, role:"web"},
+  "APP-01":      {x:350, y:112, risk:0.0, role:"app"},
+  "FILE-01":     {x:485, y:150, risk:0.0, role:"file"},
+  "DC-01":       {x:620, y:205, risk:0.0, role:"domain"},
+  "SRV-ADMIN":   {x:755, y:118, risk:0.0, role:"admin"},
+  "DC-02":       {x:885, y:188, risk:0.0, role:"domain"},
+  "WS-05":       {x:215, y:310, risk:0.0, role:"workstation"},
+  "DB-01":       {x:485, y:312, risk:0.0, role:"database"},
+  "BACKUP-01":   {x:635, y:345, risk:0.0, role:"backup"},
+  "WS-ADMIN":    {x:790, y:305, risk:0.0, role:"workstation"}
+};
+
+const EDGES = [
+  ["EXT-01","WEB-01"],["WEB-01","APP-01"],["APP-01","FILE-01"],
+  ["FILE-01","DC-01"],["DC-01","SRV-ADMIN"],["SRV-ADMIN","DC-02"],
+  ["DC-01","DC-02"],["WS-05","FILE-01"],["DB-01","FILE-01"],
+  ["BACKUP-01","DC-01"],["WS-ADMIN","DC-01"]
+];
+
+const TYPES = ["Logon","SMB","RDP","Kerberos","ProcessCreate","DCSync","ServiceCreate","Logoff"];
+const AUTH_TYPES = ["NTLM","Kerberos","Negotiate","Plain","SMB"];
+
+/* deterministic pseudo-random generator so the demo is repeatable */
+let seed = 42;
+function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+function pick(arr){ return arr[Math.floor(rnd()*arr.length)]; }
+
+/* Build 60 simulated events. The story:
+   benign warm-up -> external foothold -> chain of suspicious auth edges -> response window */
+const EVENTS = [];
+const chain = [
+  ["EXT-01","WEB-01",0.91,0.86,"Logon",1],
+  ["WEB-01","APP-01",0.88,0.83,"SMB",1],
+  ["APP-01","FILE-01",0.84,0.80,"SMB",1],
+  ["FILE-01","DC-01",0.93,0.89,"ServiceCreate",1],
+  ["DC-01","SRV-ADMIN",0.95,0.92,"DCSync",1],
+  ["SRV-ADMIN","DC-02",0.90,0.87,"RDP",1]
+];
+let t = 0;
+for (let i=0;i<60;i++){
+  t += 6 + Math.floor(rnd()*14);
+  let src,dst,pg,ps,type,label;
+  if (i >= 14 && i < 14+chain.length){
+    const c = chain[i-14];
+    src=c[0]; dst=c[1]; pg=c[2]; ps=c[3]; type=c[4]; label=c[5];
+  } else {
+    do { src = pick(Object.keys(HOSTS)); dst = pick(Object.keys(HOSTS)); } while(src===dst);
+    pg = 0.10 + rnd()*0.34; ps = 0.08 + rnd()*0.36; type = pick(TYPES); label = 0;
+    if (rnd() > 0.76){ pg = 0.48 + rnd()*0.18; ps = 0.50 + rnd()*0.20; }
+  }
+  const gate = Math.max(0.15, Math.min(0.9, 0.5 + (pg-ps)*0.8 + (rnd()-0.5)*0.18));
+  const score = gate*pg + (1-gate)*ps;
+  EVENTS.push({
+    id:`E-${String(900000+i*13).padStart(6,"0")}`,
+    t, src, dst, type, auth:pick(AUTH_TYPES), pg, ps, gate, score, label,
+    risk: label ? Math.min(1, 0.55 + score*0.4) : Math.max(0, score*0.18)
+  });
+}
+
+/* ---------------- graph ---------------- */
+const svgNS = "http://www.w3.org/2000/svg";
+const edgesG = document.getElementById("edges");
+const nodesG = document.getElementById("nodes");
+const edgeEls = {};
+
+function edgeKey(a,b){ return `${a}->${b}`; }
+
+EDGES.forEach(([a,b])=>{
+  const A = HOSTS[a], B = HOSTS[b];
+  const line = document.createElementNS(svgNS,"line");
+  line.setAttribute("x1",A.x); line.setAttribute("y1",A.y);
+  line.setAttribute("x2",B.x); line.setAttribute("y2",B.y);
+  line.setAttribute("class","edge");
+  line.setAttribute("marker-end","url(#arrow)");
+  edgesG.appendChild(line);
+  edgeEls[edgeKey(a,b)] = line;
+});
+
+Object.entries(HOSTS).forEach(([name,h])=>{
+  const g = document.createElementNS(svgNS,"g");
+  g.setAttribute("class","node safe");
+  g.setAttribute("data-host",name);
+  g.style.transition = "transform .3s";
+  const halo = document.createElementNS(svgNS,"circle");
+  halo.setAttribute("class","halo"); halo.setAttribute("cx",h.x); halo.setAttribute("cy",h.y); halo.setAttribute("r",18);
+  const c = document.createElementNS(svgNS,"circle");
+  c.setAttribute("class","node-bg"); c.setAttribute("cx",h.x); c.setAttribute("cy",h.y); c.setAttribute("r",17);
+  const icon = document.createElementNS(svgNS,"text");
+  icon.setAttribute("x",h.x); icon.setAttribute("y",h.y+4); icon.setAttribute("text-anchor","middle");
+  icon.setAttribute("font-size","12"); icon.setAttribute("fill","#93c5fd"); icon.textContent = "▣";
+  const label = document.createElementNS(svgNS,"text");
+  label.setAttribute("x",h.x); label.setAttribute("y",h.y+34); label.setAttribute("text-anchor","middle");
+  label.setAttribute("class","node-label"); label.textContent = name;
+  const sub = document.createElementNS(svgNS,"text");
+  sub.setAttribute("x",h.x); sub.setAttribute("y",h.y+47); sub.setAttribute("text-anchor","middle");
+  sub.setAttribute("class","node-sub"); sub.textContent = h.role;
+  g.appendChild(halo); g.appendChild(c); g.appendChild(icon); g.appendChild(label); g.appendChild(sub);
+  nodesG.appendChild(g);
+});
+
+/* ---------------- state ---------------- */
+const state = {
+  playing:false,
+  index:0,
+  threshold:0.62,
+  alertsOnly:false,
+  selected:null,
+  timer:null,
+  speed:1000,
+  alerts:0
+};
+
+/* ---------------- feed ---------------- */
+const feed = document.getElementById("feed");
+function riskBadge(score,label){
+  if (label) return `<span class="badge crit">malicious</span>`;
+  if (score >= 0.72) return `<span class="badge high">high</span>`;
+  if (score >= 0.55) return `<span class="badge med">medium</span>`;
+  return `<span class="badge low">low</span>`;
+}
+function addRow(ev, prepend=true){
+  if (state.alertsOnly && ev.score < state.threshold) return;
+  const div = document.createElement("div");
+  div.className = "row";
+  div.dataset.id = ev.id;
+  div.innerHTML = `
+    <span class="t">+${String(Math.floor(ev.t/60)).padStart(2,"0")}:${String(ev.t%60).padStart(2,"0")}</span>
+    <span class="pair"><span class="a">${ev.src}</span><span class="arrow">→</span><span class="b">${ev.dst}</span><span class="atype">${ev.type}</span></span>
+    <span><div class="scorebar"><i style="width:${Math.round(ev.score*100)}%"></i></div></span>
+    <span class="score" style="color:${ev.score>=state.threshold?"#fcd34d":"#b6c6da"}">${ev.score.toFixed(2)}</span>
+    ${riskBadge(ev.score, ev.label)}
+  `;
+  div.addEventListener("click",()=>selectEvent(ev,div));
+  if (prepend) feed.prepend(div); else feed.appendChild(div);
+  while (feed.children.length > 90) feed.removeChild(feed.lastChild);
+}
+
+function selectEvent(ev, rowEl){
+  state.selected = ev;
+  document.querySelectorAll(".row.sel").forEach(r=>r.classList.remove("sel"));
+  if (rowEl) rowEl.classList.add("sel");
+  document.getElementById("evId").textContent = ev.id;
+  document.getElementById("evSrc").textContent = ev.src;
+  document.getElementById("evDst").textContent = ev.dst;
+  document.getElementById("evTime").textContent = `+${String(Math.floor(ev.t/60)).padStart(2,"0")}:${String(ev.t%60).padStart(2,"0")}`;
+  document.getElementById("evType").textContent = `${ev.type} · ${ev.auth}`;
+  document.getElementById("evPg").textContent = ev.pg.toFixed(2);
+  document.getElementById("evPs").textContent = ev.ps.toFixed(2);
+  document.getElementById("evGate").textContent = ev.gate.toFixed(2);
+  document.getElementById("evRisk").textContent = ev.risk.toFixed(2);
+  document.getElementById("evScore").textContent = ev.score.toFixed(3);
+  document.getElementById("evThr").textContent = state.threshold.toFixed(2);
+  document.getElementById("evPgBar").style.width = Math.round(ev.pg*100)+"%";
+  document.getElementById("evPsBar").style.width = Math.round(ev.ps*100)+"%";
+  document.getElementById("evGateBar").style.width = Math.round(ev.gate*100)+"%";
+  document.getElementById("evRiskBar").style.width = Math.round(ev.risk*100)+"%";
+  const decision = ev.score >= state.threshold ? "ALERT" : "below threshold";
+  document.getElementById("evReason").textContent =
+    `${decision}. Fused score = ${ev.gate.toFixed(2)} × ${ev.pg.toFixed(2)} + ${(1-ev.gate).toFixed(2)} × ${ev.ps.toFixed(2)} = ${ev.score.toFixed(3)}. ` +
+    `Risk evidence ${ev.risk.toFixed(2)} is read from previously committed state only. ` +
+    (ev.label ? "This event is labelled malicious in the simulated replay." : "This event is unlabelled in the simulated replay.");
+  highlightPath();
+}
+
+/* ---------------- graph updates ---------------- */
+function updateGraph(ev){
+  if (!ev) return;
+  const key = edgeKey(ev.src,ev.dst);
+  const el = edgeEls[key];
+  if (el){
+    el.setAttribute("class", ev.label ? "edge critical" : (ev.score>=state.threshold ? "edge active" : "edge"));
+    el.setAttribute("marker-end", ev.label ? "url(#arrowCrit)" : (ev.score>=state.threshold ? "url(#arrowHot)" : "url(#arrow)"));
+  }
+  const srcNode = document.querySelector(`.node[data-host="${ev.src}"]`);
+  const dstNode = document.querySelector(`.node[data-host="${ev.dst}"]`);
+  document.querySelectorAll(".node.active").forEach(n=>n.classList.remove("active"));
+  if (dstNode) dstNode.classList.add("active");
+  HOSTS[ev.dst].risk = Math.max(HOSTS[ev.dst].risk, ev.risk);
+  renderRisk();
+}
+function highlightPath(){
+  const ev = state.selected;
+  if (!ev) return;
+  document.querySelectorAll(".node.active").forEach(n=>n.classList.remove("active"));
+  const node = document.querySelector(`.node[data-host="${ev.dst}"]`);
+  if (node) node.classList.add("active");
+}
+
+/* ---------------- risk + model bars ---------------- */
+function renderRisk(){
+  const entries = Object.entries(HOSTS).map(([h,v])=>[h,v.risk]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const max = Math.max(...entries.map(e=>e[1]), .01);
+  document.getElementById("riskList").innerHTML = entries.map(([h,v])=>`
+    <div class="risk">
+      <span class="host">${h}</span>
+      <span class="track"><i style="width:${Math.round(v*100)}%"></i></span>
+      <span class="val">${v.toFixed(2)}</span>
+    </div>`).join("");
+  document.getElementById("kpiHosts").textContent = Object.values(HOSTS).filter(v=>v.risk>0.01).length;
+  document.getElementById("sparkHosts").style.width = Math.min(100,Object.values(HOSTS).filter(v=>v.risk>0.01).length/11*100)+"%";
+}
+
+const MODEL_AP = [
+  ["TGN no-edge",0.199,true],
+  ["GRU",0.107,false],
+  ["TGN",0.091,false],
+  ["GraphSAGE",0.081,false],
+  ["Isolation Forest",0.031,false],
+  ["Pair rarity",0.030,false]
+];
+document.getElementById("modelBars").innerHTML = MODEL_AP.map(([name,val,best])=>`
+  <div class="model-row ${best?"best":""}">
+    <span class="name">${name}</span>
+    <span class="track"><i style="width:${Math.round(val/0.22*100)}%"></i></span>
+    <span class="val">${val.toFixed(3)}</span>
+  </div>`).join("");
+
+/* ---------------- timeline ---------------- */
+const totalT = EVENTS[EVENTS.length-1].t;
+document.getElementById("tlMarks").innerHTML = EVENTS.filter(e=>e.label).map(e=>
+  `<span class="tl-mark" style="left:${(e.t/totalT*100).toFixed(2)}%"></span>
+   <span class="tl-label" style="left:${(e.t/totalT*100).toFixed(2)}%">${e.src}</span>`
+).join("");
+
+/* ---------------- KPIs ---------------- */
+function updateKpis(){
+  const done = EVENTS.slice(0,state.index+1);
+  const alerts = done.filter(e=>e.score>=state.threshold).length;
+  state.alerts = alerts;
+  document.getElementById("kpiEvents").textContent = state.index+1;
+  document.getElementById("kpiAlerts").textContent = alerts;
+  document.getElementById("sparkEvents").style.width = ((state.index+1)/EVENTS.length*100)+"%";
+  document.getElementById("sparkAlerts").style.width = Math.min(100,alerts/18*100)+"%";
+  document.getElementById("clock").textContent = `T+${String(Math.floor(EVENTS[state.index]?.t/60||0)).padStart(2,"0")}:${String((EVENTS[state.index]?.t||0)%60).padStart(2,"0")}`;
+  document.getElementById("tlFill").style.width = ((state.index+1)/EVENTS.length*100)+"%";
+  document.getElementById("kpiLatency").textContent = `${9+Math.floor(Math.random()*7)} ms`;
+}
+
+/* ---------------- replay engine ---------------- */
+function step(){
+  if (state.index >= EVENTS.length-1){ stop(); return; }
+  state.index += 1;
+  const ev = EVENTS[state.index];
+  addRow(ev);
+  updateGraph(ev);
+  updateKpis();
+  if (!state.selected || state.index % 7 === 0) selectEvent(ev, feed.firstElementChild);
+}
+function play(){
+  if (state.playing) return;
+  if (state.index >= EVENTS.length-1) reset();
+  state.playing = true;
+  document.getElementById("playBtn").innerHTML = "❚❚ Pause";
+  state.timer = setInterval(step, state.speed);
+}
+function stop(){
+  state.playing = false;
+  clearInterval(state.timer); state.timer = null;
+  document.getElementById("playBtn").innerHTML = "▶ Play";
+}
+function reset(){
+  stop();
+  state.index = 0; state.selected = null; state.alerts = 0;
+  feed.innerHTML = "";
+  Object.values(HOSTS).forEach(h=>h.risk = 0);
+  Object.values(edgeEls).forEach(e=>{e.setAttribute("class","edge"); e.setAttribute("marker-end","url(#arrow)");});
+  document.querySelectorAll(".node.active").forEach(n=>n.classList.remove("active"));
+  addRow(EVENTS[0],false);
+  updateGraph(EVENTS[0]);
+  selectEvent(EVENTS[0], feed.firstElementChild);
+  updateKpis(); renderRisk();
+}
+
+document.getElementById("playBtn").addEventListener("click",()=>{ state.playing ? stop() : play(); });
+document.getElementById("stepBtn").addEventListener("click",()=>{ stop(); step(); });
+document.getElementById("resetBtn").addEventListener("click",reset);
+document.getElementById("speed").addEventListener("change",(e)=>{
+  state.speed = Number(e.target.value);
+  if (state.playing){ stop(); play(); }
+});
+document.getElementById("threshold").addEventListener("input",(e)=>{
+  state.threshold = Number(e.target.value);
+  document.getElementById("thrVal").textContent = state.threshold.toFixed(2);
+  document.getElementById("evThr").textContent = state.threshold.toFixed(2);
+  if (state.selected) document.getElementById("evReason").textContent =
+    `${state.selected.score>=state.threshold?"ALERT":"below threshold"}. Fused score = ${state.selected.gate.toFixed(2)} × ${state.selected.pg.toFixed(2)} + ${(1-state.selected.gate).toFixed(2)} × ${state.selected.ps.toFixed(2)} = ${state.selected.score.toFixed(3)}. Threshold now ${state.threshold.toFixed(2)}.`;
+  updateKpis();
+});
+document.getElementById("alertsOnly").addEventListener("change",(e)=>{
+  state.alertsOnly = e.target.checked;
+  feed.innerHTML = "";
+  EVENTS.slice(0,state.index+1).forEach(ev=>addRow(ev,false));
+  if (!feed.children.length) feed.innerHTML = `<div style="padding:22px;color:#5c708c;text-align:center;font-size:12px">No alerts at this threshold yet.</div>`;
+});
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  tab.classList.add("active");
+  const name = tab.dataset.tab;
+  const hint = document.getElementById("feedHint");
+  if (name==="alerts"){ hint.textContent = "sorted by score · click a row"; }
+  else if (name==="paths"){ hint.textContent = "ordered alert sequences · time-respecting"; }
+  else if (name==="models"){ hint.textContent = "matched experts · equal comparison"; }
+  else { hint.textContent = "newest first · click a row"; }
+}));
+
+/* ---------------- path summary ---------------- */
+function renderPaths(){
+  const paths = [
+    {id:"P-17", hops:"EXT-01 → WEB-01 → APP-01 → FILE-01 → DC-01 → SRV-ADMIN → DC-02", meta:"6 hops · 93%", bad:true},
+    {id:"P-18", hops:"DC-01 → DC-02", meta:"1 hop · 71%", bad:false},
+    {id:"P-19", hops:"WS-05 → FILE-01", meta:"1 hop · 58%", bad:false}
+  ];
+  document.getElementById("pathSummary").innerHTML =
+    `<div style="font-size:10.5px;color:#5c708c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Top candidate paths (exploratory)</div>` +
+    paths.map(p=>`<div class="path-card ${p.bad?"bad":""}">
+      <span class="pid">${p.id}</span>
+      <span class="hops">${p.hops}</span>
+      <span class="meta">${p.meta}</span>
+    </div>`).join("");
+}
+
+/* ---------------- boot ---------------- */
+function loadSnapshot(){
+  const upto = 38;
+  for (let i=1;i<=upto;i++){
+    state.index = i;
+    addRow(EVENTS[i]);
+    updateGraph(EVENTS[i]);
+  }
+  const hot = EVENTS.slice(0,upto+1).reduce((a,b)=> b.score>a.score ? b : a, EVENTS[0]);
+  selectEvent(hot, feed.children[[...feed.children].findIndex(r=>r.dataset.id===hot.id)]);
+  updateKpis(); renderRisk();
+  stop();
+  document.getElementById("playBtn").innerHTML = "▶ Resume replay";
+}
+
+reset();
+renderPaths();
+if (new URLSearchParams(location.search).has("snapshot")) loadSnapshot();
+
+/* ---------------- modal shell ---------------- */
+function openModal(id){
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.add("open");
+  m.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  if (id === "authLogModal"){
+    setAuthStage(0);
+    setTimeout(()=>{ if (m.classList.contains("open") && !authTimer) toggleAuth(); }, 550);
+  }
+}
+function closeModal(id){
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.remove("open");
+  m.setAttribute("aria-hidden", "true");
+  if (!document.querySelector(".modal.open")) document.body.style.overflow = "";
+  if (id === "authLogModal") stopAuthTimer();
+}
+document.getElementById("authLogBtn").addEventListener("click", ()=>openModal("authLogModal"));
+document.getElementById("resultsBtn").addEventListener("click", ()=>openModal("resultsModal"));
+document.querySelectorAll("[data-close]").forEach(el=>{
+  el.addEventListener("click", ()=>closeModal(el.dataset.close));
+});
+document.addEventListener("keydown", (e)=>{
+  if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(m=>closeModal(m.id));
+});
+
+/* ---------------- results tabs ---------------- */
+document.querySelectorAll(".res-tab").forEach(tab=>{
+  tab.addEventListener("click", ()=>{
+    const name = tab.dataset.res;
+    document.querySelectorAll(".res-tab").forEach(t=>t.classList.toggle("active", t === tab));
+    document.querySelectorAll("[data-res-panel]").forEach(p=>p.classList.toggle("on", p.dataset.resPanel === name));
+  });
+});
+
+/* ---------------- auth log animation ---------------- */
+const AUTH_DETAILS = [
+  "A raw authentication record arrives. This is what the SOC actually sees: one row with time, user, source, destination, auth type, logon type, and outcome.",
+  "Parse and validate the fields. The source is external, the destination is an internal web host, the auth is Kerberos, and the logon succeeded.",
+  "Build past-only features: source fan-out, destination in-degree, pair rarity, recency, and auth type. Nothing after time t is used.",
+  "Score the same event with the frozen graph expert and the frozen sequence expert. The learned gate combines their probabilities.",
+  "Compare the fused score with the validation-selected threshold. This event crosses it and becomes an alert with evidence attached."
+];
+const AUTH_NAMES = ["Ingest", "Parse", "Featurize", "Score", "Decide"];
+let authIndex = 0;
+let authTimer = null;
+const stageEls = [...document.querySelectorAll("#stageList .stage-item")];
+const rawToks = [...document.querySelectorAll("#rawLog .tok")];
+const parsedEvent = document.getElementById("parsedEvent");
+const featureRow = document.getElementById("featureRow");
+const authDecision = document.getElementById("authDecision");
+const authPlay = document.getElementById("authPlay");
+
+function setAuthMetric(id, val){
+  document.getElementById(id).textContent = val == null ? "—" : val.toFixed(2);
+  document.getElementById(id + "Bar").style.width = val == null ? "0%" : Math.round(val * 100) + "%";
+}
+function stopAuthTimer(label){
+  if (authTimer){ clearInterval(authTimer); authTimer = null; }
+  authPlay.textContent = label || (authIndex >= 4 ? "↺ Replay" : "▶ Play");
+}
+function setAuthStage(i){
+  authIndex = Math.max(0, Math.min(4, i));
+  stageEls.forEach((el, idx)=>{
+    el.classList.toggle("active", idx === authIndex);
+    el.classList.toggle("done", idx < authIndex);
+  });
+  document.getElementById("authStageCount").textContent = `${authIndex + 1} / 5`;
+  document.getElementById("authStageName").textContent = AUTH_NAMES[authIndex];
+  document.getElementById("stageDetail").textContent = AUTH_DETAILS[authIndex];
+  rawToks.forEach(t=>{
+    t.classList.toggle("lit", authIndex >= 1);
+    t.classList.toggle("hot", authIndex >= 2 && (t.dataset.tok === "src" || t.dataset.tok === "dst"));
+  });
+  parsedEvent.classList.toggle("active", authIndex >= 2);
+  featureRow.querySelectorAll(".feature").forEach(f=>f.classList.toggle("on", authIndex >= 2));
+  const scored = authIndex >= 3;
+  setAuthMetric("authPg", scored ? 0.91 : null);
+  setAuthMetric("authPs", scored ? 0.86 : null);
+  setAuthMetric("authGate", scored ? 0.53 : null);
+  setAuthMetric("authRisk", scored ? 0.82 : null);
+  authDecision.classList.remove("alert", "ok");
+  if (authIndex >= 4){
+    authDecision.classList.add("alert");
+    authDecision.innerHTML = `<b style="color:#fca5a5">ALERT</b><span>fused score 0.887 ≥ threshold 0.62</span>`;
+  } else if (scored){
+    authDecision.classList.add("ok");
+    authDecision.innerHTML = `<span>fused score 0.887 ≥ threshold 0.62 · awaiting decision</span>`;
+  } else {
+    authDecision.textContent = "Waiting for score…";
+  }
+  if (authIndex >= 4 && authTimer){
+    clearInterval(authTimer);
+    authTimer = null;
+    authPlay.textContent = "↺ Replay";
+  }
+}
+function toggleAuth(){
+  if (authTimer){ stopAuthTimer("▶ Play"); return; }
+  if (authIndex >= 4) setAuthStage(0);
+  authPlay.textContent = "❚❚ Pause";
+  authTimer = setInterval(()=>{
+    if (authIndex >= 4){ stopAuthTimer("↺ Replay"); return; }
+    setAuthStage(authIndex + 1);
+  }, 1500);
+}
+authPlay.addEventListener("click", toggleAuth);
+document.getElementById("authStep").addEventListener("click", ()=>{
+  stopAuthTimer("▶ Play");
+  setAuthStage(authIndex >= 4 ? 0 : authIndex + 1);
+});
+document.getElementById("authReset").addEventListener("click", ()=>{
+  stopAuthTimer("▶ Play");
+  setAuthStage(0);
+});
+stageEls.forEach((el, idx)=>el.addEventListener("click", ()=>{
+  stopAuthTimer("▶ Play");
+  setAuthStage(idx);
+}));
+setAuthStage(0);
+</script>
+</body>
+</html>

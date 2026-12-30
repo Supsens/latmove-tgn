@@ -1,0 +1,13 @@
+{
+  "state": "complete",
+  "returncode": 0,
+  "started_unix": 1795233345.0067337,
+  "finished_unix": 1795238547.6457272,
+  "seed": 42,
+  "models": [
+    "tgn_attn",
+    "gru"
+  ],
+  "error": null,
+  "training_zip_sha256": "a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489"
+}

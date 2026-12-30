@@ -1,0 +1,47 @@
+{
+  "graph": {
+    "configured_budget_per_million": 1000,
+    "validation_event_count": 100052,
+    "target_alert_count": 100,
+    "achieved_alert_count": 100,
+    "achieved_validation_alerts_per_million": 999.4802702594651,
+    "threshold": 0.7659397125244141,
+    "threshold_semantics": "inclusive"
+  },
+  "neural_no_graph": {
+    "configured_budget_per_million": 1000,
+    "validation_event_count": 100052,
+    "target_alert_count": 100,
+    "achieved_alert_count": 0,
+    "achieved_validation_alerts_per_million": 0.0,
+    "threshold": 0.4156472682952881,
+    "threshold_semantics": "strict"
+  },
+  "logistic": {
+    "configured_budget_per_million": 1000,
+    "validation_event_count": 100052,
+    "target_alert_count": 100,
+    "achieved_alert_count": 0,
+    "achieved_validation_alerts_per_million": 0.0,
+    "threshold": 0.05153569206595421,
+    "threshold_semantics": "strict"
+  },
+  "xgb_current": {
+    "configured_budget_per_million": 1000,
+    "validation_event_count": 100052,
+    "target_alert_count": 100,
+    "achieved_alert_count": 0,
+    "achieved_validation_alerts_per_million": 0.0,
+    "threshold": 0.051997698843479156,
+    "threshold_semantics": "strict"
+  },
+  "xgb_history": {
+    "configured_budget_per_million": 1000,
+    "validation_event_count": 100052,
+    "target_alert_count": 100,
+    "achieved_alert_count": 99,
+    "achieved_validation_alerts_per_million": 989.4854675568704,
+    "threshold": 0.3867361843585968,
+    "threshold_semantics": "strict"
+  }
+}

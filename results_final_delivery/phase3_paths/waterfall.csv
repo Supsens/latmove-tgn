@@ -1,0 +1,13 @@
+dataset,grade,model,documented_references,excluded_failed,completed_references,first_hop_observable,all_hops_observable,order_observable,generated_exact,ranked_exact,reviewed_exact,reviewed_first_route_start
+picodomain,public_host_time_auth,pair_rarity,1,0,1,1,0,0,0,0,0,0
+picodomain,public_host_time_auth,history_xgb,1,0,1,1,0,0,0,0,0,0
+picodomain,public_host_time_auth,tgnn,1,0,1,1,0,0,0,0,0,0
+picodomain,public_host_time_auth,tgnn_xgb_stack,1,0,1,1,0,0,0,0,0,0
+picodomain_transport,public_host_time_tcp_only,pair_rarity,1,0,1,1,1,1,0,0,0,0
+picodomain_transport,public_host_time_tcp_only,history_xgb,1,0,1,1,1,1,0,0,0,0
+picodomain_transport,public_host_time_tcp_only,tgnn,1,0,1,1,1,1,0,0,0,0
+picodomain_transport,public_host_time_tcp_only,tgnn_xgb_stack,1,0,1,1,1,1,0,0,0,0
+authchain_v2_control,synthetic_event_id,pair_rarity,120,19,101,101,101,101,101,99,0,0
+authchain_v2_control,synthetic_event_id,history_xgb,120,19,101,101,101,101,101,98,0,0
+authchain_v2_control,synthetic_event_id,tgnn,120,19,101,101,101,101,101,99,0,0
+authchain_v2_control,synthetic_event_id,tgnn_xgb_stack,120,19,101,101,101,101,101,98,0,0

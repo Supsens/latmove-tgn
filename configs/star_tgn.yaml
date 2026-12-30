@@ -1,0 +1,39 @@
+dataset:
+  name: scenario
+  scenario_path: data/scenarios/authchain/authchain.csv
+  processed_dir: data/processed/scenario
+split:
+  train_end: 115200
+  validation_end: 147600
+subset:
+  end_time_seconds: 172800
+  benign_stride: 1
+  max_train_events: 100000
+  max_validation_events: 100000
+  max_test_events: 100000
+path:
+  edge_threshold: 0.8
+  max_gap_seconds: 1800
+  min_hops: 2
+  max_hops: 5
+  beam_width: 20
+experiment:
+  seeds: [42, 43, 44]
+  models:
+    - star_tgn
+    - star_tgn_no_rps
+    - star_tgn_no_rse
+    - star_tgn_no_tpa
+    - star_tgn_no_tim
+    - tgn
+    - gru
+    - graphsage
+    - isolation_forest
+    - rarity
+  ablations: []
+  alert_budgets_per_million: [50000]
+  device: cpu
+  max_epochs: 10
+  patience: 2
+  bootstrap_samples: 1000
+feature_version: causal-case-control-v2

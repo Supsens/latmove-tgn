@@ -1,0 +1,22 @@
+{
+  "config_fingerprint": "2ef3ab98772391c284fc8fc286823b2cb808ba4098fe29a603c0143230b9fd61",
+  "dataset_hash": "bfc829bed93c786ab1845610b2d7d435fac3f6b1c0ea217e1b4d369ecb5efbf9",
+  "dataset_name": "fixture",
+  "expected_alert_budgets_per_million": [
+    100000
+  ],
+  "expected_models": [
+    "star_tgn_v2"
+  ],
+  "expected_run_ids": [
+    "star_tgn_v2-s42-b100000-f416642620",
+    "star_tgn_v2-s43-b100000-937fd63e07",
+    "star_tgn_v2-s44-b100000-8f84ec7001"
+  ],
+  "expected_seeds": [
+    42,
+    43,
+    44
+  ],
+  "schema_version": 1
+}

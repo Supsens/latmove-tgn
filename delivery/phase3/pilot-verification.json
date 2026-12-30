@@ -1,0 +1,44 @@
+{
+  "artifact": "Tracepoint-Windows-x64.zip",
+  "browser_qa": {
+    "browser_errors": 0,
+    "browser_external_requests": 0,
+    "browser_tool": "Playwright (Browser plugin not listed)",
+    "browsers": [
+      "Chrome 1440x900",
+      "Chrome 390x844"
+    ],
+    "first_browser_visible_ms": 2351,
+    "generated_records": 7,
+    "legacy_auth_shadow_replay": {
+      "bundle_sha256": "60fe71c2e3c3e1410f52fe4ebe9acdd396f17b707fc1752a43f42ff88a5f6a82",
+      "case_writes": 0,
+      "input_rows": 1101,
+      "mode": "retrospective cold shadow replay, not live pilot scoring",
+      "model_id": "legacy-auth-only-tgn-s42",
+      "post_warm_up_flags": 100,
+      "post_warm_up_score_max": 0.9999204874038696,
+      "post_warm_up_score_min": 0.9999204874038696,
+      "post_warm_up_scored": 100,
+      "scored": 1100,
+      "threshold": 0.8578604459762573,
+      "threshold_semantics": "inclusive",
+      "unknown_outcomes": 1,
+      "warm_up_scored": 1000,
+      "warm_up_target": 1000,
+      "weights_sha256": "42c5bc4cca174146189ae77bf0f7a2131840c8b216ad26e0fc5c573d9ddbae65"
+    },
+    "restart_ms": 1376,
+    "reviewed_and_reopened_cases": 1,
+    "rule_leads": 2,
+    "startup_ms": 2284,
+    "status": "verified"
+  },
+  "bytes": 213452248,
+  "embedded_python": "3.11.15",
+  "files_verified": 7844,
+  "mode": "private/passive; rule-only workspace; optional legacy model replay separate",
+  "os": "Windows-10-10.0.26200-SP0",
+  "scope": "synthetic walkthrough, not a sustained load benchmark or field study",
+  "sha256": "fe7538acc0231305b7bbc838c4d2d91f0f9a7173638b3e99398b57aadff48f98"
+}

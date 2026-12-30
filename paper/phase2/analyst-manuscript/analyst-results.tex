@@ -1,0 +1,77 @@
+\unitpage{Historical benchmark}
+\section{Eight methods on the earlier LANL benchmark}\label{sec:historical}
+
+This authentication-only benchmark predates the enriched November canonical study.
+It used a chronological sample of 25,000 training, 100,000 validation and 100,700
+test events, including 700 published matched positives in test. Each of five seeds
+uses the same data split. Table~\ref{tab:historical} reproduces all eight methods at
+the 1,000-alerts-per-million validation target. Ranking AP summarizes the entire
+test ordering; the other metrics are means at the validation-selected operating
+point, not equal realized test alert workloads. ROC AUC is not in this archive.
+
+\tcap{tab:historical}{Historical five-seed test means. Zeros are displayed as saved.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Method & AP & F1 & Precision & Recall \\
+\midrule
+\HistoricalModels
+\bottomrule
+\end{tabularx}}%
+
+GRU has the highest observed mean AP, while the base TGN has the highest mean F1
+at this particular threshold. The base TGN exceeds GraphSAGE AP in only two of
+five paired seeds; seed 44 accounts for most of the mean gap. These results do not
+establish a model-wide advantage or imply the later local serving bundle was selected
+by this table. Different samplings, source versions and objective settings preclude
+pooling these values with the canonical and flow-enabled tables.
+
+\tcap{tab:historicalseeds}{Aligned test AP across the three core learned models.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Seed & Base TGN & GraphSAGE & GRU \\
+\midrule
+\HistoricalPaired
+\bottomrule
+\end{tabularx}}%
+
+\vspace{3pt}{\footnotesize Sources: archived \texttt{lanl\_final\_summary.csv} and
+\texttt{lanl\_per\_seed\_all.csv}. The evidence guide records file identities and split provenance.}
+
+\unitpage{Offline fusion experiment}
+\section{Matched corrected-TGN and training-only rarity}\label{sec:rankfusion}
+
+This extension tests one combination fixed before computing its metrics: the
+archived corrected-TGN score, a directed host-pair rarity control, and their fixed
+50:50 rank fusion. It reuses all 3,064 case-control validation events (52 published
+positives) in the five-seed CPU pilot. It evaluates neither the learned flow gate
+nor the deployed frozen bundle. Before fusion, the read-only audit checks the
+prepared manifest and split hashes, training and validation row identities,
+saved predictions, and weights. The models are not retrained or rerun.
+
+For a validation event $(u_i,v_i,t_i)$, the rarity score is
+$r_i=1/(1+C_{<t_i}^{\rm train}(u_i,v_i))$. The count uses only the 3,000
+selected training observations strictly earlier than $t_i$ and never updates
+from validation. Let $R(x_i)$ be the average rank of $x_i$ among the $n$
+validation scores of one arm, smallest first. The fused score is
+\[
+     \frac{1}{2}\frac{R(a_i)-1/2}{n}+\frac{1}{2}\frac{R(r_i)-1/2}{n},
+\]
+where $a_i$ is the corrected-TGN score and ties receive average ranks. Neither
+scores nor ranks use validation labels; labels are used only for AP. Full-slice
+ranks make this normalization offline even though the count is strictly causal.
+
+\tcap{tab:rankfusion}{Validation AP across all five paired seeds. The rarity ranking does not vary by seed.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Seed & Corrected TGN & Rarity & 50:50 rank fusion & Change vs. TGN \\
+\midrule
+\RankFusionRows
+\bottomrule
+\end{tabularx}}%
+
+Mean AP improved from .214336 to .217596, an absolute change of .003261,
+with small gains at all five seeds. These repeated fits share one retrospective
+case-control slice. They do not constitute five independent tests. No threshold,
+original test file, or held-out prospective data were used here. This result
+supports studying a train-calibrated, past-only normalization prospectively;
+it does not establish operating-point or online benefits.

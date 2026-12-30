@@ -1,0 +1,11 @@
+{
+  "commands": [
+    "set -eu",
+    "aws_bin=/opt/phase2/venv/bin/aws",
+    "$aws_bin s3 cp s3://mlcha-2026-908768512420/latmove/phase2-20261111/session-01/source-v1.zip /opt/phase2/source-v1.zip --only-show-errors",
+    "echo '8fc94e1de7051380c732679ad262348dcb338041065628ffe824e339cc5b656e  /opt/phase2/source-v1.zip' | sha256sum -c -",
+    "mkdir -p /opt/phase2/source",
+    "unzip -q /opt/phase2/source-v1.zip -d /opt/phase2/source",
+    "systemd-run --unit=phase2-verify-export --working-directory=/opt/phase2/source /bin/bash -c 'source /opt/phase2/venv/bin/activate; source /opt/phase2/runtime/environment; export STAR_TGN_DEADLINE=$(( $(cat /opt/phase2/start-time) + 6300 )); python -m cloud.phase2.session_jobs verification; python -m cloud.phase2.session_jobs export'"
+  ]
+}

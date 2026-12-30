@@ -1,0 +1,22 @@
+{
+  "run_id": "star_tgn-s44-holdSSH-b50000-33266f5eb2",
+  "model_name": "star_tgn",
+  "seed": 44,
+  "held_out_technique": "SSH",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.6504145264625549,
+  "test_event_count": 667,
+  "test_path_count": 30,
+  "alert_count": 22,
+  "path_count": 0,
+  "average_precision": 0.2869248947679266,
+  "precision": 0.22727272727272727,
+  "recall": 0.045454545454545456,
+  "f1": 0.07575757575757576,
+  "false_alerts_per_million": 30520.64631956912,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

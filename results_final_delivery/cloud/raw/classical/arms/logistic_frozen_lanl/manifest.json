@@ -1,0 +1,13 @@
+{
+  "model": "logistic_frozen_lanl",
+  "supervision": "256 original balanced LANL rows; no synthetic fitting",
+  "dataset_hash": "3920cfe0063eb2eca9b98cf961fb4de72fb8acead0b83d74698b3a18934ca7c0",
+  "training_support_sha256": "f3877e8500d0d819bd494d4d1360f95eb65115d0d8e7f23fa52a410e8d35ccb0",
+  "original_104_validation_probability_max_error": 2.220446049250313e-16,
+  "artifact_sha256": {
+    "validation_predictions.parquet": "1786a92ad8ccb375075eb14209d4bf827883f0311fd4ef1bbb2294cc93829c76",
+    "test_predictions.parquet": "f17ca417741911a09b822869db733bca3c66828171068e4ecff9aaded6108d0a"
+  },
+  "scikit_learn": "1.9.0",
+  "code_sha256": "e1ac71fc6d8e18e36f93773ccf8b6775e69fbac98de65d0c65ae01c35ba86ec3"
+}

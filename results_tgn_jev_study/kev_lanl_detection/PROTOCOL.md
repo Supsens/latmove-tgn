@@ -1,0 +1,15 @@
+# Frozen Kev LANL replay protocol and implementation plan
+
+**Goal:** Run the released and previously tuned Kev-0.8B heads on the exact LANL benchmark events without training, injecting labels, or treating annotation membership as true-attack probability.
+
+**Architecture:** Use the exact prior 11 causal auth features, float-to-text rendering, fixed `noul` question, and `[false, true]` option order. Read IDs/timestamps and labels only outside encoding. Score both heads from the same BF16 backbone forward; the released head keeps its shipped temperature and the frozen tuned head uses temperature 1. An audit binds feature tables and existing reference IDs; outputs contain matched IDs, times, labels, scores, and digests.
+
+## Steps frozen before scoring
+
+1. Audit the exact saved train/validation/test inputs against their manifest, expected hashes and reference ID/time/label order. All 256 prior training events are in full train, none in validation or test; all 104 previously scored pilot validation events belong to full validation, none to test. Require 100,052 validation / 52 annotations and 250,050 test / 50 annotations, with strict temporal order.
+2. Preliminary sampled test panel: all 50 annotated test events plus 1,000 uniformly sampled unmatched test events, without replacement, using `numpy.random.Generator(numpy.random.PCG64(42))` on unmatched row indices in `(timestamp, event_id)` order. Final panel is restored to original order. This is retrospective case-control sampling; nonweighted AP applies to **this panel only**. No threshold or operating-point calculations on the panel.
+3. Score the panel with original single-row (batch=1) geometry. Save `panel/predictions.parquet` with `event_id,timestamp,label,released_score,tuned_score`, plus an immutable receipt. Verify finite probabilities, exact key/order alignment, and artifact hashes. Test sampling determinism and that only the fixed feature vector can reach the request.
+4. Queue replay: separately score the actual 100 validation and 152 test alerts from the archived XGBoost raw score threshold 0.1409430205821991 inclusive, selected without labels. Persist `queue/predictions.parquet` with additional `split` column. This is queue triage only; no reranker can recover positives that XGBoost excluded. Report queue metrics separately.
+5. Measure full-run throughput and numeric agreement on training-only benchmark rows. Decide with the coordinator whether a separately declared batched geometry is defensible and feasible; do not look at partial held-out performance to decide. If full scoring proceeds, use fixed chronological chunk boundaries and resume by validating completed artifact evidence. Do not present projected, panel, queue, or unfinished results as full-stream Kev performance.
+
+Primary risks: train/test identity overlap; accidental model exposure to labels, raw identifiers or flow features; split order drift; selection using labels in the queue; BF16 geometry rounding; interpreting balanced data scores as calibration at traffic prevalence.

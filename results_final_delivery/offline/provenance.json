@@ -1,0 +1,160 @@
+{
+  "schema": "final_offline_results/v1",
+  "scope": "Fixed archived evidence snapshot; no training, deployment or publication.",
+  "mentor_verification_scope": {
+    "historical": "40 pinned run metric rows recombined into five-seed metrics; no raw prediction rescore",
+    "focused_flow": "pinned hosted result-audit checks and confusion-metric arithmetic; no raw rescore for all 19",
+    "other_experiments": "recomputed from archived prediction rows; see mentor/provenance.json"
+  },
+  "byte_identical_to_archive": {
+    "mentor/focused_flow.csv": "5c155d23d19e818a0d64b43eee58dbc8a91dbc83c9359541ea9395d9e5c299a2",
+    "mentor/historical_benchmark.csv": "5d0551c20ccce2cb203ef197bbc5be8f9ef5570d465077ca7d3fb29bb269f47b",
+    "mentor/kev_annotation_proxy.csv": "e7867a59dee6dae6211405cbd7c7d5bdc722a02896d2cb397215469d2b54898e",
+    "mentor/matched_tgn_fusion.csv": "f6169019367b56dc2eb765ee2a96829b13b4636097fd51291b984a9016da94a9",
+    "mentor/matched_xgboost_tgn.csv": "058c6837c86775ce58c19119bd50ede627301f477832eda5fc94a877f131a86d",
+    "mentor/paired_validation.csv": "5e842b3b172cb20d3c6e59957ae71693b098f10b1ec96aeb60a214519068cc71",
+    "fixed_xgb_tgn_rebuilt/comparison.csv": "d479921e6ac413a87bd72bd812d3e9ffd566487c898a12d62e21de023548ac5a",
+    "external_classical/comparison.csv": "a2cfcb1e528589b48e3ab4951b861861457e75521786058b63d89d282ffb08cf"
+  },
+  "flow_coverage": {
+    "verified_focused": 19,
+    "registered_focused": 55,
+    "verified_core": 15,
+    "registered_core": 35
+  },
+  "external_classical": {
+    "source": "codewithdaniel1/synthetic-enterprise-auth-logs/2",
+    "dataset_hash": "3920cfe0063eb2eca9b98cf961fb4de72fb8acead0b83d74698b3a18934ca7c0",
+    "sample_sizes": {
+      "train": {
+        "rows": 71891,
+        "positives": 14037,
+        "negatives": 57854
+      },
+      "validation": {
+        "rows": 18109,
+        "positives": 8523,
+        "negatives": 9586
+      },
+      "test": {
+        "rows": 90000,
+        "positives": 42300,
+        "negatives": 47700
+      }
+    },
+    "missing_primary_arms_in_classical_snapshot": [
+      "static_graphsage",
+      "tgn",
+      "fixed_xgb_tgn",
+      "kev_released",
+      "kev_frozen_lanl"
+    ],
+    "chain_split_crossings": {
+      "train->validation": 151
+    }
+  },
+  "panel": {
+    "protocol": "250050-row retrospective test; all 50 matches plus 1000 random unmatched",
+    "selection_sha256": "8e2b9d4dd4b09def927355c47f12bc2118c7f766551aa11b9ea9538b67e1190b",
+    "selection_seed": 42,
+    "fit_matched_kev_and_logistic": "same 256 examples and 11 observable auth feature fields",
+    "hosted_logistic_prediction_check": "full validation/test keys equal; scores within 1e-12 of local fit",
+    "not_available": "full-test Kev ranking and threshold metrics are not present in this offline snapshot"
+  },
+  "input_sha256": {
+    ".build/external-auth-verification-v1/synthetic-auth/manifest.json": "831b248179366f3d70ef0e7c79f3de6a0103a0b760e1bd9854d45a6106a3786e",
+    ".build/external-auth-verification-v1/synthetic-auth/test.parquet": "fea7b88340dd7605fe524139d3deb649137ce8bf43a950f0c3e4bc3f1e81481e",
+    ".build/external-auth-verification-v1/synthetic-auth/validation.parquet": "92eae08b6d8bb10b48e97a01de7e81039f6c897f4795a7723b8588e127c0355a",
+    "artifacts/portable/flow-controls-s42-slice03-output-v1/latmove-output/snapshot-1795509142957390585-c0960f36accd.bin": "c0960f36accd214ff0df33b3c42d37fcaeb500b5392528e222dc365c79e5a86b",
+    "artifacts/runs_aws/graphsage-s42-b1000-7a7a427c51/manifest.json": "63d0f516c5f3ba7435c9dc0715cd95c381a39a47f28aa3f00a3cdfd454774c78",
+    "docs/phase2/evidence/kaggle-task1-20261124/audited-inventory.json": "7df6d3ff212a66db0347638bfded9c233919114a266cbed21b8ab23093fe3f4f",
+    "docs/phase2/evidence/kaggle-task1-20261124/core-s43-slice03/evidence/result-audit.json": "67c25f698842bb602ec8ccaab14f840e41a6910df3d176c7bc1c755ef8da436b",
+    "docs/phase2/evidence/notebook-20261115/core-s44-slice01/evidence/result-audit.json": "8d323ef5f0a9ccfbfa80d73b4fe8612f36854d4ce5dce0626f9cba8203b8e607",
+    "docs/phase2/evidence/notebook-20261115/flow-report-s43-slice02/result-audit.json": "4c41cae62794c5ea110c58e542452eb7141fef52bed3954707895bca674322a9",
+    "docs/phase2/evidence/notebook-20261115/flow-report-seed42-complete/result-audit.json": "9f4964f49aeedab3741d340707fe5fb504785cbc535374d03914a3ffb9527d91",
+    "results_final_matrix/lanl/lanl_final_summary.csv": "6f1d6ccf7d1eef50f115e34538e38df4a5ca0be49444feb3b46c67a27039d5ef",
+    "results_final_matrix/lanl/lanl_per_seed_all.csv": "a91337fdb247a7458fcc4012f7de8b3fee6c0327172108f4e81a0b3d4720549e",
+    "results_tgn_jev_study/external_public/PROTOCOL.md": "6de0c60a8a8fda294962dc1242e568204c32f7c2b2f2a5e0781b44bde1e17a89",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/isolation_forest/test_predictions.parquet": "167ce5e0f62df3bf2faaecc52f4f4cf951ab7ef0295e17736fe2f71b4e97cac2",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/isolation_forest/validation_predictions.parquet": "66ea60fee8b0d636b8d44c804f0f9eda05a0ede0b68b8103df621e95485d12ed",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/logistic/test_predictions.parquet": "29324c1a6dcce068690f64b59671e58c262abafcdf2a20df5cb81ba7ed7b019d",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/logistic/validation_predictions.parquet": "db84839b835518b73fead4d9402f2441a0411453dc936166ee4428687dda131f",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/logistic_frozen_lanl/test_predictions.parquet": "f17ca417741911a09b822869db733bca3c66828171068e4ecff9aaded6108d0a",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/logistic_frozen_lanl/validation_predictions.parquet": "1786a92ad8ccb375075eb14209d4bf827883f0311fd4ef1bbb2294cc93829c76",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/rarity/test_predictions.parquet": "9eab3c1c248801fa102e2816ed46dbe07810d8253162a1c9566e66ecd73b9681",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/rarity/validation_predictions.parquet": "811b07c64ddc477a78b863924076c031a267af4ff585910ae824cd4d13b476c9",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/xgboost_supervised/test_predictions.parquet": "413f1a0512aa595438135d3456b706fbb1aaead8fd16d8906349c3757b09101f",
+    "results_tgn_jev_study/external_public/arms/kaggle_classical_download_v1/arms/xgboost_supervised/validation_predictions.parquet": "a92ac2d07c451ab0c99584e91479d6adbf80963e39cf03ef2c2c829377760280",
+    "results_tgn_jev_study/external_public/scorecard_classical_v1/receipt.json": "a12a0abe59be71da64c5a7d68540511220d6410ab6d511496b8304734bf1472f",
+    "results_tgn_jev_study/kev_label_proxy/logistic_validation.parquet": "68dd22da3d08d03173678c8d7c2485786334c1ca64c8a2ed03d06e391e7bded8",
+    "results_tgn_jev_study/kev_lanl_detection/panel/predictions.parquet": "bed9328bfe6c3b86aade44d6f678b7861527094993d577be97c70d1feea90756",
+    "results_tgn_jev_study/kev_lanl_detection/panel/receipt.json": "9a13606be93c20a4dab6a18fc4331bca18becd0ceb13d82fdd151f3f0823149e",
+    "results_tgn_jev_study/kev_lanl_detection/panel/selection.json": "5a3b359612e24aa7a7090e26c2c221de5eb88d8263f9fcaf52f322080f4452dd",
+    "results_tgn_jev_study/kev_lanl_detection/panel/selection.parquet": "8e2b9d4dd4b09def927355c47f12bc2118c7f766551aa11b9ea9538b67e1190b",
+    "results_tgn_jev_study/kev_matched_logistic/summary.json": "c0e7c198080e381900798bdf2320fe02c56bc4190af9ed5f28eaf87c98ec8890",
+    "results_tgn_jev_study/kev_matched_logistic/test_predictions.parquet": "332e5f8cfbc0e7cd4ddf34729ba1b3b37ec707e2209bca6c4251b11149e9122f",
+    "results_tgn_jev_study/kev_matched_logistic/validation_predictions.parquet": "f42be8e69d2f20ca1673746b68f13760c74cc2986054530f89af9b9283371afc",
+    "results_tgn_jev_study/kev_pointer_rtx3050_seed42/metrics.json": "3892d4b4d69fcc6aa13370331922fa5d401d8ec76611a55623d6dba1b46d7d29",
+    "results_tgn_jev_study/kev_pointer_rtx3050_seed42/tuned_pointer_head.safetensors": "3ae667378c2a6230fcf98163ce0354f1ca68665f470c06d5f1b5dc9789cbb327",
+    "results_tgn_jev_study/kev_pointer_rtx3050_seed42/validation_scores.csv": "f0f276a1acb25a19f09f30eaad04f7f29bcf29c1f2c6bbb090a3fa5cf3862ca0",
+    "results_tgn_jev_study/logistic_lanl_detection/kaggle_matched_download_v2/summary.json": "d0979d11f1c54588095fa39acccda6a258899d119e8c7bd4b5647db13600490b",
+    "results_tgn_jev_study/logistic_lanl_detection/kaggle_matched_download_v2/test_predictions.parquet": "6d526e51e5f5d8be48402cda8de2672fb73e781309d9a682dfe5985967545f40",
+    "results_tgn_jev_study/logistic_lanl_detection/kaggle_matched_download_v2/validation_predictions.parquet": "2c2451d1d4d9b0abf1a556f9aa6c07b487bc40cd8c6916dc73bc8fee3c055ba8",
+    "results_tgn_jev_study/logistic_lanl_detection/summary.json": "f5904fe5ed25a4daeff5a6ccac342cdb7bd322f71ee3d267ddb2116b7068e84d",
+    "results_tgn_jev_study/logistic_lanl_detection/test_predictions.parquet": "28e2433e0a2455ae4b2890d2182856e2be955f77db984f3175ff277ccc7ff387",
+    "results_tgn_jev_study/logistic_lanl_detection/validation_predictions.parquet": "c9a1216dcb59cf7b1be09a9252f6a4557f90eadedf29ea43614ce4b0e806c375",
+    "results_tgn_jev_study/mentor_fusion/PLAN-2026-11-24.md": "ebf166b509d1227d3bf21387feb11de44fdc66f0defed5b4a3cd1f86c5260439",
+    "results_tgn_jev_study/mentor_fusion/per_seed.csv": "7cd2f6490f72667a9853781cc16c3e2f5d5ab2f63d978368433ae90b7f3ab3f7",
+    "results_tgn_jev_study/mentor_fusion/provenance.json": "03b952e8f6b57827096b995634c58f978a45b345ef84d6e57ae9d36050d3d2e0",
+    "results_tgn_jev_study/robustness_cpu/seed42/receipt.json": "d06455ba63be04ce241255de1a8f129ed62857c5a1aa1b7c476e52d8b7054343",
+    "results_tgn_jev_study/robustness_cpu/seed42/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed42/validation_predictions.parquet": "4e9e14dc44071451a29bfe97cdb56617eb7f8910f1cd45b95f60398d3699eac8",
+    "results_tgn_jev_study/robustness_cpu/seed43/receipt.json": "e4f6c810218ce18436174dd78936cf3cef05cd972cecea32b479b9c988f14240",
+    "results_tgn_jev_study/robustness_cpu/seed43/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed43/validation_predictions.parquet": "00faf4e836ebe2aa5c04a2089906cdd6e8b7eab410d3ccc6385c941c2c3bd5f2",
+    "results_tgn_jev_study/robustness_cpu/seed44/receipt.json": "ce31e7fda274456820659723ca9bd31d3aa6c24aebbc0017ec629d526ad1cc79",
+    "results_tgn_jev_study/robustness_cpu/seed44/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed44/validation_predictions.parquet": "497cac9abcd154488c341c97e19a7f5e52c5f80138b66d184e4d4ac4054246f1",
+    "results_tgn_jev_study/robustness_cpu/seed45/receipt.json": "9d9d4085fd474dad8f5721d59f551323d83b500d679a07b55367615069eb99cd",
+    "results_tgn_jev_study/robustness_cpu/seed45/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed45/validation_predictions.parquet": "c39ace3f722e801bf4f142cbed894cd5a6140346025607154411decc46da03fd",
+    "results_tgn_jev_study/robustness_cpu/seed46/receipt.json": "1336b17f68f817425278558bc1c90273d2adf966a6e1f773320e931ffe8195f7",
+    "results_tgn_jev_study/robustness_cpu/seed46/training_ids.parquet": "78bde9950f69371a3acc1668f10b64ea5027c7747657ea309911e63b6b89eb71",
+    "results_tgn_jev_study/robustness_cpu/seed46/validation_predictions.parquet": "8b692bf6dfc26d98606cc18d722c090217179585b2f066ccc0d2008e7fd0df06",
+    "results_tgn_jev_study/robustness_cpu/summary.json": "0e95c866a26615eea27dde2e21eb56e4ab463aecf6bedf3a60702d9242092be9",
+    "results_tgn_jev_study/xgb_tgn_fixed/PLAN-2026-11-24.md": "1b882fb425ebee2ea37d0dd3aac04ac6d008bc0fc1d1613fc6a720302aaf21b4",
+    "results_tgn_jev_study/xgb_tgn_fixed/summary.json": "d50f2d94f5c6cbfcb8651e6af681b719d14f0c3fa534bad294be9ef653c7e76a",
+    "results_tgn_jev_study/xgb_tgn_fixed/test_predictions.parquet": "e229e250972636d027e1d03b74cf0df902f155ec788fc94ffb71e8fac5799490",
+    "scripts/run_mentor_fusion.py": "37f2a4dd3735bdd9d6ad855c0a340acb75c0fa6e0b6dc09bf6562e92bb4d4517"
+  },
+  "output_sha256": {
+    "external_classical/comparison.csv": "a2cfcb1e528589b48e3ab4951b861861457e75521786058b63d89d282ffb08cf",
+    "external_classical/receipt.json": "2ff292cfe8e14b6753fa456cbd90d8098f861c61dea3ad040b239295c636be08",
+    "external_classical_primary_coverage.csv": "3a6ac4b51fdef38dfbc59df74396071c0f57208f0feb9709a0778a2e39f07e71",
+    "fixed_xgb_tgn_rebuilt/comparison.csv": "d479921e6ac413a87bd72bd812d3e9ffd566487c898a12d62e21de023548ac5a",
+    "fixed_xgb_tgn_rebuilt/SHA256SUMS": "e8d95f16d95e762d35cc9775ea1818255200d6536d797ea913cb37d57101e053",
+    "fixed_xgb_tgn_rebuilt/summary.json": "d50f2d94f5c6cbfcb8651e6af681b719d14f0c3fa534bad294be9ef653c7e76a",
+    "fixed_xgb_tgn_rebuilt/test_predictions.parquet": "e229e250972636d027e1d03b74cf0df902f155ec788fc94ffb71e8fac5799490",
+    "kev_lanl_panel.csv": "53e42decef9cd7ac32afd0835612e3cc2b9db15c1611f97ea38478c2e6c54b88",
+    "lanl_flow_coverage.csv": "26e92901ae812007986c5cd0faef2e97303976705480df84d841d95fa8041f84",
+    "lanl_flow_matched_full.csv": "34688c4235a0317789106e436382e1284889122b780792671ff75ae307e4f4e8",
+    "lanl_flow_paired_hybrid.csv": "dcf69555f67ec6f814382282f918de63d7688862a36f650759f91c4e6ec11005",
+    "lanl_historical_per_seed.csv": "c5011dadd1d84e2167de86d5841a97c293e97f219c9d3b4685bd11f24033f717",
+    "mentor/focused_flow.csv": "5c155d23d19e818a0d64b43eee58dbc8a91dbc83c9359541ea9395d9e5c299a2",
+    "mentor/historical_average_precision.svg": "ab909fee4a004b6c271772ddce32b8bb07f88d6b712b4e01c45c00ba5ec1056e",
+    "mentor/historical_benchmark.csv": "5d0551c20ccce2cb203ef197bbc5be8f9ef5570d465077ca7d3fb29bb269f47b",
+    "mentor/kev_annotation_proxy.csv": "e7867a59dee6dae6211405cbd7c7d5bdc722a02896d2cb397215469d2b54898e",
+    "mentor/matched_tgn_fusion.csv": "f6169019367b56dc2eb765ee2a96829b13b4636097fd51291b984a9016da94a9",
+    "mentor/matched_xgboost_tgn.csv": "058c6837c86775ce58c19119bd50ede627301f477832eda5fc94a877f131a86d",
+    "mentor/paired_validation.csv": "5e842b3b172cb20d3c6e59957ae71693b098f10b1ec96aeb60a214519068cc71",
+    "mentor/provenance.json": "3009040d078f75873c7e025f0b97cf43c1975abbdac8eed80aa4734acfc0d04e",
+    "mentor/README.md": "7095f3d35ef105d72ece776d9dc44e995586341432684af945b3dc2863644403"
+  },
+  "rebuild_code_sha256": "d48cc7047268ef8ccc30396673fb24463dbff3f5621c3e9607ddeaed8f0dfe6b",
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "polars": "1.43.2",
+    "sklearn": "1.9.0"
+  }
+}

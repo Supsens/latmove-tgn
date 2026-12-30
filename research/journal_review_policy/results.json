@@ -1,0 +1,457 @@
+{
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "policies": {
+    "legacy": {
+      "1": {
+        "hits": 2,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 60
+      },
+      "2": {
+        "hits": 1,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 54,
+        "vs_cap_one": {
+          "net": -1,
+          "wins": 0,
+          "ties": 11,
+          "losses": 1,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      },
+      "5": {
+        "hits": 1,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 51,
+        "vs_cap_one": {
+          "net": -1,
+          "wins": 0,
+          "ties": 11,
+          "losses": 1,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "native": {
+      "1": {
+        "hits": 7,
+        "block_hits": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 60
+      },
+      "2": {
+        "hits": 8,
+        "block_hits": [
+          2,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 47,
+        "vs_cap_one": {
+          "net": 1,
+          "wins": 1,
+          "ties": 11,
+          "losses": 0,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      },
+      "5": {
+        "hits": 8,
+        "block_hits": [
+          2,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 46,
+        "vs_cap_one": {
+          "net": 1,
+          "wins": 1,
+          "ties": 11,
+          "losses": 0,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "agreement": {
+      "1": {
+        "hits": 0,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 60
+      },
+      "2": {
+        "hits": 0,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 53,
+        "vs_cap_one": {
+          "net": 0,
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      },
+      "5": {
+        "hits": 0,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 53,
+        "vs_cap_one": {
+          "net": 0,
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "calibrated": {
+      "1": {
+        "hits": 16,
+        "block_hits": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          0,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 60
+      },
+      "2": {
+        "hits": 18,
+        "block_hits": [
+          2,
+          1,
+          2,
+          1,
+          2,
+          0,
+          2,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 54,
+        "vs_cap_one": {
+          "net": 2,
+          "wins": 2,
+          "ties": 10,
+          "losses": 0,
+          "sign_p_two_sided": 0.5,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      },
+      "5": {
+        "hits": 17,
+        "block_hits": [
+          2,
+          1,
+          2,
+          0,
+          2,
+          0,
+          2,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 53,
+        "vs_cap_one": {
+          "net": 1,
+          "wins": 2,
+          "ties": 9,
+          "losses": 1,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "shortest_gap": {
+      "1": {
+        "hits": 0,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 60
+      },
+      "2": {
+        "hits": 0,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 58,
+        "vs_cap_one": {
+          "net": 0,
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      },
+      "5": {
+        "hits": 0,
+        "block_hits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reviews": 60,
+        "distinct_routes_summed_across_blocks": 58,
+        "vs_cap_one": {
+          "net": 0,
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p_two_sided": 1,
+          "median_difference": 0.0,
+          "median_ci_96_14": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "calibrated_vs_shortest_gap_cap_one": {
+    "net": 16,
+    "wins": 11,
+    "ties": 1,
+    "losses": 0,
+    "sign_p_two_sided": 0.0009765625,
+    "median_difference": 1.0,
+    "median_ci_96_14": [
+      1,
+      2
+    ]
+  },
+  "calibrated_vs_native_cap_one": {
+    "net": 9,
+    "wins": 8,
+    "ties": 2,
+    "losses": 2,
+    "sign_p_two_sided": 0.109375,
+    "median_difference": 1.0,
+    "median_ci_96_14": [
+      0,
+      2
+    ]
+  }
+}

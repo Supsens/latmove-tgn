@@ -1,0 +1,9 @@
+# Title alignment — 25 November 2026
+
+Use the project title supplied by the student on 25 November, with spelling and capitalization normalized: **Temporal Graph Neural Networks for Lateral Entry Attacks and Path Detection and Generalization to Unseen Attacks**. The earlier submitted Phase I PDF is preserved, not rewritten. The title poses scientific questions, not an assertion that every objective succeeded.
+
+1. **Lateral entry:** distinguish ranking an internal authentication from recovering the *first recorded event* on an annotated path. A first observed internal edge is not evidence of initial access from outside the network. Use existing logs and frozen predictions; never manufacture positive detections.
+2. **Path detection:** compare any annotated edge retrieved, ordered prefix, and exact ordered event-ID chain. Report the same denominator, budget, fixture and training seed. Identify weaker evidence and unavailable cells.
+3. **Unseen attacks:** analyze the family excluded from fitting and report by family rather than only a pooled mean. Preserve a separation between two controlled project fixtures, temporal holdout on LANL, and independent publisher simulation; none establishes transfer to new real-world attacks.
+4. **Analyst workflow:** present local evidence tied to a selected case; directed host continuity and strictly increasing observed time are required for candidate paths. Label uncertain starting point and visibility constraints; no proactive network activity or attack execution.
+5. **Release:** link tables in a clean regenerated results folder, include controls in the manuscript, compile editable sources, inspect all PDF pages, and reverify the offline package if the app changes. Use the normal OS temporary directory for tests that require paths outside the project.

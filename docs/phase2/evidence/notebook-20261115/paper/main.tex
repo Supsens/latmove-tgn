@@ -1,0 +1,198 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{TeX Gyre Cursor}}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newcommand{\AP}{\operatorname{AP}}
+\pagestyle{plain}
+\title{Temporal Graph Models for Lateral-Movement Detection:\\
+Ablations, Operational Trade-offs, and a Streaming Prototype}
+\author{\IEEEauthorblockN{Ch. Pranava Sri, M. Bala Rohith, Supriyo Senapati, and E. Deepak}
+\IEEEauthorblockA{Department of CSE (AIML \& IoT), R\&AI\\
+VNR Vignana Jyothi Institute of Engineering \& Technology\\
+Team 05 \quad Project guide: Ms. Ch. Divya\\
+Phase 2 staged draft, 15 November 2026}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\emph{Staged draft.} This manuscript presents a controlled ablation study of
+temporal graph models for lateral-movement detection together with an evaluated
+streaming implementation. The introduction, related work, and model method
+sections are carried forward from the accompanying Phase-I/Phase-II draft
+(\texttt{paper/star\_tgn\_hybrid\_v3}); this file records the two components that
+are new: the canonical ablation protocol (Section~\ref{sec:protocol}), its
+five-seed retrospective LANL results and paired uncertainty where the audited
+artifact is included, and the streaming system's measured engineering acceptance
+results (Section~\ref{sec:streaming}). Independent held-out session evaluation
+and historical reference-provenance checks remain pending. Operational inference
+and ranking performance are distinguished from demonstrated deployment efficacy.
+\end{abstract}
+\begin{IEEEkeywords}
+temporal graph networks, lateral movement, anomaly detection, streaming inference, causal evaluation, ablation study
+\end{IEEEkeywords}
+
+\section{Registered Ablation Protocol}\label{sec:protocol}
+The Phase 2 protocol was registered on 11 November 2026 before any new tuning
+(\texttt{docs/phase2/research-protocol.md}). Historical test results are treated
+as retrospective; a redesigned model does not inherit a new independent dataset.
+Dataset and source hashes are binding in each run-set manifest, and changing
+either creates a new run set, selection directory, and expert cache.
+
+\subsection{Canonical mechanism ablations}
+The primary new mechanism set isolates the three defining components of a
+Temporal Graph Network (TGN)~\cite{rossi2020tgn}: temporal \emph{memory}, the
+\emph{time encoding}, and the use of \emph{edge features}. We compare the intact
+base model \texttt{tgn} against \texttt{tgn\_no\_memory},
+\texttt{tgn\_no\_time}, and \texttt{tgn\_no\_edge\_features} on the enriched
+chronological LANL authentication stream, using five final seeds (42--46). The
+base model is re-run inside the same source-versioned set as its ablations so
+that a contrast never spans differing trainers or preprocessing. Each variant's
+flags are serialized in its checkpoint, verified to change execution, and bound
+into a content-addressed expert identity together with the source hash, dataset
+hash, hyperparameters, and epoch budget. A cached expert therefore cannot be
+silently reused across a source or adapter revision.
+
+\subsection{Selection and operating point}
+A fixed four-point grid (hidden dimension 32/64 $\times$ learning rate
+0.001/0.003) is selected on the highest \emph{validation} average precision using
+seed 42, with at most 20 epochs and patience three; exact ties prefer the smaller
+hidden dimension then the lower learning rate. No test-based tuning or
+favorable-seed filtering is permitted. The primary operating point is the
+validation-selected budget of 1{,}000 alerts per million events, with 100 and
+10{,}000 declared as sensitivity budgets. Uncertainty uses paired temporal-block
+and seed summaries (86{,}400-second LANL blocks) with 2{,}000 bootstrap
+replicates; repeated events and training seeds are not treated as independent
+organizations.
+
+\subsection{Supervision and sampling disclosures}
+Self-supervised optimization removes attack labels from the training objective,
+while validation labels select hyperparameters and checkpoints; this is not an
+entirely label-free pipeline and is reported separately from supervised XGBoost.
+The enriched LANL sample retains all matched positives and reduces background, so
+its average precision and false-alert behavior do not estimate performance at
+deployment prevalence, and unmatched events are not guaranteed benign negatives.
+Historical comparisons (attention-TGN, GRU, the learned-fusion hybrid, exact
+same-expert mean, structural and official controls) remain separately identified;
+their numbers are not imported into the canonical table when sampling, trainer,
+or preprocessing differ.
+
+\IfFileExists{canonical-results.tex}{\input{canonical-results.tex}
+\noindent All three multiplicity-adjusted intervals include zero. The
+no-edge-features variant has the highest observed mean AP, but its superiority
+over base TGN is not established under the prespecified comparison family.
+}{%
+\section{Canonical Results Artifact Pending}
+The cloud-generated audited results artifact is required to populate this section.
+}
+
+\section{Streaming Detection System}\label{sec:streaming}
+We implemented and measured a streaming prototype that computes genuinely new
+anomaly scores from newly collected authentication events, rather than replaying
+saved predictions. This section describes the system and reports its engineering
+acceptance measurements; these are operational results, distinct from detection
+efficacy.
+
+\subsection{Architecture}
+Authentication events (Linux SSH/syslog or Windows Security 4624/4625) are
+collected by a Wazuh manager and forwarded by a versioned connector to an
+authenticated ingestion API. Accepted events enter a durable SQLite journal and
+an ordering buffer. Causal features are computed against a frozen model bundle
+loaded from an immutable artifact, scored, and committed to runtime state;
+decisions persist to an outbox and are republished to a read-only dashboard over
+resumable server-sent events (SSE) with heartbeats and \texttt{Last-Event-ID}
+recovery. A single state-owning worker per environment owns all mutation; browser
+clients are read-only and never advance the scorer.
+
+\subsection{Causal ordering, deduplication, and recovery}
+Event times are normalized and bounded out-of-order arrivals are buffered with a
+configurable lateness allowance (two seconds by default). All events sharing a
+timestamp are scored from one pre-group state and their updates committed once,
+so results are invariant to arrival permutation within a timestamp. Late records
+arriving after a group is finalized are quarantined rather than retroactively
+altering published scores. Duplicate deliveries are removed by
+(environment, producer, stable event ID) and produce no second state transition.
+Recovery restores a consistent feature/model snapshot plus the journal sequence;
+learned weights remain frozen during inference and no automatic retraining occurs
+from incoming alerts. Host state is initialized fresh per environment---memory
+from the anonymized LANL training hosts is never restored into a new collection
+environment---and a visible warm-up period is reported.
+
+\subsection{Immutable bundle and operational parity}
+The serving bundle packages the selected weights with the exact feature order,
+categorical vocabularies, frozen scaling statistics, unknown-category policy, the
+validation-derived threshold and its provenance, and bundle hashes. The exported
+base-TGN bundle (hash prefix \texttt{60fe71c2}) was verified against the saved
+training stream: across 4{,}458 training events in 4{,}387 timestamp groups the
+maximum feature reconstruction error was $0.0$ and the maximum score difference
+was $1.19\times10^{-7}$ under a declared $10^{-6}$ float32 tolerance, with no
+labels read and no weights updated. The bundle uses an 11-feature causal
+authentication schema and a fresh-environment initialization policy.
+
+\subsection{Real integration evidence}
+A standard Wazuh 4.9.2 manager and three SSH/agent containers ran in an isolated
+cloud network; all three agents enrolled and became active. Five real authorized
+authentication events---an ordinary login, benign administrator fan-out, a
+failed-password control, and an A$\to$B$\to$C account-use sequence---were
+collected and scored through the full path (log $\to$ collector $\to$ ingestion
+$\to$ frozen scorer $\to$ outbox $\to$ SSE). No scenario tags entered the
+inference payload, and all five events were within the declared warm-up window.
+This demonstrates real collection, integration, and inference; it does not
+establish detection effectiveness or operational transfer.
+
+\subsection{Measured acceptance results}
+Table~\ref{tab:streaming} reports the measured acceptance run on the cloud worker
+(Linux, PyTorch 2.15.0+cpu, 8 logical CPUs, 16.4~GB RAM) using the trained base-TGN
+bundle. A generated authentication load of 18{,}000 events was accepted at
+10~events/second for 30 minutes. All events were scored, the final backlog was
+empty and not growing, duplicate delivery produced no state transition, and a
+snapshot restart reproduced epoch, event count, and scores exactly (restart score
+absolute error $0.0$). The first 1{,}000 warm-up events are excluded from latency
+statistics.
+
+\begin{table}[t]
+\caption{Streaming acceptance measurements (trained base-TGN bundle)}
+\label{tab:streaming}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.44\columnwidth}>{\raggedleft\arraybackslash}p{.30\columnwidth}}
+\toprule
+Quantity & Measured \\
+\midrule
+Accepted events / duration / rate & 18{,}000 / 1800 s / 10 s$^{-1}$ \\
+Scoring latency p50 / p95 / p99 (ms) & 0.44 / 0.60 / 0.97 \\
+Scoring latency max (ms) & 2.31 \\
+Receive-to-SSE delay p50 / p95 (ms) & 2365 / 2615 \\
+Receive-to-SSE delay p99 / max (ms) & 2677 / 4782 \\
+HTTP ingest p95 (ms) & 29.7 \\
+Peak resident set (MiB) & 412.5 \\
+Restart score absolute error & 0.0 \\
+Duplicate-delivery extra transition & none \\
+Backlog (first vs.\ second half mean) & 21.06 vs.\ 21.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The p95 scoring latency of $0.60$~ms is far below the 250~ms acceptance target,
+and the p95 receive-to-dashboard delay of $2.62$~s is within the 5~s target that
+includes the ordering buffer. The constant backlog means and empty final backlog
+indicate the paced load was sustained without accumulating work. These figures
+are generated-load engineering measurements on one declared hardware
+configuration; SSE client receipt is measured, browser rendering delay is
+excluded, and no detection-efficacy claim is made.
+
+\IfFileExists{notebook-results.tex}{\input{notebook-results.tex}}{}
+
+\section*{Remaining Evidence and Final Manuscript Work}
+The completed historical comparisons with reference-provenance audit, the
+independent held-out lab-session evaluation, the operational discussion, and the
+final conclusion are generated from verified run and prediction hashes and
+appended here once their experiments and audits complete. The optional
+typed decision-model study (a Jev-style interface evaluated against a small
+fine-tuned Qwen classifier) is reported separately and only if it demonstrates a
+held-out benefit at an acceptable latency and cost.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "id": "supsen/latmove-synthetic-auth-classical-20261124",
+  "title": "Latmove Synthetic Auth Classical 20261124",
+  "code_file": "run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "supsen/latmove-flow-inputs-20261115/3",
+    "supsen/latmove-kev-logistic-pilot-inputs-20261124/1"
+  ],
+  "kernel_sources": [
+    "supsen/latmove-synthetic-auth-prep-20261124/1"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

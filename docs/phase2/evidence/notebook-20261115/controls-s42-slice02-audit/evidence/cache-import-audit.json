@@ -1,0 +1,206 @@
+[
+  {
+    "model": "tgn_attn",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.001
+    },
+    "path": "tgn_attn/fcc09c0a6a3fddf88571/training.pt",
+    "sha256": "29138cabf55962997d7c03ba11371993168616a4bebaa56da2880eaa1d1212b7",
+    "signature": "e24688aea98707e574c4d1dbd032cc776f3c7479953a8ea89112f9d7a1ccb820",
+    "state": "complete",
+    "epoch": 7,
+    "next_batch": 0,
+    "steps": 21042,
+    "parameter_fingerprint": "a7f39d6af57726852261dd0e5cf59f08755feb3f857e0d5c969c0ed8ac7cf2af",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "tgn_attn",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.003
+    },
+    "path": "tgn_attn/68910664b96d63b05076/training.pt",
+    "sha256": "f14d7bf1c9f2c7813eab5607c8bef05f765243679fb152044fabcb1929137886",
+    "signature": "9d022639ae5a5774e1ec3bb3edda2263eb8f60373981dcd00a53f506b6d5a69f",
+    "state": "complete",
+    "epoch": 6,
+    "next_batch": 0,
+    "steps": 18036,
+    "parameter_fingerprint": "b681e3d3c8e8bed7a71c742ceee08761f8a35310012ce7b9d3a84f5be0798fe5",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "tgn_attn",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 64,
+      "learning_rate": 0.001
+    },
+    "path": "tgn_attn/845bf6cf4deaed41bfa2/training.pt",
+    "sha256": "25fa0401d4fc496adb4c2a198b07c529ce13017728ecaaa856b8f57720023bd6",
+    "signature": "db876c068a0590f0e09c8864092ea54d8a22ccd5f117e4c3b76ff96b50658f55",
+    "state": "complete",
+    "epoch": 7,
+    "next_batch": 0,
+    "steps": 21042,
+    "parameter_fingerprint": "6d3ad08f76713a75a11372f66eac92859bebd71f27b6b95591e90001712a4249",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "tgn_attn",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 64,
+      "learning_rate": 0.003
+    },
+    "path": "tgn_attn/13871d75623e800684e8/training.pt",
+    "sha256": "b71d894ad420eabcd660dd4a5c52d0c0444bd9986c751956c53d6695ad7d8cc3",
+    "signature": "1702cb4d21998f464e8de2bfb27cc22b526ec59e3753dc740837606e786af5b4",
+    "state": "complete",
+    "epoch": 6,
+    "next_batch": 0,
+    "steps": 18036,
+    "parameter_fingerprint": "41388c51f7de64daf10eeb1a4383ef85141e0d985deb16ecc683323d4771f935",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "gru",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.001
+    },
+    "path": "gru/060fc88c0fe846fe87fc/training.pt",
+    "sha256": "57ef5e204d8c6b1d18aa1271b3eb2fe8bb095cdd9410706f189f722fd4231366",
+    "signature": "d37cc31f503ebf48c8db339a00b33917c30746cdf106e56f6d60a53eb50092cd",
+    "state": "complete",
+    "epoch": 8,
+    "next_batch": 0,
+    "steps": 24048,
+    "parameter_fingerprint": "82e0338a3e6131a002434745635ddeeebbd0caf8a761d5a1c35fc70b1d4cc323",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "gru",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.003
+    },
+    "path": "gru/dc6878163f993fe6c017/training.pt",
+    "sha256": "b43e2a13ed6d38f160deb077d7bc849082f60706dd74a52616baa9f067a2f842",
+    "signature": "fc47ab2a3f6a4a8cf2b4ff25ab435f7b2a82cad84f30a12cffbfb52936deec6b",
+    "state": "complete",
+    "epoch": 4,
+    "next_batch": 0,
+    "steps": 12024,
+    "parameter_fingerprint": "6397afb796efa820b982e1b70621b2381d9644c44352dd0a52dba254df896eae",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "gru",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 64,
+      "learning_rate": 0.001
+    },
+    "path": "gru/e982ecdbda7fa10749d6/training.pt",
+    "sha256": "14c572b937d2f3826875021fcff2a1bf2501a61a89bb9f595972f4c79fc065fd",
+    "signature": "b946636ff8078d4ab24cfc3afe2d08e75b2722284104921b359c9ea902409118",
+    "state": "complete",
+    "epoch": 9,
+    "next_batch": 0,
+    "steps": 27054,
+    "parameter_fingerprint": "d6e9b04b9f3a55bbd385e75733fd0df959f280790d025d42356e9e90641cef59",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "gru",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 64,
+      "learning_rate": 0.003
+    },
+    "path": "gru/1ebbd71a6c6ea24c3379/training.pt",
+    "sha256": "aa6ab743eac0436fe1a802daee360507eef49182db6387d81cecad2dc0bbdb0b",
+    "signature": "670bf37ace2c4badc1a1373a137055f9ccd496f8ce8887e4fd97069f5c6e4a66",
+    "state": "complete",
+    "epoch": 6,
+    "next_batch": 0,
+    "steps": 18036,
+    "parameter_fingerprint": "5871b20245ca62774103bc0bbcee453a9c609c8c77baf8a51465a86dbf5cbadc",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "tgn",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.001
+    },
+    "path": "tgn/0ca085afae48a1b3c7ef/training.pt",
+    "sha256": "7c895e3a6f0dffb33589fb614407b7c7b83136696709fe99c3ef478b959a87e0",
+    "signature": "dc5a4d56bcf0f4335eb492b409ac51774482111d77a818159946beeaa96bbd77",
+    "state": "complete",
+    "epoch": 4,
+    "next_batch": 0,
+    "steps": 12024,
+    "parameter_fingerprint": "7961c6dccd8002b42e85f67214970d141f421912a03b2c9d3ff9c68e7a62fb0a",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "tgn",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 32,
+      "learning_rate": 0.003
+    },
+    "path": "tgn/bf1aa90d20514773ede7/training.pt",
+    "sha256": "e3f4431b94749c565b2f45b0354cfa0fb5d8550e1b769baee2dd12062c4e2c44",
+    "signature": "c30606f89393f6e03119ff0792f636beae7e7bf4118c01f17d23c61e0877467b",
+    "state": "complete",
+    "epoch": 9,
+    "next_batch": 0,
+    "steps": 27054,
+    "parameter_fingerprint": "7bd8cad3b3a0440b352717931dc39334f66a4cefc481ac5a76b29b5d678298dd",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "tgn",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 64,
+      "learning_rate": 0.001
+    },
+    "path": "tgn/fd0a8b6f129b4db0b5b4/training.pt",
+    "sha256": "79cbecb6c2b9028f3574e6249c1c441dfb76f71375d635bca862076e0bb75d43",
+    "signature": "c56b6e2f3a4c12999e32193f50847bb3a4db5b546664d228e60a4d2eb78f9d00",
+    "state": "complete",
+    "epoch": 10,
+    "next_batch": 0,
+    "steps": 30060,
+    "parameter_fingerprint": "da539cb9e0f4eba1a8925f1554b60a817649bc698f0cd366a4416667098d6a52",
+    "recovered_missing_expert_export": false
+  },
+  {
+    "model": "tgn",
+    "seed": 42,
+    "configuration": {
+      "hidden_dim": 64,
+      "learning_rate": 0.003
+    },
+    "path": "tgn/0a032d4a3f2f9ea711cf/training.pt",
+    "sha256": "0cf732a66f57704f5dee1b03aac1db836a987114335acbe7980a0e5535b7939c",
+    "signature": "1fb3b6fb17483d9cabe5728cd360a8083ae3bcce07f0857755bfee1c8bdf82d0",
+    "state": "complete",
+    "epoch": 7,
+    "next_batch": 0,
+    "steps": 21042,
+    "parameter_fingerprint": "b8c600aea461edb6e9cfbbc1ddd8ed4e2629b15ff6ad239b7f197c6a7f7b0b72",
+    "recovered_missing_expert_export": false
+  }
+]

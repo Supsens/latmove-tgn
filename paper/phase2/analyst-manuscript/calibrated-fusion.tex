@@ -1,0 +1,40 @@
+\unitpage{Validation-calibrated fusion}
+\section{Base TGN and supervised XGBoost on archived scores}\label{sec:xgbfusion}
+
+This comparison is distinct from the five-seed corrected-TGN and rarity pilot.
+It pairs the archived base TGN with the supervised XGBoost control on one matched
+seed (42). The two prediction vectors align on 100,052 validation events and
+250,050 test events, of which 50 test events have published positive annotations.
+XGBoost had access to training labels; the self-supervised TGN did not use
+them in its fitting objective. The combination reuses both frozen prediction
+vectors, with no additional fitting, inference rerun, or tuning of weights.
+
+For each model $m$, a score $s$ is mapped to its right-continuous empirical
+percentile $\widehat F_m(s)$, the fraction of that model's validation scores less
+than or equal to $s$. This mapping is fit on validation scores alone, not on the
+test score distribution. The fusion is the fixed arithmetic mean of the two
+percentiles. Standalone arms retain their original raw scores. Every method is
+compared at its own frozen threshold for the same 1,000-alerts-per-million
+validation target. Thus the design does not require test-set ranks, but a test
+result still cannot establish deployed performance.
+
+\tcap{tab:xgbfusion}{Seed-42 retrospective test outcomes. Unmatched events have no published positive annotation and are not verified benign.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+Method & AP & F1 & Precision & Recall & Positive & Unmatched \\
+\midrule
+\CalibratedFusionRows
+\bottomrule
+\end{tabularx}}%
+
+All arms flag 100 validation events. On test, the blend ranks above base TGN but
+falls below supervised XGBoost in AP (.064094 versus .631668). It flags 18 of
+the 50 positives with 494 unmatched alerts, versus 37 positives and 115 unmatched
+alerts for XGBoost. On this split and operating point, adding TGN harms the stronger
+constituent; the result is not evidence that fusion is preferable to XGBoost.
+
+The test partition was previously examined. This is a one-seed retrospective
+comparison with a supervised constituent, not an independently sealed holdout,
+a five-seed estimate, or a comparison against the streaming deployment. The
+matched result does not justify applying the ensemble to a new site or deciding
+its threshold after seeing test results.

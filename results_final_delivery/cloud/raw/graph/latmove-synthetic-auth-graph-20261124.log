@@ -1,0 +1,84 @@
+[{"stream_name":"stderr","time":9.478891822,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.478976967,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.478983079,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.478986447,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.273916168,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.273958156,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.273965262,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.273970322,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":83.303859869,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":83.303933853,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":83.303945993,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.303953614,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.30396083,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.17.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.30397369,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.30397954,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.303984438,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.303988958,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.303993458,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.508985969,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":83.509022283,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":83.509031099,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509038927,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509044774,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.17.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509050415,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.50907557,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509079357,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.50908236,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509085292,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.5090883,"data":"\n"}
+,{"stream_name":"stderr","time":83.50909108,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":83.509094098,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":83.509097054,"data":"nilearn 0.14.1 requires scikit-learn!=1.7.0,!=1.9.0,\u003e=1.5.0, but you have scikit-learn 1.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509100178,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509110673,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.17.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509113646,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509116523,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.5091196,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509122525,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":83.509126242,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":93.230965772,"data":"{\"arm_start\": \"static_graphsage\", \"stage\": \"graph\"}\n"}
+,{"stream_name":"stdout","time":93.433493597,"data":"{\"arm_start\": \"static_graphsage\", \"stage\": \"graph\"}\n"}
+,{"stream_name":"stdout","time":117.178419005,"data":"{\"model\": \"graphsage\", \"epoch\": 1, \"selection_metric\": 0.765880917271027}\n"}
+,{"stream_name":"stdout","time":117.382990478,"data":"{\"model\": \"graphsage\", \"epoch\": 1, \"selection_metric\": 0.765880917271027}\n"}
+,{"stream_name":"stdout","time":118.578386786,"data":"{\"model\": \"graphsage\", \"epoch\": 2, \"selection_metric\": 0.7311560461412023}\n"}
+,{"stream_name":"stdout","time":118.781205066,"data":"{\"model\": \"graphsage\", \"epoch\": 2, \"selection_metric\": 0.7311560461412023}\n"}
+,{"stream_name":"stdout","time":119.570449557,"data":"{\"model\": \"graphsage\", \"epoch\": 3, \"selection_metric\": 0.694635154096771}\n"}
+,{"stream_name":"stdout","time":119.77405342,"data":"{\"model\": \"graphsage\", \"epoch\": 3, \"selection_metric\": 0.694635154096771}\n"}
+,{"stream_name":"stdout","time":123.609101807,"data":"{\"arm\": \"static_graphsage\", \"complete\": true, \"metrics\": {\"tp\": 0, \"fp\": 0, \"fn\": 42300, \"tn\": 47700, \"precision\": 0.0, \"recall\": 0.0, \"f1\": 0.0, \"average_precision\": 0.7656495655232395, \"false_alerts_per_million\": 0.0, \"detection_delay_seconds\": null, \"test_alerts_per_million\": 0.0}}\n"}
+,{"stream_name":"stdout","time":123.609162514,"data":"{\"arm_start\": \"tgn\", \"stage\": \"graph\"}\n"}
+,{"stream_name":"stdout","time":123.812084577,"data":"{\"arm\": \"static_graphsage\", \"complete\": true, \"metrics\": {\"tp\": 0, \"fp\": 0, \"fn\": 42300, \"tn\": 47700, \"precision\": 0.0, \"recall\": 0.0, \"f1\": 0.0, \"average_precision\": 0.7656495655232395, \"false_alerts_per_million\": 0.0, \"detection_delay_seconds\": null, \"test_alerts_per_million\": 0.0}}\n"}
+,{"stream_name":"stdout","time":123.812124841,"data":"{\"arm_start\": \"tgn\", \"stage\": \"graph\"}\n"}
+,{"stream_name":"stdout","time":413.079333808,"data":"{\"model\": \"tgn\", \"epoch\": 1, \"loss\": 0.8244890121881956, \"selection_metric\": 0.4983604665437093, \"best\": 0.4983604665437093}\n"}
+,{"stream_name":"stdout","time":413.284763765,"data":"{\"model\": \"tgn\", \"epoch\": 1, \"loss\": 0.8244890121881956, \"selection_metric\": 0.4983604665437093, \"best\": 0.4983604665437093}\n"}
+,{"stream_name":"stdout","time":709.562532949,"data":"{\"model\": \"tgn\", \"epoch\": 2, \"loss\": 0.8395917804212492, \"selection_metric\": 0.6262762611365414, \"best\": 0.6262762611365414}\n"}
+,{"stream_name":"stdout","time":709.768860512,"data":"{\"model\": \"tgn\", \"epoch\": 2, \"loss\": 0.8395917804212492, \"selection_metric\": 0.6262762611365414, \"best\": 0.6262762611365414}\n"}
+,{"stream_name":"stdout","time":1005.126327346,"data":"{\"model\": \"tgn\", \"epoch\": 3, \"loss\": 0.9782347046698276, \"selection_metric\": 0.6353578239729081, \"best\": 0.6353578239729081}\n"}
+,{"stream_name":"stdout","time":1005.33238556,"data":"{\"model\": \"tgn\", \"epoch\": 3, \"loss\": 0.9782347046698276, \"selection_metric\": 0.6353578239729081, \"best\": 0.6353578239729081}\n"}
+,{"stream_name":"stdout","time":1164.603420878,"data":"{\"arm\": \"tgn\", \"complete\": true, \"metrics\": {\"tp\": 420, \"fp\": 1010, \"fn\": 41880, \"tn\": 46690, \"precision\": 0.2937062937062937, \"recall\": 0.009929078014184398, \"f1\": 0.01920878115710039, \"average_precision\": 0.48270559084832204, \"false_alerts_per_million\": 21174.00419287212, \"detection_delay_seconds\": 0.0, \"test_alerts_per_million\": 15888.888888888889}}\n"}
+,{"stream_name":"stdout","time":1164.808601588,"data":"{\"arm\": \"tgn\", \"complete\": true, \"metrics\": {\"tp\": 420, \"fp\": 1010, \"fn\": 41880, \"tn\": 46690, \"precision\": 0.2937062937062937, \"recall\": 0.009929078014184398, \"f1\": 0.01920878115710039, \"average_precision\": 0.48270559084832204, \"false_alerts_per_million\": 21174.00419287212, \"detection_delay_seconds\": 0.0, \"test_alerts_per_million\": 15888.888888888889}}\n"}
+,{"stream_name":"stdout","time":1166.20645662,"data":"{\n"}
+,{"stream_name":"stdout","time":1166.206502364,"data":"  \"provider\": \"Kaggle\",\n"}
+,{"stream_name":"stdout","time":1166.206510441,"data":"  \"kernel\": \"supsen/latmove-synthetic-auth-graph-20261124\",\n"}
+,{"stream_name":"stdout","time":1166.206516828,"data":"  \"stage\": \"graph\",\n"}
+,{"stream_name":"stdout","time":1166.206522086,"data":"  \"Linux\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":1166.206527895,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":1166.206533864,"data":"  \"device\": \"CPU\",\n"}
+,{"stream_name":"stdout","time":1166.206539294,"data":"  \"elapsed_seconds\": 1082.343294620514,\n"}
+,{"stream_name":"stdout","time":1166.206544623,"data":"  \"prepared_dataset_path\": \"/kaggle/input/notebooks/supsen/latmove-synthetic-auth-prep-20261124/synthetic-auth\",\n"}
+,{"stream_name":"stdout","time":1166.206550297,"data":"  \"dataset_hash\": \"3920cfe0063eb2eca9b98cf961fb4de72fb8acead0b83d74698b3a18934ca7c0\",\n"}
+,{"stream_name":"stdout","time":1166.206555984,"data":"  \"prepared_manifest_sha256\": \"831b248179366f3d70ef0e7c79f3de6a0103a0b760e1bd9854d45a6106a3786e\",\n"}
+,{"stream_name":"stdout","time":1166.20657756,"data":"  \"pinned_source_sha256\": \"a9919dfea76cb37b78aff789e18b7f2aeaa351d4a8d7576c9f7d6d939f30d489\",\n"}
+,{"stream_name":"stdout","time":1166.206582035,"data":"  \"runner_sha256\": \"fe4402b479a7bfa18ab3466fd8c2fa30f7c9c6c514515de6816e09ae7c09f3b2\",\n"}
+,{"stream_name":"stdout","time":1166.206586423,"data":"  \"stage_complete_sha256\": \"f1a5bd8927e10aa96f9fa7cfd7a555e257518066bf5a35dcf78a766e5ae0dfe9\",\n"}
+,{"stream_name":"stdout","time":1166.206591371,"data":"  \"transfer_exit_code\": null\n"}
+,{"stream_name":"stdout","time":1166.206597179,"data":"}\n"}
+,{"stream_name":"stderr","time":1169.737023729,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1169.737072385,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1169.930824837,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1169.930862273,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1170.948552205,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1171.060210646,"data":"[NbConvertApp] Writing 31288 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1174.526516343,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1175.1930503,"data":"[NbConvertApp] Writing 318610 bytes to __results__.html\n"}
+]

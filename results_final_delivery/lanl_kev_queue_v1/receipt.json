@@ -1,0 +1,32 @@
+{
+  "schema": "lanl_kev_queue_triage/v1",
+  "selection": "Inclusive raw seed-42 XGBoost gate; no labels used for membership.",
+  "scope": "AP within each separate queue only; not a full-cohort Kev AP or a new detector threshold.",
+  "threshold": 0.1409430205821991,
+  "frozen_cloud_queue_keys_sha256": "71a245dbf9ee01030fb9662f4e536901fe2cf751b678c22965a1f5eecc99079b",
+  "input_sha256": {
+    "results_tgn_jev_study/kev_lanl_detection/private_support_dataset_t4/kev-frozen-weights-and-code.bin": "ce684ba4995150507ce860354e16588a6731ebe05bdb9f9200a194e502c447c9",
+    "results_tgn_jev_study/kev_lanl_detection/run_replay.py": "dab5b2eae2d33bbe1107f3d698a814f779592ffcc1ba18cb93ac0dfa4b6d1286",
+    "results_tgn_jev_study/kev_lanl_detection/package_cloud.py": "40f8b4ff632798dfd03efc9b8b1cc8bcbbb457b620d95ea802f62b94a57560e7",
+    "results_tgn_jev_study/kev_lanl_detection/PROTOCOL.md": "6ec49975895d5239190ee40f1003f658d4c7c5d0c500edc96ea9a4cc9e9e4505"
+  },
+  "original_score_members_sha256": {
+    "evidence/results/lanl-flow/runs/xgboost_supervised-s42/complete.json": "6fd3af7234a240d4efeb832886dd29d0fcd1639635f9ee894eef3744ec4dfd9f",
+    "evidence/results/lanl-flow/runs/xgboost_supervised-s42/manifest.json": "698bbdc328f4af384a93775d66a5c3110898c0642dfe90ff8f44af12aeae420f",
+    "evidence/results/lanl-flow/runs/xgboost_supervised-s42/validation_scores.parquet": "1b9bccc29fc8bdec2fd2f3ac11322f90918a4063303e0560b7a9f3cc02068649",
+    "evidence/results/lanl-flow/runs/xgboost_supervised-s42/scores.parquet": "6f8211fa5f87010c347069ce7e78351e8860947a9dcfd464736cb2033196c88a",
+    "evidence/results/lanl-flow/runs/tgn-s42/complete.json": "8ac3115675b6174926705d34e363bbd1529e07768ecc6916e8643f9f1ca557b6",
+    "evidence/results/lanl-flow/runs/tgn-s42/manifest.json": "2899587f918fcd1d80617840fa244189141861840f74ab406215055eb261034f",
+    "evidence/results/lanl-flow/runs/tgn-s42/validation_scores.parquet": "492daaaad7cb09c2358410b3f398cea951b80a3986346560c88aeed5042134d2",
+    "evidence/results/lanl-flow/runs/tgn-s42/scores.parquet": "89af87e191651275a6c5cd91fceab51471ed367c0a4252c58e33f72fe68a8fa4"
+  },
+  "local_queue_predictions_sha256": "f3233e93cedfdb8f2cb61018a3c9f9f85c03a5bdf275e2aaacc6115efa4e7b20",
+  "local_queue_receipt_sha256": "a542aa7cc893c1036d553c294fbe0d81d1245c1d5aac585196633acd29d8cf33",
+  "audit_adapter_sha256": "7f44c00b92aa0bd1dac25dcd8511447189babd90d320a23e36a728721960b940",
+  "inference_adapter": "Immutable package_cloud.queue_roster reads anomaly_score; immutable run_replay.run_predictions scores unchanged eleven inputs.",
+  "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "prediction_seconds": 26.48161809999874,
+  "output_sha256": {
+    "comparison.csv": "fdf76046c65d6b557da4bb7bf04ad8a238e67e6a2b1ca98c9fcaf144f158bbda"
+  }
+}

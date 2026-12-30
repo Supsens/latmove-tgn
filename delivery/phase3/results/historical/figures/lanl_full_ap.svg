@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="493" viewBox="0 0 876 493" role="img" aria-labelledby="title description" data-prevalence="0.0001999600079984003" data-source-table="lanl_flow/matched_full.csv">
+  <title id="title">Full LANL flow test: average precision</title>
+  <desc id="description">250,050 events; 50 annotation matches. Constant-score AP: 0.00020. XGBoost (supervised): 0.6316677708218162; Fixed XGBoost + TGN: 0.06409395206313774; Logistic (matched, 11 fields): 0.03264915427241918; Logistic (33 fields): 0.010397866567652927; Base TGN: 0.0018706191257306611. XGBoost uses supervised labels; the fixed blend includes XGBoost. The two logistic fits use different training sets and features. Unmatched events are not known benign.</desc>
+  <rect x="0" y="0" width="876" height="493" fill="#ffffff" />
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="28" font-size="12" fill="#086660" font-weight="bold" letter-spacing="1.3">ENRICHED RETROSPECTIVE TEST</text>
+    <text x="32" y="66" font-size="32" fill="#172932" font-weight="bold">Full LANL flow test</text>
+    <text x="33" y="94" font-size="18" fill="#465963">250,050 events  ·  50 annotation matches</text>
+    <line x1="33" y1="121" x2="61" y2="121" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <text x="70" y="126" font-size="15" fill="#8b4910">Constant-score AP = prevalence (0.00020)</text>
+    <text x="32" y="161" font-size="15" fill="#465963" font-weight="bold">Model</text>
+    <text x="295" y="161" font-size="15" fill="#465963" font-weight="bold">Average precision (0–1)</text>
+    <text x="844" y="161" font-size="15" fill="#465963" text-anchor="end" font-weight="bold">AP</text>
+    <line x1="295.0" y1="174" x2="295.0" y2="343" stroke="#dae2e2" stroke-width="1" />
+    <text x="295.0" y="365" font-size="14" fill="#465963" text-anchor="middle">0</text>
+    <line x1="413.25" y1="174" x2="413.25" y2="343" stroke="#dae2e2" stroke-width="1" />
+    <text x="413.25" y="365" font-size="14" fill="#465963" text-anchor="middle">0.25</text>
+    <line x1="531.5" y1="174" x2="531.5" y2="343" stroke="#dae2e2" stroke-width="1" />
+    <text x="531.5" y="365" font-size="14" fill="#465963" text-anchor="middle">0.5</text>
+    <line x1="649.75" y1="174" x2="649.75" y2="343" stroke="#dae2e2" stroke-width="1" />
+    <text x="649.75" y="365" font-size="14" fill="#465963" text-anchor="middle">0.75</text>
+    <line x1="768.0" y1="174" x2="768.0" y2="343" stroke="#dae2e2" stroke-width="1" />
+    <text x="768.0" y="365" font-size="14" fill="#465963" text-anchor="middle">1</text>
+    <line x1="295.09458" y1="174" x2="295.09458" y2="343" stroke="#8b4910" stroke-width="2" stroke-dasharray="5 4" />
+    <g data-model="xgboost_supervised" data-ap="0.6316677708218162">
+      <text x="32" y="193" font-size="16" fill="#172932">XGBoost (supervised)</text>
+      <line x1="295" y1="188" x2="593.77886" y2="188" stroke="#086660" stroke-width="3" />
+      <circle cx="593.77886" cy="188" r="4.7" fill="#086660" />
+      <text x="844" y="193" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.6317</text>
+    </g>
+    <g data-model="fixed_xgb_tgn" data-ap="0.06409395206313774">
+      <text x="32" y="226" font-size="16" fill="#172932">Fixed XGBoost + TGN</text>
+      <line x1="295" y1="221" x2="325.31644" y2="221" stroke="#086660" stroke-width="3" />
+      <circle cx="325.31644" cy="221" r="4.7" fill="#086660" />
+      <text x="844" y="226" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.0641</text>
+    </g>
+    <g data-model="logistic_matched_11" data-ap="0.03264915427241918">
+      <text x="32" y="259" font-size="16" fill="#172932">Logistic (matched, 11 fields)</text>
+      <line x1="295" y1="254" x2="310.44305" y2="254" stroke="#086660" stroke-width="3" />
+      <circle cx="310.44305" cy="254" r="4.7" fill="#086660" />
+      <text x="844" y="259" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.0326</text>
+    </g>
+    <g data-model="logistic_supervised_33" data-ap="0.010397866567652927">
+      <text x="32" y="292" font-size="16" fill="#172932">Logistic (33 fields)</text>
+      <line x1="295" y1="287" x2="299.91819" y2="287" stroke="#086660" stroke-width="3" />
+      <circle cx="299.91819" cy="287" r="4.7" fill="#086660" />
+      <text x="844" y="292" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.0104</text>
+    </g>
+    <g data-model="tgn" data-ap="0.0018706191257306611">
+      <text x="32" y="325" font-size="16" fill="#172932">Base TGN</text>
+      <line x1="295" y1="320" x2="295.88480" y2="320" stroke="#086660" stroke-width="3" />
+      <circle cx="295.88480" cy="320" r="4.7" fill="#086660" />
+      <text x="844" y="325" font-size="16" fill="#172932" text-anchor="end" font-weight="bold">0.0019</text>
+    </g>
+    <line x1="32" y1="385" x2="844" y2="385" stroke="#dae2e2" stroke-width="1" />
+    <text x="32" y="409" font-size="15" fill="#465963">XGBoost uses supervised labels; the fixed blend includes XGBoost. The two logistic</text>
+    <text x="32" y="429" font-size="15" fill="#465963">fits use different training sets and features. Unmatched events are not known benign.</text>
+    <text x="32" y="474" font-size="13" fill="#465963">Source: lanl_flow/matched_full.csv</text>
+  </g>
+</svg>

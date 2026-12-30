@@ -1,0 +1,22 @@
+{
+  "run_id": "tgn-s43-holdPassTheHash-b50000-7ed7e07108",
+  "model_name": "tgn",
+  "seed": 43,
+  "held_out_technique": "PassTheHash",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.5266047120094299,
+  "test_event_count": 954,
+  "test_path_count": 30,
+  "alert_count": 19,
+  "path_count": 2,
+  "average_precision": 0.21541403169322287,
+  "precision": 0.21052631578947367,
+  "recall": 0.037383177570093455,
+  "f1": 0.06349206349206349,
+  "false_alerts_per_million": 17709.56316410862,
+  "scenario_detection_rate": 0.0,
+  "true_edge_coverage": 0.0,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.0,
+  "first_alert_delay_seconds": null
+}

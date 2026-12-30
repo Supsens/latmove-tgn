@@ -1,0 +1,43 @@
+{
+  "scenario_run_count": 220,
+  "v1_present": true,
+  "v2_present": false,
+  "star_recall": {
+    "count": 20,
+    "mean": 0.024999999999999974,
+    "std": 0.026213250521901613,
+    "min": 0.0,
+    "max": 0.0666666666666666,
+    "ci95": [
+      0.014999999999999986,
+      0.03666666666666663
+    ]
+  },
+  "tgn_recall": {
+    "count": 20,
+    "mean": 0.033333333333333305,
+    "std": 0.03244428422615248,
+    "min": 0.0,
+    "max": 0.1,
+    "ci95": [
+      0.01999999999999998,
+      0.046666666666666634
+    ]
+  },
+  "G1": {
+    "status": "fail",
+    "detail": "star_tgn mean 0.0250 CI [0.0150, 0.0367] vs tgn mean 0.0333 CI [0.0200, 0.0467] (n=20/20)"
+  },
+  "G2": {
+    "status": "fail",
+    "detail": "SDR star 0.0250 vs tgn 0.0333; TEC star 0.0117 vs tgn 0.0166"
+  },
+  "G3": {
+    "status": "pending",
+    "detail": "insufficient ablation rows"
+  },
+  "G4": {
+    "status": "pending",
+    "detail": "no LANL star_tgn rows yet; run paper config + star_tgn"
+  }
+}

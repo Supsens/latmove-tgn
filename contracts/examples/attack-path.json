@@ -1,0 +1,12 @@
+{
+  "path_id": "path-example",
+  "event_ids": ["101", "102", "103"],
+  "nodes": ["WORKSTATION-1", "SERVER-1", "DC-1", "FILE-1"],
+  "score": 0.91,
+  "aggregation": "geometric_mean",
+  "edges": [
+    {"event_id": "101", "timestamp_seconds": 151648, "source": "WORKSTATION-1", "destination": "SERVER-1", "anomaly_score": 0.90, "threshold": 0.80},
+    {"event_id": "102", "timestamp_seconds": 151708, "source": "SERVER-1", "destination": "DC-1", "anomaly_score": 0.95, "threshold": 0.80},
+    {"event_id": "103", "timestamp_seconds": 151768, "source": "DC-1", "destination": "FILE-1", "anomaly_score": 0.88, "threshold": 0.80}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "star_tgn_no_tim-s44-holdSSH-b50000-445d683f43",
+  "model_name": "star_tgn_no_tim",
+  "seed": 44,
+  "held_out_technique": "SSH",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.668635368347168,
+  "test_event_count": 667,
+  "test_path_count": 30,
+  "alert_count": 23,
+  "path_count": 1,
+  "average_precision": 0.29030322759703575,
+  "precision": 0.2608695652173913,
+  "recall": 0.05454545454545454,
+  "f1": 0.09022556390977443,
+  "false_alerts_per_million": 30520.64631956912,
+  "scenario_detection_rate": 0.06666666666666667,
+  "true_edge_coverage": 0.01818181818181818,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.06666666666666667,
+  "first_alert_delay_seconds": 113.5
+}

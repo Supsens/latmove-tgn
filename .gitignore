@@ -1,41 +1,35 @@
-# LANL raw dumps — never commit
-*.gz
-data/raw/*.gz
-
-# Python
+.worktrees/
 .venv/
-venv/
 __pycache__/
 *.py[cod]
-*.egg-info/
 .pytest_cache/
-
-# Training artifacts
-checkpoints/
-*.pt
-*.pth
-*.ckpt
-
-# Local processed graphs (keep code; not multi-GB arrays)
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+data/raw/
 data/processed/
-!data/processed/.gitkeep
-.ipynb_checkpoints/
+artifacts/runs/
+artifacts/verification/
+artifacts/portable/
+artifacts/app-logs/
+artifacts/app-processes.json
+dashboard/node_modules/
+dashboard/.next/
+dashboard/*.tsbuildinfo
+dashboard/playwright-report/
+dashboard/test-results/
+*.part
+results.staging-*/
+.env
+runtime/analyst/
+runtime/tracepoint/
+.build/
 
-# Node / Next.js frontend
-node_modules/
-web/.next/
-web/out/
-*.tsbuildinfo
-
-# Bulk run artifacts (regenerate with the scripts; keep the small JSON/CSV)
-results/kaggle_artifacts.zip
-results/*.npz
-
-# LaTeX build products (keep the .tex sources and the committed PDF)
-*.aux
-*.toc
-*.out
-*.synctex.gz
-*.fls
-*.fdb_latexmk
-paper/*.log
+# Downloaded source datasets are recovered from their recorded publishers.
+data/external/blind_greg/sim001.zip
+data/external/blind_pico/redlog.xlsx
+data/external/blind_pico/zeek.7z
+data/external/blind_public/labels.7z
+data/external/blind_public/Labeled_Malicious_Events/
+research/journal_external/alibaba*_first_mib.bin

@@ -1,0 +1,8 @@
+{
+  "arm": "logistic",
+  "manifest_sha256": "1adaf81829eff0c53b69805e306ff966ee9e964f98cd845e0574411725c3b464",
+  "sha256": {
+    "validation_predictions.parquet": "db84839b835518b73fead4d9402f2441a0411453dc936166ee4428687dda131f",
+    "test_predictions.parquet": "29324c1a6dcce068690f64b59671e58c262abafcdf2a20df5cb81ba7ed7b019d"
+  }
+}

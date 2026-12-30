@@ -1,0 +1,26 @@
+{
+  "model": "star_tgn",
+  "seed": 46,
+  "metrics": {
+    "tp": 1,
+    "fp": 6,
+    "fn": 108,
+    "tn": 824,
+    "precision": 0.14285714285714285,
+    "recall": 0.009174311926605505,
+    "f1": 0.017241379310344827,
+    "average_precision": 0.17410656359843826,
+    "false_alerts_per_million": 7228.915662650603,
+    "detection_delay_seconds": 14261.0
+  },
+  "artifact_hashes": {
+    "validation_scores.parquet": "0b87d0245ab829f210199efc3fd6211bd301e93c5c28f7d66f9aa035c8cb772e",
+    "path_metrics.json": "d924db8ad7fb666ed5a71275807ef0779061dc150e2e7a39785f67f967632a33",
+    "paths.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "alerts.parquet": "90a4ac00b0de730b5c2d1a46db481dc33697259d196bb2ce0df6d2484c4efda4",
+    "event_metrics.json": "c781bdff9873d66ebb436641b8a072248fc93646e3f14437e15adb927c2bf304",
+    "scores.parquet": "07ae8b1eac48df5f3d996c9901003648b3902673b5a1c78e20d10fa343e5f448",
+    "manifest.json": "1b37c6152729f4a4951464aee3fd86027d1a6f5ac3fc03cb73a4e92c023737a2",
+    "checkpoint/model.pt": "bd1a4866681a9fabc64461956e36f05323629093f94e16f140fa80c7cdb22ef2"
+  }
+}

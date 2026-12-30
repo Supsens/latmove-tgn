@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-11-06T22:39:58.1672955+05:30",
+  "source_word_sha256": "e881bf093c100093eface012966dbdf1ec9504cdafd5b2a9fb8ca8879da6132e",
+  "source_powerpoint_sha256": "5bc64c9f69ececcac861a5e86ab83712fe7ad61cfd7c205389473a3396e424b8",
+  "original_templates_unchanged": true,
+  "delivered_presentation_sha256": "33393ffdf90f0bb883b456702a3ab688a0ee63552bd57fb4fe03135cd5f7f5a5",
+  "matches_final_presentation_validation": true,
+  "slides": 11,
+  "speaker_notes": 11,
+  "scope": "Original template hashes and final presentation package identity; visual inspections recorded separately",
+  "paper_review": {
+    "status": "passed",
+    "manuscript_pages": 8,
+    "supplement_pages": 3,
+    "scope": "Independent visual review of every page; methods, claims, formulas, completed paired intervals and tables checked; no overlap or clipping",
+    "manuscript_sha256": "ae59157ff53d52636024284c66b707942dc4eb6aacc1faa56f31ec3ec0f89259",
+    "supplement_sha256": "15bcd376196aed6b30306b94c57ff6fa5f670b13224738d6a290591b51a654ab",
+    "experimental_status": "partial-results draft; full matrix not complete"
+  }
+}

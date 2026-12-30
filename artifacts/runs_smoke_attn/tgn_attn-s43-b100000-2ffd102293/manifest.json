@@ -1,0 +1,75 @@
+{
+  "run_id": "tgn_attn-s43-b100000-2ffd102293",
+  "model_name": "tgn_attn",
+  "dataset_name": "fixture",
+  "dataset_hash": "bfc829bed93c786ab1845610b2d7d435fac3f6b1c0ea217e1b4d369ecb5efbf9",
+  "source_hashes": {
+    "auth": "584f7665819fa14fc5f01407e999c2a05725743066598d19c76a368c865adfde",
+    "redteam": "5d5701a2464f0cec3e692a833e8c5de0921d756fa42302dcafffccd5ecc9f356"
+  },
+  "split_event_id_hashes": {
+    "test": "d69acee1f98f85c2618630d2dcbc492216ededfdfff288e1f0f8c40042a631ee",
+    "train": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "validation": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  "split_event_counts": {
+    "test": 4,
+    "train": 1,
+    "validation": 1
+  },
+  "labelled_event_count": 2,
+  "redteam_label_rows": {
+    "duplicate_rows": 0,
+    "raw": 2,
+    "unique_keys": 2
+  },
+  "redteam_join": {
+    "ambiguous_auth_rows": 0,
+    "ambiguous_unique_keys": 0,
+    "labelled_auth_rows": 2,
+    "matched_unique_keys": 2,
+    "policy": "evaluate only published unique keys with exactly one authentication match; exclude unmatched in the eligible LogOn horizon and ambiguous keys",
+    "unmatched_unique_keys": 0
+  },
+  "feature_version": "causal-case-control-v3",
+  "feature_scaling": "train-zscore-v1",
+  "feature_mean": [
+    0.0,
+    -1.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "feature_std": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "configured_alert_budget_per_million": 100000,
+  "validation_event_count": 1,
+  "target_validation_alert_count": 0,
+  "achieved_validation_alert_count": 0,
+  "achieved_validation_alerts_per_million": 0.0,
+  "threshold": 1.0,
+  "threshold_semantics": "strict",
+  "alert_budget_per_million": 100000,
+  "seed": 43,
+  "git_revision": "712a116a054d619068dd9f66568f520da5c49aa8",
+  "event_count": 4,
+  "alert_count": 0,
+  "path_count": 0
+}

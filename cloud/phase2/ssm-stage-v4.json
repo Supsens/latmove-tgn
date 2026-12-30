@@ -1,0 +1,12 @@
+{
+  "commands": [
+    "set -eu",
+    "/opt/phase2/venv/bin/aws s3 cp s3://mlcha-2026-908768512420/latmove/phase2-20261111/session-01/source-v4.zip /opt/phase2/source-v4.zip --only-show-errors",
+    "echo 'ee37093998e713875257e439e9eaf0e0ee3d2cb4fde7572151626d1d3deea48c  /opt/phase2/source-v4.zip' | sha256sum -c -",
+    "mkdir -p /opt/phase2/source-v4",
+    "unzip -q /opt/phase2/source-v4.zip -d /opt/phase2/source-v4",
+    "ln -s /opt/phase2/venv /opt/phase2/source-v4/.venv",
+    "mkdir -p /opt/phase2/source-v4/.build",
+    "systemd-run --unit=phase2-measure-browser-v4 --property=RuntimeMaxSec=2700 --working-directory=/opt/phase2/source-v4 /bin/bash -c 'source /opt/phase2/venv/bin/activate; source /opt/phase2/runtime/environment; export PYTHONPATH=/opt/phase2/source-v4/src:/opt/phase2/source-v4; export STAR_TGN_DEADLINE=$(( $(cat /opt/phase2/start-time) + 6300 )); python -m ruff check cloud/phase2 src/latmove_tgn/streaming src/latmove_tgn/connectors src/latmove_tgn/api/live_app.py src/latmove_tgn/api/live_routes.py src/latmove_tgn/api/live_schemas.py tests/phase2 > /opt/phase2/evidence/ruff-v4.log 2>&1; python -m cloud.phase2.session_jobs verification; python -m cloud.phase2.session_jobs load; python -m cloud.phase2.session_jobs browser'"
+  ]
+}

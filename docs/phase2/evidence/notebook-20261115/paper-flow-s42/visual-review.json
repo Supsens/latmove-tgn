@@ -1,0 +1,15 @@
+{
+  "reviewed_date": "2026-11-21",
+  "kernel": "supsen/latmove-paper-20261121/1",
+  "pdf_sha256": "b7377ccf2bdd30c20413ee7ce4962a26fa634523f8014f8a2379dd38013b6eb7",
+  "render_provider": "kaggle",
+  "reviewed_pages": [1, 2, 3, 4, 5],
+  "checks": [
+    "All five online-rendered page images inspected after download",
+    "New flow comparison table is legible and contained within its column",
+    "No clipped table rows or overlapping text observed",
+    "Hybrid/mean metrics, supervised label and pending evidence disclosures visible"
+  ],
+  "state": "passed",
+  "scope": "visual review of the staged draft; final manuscript sections and independent held-out efficacy remain pending"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "model": "tgn_attn",
+    "sha256": "6ae6b426159c4b26bb97919f94f781a0dbb0903bc7f80a92854eaba86686d594",
+    "chosen": {
+      "hidden_dim": 32,
+      "learning_rate": 0.003
+    }
+  },
+  {
+    "model": "gru",
+    "sha256": "4fe1d1b6e566b71ce2a30cae5f5b095a8b74d45c6959614c5319bc56aee43367",
+    "chosen": {
+      "hidden_dim": 32,
+      "learning_rate": 0.001
+    }
+  }
+]

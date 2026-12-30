@@ -1,0 +1,16 @@
+{
+  "design": "Exploratory synthetic two-hop prefix reranking; not a new blind site or a field trial.",
+  "development_sha256": "60a71ed526c4fafc9f4b1690375ee52301151a2643094a7e777e60fab77e6c08",
+  "evaluation_sha256": "17f6c6355a931d1433556d12bc667c11959c1e8e384a147f9a8e9c24cf1a8825",
+  "development_before": 115200,
+  "evaluation_from": 147600,
+  "training_families": ["PsExec","RDP","SMB","ScheduledTask","ServiceInstall","WinRM"],
+  "evaluation_families": ["DCOM","PassTheHash","SSH","WMI"],
+  "max_hops": 2, "beam": 32, "gap_seconds": 86400, "reviews_per_8h": 5,
+  "arms": ["path_xgb","path_xgb_plus_frozen_tgnn"],
+  "tree": {"n_estimators": 60, "max_depth": 3, "learning_rate": 0.07, "random_state": 42, "n_jobs": 1, "tree_method": "hist"},
+  "labels": "First two successful referenced event IDs in original positions 1 and 2 of an entirely successful incident. No route-only credit. Candidate nonmatches are negatives for this specific prefix task only.",
+  "selection": "No hyperparameter or cutoff search. All candidates from eligible observations; one ranked route per shift, five reviews total per 8h per arm, selected after shift close. Candidate AP before route deduplication, plus exact-ID prefix hits in reviewed routes.",
+  "features": "Gap, past directed-pair rarity for each hop, frozen matched history-XGBoost event probabilities for both hops. Augmented arm adds frozen multisource TGNN probabilities for both hops. No literals, technique, event IDs, campaign or generator order in features. Features restricted to passive event channels.",
+  "claim": "Target families absent from labels used to fit the two path heads. Pretrained event encoders have no certified family exclusions. Same project generator, different seeds. No end-to-end unseen-family, full-path, or independent site claim."
+}

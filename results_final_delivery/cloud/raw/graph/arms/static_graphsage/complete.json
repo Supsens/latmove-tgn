@@ -1,0 +1,8 @@
+{
+  "arm": "static_graphsage",
+  "manifest_sha256": "f625a9cdcee9231659818716619373d68b39cf192928709531b5e047277601e1",
+  "sha256": {
+    "validation_predictions.parquet": "abb0e71b5b094287bd6df0be4e7091f76a1a33a20cb940e1df1b0090caa5af54",
+    "test_predictions.parquet": "dc0db5bd8a7ddfa65e71843727a3a8e4ea7b44618588a02ee79dfe0b6f06d099"
+  }
+}

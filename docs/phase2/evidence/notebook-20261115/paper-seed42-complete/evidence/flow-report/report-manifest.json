@@ -1,0 +1,15 @@
+{
+  "provider": "kaggle",
+  "report_source_sha256": "d1a6f545da9bab5d8d589a75aa4cccc023a5ef4cd4b339fe6094cb07ad50a8ad",
+  "verified_run_count": 11,
+  "expected_run_count": 55,
+  "files": {
+    "flow-comparison.tex": "4821fa328017d7dcb7a513f3f3db152fa5fa672f7e3c05af7f19c1793fabc0ff",
+    "hybrid-minus-mean.json": "b8e484aad64ac75f29de5a096e1c608ee6b9efaaa2f3f26e86c586014e1187be",
+    "inventory.json": "d97b3d5c5322bde95da52ee07e3435911080f9d626dc6a2aac8afa52c9c49066",
+    "operating-points.csv": "babd52cbe82f8a16bdf6a942cc0cf25205044a4542cabd05416c84fd5c19ef63",
+    "result-audit.json": "9f4964f49aeedab3741d340707fe5fb504785cbc535374d03914a3ffb9527d91",
+    "selection-audit.json": "9ca912f697448b74da5cfe108c221fced5aab6615f4a1cc76f0f531a3edda171",
+    "summary.md": "d671153a404bc09aa39127eb3dc92552aadb6f25a980187ad0237ce982ad4ab5"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "35563478df4f7dc296c98d5b7da8b909c114a1e961ead6508bc2d6ffb71d65d4",
+  "receipts": {
+    "lanl_only": "bbe8b0ae1ce39050b91d9e43420d786c7619b963e8e462137de9f591084f61d8",
+    "multi_source": "cb391c53052fadfeb568132ac510b7784348867347bb6a7be802c6ad82e070ef"
+  },
+  "training_script_sha256": "227c77fdbccb9e45c9977122ec9ff51eb1bd479039007feb18204c63e03daea9"
+}

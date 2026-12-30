@@ -1,0 +1,12 @@
+{
+  "stage": "attention",
+  "arms": [
+    "gru",
+    "tgn_attn",
+    "tgn_gru_mean",
+    "star_tgn_hybrid",
+    "star_tgn_hybrid_no_risk",
+    "star_tgn_hybrid_no_path",
+    "star_tgn_hybrid_no_sequence"
+  ]
+}

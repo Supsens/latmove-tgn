@@ -1,0 +1,41 @@
+{
+  "chosen": {
+    "hidden_dim": 32,
+    "learning_rate": 0.003
+  },
+  "trials": [
+    {
+      "configuration": {
+        "hidden_dim": 32,
+        "learning_rate": 0.001
+      },
+      "validation_ap": 0.003017000907463047,
+      "seconds": 2320.841109948
+    },
+    {
+      "configuration": {
+        "hidden_dim": 32,
+        "learning_rate": 0.003
+      },
+      "validation_ap": 0.011621124920834341,
+      "seconds": 2059.23816589
+    },
+    {
+      "configuration": {
+        "hidden_dim": 64,
+        "learning_rate": 0.001
+      },
+      "validation_ap": 0.009976477934629796,
+      "seconds": 2504.2300133220006
+    },
+    {
+      "configuration": {
+        "hidden_dim": 64,
+        "learning_rate": 0.003
+      },
+      "validation_ap": 0.00695125081617184,
+      "seconds": 2143.2906979889995
+    }
+  ],
+  "selection_split": "validation"
+}

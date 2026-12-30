@@ -1,0 +1,22 @@
+{
+  "run_id": "tgn-s43-holdWMI-b50000-808941832f",
+  "model_name": "tgn",
+  "seed": 43,
+  "held_out_technique": "WMI",
+  "alert_budget_per_million": 50000,
+  "threshold": 0.5377907752990723,
+  "test_event_count": 671,
+  "test_path_count": 30,
+  "alert_count": 17,
+  "path_count": 1,
+  "average_precision": 0.44951361564632025,
+  "precision": 0.4117647058823529,
+  "recall": 0.06140350877192982,
+  "f1": 0.10687022900763359,
+  "false_alerts_per_million": 17953.321364452422,
+  "scenario_detection_rate": 0.03333333333333333,
+  "true_edge_coverage": 0.017543859649122806,
+  "exact_path_recovery": 0.0,
+  "unseen_technique_recall": 0.03333333333333333,
+  "first_alert_delay_seconds": 0.0
+}
