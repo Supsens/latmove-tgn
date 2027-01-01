@@ -78,6 +78,7 @@ when every login was put back, and raised about 200,000 alerts. The cause was th
 
 ### E. Documents
 - [x] From-scratch explainer PDF, with viva questions and answers (54 pages; chapter 5 explains both promises of the title)
+- [x] Easy guide (one idea a page) and speaker notes for each of the four speakers
 - [x] IEEE-format paper (LaTeX and PDF)
 - [x] Final check of every deliverable against the circular
 
@@ -120,3 +121,4 @@ when every login was put back, and raised about 200,000 alerts. The cause was th
 - 1 Jan, 15:56 to 16:10: the 72 planted chains judged one by one by both rules. Path rule 35%, swarm watch 36%, both together 50% at 20 alarms a day. Nothing was changed after the swarm runs; only this question was new.
 - 1 Jan, prototype: swarm drills, swarm cases, measures to stop an attack with their price, script for a Windows domain. Found while testing: a second drill was hidden by the first, because the first had raised the weekly record. Drills and confirmed attacks no longer enter the record (`known` in `swarm.py`; the experiments do not use it). Default drill is now the credential switch (24 of 24 caught), and every drill plays in about 20 seconds.
 - 1 Jan, documents: paper now has both rules (6 pages), explainer has chapter 10 on swarms (65 pages, 47 questions), slides 19 and 20 are new, and six diagrams show the second rule. Work status is slide 21, future plan 22, publication 23, conclusion 24.
+- 1 Jan, evening: the review deck now shows 15 slides, and 10 more are hidden for questions (16 to 25). Four speakers: Supriyo 1 to 3 and 13 to 15, Bala Rohith 4 to 7, Pranava Sri 8 to 10, Deepak 11 and 12. Circular: diagrams 3 to 8, modules 9, implementation and demo 11, work status and future plan 14, publication status and conclusion 15. New: a short easy guide and one PDF of speaker notes for each person. The slide numbers in the entries above are from the earlier, longer deck.

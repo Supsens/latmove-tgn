@@ -37,5 +37,7 @@ Later, an extended version could go to **IEEE TNSM**.
 - Technical co-sponsorship does not guarantee that a paper appears in IEEE Xplore. Papers usually must also be registered and presented.
 - We did not check Scopus or Web of Science indexing for any venue. If the department requires it, verify it there.
 - All three recommended conferences expect travel abroad. Check fees, visa time and funding first.
+- **Cost of IEEE CSR 2027** (official [instructions](https://www.ieee-csr.org/instructions/), read on 1 January 2027): each paper needs one full-rate author, EUR 900 for IEEE members and IEEE students, EUR 1,100 for others, EUR 100 more after 29 June. The paper must be presented in person. Author registration closes on 4 May 2027.
+- **AI tools:** IEEE asks authors to name them in the acknowledgment, with the sections and the level of use. The paper has this note.
 - We found several commercial conferences with similar names (CCNS, CNSCT, CNSA, NGCS) and could not confirm their legitimacy. Avoid them unless the guide can vouch for them.
 - No venue can promise acceptance. The paper needs finished full-stream results first.

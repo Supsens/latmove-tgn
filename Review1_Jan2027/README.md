@@ -5,7 +5,9 @@
 | System design diagrams, and why each is needed | `presentation/TRAIL_Phase2_Review1.pptx`, editable copies in `diagrams/` |
 | Modules, implementation screenshots, work status, future plan, publication status, conclusion | `presentation/TRAIL_Phase2_Review1.pptx` and `.pdf` |
 | Running system on our own laptop | double-click `prototype/Start-Prototype.cmd` |
-| Everything explained from zero, how to explain the prototype, demo script, viva questions | `guide/TRAIL_From_Scratch.pdf` |
+| **Start here:** the project in simple words, 45 minutes | `guide/TRAIL_Easy_Guide.pdf` |
+| What each of the four speakers says, slide by slide (15 slides, about 14 minutes) | `presentation/speaker_notes_pdf/` |
+| To look things up: everything explained from zero, how to explain the prototype, demo script, viva questions | `guide/TRAIL_From_Scratch.pdf` |
 | IEEE-format paper, "TRAIL: Detecting Multi-Stage Lateral Movement and Agent Swarms with Temporal Graph Networks" (prepared, not submitted) | `paper/main.pdf` |
 
 ## Run the prototype
@@ -37,5 +39,7 @@ python results/build_summary.py
 python diagrams/diagrams.py
 python presentation/build_deck.py
 python guide/build_guide.py
+python guide/build_easy.py
+python presentation/build_speaker_notes.py
 powershell -ExecutionPolicy Bypass -File paper/build.ps1
 ```

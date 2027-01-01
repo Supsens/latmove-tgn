@@ -1638,21 +1638,16 @@ def ch12():
 # ================================================================ CHAPTER 13
 def ch13():
     return chapter("Who presents what", f"""
-<p>This split and the times are suggestions. Follow the time the panel gives you. Everyone must be able to say the 30-second version and do the hop arithmetic from chapter 4.</p>
-{table(["Person", "Part to present", "Slides", "Chapters", "Questions"], [
-["Ch. Pranava Sri<br><span class='small'>23071A66E3</span>", "Problem, story of the intruder, objectives, why the old version failed, datasets", "1–3, 13", "1, 2, 5, 7, 11", "1–5, 29–35, 39"],
-["M. Bala Rohith<br><span class='small'>23071A66H8</span>", "System design diagrams, modules 1 to 3: graph, memory, surprise heads", "4–11", "3, 4, 5, 13", "11–19"],
-["Supriyo&nbsp;Senapati<br><span class='small'>23071A66K2</span>", "Modules 4 and 5: p-values, both alarm rules, the guarantee. Novelty, publication status", "12, 19, 20, 23", "4, 5, 6, 10", "6–10, 20–27, 41–45"],
-["E. Deepak<br><span class='small'>24075A6618</span>", "Modules 6 and 7, live demo with the swarm, results, work status, future plan, conclusion", "12, 14–18, 21, 22, 24", "5, 8, 9, 10, 12", "28, 31, 36–40, 46–47"]])}
-{h2("Order on the day")}
-{table(["Who", "Time", "Handover sentence"], [
-["Pranava&nbsp;Sri", "2 min", "“So the problem is the path. Bala Rohith will show how we model it.”"],
-["Bala&nbsp;Rohith", "3 min", "“Now every login has three surprise scores. Supriyo will show how they become one alarm.”"],
-["Supriyo", "3 min", "“That is the theory. Deepak will show it running.”"],
-["Deepak", "7 min", "“Here is what works, what does not, and what we do next.”"]])}
-<p>This is 15 minutes, so use the 3 minute demo from chapter 12. The 7 minute demo needs more time. Slides 25 to 27 are hidden. Open them only if somebody asks.</p>
+<p>The review uses 15 slides. Each person has a separate PDF with the exact words to say: see the folder <b>presentation/speaker_notes_pdf</b>. The same words are in the notes under each slide.</p>
+{table(["Slides", "Who", "Part", "Time", "Chapters", "Questions"], [
+["1–3", "Supriyo&nbsp;Senapati", "Opening: problem, goals, main idea", "2&nbsp;min", "1, 2, 4, 5", "1–10"],
+["4–7", "M.&nbsp;Bala&nbsp;Rohith", "System design: data flow, use case, class and sequence diagrams", "2½&nbsp;min", "3, 4, 13", "11–19"],
+["8–10", "Ch.&nbsp;Pranava&nbsp;Sri", "How an alarm is decided, the seven modules, the datasets", "2½&nbsp;min", "4, 6, 7", "20–33"],
+["11, 12", "E.&nbsp;Deepak", "Live demo and results", "4&nbsp;min", "8, 9, 12", "34–39"],
+["13–15", "Supriyo&nbsp;Senapati", "Agent swarms, work status, plan, publication, conclusion", "2½&nbsp;min", "10", "40–47"]])}
+<p>This is about 14 minutes with the 3 minute demo. Slides 16 to 25 are hidden. Open one only if somebody asks: type its number and press Enter.</p>
 {h2("Tonight's checklist")}
-<ul class="check"><li>Each person says their part aloud twice, and works out A for hop 2 on paper.</li><li>Run the demo twice from a closed laptop. Save screenshots as a backup.</li><li>Copy the slides and this PDF to a USB drive.</li><li>Get the project logbook ready and signed by the guide.</li><li>Learn the numbers on the cheat sheet, and the honest points at the end of chapter 10.</li></ul>
+<ul class="check"><li>Each person says their part aloud twice, with a clock.</li><li>Run the demo twice from a closed laptop. Save screenshots as a backup.</li><li>Copy the slides and this PDF to a USB drive.</li><li>Get the project logbook ready and signed by the guide.</li><li>Learn your own numbers from your speaker notes, and the honest points at the end of chapter 10.</li></ul>
 {h2("Sentences never to say")}
 {table(["Do not say", "Say instead"], [
 ["“Our paper is submitted”", "“The manuscript is prepared. It is not yet submitted.”"],
@@ -1762,7 +1757,7 @@ def page(pages):
     for i, (t, b) in enumerate(zip(CH, body), 1):
         subs = [re.sub("<.*?>", "", x) for x in re.findall(r"<h2[^>]*>(.*?)</h2>", b)]
         toc.append(f'<a class="c" href="#c{i}"><b>{i}</b><span>{t}</span><i></i><span>{pages.get(i, "00")}</span></a><p class="sub">{" · ".join(subs[:5]) + (" · …" if len(subs) > 5 else "")}</p>')
-    toc.append(box("key", "Short of time tonight?", "<p>Read chapters 1, 2, 4 and 5 first. Then your own part from chapter 15. Then the questions in chapter 14. Chapter 10 is new: read its first page and its last box. Keep the cheat sheet in your hand.</p>") + "</section>")
+    toc.append(box("key", "Short of time tonight?", "<p>Read <b>TRAIL_Easy_Guide.pdf</b> first (about 45 minutes), then your own speaker notes. Use this long book only to look things up. The questions in chapter 14 are worth reading.</p>") + "</section>")
     css = CSS.replace("__TEST__", "· TEST DATA, NOT RESULTS" if TEST else "")
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TRAIL from scratch</title><style>{css}</style></head><body>{cover()}{"".join(toc)}{"".join(body)}</body></html>'
 
