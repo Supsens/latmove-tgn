@@ -1428,6 +1428,7 @@ def ch10():
 ["Script", "“In a real Windows network, the administrator reads this script and runs it. It changes nothing until they remove the word <code>-WhatIf</code>.”"]])}
 {screen("swarm-stopped", "After “Stop the swarm”. In this drill 10 logins got through, 22 were refused, and 16 were never tried.", 88)}
 <p>“Never tried” means: the agent was already locked out, so it gave up. Below it you see the <b>price for everybody else</b>: ordinary logins that failed because an account was locked. Your numbers will be different each time, because every swarm is random.</p>
+<p><b>One intruder</b> can be stopped in the same way. Often only one or two of the 7 steps are prevented, because the alarm comes at step 5 or 6. That is normal. Say: “That is why time matters.” The swarm shows the effect better.</p>
 <h3>5. Data sources: use your own network</h3>
 {screen("import", "A log of another network was imported. TRAIL says what it used and what it skipped.", 88)}
 <p>Say: “Drop a log file here. TRAIL learns what is normal from the first 60% and checks the rest. The weights of the model do not change, so this is our test for an unseen network.”</p>
@@ -1445,7 +1446,7 @@ def ch10():
 ["1:00", "Click <b>Simulate an attack</b>. Keep “One intruder” and the settings. Click <b>Start the attack</b>.", "“Now we are the intruder. We cross seven machines, and on every machine we steal a new account. The detector is not told.”"],
 ["1:15", "Wait about 20 seconds. The replay stops: “Attack caught after … steps”. Click <b>Stop the attack</b>. The case opens.", "“The red row is the truth: it shows where the intruder is. Now TRAIL has joined the steps into one case. It stops here, so that a person can decide.”"],
 ["1:45", "Point at the trail, then at the bars under it. Scroll to “Every step”. Read one reason. Scroll back up.", "“No single step crossed the line. Together they did. And it tells us why, for every step.”"],
-["2:30", "On the right, click <b>Stop the attack</b>. Then click <b>Confirmed attack</b>.", "“We lock the stolen accounts and ask for a second factor. The remaining steps fail. A person decides, not the program.”"],
+["2:30", "On the right, click <b>Stop the attack</b>. Then click <b>Confirmed attack</b>.", "“We lock the stolen accounts and ask for a second factor. Here is how many steps that prevents. A person decides, not the program.”"],
 ["3:00", "Click <b>Simulate an attack</b>, then <b>Swarm of AI agents</b>. Keep the settings. Click <b>Start the swarm</b>.", "“In July 2026, AI agents broke into Hugging Face. So now 24 agents attack. Each one has its own stolen account. There is no path to follow.”"],
 ["3:15", "Wait 5 to 10 seconds. “Swarm caught after … of 48 logins”. Click <b>Stop the swarm</b>.", "“Each small circle is one agent. TRAIL saw too many unusual logins at the same time.”"],
 ["3:35", "Point at the red bar, then at “Who took part”.", "“Each bar is one hour of the last week. Now is higher than every similar hour. The logins do not touch each other, so a path rule cannot see this.”"],
@@ -1478,7 +1479,7 @@ def ch10():
 ["Reads the formats above and says what it skipped", "Not tried in a real company. The Windows readers were tested with sample records, not with a real Security log."],
 ["500,000 logins imported in about 30 seconds on our laptop (GPU)", "One user, one computer. No logins or roles for a team."],
 ["Live logins give the same scores as an import of the same log", "It never blocks anything in a real network by itself. It writes a script that an administrator can read and run."],
-["Notes, decisions and expected activity survive a restart", "Alarms miss short, slow or normal-looking attacks, and most of the real LANL attack. The swarm watch needs 72 hours of logins before it starts."],
+["Notes, decisions and expected activity survive a restart", "Alarms miss short, slow or normal-looking attacks, and most of the real LANL attack. The swarm watch needs 24 hours of logins before it starts."],
 ["Only this computer can open it. The collector needs a secret token.", "After large changes in the network, import a fresh log so it learns again."]])}
 {h2("What they may ask about the prototype")}
 {table(["Question", "Answer"], [
