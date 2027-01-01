@@ -1,0 +1,10 @@
+torch>=2.4
+numpy>=1.26
+numba>=0.60
+polars>=1.0
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7
+python-multipart>=0.0.9
+# only for the tests:
+# pytest, httpx

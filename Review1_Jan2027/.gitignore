@@ -1,0 +1,8 @@
+# local settings and LaTeX build leftovers
+.claude/
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+__pycache__/
+.pytest_cache/

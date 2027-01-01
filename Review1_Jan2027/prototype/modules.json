@@ -1,0 +1,8 @@
+[
+ {"name": "1. Ingest and graph builder", "what": "Reads login records and turns every computer into a node and every login into a time-stamped arrow.", "why": "An attack that hops between computers is a path. A table of separate rows hides that path; a graph shows it."},
+ {"name": "2. Temporal memory (TGN)", "what": "Keeps a small memory for every computer and every account, updated after each login.", "why": "What is normal differs per machine and changes over time, so the system must remember recent behaviour."},
+ {"name": "3. Surprise heads", "what": "Ask three questions of each login: usual source? usual destination? usual manner?", "why": "The model learns normal behaviour only, so it can react to attacks nobody has labelled before."},
+ {"name": "4. Calibrator", "what": "Compares each surprise with earlier scores of similar machines and gives a probability.", "why": "A busy server and a quiet laptop need different yardsticks. Raw scores cannot be compared."},
+ {"name": "5. Evidence flow", "what": "Carries suspicion along with the intruder, from computer to computer and account to account.", "why": "Single steps look harmless. Linked steps add up until they cross the line set by the alert budget."},
+ {"name": "6. Case builder and explainer", "what": "Walks back along the evidence, lists the path in order and says what was unusual at each step.", "why": "An analyst needs a story that can be checked, not a number."}
+]

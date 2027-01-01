@@ -1,0 +1,542 @@
+[
+ {
+  "family": "Analysis",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.19796560404557434,
+  "ap": 0.3202198173066194,
+  "n": 959,
+  "n_train_family": 267
+ },
+ {
+  "family": "Analysis",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9989572471324296,
+  "fpr": 0.19231033691390118,
+  "ap": 0.3228992456579898,
+  "n": 959,
+  "n_train_family": 0
+ },
+ {
+  "family": "Backdoor",
+  "seen": true,
+  "seed": 0,
+  "recall": 0.9997833622183708,
+  "fpr": 0.19796560404557434,
+  "ap": 0.5092195663898228,
+  "n": 4616,
+  "n_train_family": 43
+ },
+ {
+  "family": "Backdoor",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9997833622183708,
+  "fpr": 0.1756776185190576,
+  "ap": 0.4721159105672147,
+  "n": 4616,
+  "n_train_family": 0
+ },
+ {
+  "family": "DoS",
+  "seen": true,
+  "seed": 0,
+  "recall": 0.9970126960418223,
+  "fpr": 0.19796560404557434,
+  "ap": 0.3583877534493729,
+  "n": 5356,
+  "n_train_family": 624
+ },
+ {
+  "family": "DoS",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9964525765496639,
+  "fpr": 0.19526789963932378,
+  "ap": 0.3696490650568373,
+  "n": 5356,
+  "n_train_family": 0
+ },
+ {
+  "family": "Exploits",
+  "seen": true,
+  "seed": 0,
+  "recall": 0.9984108172170446,
+  "fpr": 0.19796560404557434,
+  "ap": 0.7098086967749744,
+  "n": 37126,
+  "n_train_family": 5622
+ },
+ {
+  "family": "Exploits",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9335506114313419,
+  "fpr": 0.19773342822775733,
+  "ap": 0.7543757358800588,
+  "n": 37126,
+  "n_train_family": 0
+ },
+ {
+  "family": "Fuzzers",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.19796560404557434,
+  "ap": 0.8247477296719654,
+  "n": 27770,
+  "n_train_family": 6046
+ },
+ {
+  "family": "Fuzzers",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.18315189388493544,
+  "ap": 0.8114057744857491,
+  "n": 27770,
+  "n_train_family": 0
+ },
+ {
+  "family": "Generic",
+  "seen": true,
+  "seed": 0,
+  "recall": 0.9986663574162125,
+  "fpr": 0.19796560404557434,
+  "ap": 0.41980060358425403,
+  "n": 17246,
+  "n_train_family": 2405
+ },
+ {
+  "family": "Generic",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9985503884958831,
+  "fpr": 0.14921850512706714,
+  "ap": 0.6088825042422894,
+  "n": 17246,
+  "n_train_family": 0
+ },
+ {
+  "family": "Reconnaissance",
+  "seen": true,
+  "seed": 0,
+  "recall": 0.9996648568938937,
+  "fpr": 0.19796560404557434,
+  "ap": 0.6706283755061277,
+  "n": 14919,
+  "n_train_family": 2155
+ },
+ {
+  "family": "Reconnaissance",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.954621623433206,
+  "fpr": 0.1991220182150859,
+  "ap": 0.6084609871435477,
+  "n": 14919,
+  "n_train_family": 0
+ },
+ {
+  "family": "Shellcode",
+  "seen": true,
+  "seed": 0,
+  "recall": 0.9995240361732508,
+  "fpr": 0.19796560404557434,
+  "ap": 0.20880407549737345,
+  "n": 2101,
+  "n_train_family": 280
+ },
+ {
+  "family": "Shellcode",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9909566872917658,
+  "fpr": 0.17160561186811343,
+  "ap": 0.20602128722959206,
+  "n": 2101,
+  "n_train_family": 0
+ },
+ {
+  "family": "Worms",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.19796560404557434,
+  "ap": 0.1941533510846242,
+  "n": 138,
+  "n_train_family": 20
+ },
+ {
+  "family": "Worms",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.1740925720704993,
+  "ap": 0.18804584970843216,
+  "n": 138,
+  "n_train_family": 0
+ },
+ {
+  "family": "Analysis",
+  "seen": true,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.20530950375990878,
+  "ap": 0.3160164866255248,
+  "n": 959,
+  "n_train_family": 267
+ },
+ {
+  "family": "Analysis",
+  "seen": false,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.20116427242796076,
+  "ap": 0.34005637014750845,
+  "n": 959,
+  "n_train_family": 0
+ },
+ {
+  "family": "Backdoor",
+  "seen": true,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.20530950375990878,
+  "ap": 0.458936597463252,
+  "n": 4616,
+  "n_train_family": 43
+ },
+ {
+  "family": "Backdoor",
+  "seen": false,
+  "seed": 1,
+  "recall": 0.9995667244367418,
+  "fpr": 0.2045236779149897,
+  "ap": 0.4979527690685697,
+  "n": 4616,
+  "n_train_family": 0
+ },
+ {
+  "family": "DoS",
+  "seen": true,
+  "seed": 1,
+  "recall": 0.9988797610156833,
+  "fpr": 0.20530950375990878,
+  "ap": 0.32629995590668004,
+  "n": 5356,
+  "n_train_family": 624
+ },
+ {
+  "family": "DoS",
+  "seen": false,
+  "seed": 1,
+  "recall": 0.9943988050784167,
+  "fpr": 0.18638896057565316,
+  "ap": 0.35363351517482544,
+  "n": 5356,
+  "n_train_family": 0
+ },
+ {
+  "family": "Exploits",
+  "seen": true,
+  "seed": 1,
+  "recall": 0.9995420998760977,
+  "fpr": 0.20530950375990878,
+  "ap": 0.698296582645959,
+  "n": 37126,
+  "n_train_family": 5622
+ },
+ {
+  "family": "Exploits",
+  "seen": false,
+  "seed": 1,
+  "recall": 0.9223724613478425,
+  "fpr": 0.21143090849504528,
+  "ap": 0.7274977175950368,
+  "n": 37126,
+  "n_train_family": 0
+ },
+ {
+  "family": "Fuzzers",
+  "seen": true,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.20530950375990878,
+  "ap": 0.7771357769848415,
+  "n": 27770,
+  "n_train_family": 6046
+ },
+ {
+  "family": "Fuzzers",
+  "seen": false,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.1841466779658898,
+  "ap": 0.875353621700448,
+  "n": 27770,
+  "n_train_family": 0
+ },
+ {
+  "family": "Generic",
+  "seen": true,
+  "seed": 1,
+  "recall": 0.9997100776991766,
+  "fpr": 0.20530950375990878,
+  "ap": 0.44666913331165303,
+  "n": 17246,
+  "n_train_family": 2405
+ },
+ {
+  "family": "Generic",
+  "seen": false,
+  "seed": 1,
+  "recall": 0.9988982952568711,
+  "fpr": 0.17532846180841744,
+  "ap": 0.4760829221003647,
+  "n": 17246,
+  "n_train_family": 0
+ },
+ {
+  "family": "Reconnaissance",
+  "seen": true,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.20530950375990878,
+  "ap": 0.6241939551148363,
+  "n": 14919,
+  "n_train_family": 2155
+ },
+ {
+  "family": "Reconnaissance",
+  "seen": false,
+  "seed": 1,
+  "recall": 0.9945036530598566,
+  "fpr": 0.19180669398602124,
+  "ap": 0.6281410954810753,
+  "n": 14919,
+  "n_train_family": 0
+ },
+ {
+  "family": "Shellcode",
+  "seen": true,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.20530950375990878,
+  "ap": 0.19894882955587243,
+  "n": 2101,
+  "n_train_family": 280
+ },
+ {
+  "family": "Shellcode",
+  "seen": false,
+  "seed": 1,
+  "recall": 0.9595430747263208,
+  "fpr": 0.20556936207908086,
+  "ap": 0.18957808058244763,
+  "n": 2101,
+  "n_train_family": 0
+ },
+ {
+  "family": "Worms",
+  "seen": true,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.20530950375990878,
+  "ap": 0.18143905176644315,
+  "n": 138,
+  "n_train_family": 20
+ },
+ {
+  "family": "Worms",
+  "seen": false,
+  "seed": 1,
+  "recall": 1.0,
+  "fpr": 0.20410844039466317,
+  "ap": 0.19292431193211765,
+  "n": 138,
+  "n_train_family": 0
+ },
+ {
+  "family": "Analysis",
+  "seen": true,
+  "seed": 2,
+  "recall": 1.0,
+  "fpr": 0.18488071074375736,
+  "ap": 0.32340001347983977,
+  "n": 959,
+  "n_train_family": 267
+ },
+ {
+  "family": "Analysis",
+  "seen": false,
+  "seed": 2,
+  "recall": 1.0,
+  "fpr": 0.1865496976802957,
+  "ap": 0.31706895061505946,
+  "n": 959,
+  "n_train_family": 0
+ },
+ {
+  "family": "Backdoor",
+  "seen": true,
+  "seed": 2,
+  "recall": 0.9991334488734835,
+  "fpr": 0.18488071074375736,
+  "ap": 0.4882261311259194,
+  "n": 4616,
+  "n_train_family": 43
+ },
+ {
+  "family": "Backdoor",
+  "seen": false,
+  "seed": 2,
+  "recall": 0.9997833622183708,
+  "fpr": 0.19347121600298614,
+  "ap": 0.497624941569738,
+  "n": 4616,
+  "n_train_family": 0
+ },
+ {
+  "family": "DoS",
+  "seen": true,
+  "seed": 2,
+  "recall": 0.9943988050784167,
+  "fpr": 0.18488071074375736,
+  "ap": 0.35154451859045777,
+  "n": 5356,
+  "n_train_family": 624
+ },
+ {
+  "family": "DoS",
+  "seen": false,
+  "seed": 2,
+  "recall": 0.9955190440627334,
+  "fpr": 0.16939636966319327,
+  "ap": 0.30432687207259945,
+  "n": 5356,
+  "n_train_family": 0
+ },
+ {
+  "family": "Exploits",
+  "seen": true,
+  "seed": 2,
+  "recall": 0.9979529170931423,
+  "fpr": 0.18488071074375736,
+  "ap": 0.7214012637356375,
+  "n": 37126,
+  "n_train_family": 5622
+ },
+ {
+  "family": "Exploits",
+  "seen": false,
+  "seed": 2,
+  "recall": 0.9355707590367937,
+  "fpr": 0.18964656589640852,
+  "ap": 0.7462958992535264,
+  "n": 37126,
+  "n_train_family": 0
+ },
+ {
+  "family": "Fuzzers",
+  "seen": true,
+  "seed": 2,
+  "recall": 0.9999279798343537,
+  "fpr": 0.18488071074375736,
+  "ap": 0.807186819026229,
+  "n": 27770,
+  "n_train_family": 6046
+ },
+ {
+  "family": "Fuzzers",
+  "seen": false,
+  "seed": 2,
+  "recall": 1.0,
+  "fpr": 0.18834548833271866,
+  "ap": 0.7883992641998855,
+  "n": 27770,
+  "n_train_family": 0
+ },
+ {
+  "family": "Generic",
+  "seen": true,
+  "seed": 2,
+  "recall": 0.9974486837527543,
+  "fpr": 0.18488071074375736,
+  "ap": 0.4453387318269274,
+  "n": 17246,
+  "n_train_family": 2405
+ },
+ {
+  "family": "Generic",
+  "seen": false,
+  "seed": 2,
+  "recall": 0.9985503884958831,
+  "fpr": 0.1784155072014688,
+  "ap": 0.49093063069868303,
+  "n": 17246,
+  "n_train_family": 0
+ },
+ {
+  "family": "Reconnaissance",
+  "seen": true,
+  "seed": 2,
+  "recall": 0.9980561699845835,
+  "fpr": 0.18488071074375736,
+  "ap": 0.6598904692641933,
+  "n": 14919,
+  "n_train_family": 2155
+ },
+ {
+  "family": "Reconnaissance",
+  "seen": false,
+  "seed": 2,
+  "recall": 0.9942355385749715,
+  "fpr": 0.1766482920343156,
+  "ap": 0.5876906915185984,
+  "n": 14919,
+  "n_train_family": 0
+ },
+ {
+  "family": "Shellcode",
+  "seen": true,
+  "seed": 2,
+  "recall": 0.9966682532127559,
+  "fpr": 0.18488071074375736,
+  "ap": 0.19757597851195277,
+  "n": 2101,
+  "n_train_family": 280
+ },
+ {
+  "family": "Shellcode",
+  "seen": false,
+  "seed": 2,
+  "recall": 0.962874821513565,
+  "fpr": 0.18405023570310428,
+  "ap": 0.16726474662019664,
+  "n": 2101,
+  "n_train_family": 0
+ },
+ {
+  "family": "Worms",
+  "seen": true,
+  "seed": 2,
+  "recall": 1.0,
+  "fpr": 0.18488071074375736,
+  "ap": 0.18635128217042438,
+  "n": 138,
+  "n_train_family": 20
+ },
+ {
+  "family": "Worms",
+  "seen": false,
+  "seed": 2,
+  "recall": 1.0,
+  "fpr": 0.19738159256537313,
+  "ap": 0.18115460087661608,
+  "n": 138,
+  "n_train_family": 0
+ }
+]

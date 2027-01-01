@@ -1,0 +1,1 @@
+{"id": "supsen/lm-cic-views", "title": "lm-cic-views", "code_file": "run.py", "language": "python", "kernel_type": "script", "is_private": "true", "enable_gpu": "false", "enable_internet": "false", "dataset_sources": [], "competition_sources": [], "kernel_sources": ["supsen/lm-extract-lanl", "supsen/lm-extract-netflow", "supsen/lm-cic-cpu"]}

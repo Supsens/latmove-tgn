@@ -1,0 +1,38 @@
+{
+ "Bot": [
+  0.10299150404273062
+ ],
+ "Brute_Force_-Web": [
+  0.03204225066204092
+ ],
+ "Brute_Force_-XSS": [
+  0.0008077746814064798
+ ],
+ "DDOS_attack-HOIC": [
+  0.06838023664598734
+ ],
+ "DDOS_attack-LOIC-UDP": [
+  0.010348431265269149
+ ],
+ "DDoS_attacks-LOIC-HTTP": [
+  0.011905232654894246
+ ],
+ "DoS_attacks-GoldenEye": [
+  0.06467922417437294
+ ],
+ "DoS_attacks-Hulk": [
+  0.007155465965204524
+ ],
+ "DoS_attacks-SlowHTTPTest": [
+  0.010351100418966282
+ ],
+ "DoS_attacks-Slowloris": [
+  0.10606015864084883
+ ],
+ "Infilteration": [
+  0.07574209707189977
+ ],
+ "SQL_Injection": [
+  0.004741256447758102
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "lanl-redteam",
+ "dataset": "LANL",
+ "trained_on": "LANL, first 34 hours, no attack labels",
+ "flow": {
+  "share": [
+   0.3,
+   0.6,
+   0.1
+  ],
+  "half_life": 21600.0,
+  "stake": 0.5
+ },
+ "repeat": 86400,
+ "prior": 10000.0,
+ "per_day": 20,
+ "speed": 600,
+ "has_truth": true,
+ "can_inject": true,
+ "name": "Real red-team day",
+ "blurb": "LANL, day 9. Real logins from a real enterprise, including the security team's own break-in exercise.",
+ "events": 389536,
+ "t0": 720000,
+ "t1": 738000,
+ "events_per_day": 1529596
+}

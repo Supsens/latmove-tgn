@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=4pt]},
+  box/.style={draw=black!55,rounded corners=2pt,align=center,inner sep=3pt,minimum height=2.15cm,fill=black!2},
+  lab/.style={font=\scriptsize,align=center,text=black!75},
+  host/.style={circle,draw=blue!60!black,fill=blue!10,inner sep=0pt,minimum size=11pt,font=\scriptsize},
+  cred/.style={rectangle,draw=orange!80!black,fill=orange!15,inner sep=0pt,minimum size=10pt,font=\scriptsize},
+  flow/.style={->,semithick,black!70}]
+\node[box,text width=2.15cm] (in) {\textbf{Event stream}\\[2pt]\scriptsize $(t,s,d,u,x)$\\ logins or flows,\\ in time order};
+\node[box,text width=3.0cm,right=.5cm of in] (enc) {\textbf{Temporal encoder}\\[2pt]\scriptsize GRU memory: host, credential\\ attention: last 10 neighbors\\ exact pair recency and count};
+\node[box,text width=2.35cm,right=.5cm of enc] (heads) {\textbf{Surprise}\\[2pt]\scriptsize source: $s\,|\,u$\\ destination: $d\,|\,s,u$\\ manner: $x\,|\,s,d,u$};
+\node[box,text width=2.45cm,right=.5cm of heads] (cal) {\textbf{Calibration}\\[2pt]\scriptsize conformal $p$, last 3 days,\\ similar entities\\ $e=g(p)$; $e_{\mathrm{all}},\,e_{\mathrm{cond}}$};
+\node[box,minimum width=3.3cm,right=.5cm of cal] (ev) {};
+\node[anchor=north,font=\footnotesize\bfseries] at ([yshift=-1pt]ev.north) {Evidence flow};
+\node[host] (s) at ([xshift=-1.1cm,yshift=.02cm]ev.center) {$s$};
+\node[host] (d) at ([xshift=1.1cm,yshift=.02cm]ev.center) {$d$};
+\node[cred] (u) at ([yshift=-.62cm]ev.center) {$u$};
+\draw[flow,blue!60!black] (s) -- node[above=-1pt,font=\scriptsize,text=black] {$A$} (d);
+\draw[flow,orange!80!black,thin] (u) -- ([yshift=.02cm]ev.center);
+\node[lab] at ([xshift=-1.1cm,yshift=-.62cm]ev.center) {$W_s$};
+\node[lab] at ([xshift=1.1cm,yshift=-.62cm]ev.center) {$W_d$};
+\node[box,minimum height=.62cm,text width=3.1cm,below=.42cm of ev] (al) {\scriptsize $A\ge B$: alarm, discard $A$};
+\node[box,minimum height=.62cm,text width=2.45cm] (bud) at (cal |- al) {\scriptsize budget $k$/day: $B=N/k$};
+\node[box,minimum height=.62cm,text width=5.85cm] (case) at ($(enc.west |- al)!.5!(heads.east |- al)$) {\scriptsize case: walk back along the evidence,\\[-1pt] \scriptsize list the hops in order};
+\draw[flow] (in) -- (enc); \draw[flow] (enc) -- (heads); \draw[flow] (heads) -- (cal); \draw[flow] (cal) -- (ev); \draw[flow] (ev) -- (al);
+\draw[flow] (bud) -- (al);
+\draw[flow] (al.south) -- ++(0,-.2) -| (case.south);
+\draw[flow,densely dashed] (heads.north) -- ++(0,.22) -| node[lab,pos=.25,above=-1pt] {update state only after the batch is scored} (enc.north);
+\end{tikzpicture}

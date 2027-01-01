@@ -1,0 +1,6 @@
+{
+ "events_per_second_gpu": 81061,
+ "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "rows": 337513,
+ "what": "full live pipeline on the real red-team bundle, laptop"
+}

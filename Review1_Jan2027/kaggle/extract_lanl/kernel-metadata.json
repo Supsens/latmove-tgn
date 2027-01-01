@@ -1,0 +1,1 @@
+{"id":"supsen/lm-extract-lanl","title":"lm-extract-lanl","code_file":"extract_lanl.py","language":"python","kernel_type":"script","is_private":"true","enable_gpu":"false","enable_internet":"false","dataset_sources":["supsen/lanl-cyber1"],"competition_sources":[],"kernel_sources":[]}

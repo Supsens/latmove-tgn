@@ -1,0 +1,1 @@
+{"id":"supsen/lm-extract-netflow","title":"lm-extract-netflow","code_file":"extract_netflow.py","language":"python","kernel_type":"script","is_private":"true","enable_gpu":"false","enable_internet":"false","dataset_sources":["athena21/netflow-v3-datasets"],"competition_sources":[],"kernel_sources":[]}

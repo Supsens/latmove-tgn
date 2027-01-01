@@ -1,0 +1,9295 @@
+{
+ "days": [
+  9,
+  10,
+  11
+ ],
+ "per_budget": {
+  "20": {
+   "TRAIL": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.3611111111111111,
+     "hops_recovered": 0.3323076923076923,
+     "exact": 0.16666666666666666
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.16666666666666666,
+      "hops_recovered": 0.14583333333333334,
+      "exact": 0.08333333333333333
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.3392857142857143,
+      "exact": 0.16666666666666666
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.39285714285714285,
+      "exact": 0.25
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 1.0,
+      "hops_recovered": 0.8909090909090909,
+      "exact": 0.5
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.0,
+      "hops_recovered": 0.0,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.22916666666666666,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 54,
+    "cases": 18,
+    "true_cases": 17,
+    "step_precision": 0.9119318181818182,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -22050.0
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 1165.0
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 414.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 611.0
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 727.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": -29262.0
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 1801.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": -16335.0
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": -22712.0
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 3079.0
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 2188.0
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 102.0
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 43771.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 391.0
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 1714.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 398.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -122062.0
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 71.0
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 2340.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": -50424.0
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": -14562.0
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 676.0
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 1220.0
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 2199.0
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 305.0
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": -203665.0
+     }
+    ]
+   },
+   "Alert, then link": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.25,
+     "hops_recovered": 0.09538461538461539,
+     "exact": 0.041666666666666664
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.16666666666666666,
+      "hops_recovered": 0.16666666666666666,
+      "exact": 0.16666666666666666
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.4166666666666667,
+      "hops_recovered": 0.08928571428571429,
+      "exact": 0.0
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.5,
+      "hops_recovered": 0.19642857142857142,
+      "exact": 0.08333333333333333
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.07272727272727272,
+      "exact": 0.0
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.04838709677419355,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.0,
+      "hops_recovered": 0.0,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 54,
+    "cases": 38,
+    "true_cases": 18,
+    "step_precision": 0.9636363636363636,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -19649.0
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 1697.0
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 537.0
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": 727.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": -91666.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -18.0
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1946.0
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 512.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 627.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -20.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 2052.0
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 540.0
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1645.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 2302.0
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     }
+    ]
+   },
+   "Encoder score, then link": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.2916666666666667,
+     "hops_recovered": 0.11692307692307692,
+     "exact": 0.041666666666666664
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.22916666666666666,
+      "exact": 0.16666666666666666
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.017857142857142856,
+      "exact": 0.0
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.125,
+      "exact": 0.0
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 0.75,
+      "hops_recovered": 0.23636363636363636,
+      "exact": 0.08333333333333333
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.16666666666666666,
+      "hops_recovered": 0.08064516129032258,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.020833333333333332,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 54,
+    "cases": 31,
+    "true_cases": 20,
+    "step_precision": 1.0,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 1697.0
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1165.0
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": 611.0
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 25336.0
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1716.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -13.0
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 512.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 2432.0
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 627.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -20.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1645.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": -5947.0
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     }
+    ]
+   }
+  },
+  "50": {
+   "TRAIL": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.5,
+     "hops_recovered": 0.4246153846153846,
+     "exact": 0.25
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.2916666666666667,
+      "exact": 0.25
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.5833333333333334,
+      "hops_recovered": 0.5535714285714286,
+      "exact": 0.3333333333333333
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.4166666666666667,
+      "hops_recovered": 0.4642857142857143,
+      "exact": 0.3333333333333333
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 1.0,
+      "hops_recovered": 0.8909090909090909,
+      "exact": 0.5833333333333334
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.16666666666666666,
+      "hops_recovered": 0.0967741935483871,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.5,
+      "hops_recovered": 0.25,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 70,
+    "cases": 25,
+    "true_cases": 23,
+    "step_precision": 0.8561320754716981,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -17982.0
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -1730.0
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 502.0
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 2088.0
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 408.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 19110.0
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 10898.0
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 611.0
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 727.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": -25194.0
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 1716.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": -16335.0
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 215.0
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -111991.0
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 3079.0
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 2188.0
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 102.0
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 14248.0
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1655.0
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 1287.0
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 43771.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": -109971.0
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 8665.0
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 1714.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -117994.0
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -193145.0
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": -202388.0
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": -182235.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": -50428.0
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -207778.0
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 672.0
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 1220.0
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 2199.0
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 238.0
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -199597.0
+     }
+    ]
+   },
+   "Alert, then link": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.4027777777777778,
+     "hops_recovered": 0.13538461538461538,
+     "exact": 0.041666666666666664
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.25,
+      "hops_recovered": 0.20833333333333334,
+      "exact": 0.16666666666666666
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.5833333333333334,
+      "hops_recovered": 0.14285714285714285,
+      "exact": 0.0
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.5,
+      "hops_recovered": 0.19642857142857142,
+      "exact": 0.08333333333333333
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 0.8333333333333334,
+      "hops_recovered": 0.14545454545454545,
+      "exact": 0.0
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.16666666666666666,
+      "hops_recovered": 0.08064516129032258,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.041666666666666664,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 70,
+    "cases": 48,
+    "true_cases": 27,
+    "step_precision": 0.9795918367346939,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -19649.0
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 1697.0
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 1165.0
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 537.0
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -17177.0
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 25336.0
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": 727.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": -91666.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -18.0
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 827.0
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1261.0
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1946.0
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -19.0
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 768.0
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 512.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -18.0
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 627.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -20.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 2052.0
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 540.0
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1645.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -50246.0
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 854.0
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 2302.0
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     }
+    ]
+   },
+   "Encoder score, then link": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.3611111111111111,
+     "hops_recovered": 0.14153846153846153,
+     "exact": 0.041666666666666664
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.22916666666666666,
+      "exact": 0.16666666666666666
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.017857142857142856,
+      "exact": 0.0
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.5,
+      "hops_recovered": 0.21428571428571427,
+      "exact": 0.0
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 0.9166666666666666,
+      "hops_recovered": 0.2727272727272727,
+      "exact": 0.08333333333333333
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.25,
+      "hops_recovered": 0.0967741935483871,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.020833333333333332,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 70,
+    "cases": 37,
+    "true_cases": 24,
+    "step_precision": 1.0,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 1697.0
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 1165.0
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 8212.0
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 978.0
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": 611.0
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 25336.0
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1716.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -13.0
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 512.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -18.0
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 627.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -20.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 540.0
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 508.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": -7084.0
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     }
+    ]
+   }
+  },
+  "100": {
+   "TRAIL": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.5138888888888888,
+     "hops_recovered": 0.42153846153846153,
+     "exact": 0.19444444444444445
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.2916666666666667,
+      "exact": 0.25
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.5833333333333334,
+      "hops_recovered": 0.4642857142857143,
+      "exact": 0.08333333333333333
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.5,
+      "hops_recovered": 0.5357142857142857,
+      "exact": 0.3333333333333333
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 1.0,
+      "hops_recovered": 0.8909090909090909,
+      "exact": 0.5
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.16666666666666666,
+      "hops_recovered": 0.0967741935483871,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.5,
+      "hops_recovered": 0.25,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 84,
+    "cases": 31,
+    "true_cases": 27,
+    "step_precision": 0.8551724137931035,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1643.0
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -1730.0
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 2132.0
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 494.0
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 2088.0
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 9441.0
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 1229.0
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 605.0
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 727.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": -25247.0
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 1716.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 2173.0
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -112044.0
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 3079.0
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 2188.0
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 14033.0
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -89203.0
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 1287.0
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 606.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": -110024.0
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 1082.0
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": 1714.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -118047.0
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -193198.0
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": -85953.0
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 1645.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": -50428.0
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -91343.0
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": -160069.0
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 1220.0
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 6,
+      "exact": true,
+      "delay": 2048.0
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 220.0
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -199650.0
+     }
+    ]
+   },
+   "Alert, then link": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.4305555555555556,
+     "hops_recovered": 0.15076923076923077,
+     "exact": 0.041666666666666664
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.25,
+      "hops_recovered": 0.20833333333333334,
+      "exact": 0.16666666666666666
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.6666666666666666,
+      "hops_recovered": 0.17857142857142858,
+      "exact": 0.0
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.5,
+      "hops_recovered": 0.21428571428571427,
+      "exact": 0.08333333333333333
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 0.8333333333333334,
+      "hops_recovered": 0.16363636363636364,
+      "exact": 0.0
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.25,
+      "hops_recovered": 0.0967741935483871,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.041666666666666664,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 84,
+    "cases": 50,
+    "true_cases": 28,
+    "step_precision": 0.9823008849557522,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -19649.0
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 1697.0
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 481.0
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 537.0
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -17177.0
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 25336.0
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": 727.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 26906.0
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 5,
+      "exact": true,
+      "delay": -91666.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -116179.0
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 827.0
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1261.0
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1946.0
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -19.0
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 768.0
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 512.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -18.0
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 627.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -20.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -96662.0
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 1645.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -50246.0
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -69631.0
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 854.0
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 902.0
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     }
+    ]
+   },
+   "Encoder score, then link": {
+    "overall": {
+     "campaigns": 72,
+     "detected": 0.4305555555555556,
+     "hops_recovered": 0.17846153846153845,
+     "exact": 0.041666666666666664
+    },
+    "by_strategy": [
+     {
+      "strategy": "admin_theft",
+      "campaigns": 12,
+      "detected": 0.3333333333333333,
+      "hops_recovered": 0.2708333333333333,
+      "exact": 0.16666666666666666
+     },
+     {
+      "strategy": "credential_switch",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.017857142857142856,
+      "exact": 0.0
+     },
+     {
+      "strategy": "pass_the_hash",
+      "campaigns": 12,
+      "detected": 0.5833333333333334,
+      "hops_recovered": 0.30357142857142855,
+      "exact": 0.0
+     },
+     {
+      "strategy": "fan_out",
+      "campaigns": 12,
+      "detected": 1.0,
+      "hops_recovered": 0.2727272727272727,
+      "exact": 0.08333333333333333
+     },
+     {
+      "strategy": "low_and_slow",
+      "campaigns": 12,
+      "detected": 0.5,
+      "hops_recovered": 0.1774193548387097,
+      "exact": 0.0
+     },
+     {
+      "strategy": "mimic",
+      "campaigns": 12,
+      "detected": 0.08333333333333333,
+      "hops_recovered": 0.020833333333333332,
+      "exact": 0.0
+     }
+    ],
+    "alarms": 84,
+    "cases": 42,
+    "true_cases": 28,
+    "step_precision": 1.0,
+    "campaigns": [
+     {
+      "id": 0,
+      "strategy": "admin_theft",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 1,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 2,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 1697.0
+     },
+     {
+      "id": 3,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 1165.0
+     },
+     {
+      "id": 4,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 4164.0
+     },
+     {
+      "id": 5,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 6,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 7,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 8,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 9,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 10,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 8212.0
+     },
+     {
+      "id": 11,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 12,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": true,
+      "steps": 3,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 13,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 14,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 978.0
+     },
+     {
+      "id": 15,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": 611.0
+     },
+     {
+      "id": 16,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": 25336.0
+     },
+     {
+      "id": 17,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 18,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 19,
+      "strategy": "credential_switch",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 20,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 21,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -12.0
+     },
+     {
+      "id": 22,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 23,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 24,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 748.0
+     },
+     {
+      "id": 25,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 26,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 27,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 28,
+      "strategy": "low_and_slow",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 29,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 30,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 31,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 32,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 5,
+      "exact": false,
+      "delay": 250.0
+     },
+     {
+      "id": 33,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": -13.0
+     },
+     {
+      "id": 34,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 47273.0
+     },
+     {
+      "id": 35,
+      "strategy": "mimic",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 36,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": 0.0
+     },
+     {
+      "id": 37,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 512.0
+     },
+     {
+      "id": 38,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 39,
+      "strategy": "fan_out",
+      "hops": 6,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -18.0
+     },
+     {
+      "id": 40,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 41,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 42,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 43,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 44,
+      "strategy": "pass_the_hash",
+      "hops": 5,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 627.0
+     },
+     {
+      "id": 45,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 2,
+      "exact": false,
+      "delay": -20.0
+     },
+     {
+      "id": 46,
+      "strategy": "low_and_slow",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 47,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 48,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 49,
+      "strategy": "credential_switch",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 50,
+      "strategy": "pass_the_hash",
+      "hops": 3,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 540.0
+     },
+     {
+      "id": 51,
+      "strategy": "fan_out",
+      "hops": 3,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 52,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 53,
+      "strategy": "mimic",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 54,
+      "strategy": "admin_theft",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 55,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 56,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": true,
+      "steps": 4,
+      "exact": false,
+      "delay": 508.0
+     },
+     {
+      "id": 57,
+      "strategy": "fan_out",
+      "hops": 5,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -51113.0
+     },
+     {
+      "id": 58,
+      "strategy": "low_and_slow",
+      "hops": 5,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": 0.0
+     },
+     {
+      "id": 59,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 60,
+      "strategy": "admin_theft",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 61,
+      "strategy": "credential_switch",
+      "hops": 5,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 62,
+      "strategy": "pass_the_hash",
+      "hops": 4,
+      "found": true,
+      "steps": 3,
+      "exact": false,
+      "delay": -7084.0
+     },
+     {
+      "id": 63,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 4,
+      "exact": true,
+      "delay": -13.0
+     },
+     {
+      "id": 64,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": true,
+      "steps": 1,
+      "exact": false,
+      "delay": 54771.0
+     },
+     {
+      "id": 65,
+      "strategy": "mimic",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 66,
+      "strategy": "admin_theft",
+      "hops": 3,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 67,
+      "strategy": "credential_switch",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 68,
+      "strategy": "pass_the_hash",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 69,
+      "strategy": "fan_out",
+      "hops": 4,
+      "found": true,
+      "steps": 0,
+      "exact": false,
+      "delay": -22.0
+     },
+     {
+      "id": 70,
+      "strategy": "low_and_slow",
+      "hops": 6,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     },
+     {
+      "id": 71,
+      "strategy": "mimic",
+      "hops": 4,
+      "found": false,
+      "steps": 0,
+      "exact": false,
+      "delay": null
+     }
+    ]
+   }
+  }
+ },
+ "events_per_day": 1501755.0,
+ "example_paths": [
+  {
+   "id": 0,
+   "strategy": "admin_theft",
+   "day": 9,
+   "hops": 6,
+   "path": [
+    [
+     823361,
+     12276,
+     12165,
+     37441,
+     1
+    ],
+    [
+     823439,
+     12165,
+     1720,
+     37441,
+     1
+    ],
+    [
+     823717,
+     1720,
+     13860,
+     37441,
+     1
+    ],
+    [
+     824540,
+     13860,
+     12787,
+     37441,
+     1
+    ],
+    [
+     825004,
+     12787,
+     13687,
+     37441,
+     1
+    ],
+    [
+     825148,
+     13687,
+     13603,
+     37441,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 1,
+   "strategy": "credential_switch",
+   "day": 9,
+   "hops": 3,
+   "path": [
+    [
+     811584,
+     13896,
+     13741,
+     26990,
+     1
+    ],
+    [
+     811856,
+     13741,
+     2872,
+     23409,
+     1
+    ],
+    [
+     812747,
+     2872,
+     748,
+     25848,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 2,
+   "strategy": "pass_the_hash",
+   "day": 9,
+   "hops": 5,
+   "path": [
+    [
+     820016,
+     7772,
+     14302,
+     27476,
+     1
+    ],
+    [
+     820748,
+     14302,
+     13595,
+     27476,
+     1
+    ],
+    [
+     821387,
+     13595,
+     9672,
+     27476,
+     1
+    ],
+    [
+     821713,
+     9672,
+     455,
+     27476,
+     1
+    ],
+    [
+     822148,
+     455,
+     7028,
+     27476,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 3,
+   "strategy": "fan_out",
+   "day": 9,
+   "hops": 6,
+   "path": [
+    [
+     789289,
+     14391,
+     4235,
+     31578,
+     1
+    ],
+    [
+     789791,
+     4235,
+     11143,
+     31578,
+     1
+    ],
+    [
+     790473,
+     11143,
+     8952,
+     31578,
+     1
+    ],
+    [
+     790971,
+     8952,
+     14266,
+     31578,
+     1
+    ],
+    [
+     791559,
+     14266,
+     5143,
+     31578,
+     1
+    ],
+    [
+     791744,
+     5143,
+     15982,
+     31578,
+     1
+    ]
+   ],
+   "side": 24
+  },
+  {
+   "id": 4,
+   "strategy": "low_and_slow",
+   "day": 9,
+   "hops": 5,
+   "path": [
+    [
+     833770,
+     15619,
+     12823,
+     25705,
+     0
+    ],
+    [
+     837934,
+     12823,
+     14613,
+     25705,
+     0
+    ],
+    [
+     850456,
+     14613,
+     11656,
+     25705,
+     0
+    ],
+    [
+     858441,
+     11656,
+     14162,
+     25705,
+     0
+    ],
+    [
+     872316,
+     14162,
+     13378,
+     25705,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 5,
+   "strategy": "mimic",
+   "day": 9,
+   "hops": 3,
+   "path": [
+    [
+     826077,
+     171,
+     13533,
+     27856,
+     1
+    ],
+    [
+     826570,
+     13533,
+     787,
+     27856,
+     1
+    ],
+    [
+     827335,
+     787,
+     13793,
+     27856,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 6,
+   "strategy": "admin_theft",
+   "day": 9,
+   "hops": 4,
+   "path": [
+    [
+     845910,
+     11123,
+     3433,
+     37449,
+     1
+    ],
+    [
+     846429,
+     3433,
+     13181,
+     37449,
+     1
+    ],
+    [
+     847111,
+     13181,
+     504,
+     37449,
+     1
+    ],
+    [
+     847354,
+     504,
+     7878,
+     37449,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 7,
+   "strategy": "credential_switch",
+   "day": 9,
+   "hops": 3,
+   "path": [
+    [
+     791398,
+     5129,
+     14172,
+     36638,
+     1
+    ],
+    [
+     791935,
+     14172,
+     12067,
+     25848,
+     1
+    ],
+    [
+     792017,
+     12067,
+     75,
+     29346,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 8,
+   "strategy": "pass_the_hash",
+   "day": 9,
+   "hops": 4,
+   "path": [
+    [
+     793608,
+     3057,
+     11977,
+     33773,
+     1
+    ],
+    [
+     794481,
+     11977,
+     951,
+     33773,
+     1
+    ],
+    [
+     795004,
+     951,
+     758,
+     33773,
+     1
+    ],
+    [
+     795696,
+     758,
+     10643,
+     33773,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 9,
+   "strategy": "fan_out",
+   "day": 9,
+   "hops": 4,
+   "path": [
+    [
+     800897,
+     6084,
+     2307,
+     34069,
+     1
+    ],
+    [
+     801324,
+     2307,
+     5896,
+     34069,
+     1
+    ],
+    [
+     802164,
+     5896,
+     11417,
+     34069,
+     1
+    ],
+    [
+     802874,
+     11417,
+     9672,
+     34069,
+     1
+    ]
+   ],
+   "side": 16
+  },
+  {
+   "id": 10,
+   "strategy": "low_and_slow",
+   "day": 9,
+   "hops": 4,
+   "path": [
+    [
+     840788,
+     15561,
+     5143,
+     30297,
+     1
+    ],
+    [
+     846471,
+     5143,
+     290,
+     30297,
+     1
+    ],
+    [
+     859898,
+     290,
+     11552,
+     30297,
+     1
+    ],
+    [
+     864644,
+     11552,
+     12084,
+     30297,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 11,
+   "strategy": "mimic",
+   "day": 9,
+   "hops": 4,
+   "path": [
+    [
+     803404,
+     4108,
+     11677,
+     38050,
+     1
+    ],
+    [
+     803553,
+     11677,
+     10945,
+     38050,
+     1
+    ],
+    [
+     803660,
+     10945,
+     14536,
+     38050,
+     1
+    ],
+    [
+     803880,
+     14536,
+     12723,
+     38050,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 12,
+   "strategy": "admin_theft",
+   "day": 9,
+   "hops": 3,
+   "path": [
+    [
+     849000,
+     1993,
+     3694,
+     30297,
+     1
+    ],
+    [
+     849698,
+     3694,
+     13487,
+     30297,
+     1
+    ],
+    [
+     850229,
+     13487,
+     14723,
+     30297,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 13,
+   "strategy": "credential_switch",
+   "day": 9,
+   "hops": 6,
+   "path": [
+    [
+     809112,
+     15482,
+     15938,
+     28792,
+     1
+    ],
+    [
+     809763,
+     15938,
+     4086,
+     25848,
+     1
+    ],
+    [
+     809876,
+     4086,
+     14384,
+     35191,
+     1
+    ],
+    [
+     810280,
+     14384,
+     13328,
+     25375,
+     1
+    ],
+    [
+     810780,
+     13328,
+     1004,
+     27347,
+     1
+    ],
+    [
+     811028,
+     1004,
+     15931,
+     31006,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 14,
+   "strategy": "pass_the_hash",
+   "day": 9,
+   "hops": 6,
+   "path": [
+    [
+     826847,
+     12185,
+     2879,
+     28477,
+     1
+    ],
+    [
+     826994,
+     2879,
+     2473,
+     28477,
+     1
+    ],
+    [
+     827825,
+     2473,
+     3979,
+     28477,
+     1
+    ],
+    [
+     828114,
+     3979,
+     13741,
+     28477,
+     1
+    ],
+    [
+     828682,
+     13741,
+     11932,
+     28477,
+     1
+    ],
+    [
+     829348,
+     11932,
+     13378,
+     28477,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 15,
+   "strategy": "fan_out",
+   "day": 9,
+   "hops": 3,
+   "path": [
+    [
+     781565,
+     6363,
+     2023,
+     26889,
+     1
+    ],
+    [
+     782193,
+     2023,
+     11166,
+     26889,
+     1
+    ],
+    [
+     782887,
+     11166,
+     4127,
+     26889,
+     1
+    ]
+   ],
+   "side": 12
+  },
+  {
+   "id": 16,
+   "strategy": "low_and_slow",
+   "day": 9,
+   "hops": 6,
+   "path": [
+    [
+     840653,
+     13723,
+     13743,
+     33751,
+     1
+    ],
+    [
+     854141,
+     13743,
+     6759,
+     33751,
+     1
+    ],
+    [
+     858244,
+     6759,
+     12908,
+     33751,
+     1
+    ],
+    [
+     862171,
+     12908,
+     5047,
+     33751,
+     1
+    ],
+    [
+     865989,
+     5047,
+     11716,
+     33751,
+     1
+    ],
+    [
+     872318,
+     11716,
+     12775,
+     33751,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 17,
+   "strategy": "mimic",
+   "day": 9,
+   "hops": 3,
+   "path": [
+    [
+     846510,
+     2376,
+     12190,
+     38344,
+     0
+    ],
+    [
+     847053,
+     12190,
+     6564,
+     38344,
+     0
+    ],
+    [
+     847227,
+     6564,
+     7204,
+     38344,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 18,
+   "strategy": "admin_theft",
+   "day": 9,
+   "hops": 5,
+   "path": [
+    [
+     784244,
+     254,
+     12019,
+     29843,
+     1
+    ],
+    [
+     784742,
+     12019,
+     16109,
+     29843,
+     1
+    ],
+    [
+     785478,
+     16109,
+     5047,
+     29843,
+     1
+    ],
+    [
+     786080,
+     5047,
+     13378,
+     29843,
+     1
+    ],
+    [
+     786641,
+     13378,
+     10902,
+     29843,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 19,
+   "strategy": "credential_switch",
+   "day": 9,
+   "hops": 3,
+   "path": [
+    [
+     832486,
+     8191,
+     10902,
+     34849,
+     1
+    ],
+    [
+     832923,
+     10902,
+     14231,
+     27836,
+     1
+    ],
+    [
+     833695,
+     14231,
+     11758,
+     27510,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 20,
+   "strategy": "pass_the_hash",
+   "day": 9,
+   "hops": 5,
+   "path": [
+    [
+     802289,
+     14205,
+     12559,
+     27383,
+     1
+    ],
+    [
+     802417,
+     12559,
+     12463,
+     27383,
+     1
+    ],
+    [
+     802992,
+     12463,
+     13343,
+     27383,
+     1
+    ],
+    [
+     803715,
+     13343,
+     10460,
+     27383,
+     1
+    ],
+    [
+     804017,
+     10460,
+     13243,
+     27383,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 21,
+   "strategy": "fan_out",
+   "day": 9,
+   "hops": 6,
+   "path": [
+    [
+     809127,
+     13664,
+     12197,
+     27974,
+     1
+    ],
+    [
+     809872,
+     12197,
+     2369,
+     27974,
+     1
+    ],
+    [
+     810555,
+     2369,
+     13378,
+     27974,
+     1
+    ],
+    [
+     810752,
+     13378,
+     15748,
+     27974,
+     1
+    ],
+    [
+     810894,
+     15748,
+     13035,
+     27974,
+     1
+    ],
+    [
+     811525,
+     13035,
+     13741,
+     27974,
+     1
+    ]
+   ],
+   "side": 24
+  },
+  {
+   "id": 22,
+   "strategy": "low_and_slow",
+   "day": 9,
+   "hops": 6,
+   "path": [
+    [
+     840080,
+     8604,
+     5793,
+     36972,
+     0
+    ],
+    [
+     851922,
+     5793,
+     3890,
+     36972,
+     0
+    ],
+    [
+     856937,
+     3890,
+     5784,
+     36972,
+     0
+    ],
+    [
+     861975,
+     5784,
+     12101,
+     36972,
+     0
+    ],
+    [
+     866986,
+     12101,
+     15982,
+     36972,
+     0
+    ],
+    [
+     871463,
+     15982,
+     13470,
+     36972,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 23,
+   "strategy": "mimic",
+   "day": 9,
+   "hops": 6,
+   "path": [
+    [
+     830573,
+     3482,
+     13171,
+     35705,
+     1
+    ],
+    [
+     831142,
+     13171,
+     13711,
+     35705,
+     1
+    ],
+    [
+     831334,
+     13711,
+     409,
+     35705,
+     1
+    ],
+    [
+     831742,
+     409,
+     7204,
+     35705,
+     1
+    ],
+    [
+     832541,
+     7204,
+     13793,
+     35705,
+     1
+    ],
+    [
+     832897,
+     13793,
+     12723,
+     35705,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 24,
+   "strategy": "admin_theft",
+   "day": 10,
+   "hops": 5,
+   "path": [
+    [
+     897301,
+     1229,
+     2521,
+     32768,
+     1
+    ],
+    [
+     898049,
+     2521,
+     13534,
+     32768,
+     1
+    ],
+    [
+     898665,
+     13534,
+     946,
+     32768,
+     1
+    ],
+    [
+     899017,
+     946,
+     8063,
+     32768,
+     1
+    ],
+    [
+     899102,
+     8063,
+     290,
+     32768,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 25,
+   "strategy": "credential_switch",
+   "day": 10,
+   "hops": 5,
+   "path": [
+    [
+     932076,
+     13074,
+     11011,
+     35007,
+     1
+    ],
+    [
+     932758,
+     11011,
+     6058,
+     37540,
+     1
+    ],
+    [
+     933439,
+     6058,
+     7165,
+     37778,
+     1
+    ],
+    [
+     934249,
+     7165,
+     10232,
+     25848,
+     1
+    ],
+    [
+     934388,
+     10232,
+     13634,
+     31482,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 26,
+   "strategy": "pass_the_hash",
+   "day": 10,
+   "hops": 3,
+   "path": [
+    [
+     922156,
+     6255,
+     12322,
+     25763,
+     1
+    ],
+    [
+     922813,
+     12322,
+     9575,
+     25763,
+     1
+    ],
+    [
+     923710,
+     9575,
+     7148,
+     25763,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 27,
+   "strategy": "fan_out",
+   "day": 10,
+   "hops": 6,
+   "path": [
+    [
+     921814,
+     14127,
+     8063,
+     25242,
+     1
+    ],
+    [
+     922047,
+     8063,
+     9116,
+     25242,
+     1
+    ],
+    [
+     922439,
+     9116,
+     3438,
+     25242,
+     1
+    ],
+    [
+     923184,
+     3438,
+     580,
+     25242,
+     1
+    ],
+    [
+     924039,
+     580,
+     2340,
+     25242,
+     1
+    ],
+    [
+     924921,
+     2340,
+     11561,
+     25242,
+     1
+    ]
+   ],
+   "side": 24
+  },
+  {
+   "id": 28,
+   "strategy": "low_and_slow",
+   "day": 10,
+   "hops": 3,
+   "path": [
+    [
+     886584,
+     6545,
+     12067,
+     26432,
+     0
+    ],
+    [
+     893556,
+     12067,
+     6531,
+     26432,
+     0
+    ],
+    [
+     904929,
+     6531,
+     14441,
+     26432,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 29,
+   "strategy": "mimic",
+   "day": 10,
+   "hops": 4,
+   "path": [
+    [
+     917370,
+     723,
+     12190,
+     37855,
+     1
+    ],
+    [
+     918197,
+     12190,
+     13533,
+     37855,
+     1
+    ],
+    [
+     918441,
+     13533,
+     409,
+     37855,
+     1
+    ],
+    [
+     918813,
+     409,
+     13711,
+     37855,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 30,
+   "strategy": "admin_theft",
+   "day": 10,
+   "hops": 3,
+   "path": [
+    [
+     901120,
+     1602,
+     4783,
+     28999,
+     1
+    ],
+    [
+     901257,
+     4783,
+     8952,
+     28999,
+     1
+    ],
+    [
+     901440,
+     8952,
+     390,
+     28999,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 31,
+   "strategy": "credential_switch",
+   "day": 10,
+   "hops": 6,
+   "path": [
+    [
+     907909,
+     6711,
+     11744,
+     38595,
+     1
+    ],
+    [
+     908682,
+     11744,
+     14972,
+     36115,
+     1
+    ],
+    [
+     909170,
+     14972,
+     3360,
+     25848,
+     1
+    ],
+    [
+     909916,
+     3360,
+     6841,
+     38729,
+     1
+    ],
+    [
+     910492,
+     6841,
+     2023,
+     35947,
+     1
+    ],
+    [
+     910988,
+     2023,
+     4295,
+     32369,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 32,
+   "strategy": "pass_the_hash",
+   "day": 10,
+   "hops": 6,
+   "path": [
+    [
+     921301,
+     14505,
+     7546,
+     27779,
+     1
+    ],
+    [
+     921551,
+     7546,
+     12106,
+     27779,
+     1
+    ],
+    [
+     921876,
+     12106,
+     13343,
+     27779,
+     1
+    ],
+    [
+     922379,
+     13343,
+     1780,
+     27779,
+     1
+    ],
+    [
+     923247,
+     1780,
+     6673,
+     27779,
+     1
+    ],
+    [
+     923489,
+     6673,
+     5938,
+     27779,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 33,
+   "strategy": "fan_out",
+   "day": 10,
+   "hops": 5,
+   "path": [
+    [
+     934528,
+     13898,
+     1646,
+     27199,
+     1
+    ],
+    [
+     934640,
+     1646,
+     11422,
+     27199,
+     1
+    ],
+    [
+     935420,
+     11422,
+     13861,
+     27199,
+     1
+    ],
+    [
+     936133,
+     13861,
+     11690,
+     27199,
+     1
+    ],
+    [
+     936443,
+     11690,
+     12736,
+     27199,
+     1
+    ]
+   ],
+   "side": 20
+  },
+  {
+   "id": 34,
+   "strategy": "low_and_slow",
+   "day": 10,
+   "hops": 6,
+   "path": [
+    [
+     907781,
+     12496,
+     1326,
+     35154,
+     1
+    ],
+    [
+     916062,
+     1326,
+     4716,
+     35154,
+     1
+    ],
+    [
+     924144,
+     4716,
+     12787,
+     35154,
+     1
+    ],
+    [
+     935218,
+     12787,
+     111,
+     35154,
+     1
+    ],
+    [
+     947836,
+     111,
+     5452,
+     35154,
+     1
+    ],
+    [
+     955054,
+     5452,
+     1877,
+     35154,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 35,
+   "strategy": "mimic",
+   "day": 10,
+   "hops": 5,
+   "path": [
+    [
+     894529,
+     2692,
+     7723,
+     23997,
+     1
+    ],
+    [
+     894615,
+     7723,
+     13540,
+     23997,
+     1
+    ],
+    [
+     895278,
+     13540,
+     13711,
+     23997,
+     1
+    ],
+    [
+     895321,
+     13711,
+     13176,
+     23997,
+     1
+    ],
+    [
+     896184,
+     13176,
+     13533,
+     23997,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 36,
+   "strategy": "admin_theft",
+   "day": 10,
+   "hops": 4,
+   "path": [
+    [
+     898873,
+     5727,
+     1489,
+     24248,
+     1
+    ],
+    [
+     899538,
+     1489,
+     16117,
+     24248,
+     1
+    ],
+    [
+     899641,
+     16117,
+     1796,
+     24248,
+     1
+    ],
+    [
+     900160,
+     1796,
+     11851,
+     24248,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 37,
+   "strategy": "credential_switch",
+   "day": 10,
+   "hops": 5,
+   "path": [
+    [
+     867217,
+     15271,
+     1104,
+     37198,
+     1
+    ],
+    [
+     867640,
+     1104,
+     12119,
+     22980,
+     1
+    ],
+    [
+     867729,
+     12119,
+     15291,
+     25545,
+     1
+    ],
+    [
+     867823,
+     15291,
+     8079,
+     38387,
+     1
+    ],
+    [
+     868135,
+     8079,
+     11841,
+     36115,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 38,
+   "strategy": "pass_the_hash",
+   "day": 10,
+   "hops": 3,
+   "path": [
+    [
+     884958,
+     14573,
+     10355,
+     27811,
+     1
+    ],
+    [
+     885634,
+     10355,
+     563,
+     27811,
+     1
+    ],
+    [
+     886390,
+     563,
+     5067,
+     27811,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 39,
+   "strategy": "fan_out",
+   "day": 10,
+   "hops": 6,
+   "path": [
+    [
+     915350,
+     1379,
+     15132,
+     30859,
+     1
+    ],
+    [
+     915758,
+     15132,
+     258,
+     30859,
+     1
+    ],
+    [
+     916579,
+     258,
+     16112,
+     30859,
+     1
+    ],
+    [
+     917023,
+     16112,
+     10232,
+     30859,
+     1
+    ],
+    [
+     917801,
+     10232,
+     5660,
+     30859,
+     1
+    ],
+    [
+     918110,
+     5660,
+     2547,
+     30859,
+     1
+    ]
+   ],
+   "side": 24
+  },
+  {
+   "id": 40,
+   "strategy": "low_and_slow",
+   "day": 10,
+   "hops": 6,
+   "path": [
+    [
+     939467,
+     3698,
+     14972,
+     36861,
+     0
+    ],
+    [
+     946493,
+     14972,
+     4743,
+     36861,
+     0
+    ],
+    [
+     953449,
+     4743,
+     14955,
+     36861,
+     0
+    ],
+    [
+     967144,
+     14955,
+     13035,
+     36861,
+     0
+    ],
+    [
+     972155,
+     13035,
+     11609,
+     36861,
+     0
+    ],
+    [
+     978168,
+     11609,
+     1013,
+     36861,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 41,
+   "strategy": "mimic",
+   "day": 10,
+   "hops": 3,
+   "path": [
+    [
+     887428,
+     7787,
+     12723,
+     29972,
+     0
+    ],
+    [
+     887699,
+     12723,
+     13711,
+     29972,
+     0
+    ],
+    [
+     888134,
+     13711,
+     13540,
+     29972,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 42,
+   "strategy": "admin_theft",
+   "day": 10,
+   "hops": 3,
+   "path": [
+    [
+     898850,
+     13700,
+     580,
+     34561,
+     0
+    ],
+    [
+     899454,
+     580,
+     2272,
+     34561,
+     0
+    ],
+    [
+     899746,
+     2272,
+     5753,
+     34561,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 43,
+   "strategy": "credential_switch",
+   "day": 10,
+   "hops": 5,
+   "path": [
+    [
+     887519,
+     7324,
+     859,
+     22285,
+     1
+    ],
+    [
+     887598,
+     859,
+     9100,
+     30810,
+     1
+    ],
+    [
+     888145,
+     9100,
+     1198,
+     24052,
+     1
+    ],
+    [
+     888601,
+     1198,
+     6555,
+     31177,
+     1
+    ],
+    [
+     888843,
+     6555,
+     4969,
+     38427,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 44,
+   "strategy": "pass_the_hash",
+   "day": 10,
+   "hops": 5,
+   "path": [
+    [
+     906073,
+     3198,
+     14595,
+     32300,
+     1
+    ],
+    [
+     906435,
+     14595,
+     1167,
+     32300,
+     1
+    ],
+    [
+     906700,
+     1167,
+     7134,
+     32300,
+     1
+    ],
+    [
+     907504,
+     7134,
+     14972,
+     32300,
+     1
+    ],
+    [
+     907787,
+     14972,
+     15867,
+     32300,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 45,
+   "strategy": "fan_out",
+   "day": 10,
+   "hops": 3,
+   "path": [
+    [
+     901974,
+     14654,
+     7134,
+     32251,
+     1
+    ],
+    [
+     902396,
+     7134,
+     7492,
+     32251,
+     1
+    ],
+    [
+     902779,
+     7492,
+     2829,
+     32251,
+     1
+    ]
+   ],
+   "side": 12
+  },
+  {
+   "id": 46,
+   "strategy": "low_and_slow",
+   "day": 10,
+   "hops": 4,
+   "path": [
+    [
+     887994,
+     3349,
+     6564,
+     37022,
+     0
+    ],
+    [
+     893124,
+     6564,
+     1167,
+     37022,
+     0
+    ],
+    [
+     901490,
+     1167,
+     2372,
+     37022,
+     0
+    ],
+    [
+     912000,
+     2372,
+     1430,
+     37022,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 47,
+   "strategy": "mimic",
+   "day": 10,
+   "hops": 3,
+   "path": [
+    [
+     923373,
+     1771,
+     13793,
+     28340,
+     0
+    ],
+    [
+     924239,
+     13793,
+     7204,
+     28340,
+     0
+    ],
+    [
+     924291,
+     7204,
+     409,
+     28340,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 48,
+   "strategy": "admin_theft",
+   "day": 11,
+   "hops": 3,
+   "path": [
+    [
+     979680,
+     2187,
+     7546,
+     36844,
+     0
+    ],
+    [
+     980108,
+     7546,
+     11690,
+     36844,
+     0
+    ],
+    [
+     980279,
+     11690,
+     14304,
+     36844,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 49,
+   "strategy": "credential_switch",
+   "day": 11,
+   "hops": 4,
+   "path": [
+    [
+     1005832,
+     13357,
+     1218,
+     35125,
+     1
+    ],
+    [
+     1006398,
+     1218,
+     6069,
+     33007,
+     1
+    ],
+    [
+     1007144,
+     6069,
+     4634,
+     27213,
+     1
+    ],
+    [
+     1007884,
+     4634,
+     10129,
+     25848,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 50,
+   "strategy": "pass_the_hash",
+   "day": 11,
+   "hops": 3,
+   "path": [
+    [
+     994514,
+     15077,
+     7636,
+     28395,
+     1
+    ],
+    [
+     995054,
+     7636,
+     10129,
+     28395,
+     1
+    ],
+    [
+     995372,
+     10129,
+     15655,
+     28395,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 51,
+   "strategy": "fan_out",
+   "day": 11,
+   "hops": 3,
+   "path": [
+    [
+     998524,
+     15894,
+     14788,
+     31907,
+     1
+    ],
+    [
+     998607,
+     14788,
+     10129,
+     31907,
+     1
+    ],
+    [
+     998998,
+     10129,
+     13741,
+     31907,
+     1
+    ]
+   ],
+   "side": 12
+  },
+  {
+   "id": 52,
+   "strategy": "low_and_slow",
+   "day": 11,
+   "hops": 5,
+   "path": [
+    [
+     977313,
+     12473,
+     15537,
+     31413,
+     1
+    ],
+    [
+     989072,
+     15537,
+     6564,
+     31413,
+     1
+    ],
+    [
+     996308,
+     6564,
+     560,
+     31413,
+     1
+    ],
+    [
+     1000744,
+     560,
+     4694,
+     31413,
+     1
+    ],
+    [
+     1005772,
+     4694,
+     2813,
+     31413,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 53,
+   "strategy": "mimic",
+   "day": 11,
+   "hops": 3,
+   "path": [
+    [
+     970335,
+     4260,
+     22,
+     36892,
+     1
+    ],
+    [
+     970607,
+     22,
+     12723,
+     36892,
+     1
+    ],
+    [
+     971418,
+     12723,
+     13304,
+     36892,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 54,
+   "strategy": "admin_theft",
+   "day": 11,
+   "hops": 5,
+   "path": [
+    [
+     978019,
+     14148,
+     6564,
+     25749,
+     0
+    ],
+    [
+     978733,
+     6564,
+     6599,
+     25749,
+     0
+    ],
+    [
+     978976,
+     6599,
+     11609,
+     25749,
+     0
+    ],
+    [
+     979129,
+     11609,
+     11176,
+     25749,
+     0
+    ],
+    [
+     979854,
+     11176,
+     12190,
+     25749,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 55,
+   "strategy": "credential_switch",
+   "day": 11,
+   "hops": 5,
+   "path": [
+    [
+     1007767,
+     2838,
+     15742,
+     23409,
+     1
+    ],
+    [
+     1008614,
+     15742,
+     15969,
+     33438,
+     1
+    ],
+    [
+     1009267,
+     15969,
+     233,
+     36115,
+     1
+    ],
+    [
+     1009409,
+     233,
+     16100,
+     25848,
+     1
+    ],
+    [
+     1010148,
+     16100,
+     6211,
+     29679,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 56,
+   "strategy": "pass_the_hash",
+   "day": 11,
+   "hops": 6,
+   "path": [
+    [
+     987614,
+     5002,
+     6297,
+     36395,
+     1
+    ],
+    [
+     988122,
+     6297,
+     0,
+     36395,
+     1
+    ],
+    [
+     988888,
+     0,
+     5833,
+     36395,
+     1
+    ],
+    [
+     988991,
+     5833,
+     7343,
+     36395,
+     1
+    ],
+    [
+     989259,
+     7343,
+     2051,
+     36395,
+     1
+    ],
+    [
+     989954,
+     2051,
+     9747,
+     36395,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 57,
+   "strategy": "fan_out",
+   "day": 11,
+   "hops": 5,
+   "path": [
+    [
+     1016495,
+     4380,
+     15675,
+     30913,
+     1
+    ],
+    [
+     1016698,
+     15675,
+     625,
+     30913,
+     1
+    ],
+    [
+     1017373,
+     625,
+     328,
+     30913,
+     1
+    ],
+    [
+     1017760,
+     328,
+     1916,
+     30913,
+     1
+    ],
+    [
+     1017869,
+     1916,
+     588,
+     30913,
+     1
+    ]
+   ],
+   "side": 20
+  },
+  {
+   "id": 58,
+   "strategy": "low_and_slow",
+   "day": 11,
+   "hops": 5,
+   "path": [
+    [
+     999720,
+     8071,
+     7786,
+     23808,
+     0
+    ],
+    [
+     1012214,
+     7786,
+     5424,
+     23808,
+     0
+    ],
+    [
+     1024474,
+     5424,
+     11474,
+     23808,
+     0
+    ],
+    [
+     1031835,
+     11474,
+     15655,
+     23808,
+     0
+    ],
+    [
+     1044543,
+     15655,
+     11860,
+     23808,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 59,
+   "strategy": "mimic",
+   "day": 11,
+   "hops": 4,
+   "path": [
+    [
+     1013157,
+     15450,
+     12723,
+     36493,
+     0
+    ],
+    [
+     1013390,
+     12723,
+     4969,
+     36493,
+     0
+    ],
+    [
+     1013912,
+     4969,
+     13304,
+     36493,
+     0
+    ],
+    [
+     1014600,
+     13304,
+     22,
+     36493,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 60,
+   "strategy": "admin_theft",
+   "day": 11,
+   "hops": 4,
+   "path": [
+    [
+     970355,
+     4035,
+     2693,
+     35595,
+     0
+    ],
+    [
+     971038,
+     2693,
+     12253,
+     35595,
+     0
+    ],
+    [
+     971917,
+     12253,
+     16022,
+     35595,
+     0
+    ],
+    [
+     972298,
+     16022,
+     11977,
+     35595,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 61,
+   "strategy": "credential_switch",
+   "day": 11,
+   "hops": 5,
+   "path": [
+    [
+     978801,
+     151,
+     12748,
+     29926,
+     1
+    ],
+    [
+     978902,
+     12748,
+     12741,
+     25848,
+     1
+    ],
+    [
+     979426,
+     12741,
+     5589,
+     25848,
+     1
+    ],
+    [
+     980285,
+     5589,
+     588,
+     37148,
+     1
+    ],
+    [
+     980770,
+     588,
+     11679,
+     30400,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 62,
+   "strategy": "pass_the_hash",
+   "day": 11,
+   "hops": 4,
+   "path": [
+    [
+     995206,
+     11290,
+     2051,
+     25633,
+     1
+    ],
+    [
+     995900,
+     2051,
+     652,
+     25633,
+     1
+    ],
+    [
+     995992,
+     652,
+     795,
+     25633,
+     1
+    ],
+    [
+     996864,
+     795,
+     2945,
+     25633,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 63,
+   "strategy": "fan_out",
+   "day": 11,
+   "hops": 4,
+   "path": [
+    [
+     965395,
+     6655,
+     8598,
+     30913,
+     1
+    ],
+    [
+     966088,
+     8598,
+     12036,
+     30913,
+     1
+    ],
+    [
+     966270,
+     12036,
+     15565,
+     30913,
+     1
+    ],
+    [
+     967063,
+     15565,
+     11979,
+     30913,
+     1
+    ]
+   ],
+   "side": 16
+  },
+  {
+   "id": 64,
+   "strategy": "low_and_slow",
+   "day": 11,
+   "hops": 6,
+   "path": [
+    [
+     965382,
+     2073,
+     1588,
+     29250,
+     1
+    ],
+    [
+     974138,
+     1588,
+     1227,
+     29250,
+     1
+    ],
+    [
+     985259,
+     1227,
+     6755,
+     29250,
+     1
+    ],
+    [
+     998363,
+     6755,
+     14886,
+     29250,
+     1
+    ],
+    [
+     1008319,
+     14886,
+     6889,
+     29250,
+     1
+    ],
+    [
+     1020153,
+     6889,
+     2033,
+     29250,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 65,
+   "strategy": "mimic",
+   "day": 11,
+   "hops": 6,
+   "path": [
+    [
+     959569,
+     6387,
+     13711,
+     35595,
+     0
+    ],
+    [
+     959816,
+     13711,
+     409,
+     35595,
+     0
+    ],
+    [
+     960266,
+     409,
+     13793,
+     35595,
+     0
+    ],
+    [
+     960771,
+     13793,
+     11811,
+     35595,
+     0
+    ],
+    [
+     961220,
+     11811,
+     13171,
+     35595,
+     0
+    ],
+    [
+     961775,
+     13171,
+     13533,
+     35595,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 66,
+   "strategy": "admin_theft",
+   "day": 11,
+   "hops": 3,
+   "path": [
+    [
+     987166,
+     7264,
+     11417,
+     25705,
+     0
+    ],
+    [
+     988040,
+     11417,
+     13474,
+     25705,
+     0
+    ],
+    [
+     988816,
+     13474,
+     9116,
+     25705,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 67,
+   "strategy": "credential_switch",
+   "day": 11,
+   "hops": 6,
+   "path": [
+    [
+     959993,
+     6760,
+     14870,
+     38653,
+     1
+    ],
+    [
+     960533,
+     14870,
+     15693,
+     25848,
+     1
+    ],
+    [
+     960895,
+     15693,
+     5184,
+     29256,
+     1
+    ],
+    [
+     961213,
+     5184,
+     11539,
+     37515,
+     1
+    ],
+    [
+     961914,
+     11539,
+     13481,
+     25759,
+     1
+    ],
+    [
+     962295,
+     13481,
+     5167,
+     32392,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 68,
+   "strategy": "pass_the_hash",
+   "day": 11,
+   "hops": 6,
+   "path": [
+    [
+     980482,
+     2880,
+     14105,
+     33535,
+     1
+    ],
+    [
+     981310,
+     14105,
+     13630,
+     33535,
+     1
+    ],
+    [
+     981610,
+     13630,
+     12741,
+     33535,
+     1
+    ],
+    [
+     982280,
+     12741,
+     15020,
+     33535,
+     1
+    ],
+    [
+     982530,
+     15020,
+     2693,
+     33535,
+     1
+    ],
+    [
+     982681,
+     2693,
+     6268,
+     33535,
+     1
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 69,
+   "strategy": "fan_out",
+   "day": 11,
+   "hops": 4,
+   "path": [
+    [
+     972881,
+     11660,
+     14326,
+     35348,
+     1
+    ],
+    [
+     973119,
+     14326,
+     7131,
+     35348,
+     1
+    ],
+    [
+     973202,
+     7131,
+     625,
+     35348,
+     1
+    ],
+    [
+     973633,
+     625,
+     11605,
+     35348,
+     1
+    ]
+   ],
+   "side": 16
+  },
+  {
+   "id": 70,
+   "strategy": "low_and_slow",
+   "day": 11,
+   "hops": 6,
+   "path": [
+    [
+     1015362,
+     14659,
+     9100,
+     23808,
+     0
+    ],
+    [
+     1023853,
+     9100,
+     14620,
+     23808,
+     0
+    ],
+    [
+     1037635,
+     14620,
+     12339,
+     23808,
+     0
+    ],
+    [
+     1051448,
+     12339,
+     850,
+     23808,
+     0
+    ],
+    [
+     1059075,
+     850,
+     13950,
+     23808,
+     0
+    ],
+    [
+     1072829,
+     13950,
+     11606,
+     23808,
+     0
+    ]
+   ],
+   "side": 0
+  },
+  {
+   "id": 71,
+   "strategy": "mimic",
+   "day": 11,
+   "hops": 4,
+   "path": [
+    [
+     1004976,
+     5431,
+     7204,
+     25792,
+     0
+    ],
+    [
+     1005395,
+     7204,
+     409,
+     25792,
+     0
+    ],
+    [
+     1005760,
+     409,
+     354,
+     25792,
+     0
+    ],
+    [
+     1006166,
+     354,
+     13304,
+     25792,
+     0
+    ]
+   ],
+   "side": 0
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+% RESULTS PROSE. Numbers, and words such as "higher than" or "above the request", come from generated/macros.tex,
+% so sentences stay true if results change. Lines marked CHECK hold for the UNSW results of 1 January 2027: reread them
+% if those results are regenerated.
+
+\subsection{Unseen Attack Families}
+\begin{table}[t]
+\caption{Label-free methods on unseen families, known-route condition. Recall (Rec., mean over families, \%) and realized FPR (\%) at a threshold set for 1\% FPR. AP with s.d.\ over runs, best in bold; -- means not run.}\label{tab:nf}
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\input{\gendir/tab_netflow}
+\end{table}
+\begin{figure}[t]
+\centering
+\input{\gendir/fig_family}
+\caption{AP per attack family, known-route condition. XGBoost uses attack labels, with the tested family included (squares) or held out (triangles).}\label{fig:family}
+\end{figure}
+Table~\ref{tab:nf} compares methods that use no attack labels. On UNSW, TRAIL has an AP of \UnswTrailAp, \UnswTrailVsTgn plain TGN (\UnswTgnAp) and \UnswTrailRank in the table. Runs vary widely (s.d.\ \UnswTrailSd and \UnswTgnSd). On CIC, TRAIL reaches \CicTrailAp, \CicTrailVsTgn plain TGN (\CicTgnAp). Both runs agree. In the first, the service view alone (0.340) ranks better than both, so averaging the views costs precision. TRAIL's realized FPR is \UnswTrailFpr\% on UNSW and \CicTrailFpr\% on CIC against a target of 1\%: a threshold fixed on past benign flows drifts.
+
+\textbf{The route condition decides the ranking.} % CHECK
+With the original addresses on UNSW the order reverses: in one run, plain TGN reaches \UnswRawTgnAp, GraphSAGE \UnswRawSageAp, and pair rarity \UnswRawRareAp, but TRAIL only \UnswRawTrailAp. When an attacker arrives from a new address, simple novelty is enough and TRAIL is the wrong tool. A likely cause is that its pair table treats a new pair as familiar after the first few flows. \CicRawSentence
+
+\textbf{Supervised reference.} % CHECK
+Fig.~\ref{fig:family} adds XGBoost, evaluated on the same test flows. On UNSW its mean AP per family is \UnswXgbSeen with the family in training and \UnswXgbUnseen with the family held out, against \UnswXgbTrail for TRAIL; the held-out model is ahead on \UnswXgbWins families. Its threshold does not carry over: set for 1\% FPR, it gives \UnswXgbFpr\% on later benign traffic. On CIC, over the 12 families that occur in the test days, the three APs are \CicXgbSeen, \CicXgbUnseen, and \CicXgbTrail (TRAIL: first run). Our claims are limited to sites without labeled attacks.
+
+\textbf{Evidence flow does not rank single flows.} % CHECK
+With known routes on UNSW, ranking by $A$ lowers the AP to \UnswFullAp, and the realized FPR is \UnswFullFpr\%. With 44 hosts, almost every flow touches a host that holds evidence, so $A$ says more about the host than about the flow. Evidence flow is meant to link events, not to score independent ones.
+
+\subsection{Real Red Team in the LANL Stream}
+\begin{table}[t]
+\caption{LANL, no sampling. Days 8--29 are the final test, where chance AP is $4.6\times10^{-6}$. Covered: share of red-team logins from the 10 or 50 source hosts ranked highest each day.}\label{tab:lanl}
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\input{\gendir/tab_lanl}
+\end{table}
+Table~\ref{tab:lanl} ranks single logins. On the final days TRAIL has an AP of \LanlTrailApFinal, \LanlLift times the chance level, and an AUC of \LanlTrailAucFinal. This AP is \LanlTrailVsBase that of the best other label-free method (\LanlBestBase, \LanlBestBaseAp); supervised XGBoost has \LanlXgbAp. Taken alone, the source, destination, and manner views reach \ViewSource, \ViewDestination, and \ViewManner. \input{\gendir/lanl_context}
+
+If an analyst reviews the ten highest-ranked source hosts each day, TRAIL uncovers \HostCovTen\% of red-team logins and \HostFoundTen of \HostDaysTotal host-days with red-team activity. No baseline uncovers any at ten hosts; at 50, pair rarity is ahead (Table~\ref{tab:lanl}). A single host-day gives all of this coverage, so it says little about other intrusions.
+
+\begin{table}[t]
+\caption{LANL days 8--29: requested and realized alarms. True cases contain a red-team login. Cov.: red-team rows inside cases (\%).}\label{tab:budget}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\input{\gendir/tab_budget}
+\end{table}
+\textbf{Requested and realized alarms.} In Table~\ref{tab:budget} the realized rate is \BudgetVerdict, between \BudgetRatioMin and \BudgetRatioMax times the request. On harmless rows $\eall$ and $\econd$ average \MeanEallGrouped and \MeanEcondGrouped with grouped calibration, before the discount; Assumption~\ref{as} needs at most one.
+
+\textbf{Does moving evidence help?} The right half of Table~\ref{tab:budget} sets all shares to zero, so that each login stands alone. No single row then reaches $B$, and there are no alarms at all. With moving evidence, at 20 a day, \CasePrec\% of cases contain a red-team login, the median case has \CaseMedian steps and the largest \CaseMax, and \FirstDelay.
+
+\subsection{Ablation and Path Reconstruction}
+\begin{table}[t]
+\caption{LANL days 8--29 at 20 requested alarms a day}\label{tab:abl}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\input{\gendir/tab_ablation}
+\end{table}
+\begin{table}[t]
+\caption{\ChainCampaigns planted chains at \ChainBudget requested alarms a day (\%). Hops: hops inside a case. Exact: all hops found. Purity: planted steps among all steps of true cases.}\label{tab:chains}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\input{\gendir/tab_chains}
+\end{table}
+Table~\ref{tab:abl} changes one part at a time. The highest coverage, \AblBestCov\%, belongs to the variant ``\AblBest''; coverage must be weighed against the number of alarms in the same row. This is the central trade-off we found. Almost the whole red team acts from one host, and its steps look like repeats, which the discount is designed to silence. Without the discount, cases hold far more of the attack, but the alarm rate exceeds the budget.
+
+Table~\ref{tab:chains} compares TRAIL with two conventional pipelines that first threshold single logins, by e-value or by encoder score, and then link alerts sharing a host or account within a day. All three raise the same number of alarms and use the same case book. TRAIL finds \ChainTrailFound\% of campaigns. It recovers \ChainTrailHops\% of hops, \ChainVerdict linking after alerting by e-value (\ChainLinkHops\%); linking by encoder score recovers \ChainEncHops\%. The median delay from the first hop is \ChainDelay minutes. The hardest strategy is \ChainHardest, with \ChainHardestHops\% of hops recovered.
+
+\textbf{Cost.} The encoder scores \SpeedText.

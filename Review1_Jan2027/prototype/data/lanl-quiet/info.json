@@ -1,0 +1,26 @@
+{
+ "id": "lanl-quiet",
+ "dataset": "LANL",
+ "trained_on": "LANL, first 34 hours, no attack labels",
+ "flow": {
+  "share": [
+   0.3,
+   0.6,
+   0.1
+  ],
+  "half_life": 21600.0,
+  "stake": 0.5
+ },
+ "repeat": 86400,
+ "prior": 10000.0,
+ "per_day": 20,
+ "speed": 600,
+ "has_truth": true,
+ "can_inject": true,
+ "name": "Quiet day: launch your own attack",
+ "blurb": "LANL, day 11. No red-team activity. Use Simulate an attack and watch whether it is caught.",
+ "events": 266667,
+ "t0": 892800,
+ "t1": 914400,
+ "events_per_day": 1271750
+}

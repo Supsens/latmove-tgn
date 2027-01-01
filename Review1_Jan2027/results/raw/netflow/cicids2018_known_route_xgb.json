@@ -1,0 +1,282 @@
+[
+ {
+  "family": "Bot",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.0209101363318703,
+  "ap": 0.9999950044784984,
+  "n": 103852,
+  "n_train_family": 25063
+ },
+ {
+  "family": "Bot",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.019730590179816078,
+  "ap": 0.9994498803859737,
+  "n": 207703,
+  "n_train_family": 0
+ },
+ {
+  "family": "Brute_Force_-Web",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.0028371752904166195,
+  "ap": 0.999441591683182,
+  "n": 809,
+  "n_train_family": 183
+ },
+ {
+  "family": "Brute_Force_-Web",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9993819530284301,
+  "fpr": 0.002320388301866421,
+  "ap": 0.9864481546171028,
+  "n": 1618,
+  "n_train_family": 0
+ },
+ {
+  "family": "Brute_Force_-XSS",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.0016038555352156224,
+  "ap": 0.999965564738292,
+  "n": 240,
+  "n_train_family": 65
+ },
+ {
+  "family": "Brute_Force_-XSS",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.0024877428727074634,
+  "ap": 0.9678440570058926,
+  "n": 480,
+  "n_train_family": 0
+ },
+ {
+  "family": "DDOS_attack-HOIC",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.004087554157856512,
+  "ap": 0.9999999937190345,
+  "n": 516156,
+  "n_train_family": 148898
+ },
+ {
+  "family": "DDOS_attack-HOIC",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9998382270459193,
+  "fpr": 0.005733905292771439,
+  "ap": 0.9999667840610926,
+  "n": 1032311,
+  "n_train_family": 0
+ },
+ {
+  "family": "DDOS_attack-LOIC-UDP",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.006501327933349314,
+  "ap": 0.9998307813225064,
+  "n": 1725,
+  "n_train_family": 653
+ },
+ {
+  "family": "DDOS_attack-LOIC-UDP",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.004810851487321128,
+  "ap": 0.9933244088128017,
+  "n": 3450,
+  "n_train_family": 0
+ },
+ {
+  "family": "DDoS_attacks-LOIC-HTTP",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.0026186197097199065,
+  "ap": 0.9999963996929842,
+  "n": 144295,
+  "n_train_family": 35172
+ },
+ {
+  "family": "DDoS_attacks-LOIC-HTTP",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9973110548219094,
+  "fpr": 0.0031577854626379546,
+  "ap": 0.9998019459171515,
+  "n": 288589,
+  "n_train_family": 0
+ },
+ {
+  "family": "DoS_attacks-GoldenEye",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.005447132331322892,
+  "ap": 0.9999982944275561,
+  "n": 30650,
+  "n_train_family": 7465
+ },
+ {
+  "family": "DoS_attacks-GoldenEye",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.0029464642747584315,
+  "ap": 0.9958817230419686,
+  "n": 61300,
+  "n_train_family": 0
+ },
+ {
+  "family": "DoS_attacks-Hulk",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.006094381828859369,
+  "ap": 0.9999999948078072,
+  "n": 50038,
+  "n_train_family": 12393
+ },
+ {
+  "family": "DoS_attacks-Hulk",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.008963555976770395,
+  "ap": 0.9999522330107076,
+  "n": 100076,
+  "n_train_family": 0
+ },
+ {
+  "family": "DoS_attacks-SlowHTTPTest",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.006481457431503139,
+  "ap": 1.0,
+  "n": 52775,
+  "n_train_family": 13059
+ },
+ {
+  "family": "DoS_attacks-SlowHTTPTest",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.00859485221124065,
+  "ap": 1.0,
+  "n": 105550,
+  "n_train_family": 0
+ },
+ {
+  "family": "DoS_attacks-Slowloris",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.00736042082142577,
+  "ap": 1.0,
+  "n": 18020,
+  "n_train_family": 4131
+ },
+ {
+  "family": "DoS_attacks-Slowloris",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.0026039856350300165,
+  "ap": 0.9994643743736993,
+  "n": 36040,
+  "n_train_family": 0
+ },
+ {
+  "family": "FTP-BruteForce",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.012423543978041037,
+  "ap": 0.9999982605886127,
+  "n": 193360,
+  "n_train_family": 52194
+ },
+ {
+  "family": "FTP-BruteForce",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.9990173769135292,
+  "fpr": 0.005297881103371356,
+  "ap": 0.9998640554476836,
+  "n": 386720,
+  "n_train_family": 0
+ },
+ {
+  "family": "Infilteration",
+  "seen": true,
+  "seed": 0,
+  "recall": 0.9993303286704367,
+  "fpr": 0.011377948692770836,
+  "ap": 0.9980107414268167,
+  "n": 94076,
+  "n_train_family": 22542
+ },
+ {
+  "family": "Infilteration",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.49391449466388876,
+  "fpr": 0.005585770725641691,
+  "ap": 0.7289357860494481,
+  "n": 188152,
+  "n_train_family": 0
+ },
+ {
+  "family": "SQL_Injection",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.002507373907410225,
+  "ap": 0.9996723206508257,
+  "n": 220,
+  "n_train_family": 66
+ },
+ {
+  "family": "SQL_Injection",
+  "seen": false,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.002951035291692637,
+  "ap": 0.9993149274573965,
+  "n": 440,
+  "n_train_family": 0
+ },
+ {
+  "family": "SSH-Bruteforce",
+  "seen": true,
+  "seed": 0,
+  "recall": 1.0,
+  "fpr": 0.011590234094205586,
+  "ap": 0.9999903965504523,
+  "n": 94237,
+  "n_train_family": 26499
+ },
+ {
+  "family": "SSH-Bruteforce",
+  "seen": false,
+  "seed": 0,
+  "recall": 0.999522480554347,
+  "fpr": 0.010389193448125021,
+  "ap": 0.9994175779534519,
+  "n": 188474,
+  "n_train_family": 0
+ }
+]
