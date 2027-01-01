@@ -6,11 +6,14 @@
 | Modules, implementation screenshots, work status, future plan, publication status, conclusion | `presentation/TRAIL_Phase2_Review1.pptx` and `.pdf` |
 | Running system on our own laptop | double-click `prototype/Start-Prototype.cmd` |
 | Everything explained from zero, how to explain the prototype, demo script, viva questions | `guide/TRAIL_From_Scratch.pdf` |
-| IEEE-format paper (prepared, not submitted) | `paper/main.pdf` |
+| IEEE-format paper, "TRAIL: Detecting Multi-Stage Lateral Movement and Agent Swarms with Temporal Graph Networks" (prepared, not submitted) | `paper/main.pdf` |
 
 ## Run the prototype
 1. Double-click `prototype/Start-Prototype.cmd`. TRAIL opens in its own window after a few seconds. No internet is needed.
 2. Keep the black window open. Close it to stop.
+3. Press **Simulate an attack** to launch a practice attack: one intruder, or a swarm of AI agents. TRAIL stops when it catches it, and you choose how to stop the attack.
+
+A practice attack is made of invented login records. Nothing touches a real network, and TRAIL never blocks anything by itself. For a real case it writes a script that an administrator reads first.
 
 On another laptop, copy this whole folder and run `prototype/Install.cmd` once (needs Python 3.10 or newer, and the internet for this one time).
 
@@ -21,7 +24,7 @@ To watch new logins, click **Watch** and run the collector command shown there a
 Not done yet: a trial in a real company, user accounts for a team, and a test with a real Windows Security log (the readers were tested with sample records).
 
 ## Folders
-- `code/trail`: the model, calibration, evidence flow, cases, baselines and experiments. Tests: `python -m pytest code/tests`
+- `code/trail`: the model, calibration, evidence flow, swarm watch, cases, baselines and experiments. Tests: `python -m pytest code/tests`
 - `prototype`: the TRAIL Console. Tests: `python -m pytest prototype/tests`
 - `kaggle`: jobs that run the experiments on Kaggle, where the LANL data is
 - `results`: raw outputs, and `summary.json`, the one file every document takes its numbers from
@@ -31,6 +34,7 @@ Not done yet: a trial in a real company, user accounts for a team, and a test wi
 ## Rebuild the documents after new results
 ```
 python results/build_summary.py
+python diagrams/diagrams.py
 python presentation/build_deck.py
 python guide/build_guide.py
 powershell -ExecutionPolicy Bypass -File paper/build.ps1

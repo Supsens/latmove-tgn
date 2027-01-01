@@ -4,6 +4,7 @@ import { get, post } from "./api.js";
 import { store, on, when, times, waiting, go } from "./store.js";
 import { HostGraph } from "./graph.js";
 import { openMachine } from "./machines.js";
+import { drill, gauge } from "./swarm.js";
 
 const SPEEDS = [[60, "1 min per second"], [600, "10 min per second"], [1200, "20 min per second"], [3600, "1 hour per second"]];
 let graph, strip = null, stripAt = 0, known = new Set();
@@ -20,6 +21,7 @@ export function open() {
         h("div", { id: "strip" })),
       h("div", { class: "rail" },
         h("section", { class: "panel" }, h("div", { class: "row" }, h("h2", {}, "Needs review"), h("a", { href: "#/cases" }, "All cases")), h("div", { id: "queue" })),
+        h("section", { class: "panel" }, h("div", { class: "row" }, h("h2", {}, "Swarm watch"), h("a", { href: "#/how" }, "What is this?")), h("div", { id: "gauge" })),
         h("section", { class: "panel" }, h("div", { class: "row" }, h("h2", {}, "Strangest machines"), h("a", { href: "#/machines" }, "All machines")), h("div", { id: "review" })))));
   drawn = "";
   graph = new HostGraph($("map"), {
@@ -30,14 +32,14 @@ export function open() {
   const off = on((kind, d) => {
     if (kind === "network") { graph.reset(); strip = null; known = new Set(); all(); }
     else if (kind === "state") all();
-    else if (kind === "tick") { graph.ingest(d.events, d.hosts); head(); review(); timeline(); drill(); blank(); }
+    else if (kind === "tick") { graph.ingest(d.events, d.hosts); head(); review(); gauge($("gauge")); timeline(); drill($("drill")); blank(); }
     else if (kind === "case") links();
     else if (kind === "theme") graph.theme();
   });
   return () => { off(); hideTip(); };
 }
 
-function all() { if (!$("headline")) return; const t = store.s; graph.setFew((t?.network?.report?.machines || 999) <= 40); rest(); graph.threshold = t?.threshold || 1000; graph.setPlaying(!!t?.playing); head(); controls(); queue(); review(); links(); drill(); blank(); timeline(true); $("truth-wrap").hidden = !(t?.network?.has_truth || t?.injected.length); }
+function all() { if (!$("headline")) return; const t = store.s; graph.setFew((t?.network?.report?.machines || 999) <= 40); rest(); graph.threshold = t?.threshold || 1000; graph.setPlaying(!!t?.playing); head(); controls(); queue(); review(); gauge($("gauge")); links(); drill($("drill")); blank(); timeline(true); $("truth-wrap").hidden = !(t?.network?.has_truth || t?.injected.length); }
 
 function head() {
   const t = store.s, el = $("headline"); if (!el) return;
@@ -62,11 +64,11 @@ function controls() {
 }
 
 export const card = (c) => h("a", { class: `case v-${c.verdict}${known.has(c.id) ? "" : " fresh"}`, href: `#/case/${encodeURIComponent(c.id)}` },
-  h("span", { class: "lvl", "data-tip": `Suspicion is ${times(c.times)} the alert line` }, times(c.times)), h("span", { class: "what" }, h("b", {}, c.title), h("small", {}, `${plural(c.steps, "login")} over ${span(c.updated - c.first)}, ${when(c.opened)}`, c.drill && h("em", {}, "Drill"))));
+  h("span", { class: "lvl", "data-tip": c.swarm ? `${times(c.times)} the record of similar hours` : `Suspicion is ${times(c.times)} the alert line` }, times(c.times)), h("span", { class: "what" }, h("b", {}, c.title), h("small", {}, `${plural(c.steps, "login")} over ${span(c.updated - c.first)}, ${when(c.opened)}`, c.drill && h("em", {}, "Drill"))));
 
 function queue() {
   const el = $("queue"); if (!el) return; const l = waiting(), t = store.s;
-  fill(el, l.length ? [l.slice(0, 5).map(card), l.length > 5 && h("a", { class: "more", href: "#/cases" }, `${l.length - 5} more`)] : h("p", { class: "empty" }, t?.processed ? "No open cases. A case opens when linked odd logins cross the alert line." : "Cases appear here as soon as one opens."));
+  fill(el, l.length ? [l.slice(0, 5).map(card), l.length > 5 && h("a", { class: "more", href: "#/cases" }, `${l.length - 5} more`)] : h("p", { class: "empty" }, t?.processed ? "No open cases. A case opens when linked odd logins cross the alert line, or when too many odd logins come at once." : "Cases appear here as soon as one opens."));
   for (const c of l) known.add(c.id);
 }
 function review() {
@@ -87,16 +89,6 @@ async function links() {
 function blank() {
   const t = store.s, el = $("blank"); if (!el) return;
   fill(el, t?.network && !t.processed && !t.playing && h("p", {}, "Machines appear as dots. Arrows are logins. Press Play."), t?.network && t.processed > 0 && !t.playing && graph.nodes.size === 0 && h("p", {}, "No open cases to draw. Use Start again to watch the logins from the beginning."));
-}
-
-/** A launched attack: where it is now and whether it was caught. */
-function drill() {
-  const el = $("drill"), t = store.s, a = t?.injected?.at(-1); if (!el) return; if (!a) return fill(el);
-  const frac = clamp((t.clock - a.starts_at) / Math.max(1, a.ends_at - a.starts_at), 0, 1), at = t.clock < a.starts_at ? 0 : Math.min(a.hops, Math.floor(frac * (a.hops - 1) + 1e-6) + 1), c = a.caught_case;
-  fill(el, h("section", { class: `panel drill${c ? " caught" : ""}` }, h("div", {}, h("h2", {}, c ? `Caught after ${a.caught_hops} of ${a.hops} steps` : at >= a.hops && t.clock > a.ends_at ? "The drill ended without a case" : at ? `Attack running: step ${at} of ${a.hops}` : "Attack starts in a moment"),
-    h("p", {}, c ? "The steps below are the real path of the attack. Open the case to compare." : at >= a.hops && t.clock > a.ends_at ? "These steps looked too ordinary for the current alert line. Check the strangest machines, or allow more alerts per day." : `Account used: ${a.credential}`)),
-  h("ol", { class: "hops" }, a.path.map((x, i) => h("li", { class: i === 0 ? "src" : i <= at ? "done" : null }, h("i"), mid(x, 14)))),
-  c && h("a", { class: "button primary", href: `#/case/${encodeURIComponent(c)}` }, "Open the case")));
 }
 
 async function timeline(force) {

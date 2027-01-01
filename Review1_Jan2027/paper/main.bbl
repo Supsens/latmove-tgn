@@ -35,15 +35,17 @@ V.~Bou{\v{c}}ek and M.~Hus{\'a}k, ``Replication: Network-based lateral movement
   detection methods using machine learning,'' in \emph{Proc. 21st Int. Conf.
   CNSM}, 2025, pp. 1--6.
 
-\bibitem{rovatsos2020moving}
-G.~Rovatsos, S.~Zou, and V.~V. Veeravalli, ``Sequential algorithms for moving
-  anomaly detection in networks,'' \emph{Sequential Analysis}, vol.~39, no.~1,
-  pp. 6--31, 2020.
+\bibitem{hf2026timeline}
+{Hugging Face}, ``Anatomy of a frontier lab agent intrusion: A technical
+  timeline of the {July} 2026 incident,''
+  \url{https://huggingface.co/blog/agent-intrusion-technical-timeline}, 2026.
 
-\bibitem{shin2024edetectors}
-J.~Shin, A.~Ramdas, and A.~Rinaldo, ``E-detectors: A nonparametric framework
-  for sequential change detection,'' \emph{New Engl. J. Statist. Data Sci.},
-  vol.~2, no.~2, pp. 229--260, 2024.
+\bibitem{metr2026swarm}
+R.~Greenblatt, A.~Cotra, and H.~Wijk, ``Brief independent investigation of
+  agents' behavior, reasoning and collaboration in the {OpenAI} / {Hugging
+  Face} hacking incident,'' METR,
+  \url{https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/},
+  2026.
 
 \bibitem{bowman2020detecting}
 B.~Bowman, C.~Laprade, Y.~Ji, and H.~H. Huang, ``Detecting lateral movement in
@@ -58,11 +60,6 @@ I.~J. King and H.~H. Huang, ``{EULER}: Detecting network lateral movement via
 J.~Xu, X.~Shu, and Z.~Li, ``Understanding and bridging the gap between
   unsupervised network representation learning and security analytics,'' in
   \emph{Proc. IEEE Symp. Security and Privacy (SP)}, 2024, pp. 3590--3608.
-
-\bibitem{paudel2022pikachu}
-R.~Paudel and H.~H. Huang, ``Pikachu: Temporal walk based dynamic graph
-  embedding for network anomaly detection,'' in \emph{Proc. IEEE/IFIP NOMS},
-  2022, pp. 1--7.
 
 \bibitem{khoury2024jbeil}
 J.~Khoury, D.~Klisura, H.~Zanddizari, G.~{De La Torre Parra}, P.~Najafirad, and
@@ -81,14 +78,8 @@ T.~Bilot, N.~{El Madhoun}, A.~Zouaoui, K.~{Al Agha}, and T.~Pasquier,
   reasoning,'' Authors' preprint,
   \url{https://tfjmp.org/publications/2026-acsac.pdf}, 2026.
 
-\bibitem{zhou2024lmdetect}
-J.~Zhou, J.~Yao, X.~Chen, S.~Yu, Q.~Xuan, and X.~Yang, ``Lateral movement
-  detection via time-aware subgraph classification on authentication logs,''
-  arXiv:2411.10279, 2024.
-
 \bibitem{ho2021hopper}
-G.~Ho, M.~Dhiman, D.~Akhawe, V.~Paxson, S.~Savage, G.~M. Voelker, and
-  D.~Wagner, ``Hopper: Modeling and detecting lateral movement,'' in
+G.~Ho \emph{et~al.}, ``Hopper: Modeling and detecting lateral movement,'' in
   \emph{Proc. 30th USENIX Security Symp.}, 2021, pp. 3093--3110.
 
 \bibitem{adamou2026authbench}
@@ -101,11 +92,6 @@ M.~R. Amin, P.~Garg, and B.~Coskun, ``{CADENCE}: Conditional anomaly detection
   for events using noise-contrastive estimation,'' in \emph{Proc. 12th ACM
   Workshop AISec}, 2019, pp. 71--82.
 
-\bibitem{larroche2021decades}
-C.~Larroche, J.~Mazel, and S.~Cl{\'e}men{\c{c}}on, ``Dynamically modelling
-  heterogeneous higher-order interactions for malicious behavior detection in
-  event logs,'' arXiv:2103.15708, 2021.
-
 \bibitem{heard2016dirichlet}
 N.~Heard and P.~Rubin-Delanchy, ``Network-wide anomaly detection via the
   {Dirichlet} process,'' in \emph{Proc. IEEE Conf. ISI}, 2016, pp. 220--224.
@@ -114,16 +100,6 @@ N.~Heard and P.~Rubin-Delanchy, ``Network-wide anomaly detection via the
 J.~Neil, C.~Hash, A.~Brugh, M.~Fisk, and C.~B. Storlie, ``Scan statistics for
   the online detection of locally anomalous subgraphs,'' \emph{Technometrics},
   vol.~55, no.~4, pp. 403--414, 2013.
-
-\bibitem{hassan2019nodoze}
-W.~U. Hassan, S.~Guo, D.~Li, Z.~Chen, K.~Jee, Z.~Li, and A.~Bates, ``{NoDoze}:
-  Combatting threat alert fatigue with automated provenance triage,'' in
-  \emph{Proc. NDSS Symp.}, 2019.
-
-\bibitem{laxhammar2014online}
-R.~Laxhammar and G.~Falkman, ``Online learning and sequential anomaly detection
-  in trajectories,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~36,
-  no.~6, pp. 1158--1173, 2014.
 
 \bibitem{bates2023testing}
 S.~Bates, E.~Cand{\`e}s, L.~Lei, Y.~Romano, and M.~Sesia, ``Testing for
@@ -138,6 +114,33 @@ A.~A. Hadi, ``Conformal fusion for unseen intrusion detection with controlled
 \bibitem{vovk2021evalues}
 V.~Vovk and R.~Wang, ``E-values: Calibration, combination and applications,''
   \emph{Ann. Statist.}, vol.~49, no.~3, pp. 1736--1754, 2021.
+
+\bibitem{shin2024edetectors}
+J.~Shin, A.~Ramdas, and A.~Rinaldo, ``E-detectors: A nonparametric framework
+  for sequential change detection,'' \emph{New Engl. J. Statist. Data Sci.},
+  vol.~2, no.~2, pp. 229--260, 2024.
+
+\bibitem{rovatsos2020moving}
+G.~Rovatsos, S.~Zou, and V.~V. Veeravalli, ``Sequential algorithms for moving
+  anomaly detection in networks,'' \emph{Sequential Analysis}, vol.~39, no.~1,
+  pp. 6--31, 2020.
+
+\bibitem{javed2013ssh}
+M.~Javed and V.~Paxson, ``Detecting stealthy, distributed {SSH}
+  brute-forcing,'' in \emph{Proc. ACM CCS}, 2013, pp. 85--96.
+
+\bibitem{frank2026counterswarm}
+G.~Frank, ``Counter-swarm doctrine: Containing coordinated agent intrusions,''
+  arXiv:2609.06140, 2026.
+
+\bibitem{tavakkoli2026swarmrecon}
+V.~Tavakkoli, K.~Mohsenzadegan, and K.~Kyamakya, ``{SwarmReconGuard}: Black-box
+  detection of distributed collective reconnaissance by individually
+  benign-looking agent populations,'' arXiv:2610.09138, 2026.
+
+\bibitem{makins2026distributed}
+O.~Makins, O.~Angelini, Z.~Shams, and M.~Phuong, ``Multi-agent {AI} control:
+  Distributed attacks hamper per-instance monitors,'' arXiv:2607.07368, 2026.
 
 \bibitem{rossi2020tgn}
 E.~Rossi, B.~Chamberlain, F.~Frasca, D.~Eynard, F.~Monti, and M.~Bronstein,
@@ -165,10 +168,5 @@ W.~L. Hamilton, R.~Ying, and J.~Leskovec, ``Inductive representation learning
 \bibitem{chen2016xgboost}
 T.~Chen and C.~Guestrin, ``{XGBoost}: A scalable tree boosting system,'' in
   \emph{Proc. 22nd ACM SIGKDD Conf.}, 2016, pp. 785--794.
-
-\bibitem{gibbs2021aci}
-I.~Gibbs and E.~Cand{\`e}s, ``Adaptive conformal inference under distribution
-  shift,'' in \emph{Advances in Neural Inf. Process. Syst. (NeurIPS)}, vol.~34,
-  2021, pp. 1660--1672.
 
 \end{thebibliography}

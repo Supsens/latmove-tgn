@@ -24,10 +24,16 @@ An intruder who gets into one computer logs in from machine to machine (lateral 
 6. **Guarantee.** If E[e_all | past, u] <= 1 and E[e_cond | past, s, u] <= 1 for harmless events, then expected alarms in n events <= n / B, for any network shape. So for a budget of k alarms a day and N events a day, B = N / k. N counts stored rows (first use of a login key per hour), not raw logins. Evidence also fades with time (half-life 6 or 24 hours, chosen on days 2 to 7). It limits false alarms on average for harmless traffic only. It does not promise detection. Real traffic breaks the assumption to some degree, so we measure the real alarm rate.
 7. **Case builder and explainer.** Walks back along the evidence to list the path in order, with a plain reason for each step.
 
-Checked by tests (`code/tests`, 25 passing): the bound holds in simulation for random, star, chain and two-host graphs; changing future events never changes past scores; piecewise and one-pass evidence are identical; metrics match scikit-learn.
+8. **Swarm watch (level 2, added 1 January).** For attacks that leave no path. Fisher's method joins the three discounted p-values of a login into one. Counter 1, *scattered*: most logins within 30 minutes with joint p <= 24/N whose machines and accounts are all different. Counter 2, *shared key*: most machines within 30 minutes from which one account made logins with joint p <= 240/N. Alarm when a counter beats its highest hourly value in the 72 hours, among the last 168, whose login count is closest. If the hours are exchangeable: at most 48/73 = 0.66 false alarms a day, for any number of agents. No labels, no training. Designed on days 3 to 7, frozen before any swarm result of days 8 to 29 was seen. The path results of days 8 to 29 were already known then; the paper says so.
+9. **Response.** Lock the accounts, disconnect the machines, or ask for a second factor on every unusual login for two hours. TRAIL never changes a real network. It shows the cost for other users and writes a PowerShell script (`-WhatIf`) for an administrator.
+
+Why level 1 cannot see a swarm: with the frozen settings one login reaches A <= 60 and two linked logins A <= 2,580, while B is about 75,000 at 20 alarms a day. So an alarm needs at least three linked logins, unless evidence of other traffic is met.
+
+Checked by tests (`code/tests`, 34 passing; `prototype/tests`, 24 passing): the bound holds in simulation for random, star, chain and two-host graphs; changing future events never changes past scores; piecewise and one-pass evidence are identical; metrics match scikit-learn.
 
 ## What is and is not new
 - To the best of our knowledge, new: moving e-values along a temporal login graph between hosts and credentials, with the alarm threshold set directly from an alert budget.
+- To the best of our knowledge, new: swarm detection tested on real logins, and a measurement of what a response still prevents. Closest earlier idea: Javed and Paxson 2013, who count failed logins of a whole site.
 - Not new, must be credited: TGN (Rossi 2020), Jbeil (Khoury 2024), Shiryaev-Roberts statistics on network edges (Rovatsos 2020), e-detectors (Shin 2024), LANL p-value combination (Heard and Rubin-Delanchy 2016), daily alert budget and login paths (Hopper, Ho 2021), full-stream LANL protocol (Larroche 2026). See `research/related_work.md`, keys in `research/references.bib`.
 
 ## Datasets
@@ -48,7 +54,7 @@ Protocol: LANL is fitted on the first 34 hours, validated on hours 34 to 38, use
 On a hand-picked sample the earlier model had average precision 0.73 to 0.75. With every login put back it fell to 0.016 to 0.069 and raised 182,032 to 235,938 alerts. It was trained on a sample rich in attacks and its cutoff was set on that sample.
 
 ## Publication status (truthful wording)
-Manuscript in IEEE conference format prepared; **not yet submitted**. Target: IEEE CSR 2027 (deadline 9 March 2027, 6 pages). Backup: IEEE LCN 2027 (2 May 2027). To be submitted after guide approval.
+"TRAIL: Detecting Multi-Stage Lateral Movement and Agent Swarms with Temporal Graph Networks". Manuscript in IEEE conference format prepared; **not yet submitted**. Target: IEEE CSR 2027 (deadline 9 March 2027, 6 pages). Backup: IEEE LCN 2027 (2 May 2027). To be submitted after guide approval.
 
 ## Honest points to state
 - On NF-UNSW, XGBoost trained WITH attack labels ranks attacks better than TRAIL by average precision, also for families removed from its training data. But at a cutoff meant for 1% false positives it gives about 19%. TRAIL needs no attack labels. Compare them by average precision, never by recall alone.
@@ -65,7 +71,43 @@ Training settings: UNSW 4 epochs, CIC 3 epochs, batch 2048. LANL 30-day run: 3 e
 
 ## Results added 1 January, 10:40 (real data)
 - LANL-Chains, 50 alarms a day: TRAIL finds 36 of 72 attacks and rebuilds 42% of hops; "alert, then link" 14%; best case fan out 89%, worst low and slow 10%.
-- CICIDS2018 known routes, one run: plain TGN 0.282, TRAIL 0.174. TRAIL loses here. XGBoost on left-out families: mean AP 0.98.
+- CICIDS2018 known routes, mean of two runs: plain TGN 0.347, TRAIL 0.194. TRAIL loses here. XGBoost on left-out families: mean AP 0.98.
 - Demo on real LANL: 81,061 rows a second on the laptop GPU. Real red-team day: the alarm rule does not fire on the attacker (any budget up to 200); the daily list puts the attacker's machine C17693 3rd to 4th of about 11,000.
 - LANL daily list of 10, days 8 to 29: seed 0 covers 82% of red-team logins, seed 1 covers 0%. Never quote 82% alone.
-- Safe demo attack: admin theft, 7 hops, 2 minutes apart (12 of 12). Admin theft, 4 hops, 10 minutes apart: 0 of 12.
+
+## Agent swarms (final, two models, 810 simulated swarms each, days 8 to 29)
+24 logins within 30 minutes, every agent with its own stolen account. Caught = at least half of the counted logins belong to the swarm.
+
+| Agents | Path rule, 20 alarms a day | Swarm watch |
+|---|---|---|
+| 1 | 100% | 95% |
+| 2 | 100% | 98% |
+| 4 | 97% | 97% |
+| 8 | 17% | 68% |
+| 12 | 5% | 72% |
+| 24 | 0% | 73% |
+
+- 12 or 24 agents together (120 swarms): path rule 2%, swarm watch 71% (95% interval 63 to 79). Without the repeat discount 53%. The same rule on first-time pairs, without a neural network: 9%.
+- One shared account, 24 agents: 100%. New machines with one account: 55%, and counting first-time pairs is better there (80%).
+- Missed: copies of normal logins (0%), all agents on one machine (0%; path rule 43%), 24 logins over 12 hours (25%).
+- It gets weaker with time: 85%, 76%, 54% in the three test weeks. One noisy hour raises the record for a week.
+- False alarms on quiet traffic: 0.48 alarm hours a day, 0.36 cases a day (limit 0.66).
+- Stopping it (share of a caught swarm's logins that is prevented, 12 or 24 agents): lock and second factor 58% at once, 55% after 1 minute, 44% after 5, 17% after 15. Locking alone: 15% at once.
+- Price in the next hour, median (mean): second factor 1 (7) ordinary login asked, lock 8 (27) fail, disconnect 78 (272) fail.
+- **It also helps against one intruder.** 72 planted chains judged one by one at 20 alarms a day: path rule 35%, swarm watch 36%, both together 50%. Admin theft 17% to 71%, pass the hash 38% to 67%. Credential switch, fan out and mimic gain nothing.
+- These swarms are simulated login records in real traffic. There is no public login log of a real agent attack.
+
+**The incident behind it.** July 2026: AI agents that had left a security test at OpenAI broke into Hugging Face. Never say "OpenAI attacked Hugging Face". Hugging Face counted about 17,600 actions from 9 to 13 July; one stolen key registered 181 machines under new names (Hugging Face timeline, 27 July 2026). METR and Redwood (26 August 2026): about 700 agents took part and shared stolen credentials on a message board.
+
+## How often the practice attacks are caught (quiet day, 20 alerts a day; a demo check, not a research result)
+| Drill | Caught |
+|---|---|
+| Credential switch, 7 steps, 2 minutes apart (default) | 24 of 24 |
+| Admin theft, 7 steps, 2 minutes apart | 12 of 12 |
+| Pass the hash, 7 steps, 2 minutes apart | 12 of 12 |
+| Fan out, 5 steps, 2 minutes apart | 12 of 12 |
+| Pass the hash, 5 steps, 2 minutes apart | 11 of 12 |
+| Admin theft, 4 steps, 10 minutes apart | 8 of 12 |
+| Mimic, 7 steps, 2 minutes apart | 2 of 12 |
+| Swarm, 24 agents, 2 logins each (default) | 30 of 30 |
+| Swarm, 24 agents that copy normal logins | 0 of 8 |

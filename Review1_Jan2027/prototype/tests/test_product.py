@@ -134,3 +134,86 @@ def test_start_from_nothing(web):
     web.post("/api/ingest", json=rows[:300], headers=key); assert web.post("/api/live/start", json=dict(network="inbox")).status_code == 422
     web.post("/api/ingest", json=rows[300:], headers=key); r = web.post("/api/live/start", json=dict(network="inbox")); assert r.status_code == 200, r.text
     assert r.json()["network"]["name"] == "My network" and settle(web)["processed"] == 280
+
+
+# ---------- swarms and stopping ----------
+def drill(e, seconds=10, respond=None):
+    """Plays the last drill to its end and answers when it is caught."""
+    a = e.attacks[-1]; d = e.drills()[-1]
+    while e.clock < a["ends_at"] + 60:
+        e.step(e.clock + seconds); d = e.drills()[-1]
+        if respond and d["caught_case"] and not a["response"]: e.respond(d["caught_case"], **respond)
+    return d
+
+
+@pytest.fixture(scope="module")
+def quiet():
+    from engine import Engine
+    return Engine(net.folder("lanl-quiet"))
+
+
+def test_a_swarm_is_caught_and_stopped(quiet):
+    import numpy as np
+    e = quiet; out = {}
+    for name, respond in (("free", None), ("stopped", dict(lock=True, check=True)), ("late", dict(lock=True, check=True, delay=300))):
+        e.reset(); e.step(e.info["t0"] + 1500); assert e.listed() == []
+        e.inject_swarm("message_board", 24, 2, 10, seed=4); d = out[name] = drill(e, respond=respond)
+        assert d["made"] + d["refused"] + d["never"] == d["hops"] == 48 and d["caught_case"].startswith("swarm-")
+        k = np.flatnonzero(e.ev["camp"] == 0)                       # nobody goes on after a refusal
+        for a in range(24):
+            no = e.ev["refused"][k[e.ev["agent"][k] == a]]; assert not no[:-1].any()
+        assert len(e.ev["t"]) == len(e.joint) == len(e.p) == len(e.st) == len(e.base["t"]) + 48 - d["never"]
+    assert out["free"]["made"] == 48 and out["stopped"]["made"] < out["late"]["made"] < 48 and out["stopped"]["made"] <= 24
+    c = e.case(out["late"]["caught_case"]); assert c["swarm"] and c["watch"]["value"] > c["watch"]["line"] and sum(c["watch"]["same"]) == 72 and max(b for b, s in zip(c["watch"]["bars"], c["watch"]["same"]) if s) == c["watch"]["line"]
+    n = len(e.cases); e.set_budget(50); assert c["id"] in [x["id"] for x in e.cases] and len(e.cases) >= n      # the swarm watch does not depend on the alert budget
+    e.set_budget(20); pairs = {(p["cred"], p["src"]) for p in c["path"]}; e.set_ignore([dict(account=u, machine=m) for u, m in pairs]); assert not any(x.get("swarm") and c["id"] == x["id"] for x in e.listed())
+    e.set_ignore([]); assert c["id"] in [x["id"] for x in e.cases]
+
+
+def test_an_intruder_is_stopped_too(quiet):
+    e = quiet; e.reset(); e.step(e.info["t0"] + 1500); e.inject("admin_theft", 8, 120, seed=3); d = drill(e, 5, dict(lock=True, check=False))
+    assert d["caught_case"].startswith("case-") and d["refused"] == 1 and d["made"] + 1 + d["never"] == 8
+    assert sum(x.get("swarm", False) for x in e.listed()) == 0      # the same logins are not listed twice
+
+
+def test_every_case_of_a_drill_shows_the_outcome(quiet):
+    e = quiet; e.reset(); e.step(e.info["t0"] + 1500); e.inject_swarm("shared_key", 24, 2, 10, seed=5); d = drill(e, 5, dict(lock=True, check=True))
+    mine = [c for c in e.cases if (e.ev["camp"][sorted(c["steps"])] == 0).any()]; assert d["made"] < 12 and mine and all(e.case(c["id"])["attack"]["response"] for c in mine)
+    first = e.case(e.attacks[-1]["caught_case"]); assert first["swarm"] and "at once" in first["title"] and not first["linked"] and first["watch"]["kind"] == 1 and len(first["measures"]["accounts"]) == 1
+    e.reset(); e.step(e.info["t0"] + 1500); e.inject("admin_theft", 5, 60, seed=3); drill(e, 5); assert all(e.case(c["id"])["linked"] for c in e.cases)
+
+
+def test_one_swarm_does_not_hide_the_next(quiet):
+    import numpy as np
+    e = quiet; e.reset(); e.step(e.info["t0"] + 1500); first = []
+    for k in range(2):
+        e.inject_swarm("message_board", 24, 2, 10, seed=20 + k); first.append(drill(e, 5)); e.step(e.clock + 3600)
+    assert all(d["caught_hops"] <= 12 for d in e.drills())                      # the drill before is not part of the record
+    h = int(e.attacks[0]["starts_at"] // 3600) - e.watch.h0; top = lambda: max(x[0] for x in e.watch.peaks[h:h + 2]); normal = top(); cid = e.attacks[0]["caught_case"]; n = len(e.cases)
+    e.ev["camp"][e.ev["camp"] == 0] = -1; e._recount(); raised = top(); assert raised > 2 * normal      # the same logins as a real attack: they raise the record ...
+    e.set_note(cid, "confirmed", "", 0); assert normal <= top() < raised / 2 and len(e.cases) == n                        # ... until you confirm the case
+    e.set_note(cid, "open", "", 1); assert top() == raised
+    e.set_note(cid, "confirmed", "", 2); e.set_ignore([]); assert top() < raised / 2 and cid in [c["id"] for c in e.cases]; e.reset()      # it holds after everything is counted again
+
+
+def test_script_takes_plain_names_only(quiet):
+    s = quiet.script("case-1", ["asha@CORP", "U7@?", "x'; Remove-Item C:\\ #", "a\nb", "O\u2019Neil"])
+    assert s.count("Disable-ADAccount") == 2 and "Remove-Item" not in s and s.count("-WhatIf") == 2 + 2 and "3 accounts" in s and "-Identity 'asha' -Server 'CORP' -WhatIf" in s and "'U7' -WhatIf" in s
+
+
+def test_swarm_drill_over_the_web(web):
+    web.post("/api/load", json=dict(network="lanl-quiet")); web.post("/api/control", json=dict(action="finish")); settle(web, "lanl-quiet"); assert not any(c["swarm"] and c["drill"] for c in web.get("/api/state").json()["cases"])
+    web.post("/api/control", json=dict(action="reset")); assert web.post("/api/inject", json=dict(strategy="swarm", agents=40, each=2, minutes=5)).json()["logins"] == 80
+    web.post("/api/control", json=dict(action="speed", speed=200)); s = settle(web); a = s["injected"][0]      # waits for a decision when it is caught
+    assert a["caught_case"] and a["made"] < 80 and len(a["agents"]) == 40 and s["cases"][0]["id"] == a["caught_case"] and s["clock"] < a["ends_at"]
+    u = f"/api/case/{a['caught_case']}"; assert "Disable-ADAccount" in web.get(u).json()["measures"]["script"] and "Swarm" in web.get(u + "/report").text
+    assert web.post(u + "/respond", json=dict(lock=False, check=False, isolate=False)).status_code == 409 and web.post(u + "/respond", json=dict(isolate=True)).status_code == 200
+    web.post("/api/control", json=dict(action="finish")); a = settle(web)["injected"][0]; assert a["made"] < 60 and a["refused"] > 0 and a["price"]["asked"] >= 0
+    web.post("/api/control", json=dict(action="reset"))
+
+
+def test_a_real_case_is_never_changed(web):
+    r = web.post("/api/import", files=[("files", ("office.csv", open(os.path.join(H, "examples", "office_logins.csv"), "rb")))], data=dict(name="Office 2")).json(); sid = r["network"]; s = settle(web, sid)
+    assert len(s["cases"]) == 1 and s["swarm"]["hours"] >= 24 and web.post(f"/api/case/{s['cases'][0]['id']}/respond", json={}).status_code == 409
+    assert web.post("/api/inject", json=dict(strategy="swarm", agents=48)).status_code == 422 and web.post("/api/inject", json=dict(strategy="swarm", agents=500)).status_code == 422
+    assert web.delete(f"/api/networks/{sid}").status_code == 200

@@ -7,7 +7,7 @@ load = lambda f: json.load(open(f, encoding="utf8")) if os.path.exists(f) else N
 mean = lambda v: float(np.mean(v)); sd = lambda v: float(np.std(v, ddof=1)) if len(v) > 1 else 0.0
 SHOW = {"Pair rarity (EdgeBank-style)": "Pair rarity (rule)", "First-seen pair (EdgeBank)": "Pair rarity (rule)", "Isolation Forest": "Isolation Forest", "Static GraphSAGE": "Static GNN (GraphSAGE)",
         "TGN (host memory only)": "Plain TGN", "TRAIL encoder": "TRAIL", "TRAIL (encoder + evidence)": "TRAIL + evidence flow"}
-S = dict(netflow={}, lanl={}, chains={}, speed={})
+S = dict(netflow={}, lanl={}, chains={}, swarm={}, speed={})
 for name in ("unsw", "cicids2018"):
     d = {}
     for c in ("known_route", "raw"):
@@ -66,6 +66,43 @@ if c:
         methods=[dict(method=m, **{k: v for k, v in q["overall"].items() if k != "campaigns"}, cases=q["cases"], true_cases=q["true_cases"], step_precision=q["step_precision"],
                       median_delay_s=float(np.median([x["delay"] for x in q["campaigns"] if x["delay"] is not None] or [np.nan]))) for m, q in b.items()],
         per_budget={k: {m: {**q["overall"], "cases": q["cases"], "true_cases": q["true_cases"], "step_precision": q["step_precision"]} for m, q in v.items()} for k, v in c["per_budget"].items()})
+# ---- agent swarms (trail/exp_swarm.py): the same planted swarms in every run, each judged alone ----
+W = [f for f in (load(f"{R}/lanl/swarm_final_s{s}.json") for s in range(3)) if f]
+if W:
+    camps = W[0]["camps"]; assert all(w["part"] == "final" and [c["rows"] for c in w["camps"]] == [c["rows"] for c in camps] for w in W); rng = np.random.default_rng(0)
+    won = lambda f: np.array([[bool(x["caught"]) for x in f(w)] for w in W], float)                                  # runs x swarms
+    hit = dict(path20=won(lambda w: w["path"]["20"]), path50=won(lambda w: w["path"]["50"]), **{k: won(lambda w: w["swarm"][k]) for k in ("trail", "no_discount", "first_time")})
+    hit["either"] = np.maximum(hit["path20"], hit["trail"])
+    def rate(v):                                                                                                     # mean of the runs, 95% interval from resampling the swarms
+        m = v.mean(0); b = m[rng.integers(0, len(m), (4000, len(m)))].mean(1); return dict(mean=float(m.mean()), lo=float(np.quantile(b, .025)), hi=float(np.quantile(b, .975)), runs=v.mean(1).tolist())
+    def group(i, **kw):
+        got = [(w["swarm"]["trail"][k], camps[k]["steps"]) for w in W for k in i if w["swarm"]["trail"][k]["caught"]]; avg = lambda f: mean([f(x, n) for x, n in got]) if got else None
+        return dict(**kw, swarms=len(i), caught=len(got), **{k: rate(v[:, i]) for k, v in hit.items()}, done_before=float(np.median([x["done_before"] / n for x, n in got])) if got else None, done_logins=float(np.median([x["done_before"] for x, _ in got])) if got else None,
+                    listed=avg(lambda x, n: x["listed"] / n), purity=avg(lambda x, n: x["purity"]), core_purity=avg(lambda x, n: x["core_listed"] / x["core"]),
+                    prevented={a: avg(lambda x, n: x["stop"][a] / n) for a in (got[0][0]["stop"] if got else ())}, prevented_all={a: sum(x["stop"][a] / n for x, n in got) / (len(W) * len(i)) for a in (got[0][0]["stop"] if got else ())})
+    key = lambda c: (c["part"], c["mode"], c["agents"], c["steps"], c["length"] // 60); at = lambda f: [k for k, c in enumerate(camps) if f(c)]; own = ("message_board", "same_target")
+    caught = [x for w in W for x in w["swarm"]["trail"] if x["caught"]]; q = [w["quiet"] for w in W]
+    def reference(n, w, lo=8 * 24, hi=30 * 24, week=168):                                                            # alarms a day on real traffic if the record rule compared with n hours instead of 72
+        H = w["hours"]["trail"]; L, P, h0 = np.array(H["logins"]), np.array(H["peaks"]), H["h0"]; hit = 0
+        for c in range(lo - h0, hi - h0):
+            h = np.arange(max(0, c - week), c); h = h[np.argsort(np.abs(np.log(np.maximum(L[h], 1)) - np.log(max(L[c], 1))), kind="stable")[:n]]; hit += int((P[c] > P[h].max(0)).sum())
+        return hit / ((hi - lo) / 24)
+    weeks = ((8, 14), (15, 21), (22, 29)); cut = [k for k, c in enumerate(camps) if c["part"] == "split" and c["mode"] in own and c["agents"] >= 12]
+    S["swarm"] = dict(runs=len(W), swarms=len(camps), events_per_day=W[0]["events_per_day"], bound=48 / 73,
+        cells=[group(at(lambda c: key(c) == k), part=k[0], mode=k[1], agents=k[2], steps=k[3], minutes=k[4]) for k in dict.fromkeys(key(c) for c in camps)],
+        # groups fixed before the final results were seen: agents with at most two logins each and nothing in common (no path can reach the alert line), and every planted swarm
+        groups=dict(no_path=group(at(lambda c: c["part"] == "split" and c["mode"] in own and c["agents"] >= 12)), few=group(at(lambda c: c["part"] == "split" and c["mode"] in own and c["agents"] <= 2)), all=group(list(range(len(camps))))),
+        by_week=[dict(days=[a, b], swarms=len(i), rate=rate(hit["trail"][:, i])) for a, b in weeks for i in [[k for k in cut if a <= camps[k]["day"] <= b]]],
+        bound_check=[dict(hours=n, bound=48 / (n + 1), runs=[reference(n, w) for w in W]) for n in (24, 36, 72, 144)],
+        quiet={m: dict(runs=[x[m]["cases_per_day"] for x in q], cases_per_day=mean([x[m]["cases_per_day"] for x in q]), alarm_hours_per_day=mean([x[m]["alarm_hours_per_day"] for x in q]), red_rows_in_cases=mean([x[m]["red_rows_in_cases"] for x in q]), red_rows=q[0][m]["red_rows"],
+                       red_cases=mean([x[m]["red_cases"] for x in q]), steps_median=mean([x[m]["steps_median"] for x in q]), days=q[0][m]["days"]) for m in q[0]},
+        cost={k: dict(mean=mean([x["cost"][k] for x in caught]), median=float(np.median([x["cost"][k] for x in caught]))) for k in caught[0]["cost"]} if caught else {})
+    K = [f for f in (load(f"{R}/lanl/swarm_chains_s{s}.json") for s in range(3)) if f]                                # the planted chains of chains.json, each judged alone by both levels
+    if K:
+        kc = K[0]["camps"]; assert all([c["rows"] for c in w["camps"]] == [c["rows"] for c in kc] for w in K)
+        kw = lambda f: np.array([[bool(x["caught"]) for x in f(w)] for w in K], float); kh = dict(path20=kw(lambda w: w["path"]["20"]), path50=kw(lambda w: w["path"]["50"]), trail=kw(lambda w: w["swarm"]["trail"]), first_time=kw(lambda w: w["swarm"]["first_time"]))
+        kh["either"] = np.maximum(kh["path20"], kh["trail"]); kh["either50"] = np.maximum(kh["path50"], kh["trail"]); sub = lambda i, **q: dict(**q, chains=len(i), **{k: rate(v[:, i]) for k, v in kh.items()})
+        S["swarm"]["chains"] = dict(runs=len(K), **sub(list(range(len(kc)))), by_strategy=[sub([k for k, c in enumerate(kc) if c["mode"] == m], strategy=m) for m in dict.fromkeys(c["mode"] for c in kc)])
 d = load(f"{R}/lanl/dev.json")
 if d: S["speed"]["events_per_second_cpu"] = d["rows_per_s"]
 s = load(f"{R}/speed.json")
@@ -85,6 +122,21 @@ if L.get("budget"):
 if S["chains"]:
     sec.append(dict(title="Following the attacker: 72 planted attack chains", note="Attacks with known paths planted in real LANL traffic. All three methods raise the same number of alerts.", columns=["Method", "Attacks found", "Hops recovered"], rows=[[q["method"], p(q["detected"]), p(q["hops_recovered"])] for q in S["chains"]["methods"]], best_row=int(np.argmax([q["hops_recovered"] for q in S["chains"]["methods"]])), chart=dict(value=2, label=0)))
     sec.append(dict(title="By attacker behaviour", note="TRAIL only. The mimic uses only machines the stolen account already visits.", columns=["Strategy", "Attacks found", "Hops recovered"], rows=[[q["strategy"].replace("_", " "), p(q["detected"]), p(q["hops_recovered"])] for q in S["chains"]["by_strategy"]], chart=dict(value=1, label=0)))
+if S["swarm"]:
+    Z = S["swarm"]; NAME = dict(message_board="an account each", shared_key="one shared account", same_target="an account each, same targets"); cellof = lambda m, a: next(c for c in Z["cells"] if c["part"] == "split" and c["mode"] == m and c["agents"] == a)
+    G, ch, pc = Z["groups"], Z.get("chains"), lambda r: p(r["mean"], 0)
+    sec.append(dict(title="Two alarm rules, two kinds of attack", note=f"Share of planted attacks found on days the system had never seen, average of {Z['runs']} models. Together they find the most.", columns=["Attack", "Found by the trail", "Found by the swarm watch", "Found by either"],
+                    rows=([[f"One intruder, 3 to 6 hops ({ch['chains']} attacks)", pc(ch["path20"]), pc(ch["trail"]), pc(ch["either"])]] if ch else []) + [[f"1 or 2 agents, 24 logins in half an hour ({G['few']['swarms']})", pc(G["few"]["path20"]), pc(G["few"]["trail"]), pc(G["few"]["either"])],
+                          [f"12 or 24 agents, same 24 logins ({G['no_path']['swarms']})", pc(G["no_path"]["path20"]), pc(G["no_path"]["trail"]), pc(G["no_path"]["either"])]], chart=dict(value=3, label=0)))
+    sec.append(dict(title="Agent swarms: one attack split among many agents", note=f"24 logins within 30 minutes, every agent with its own stolen account. Share of {cellof('message_board', 24)['swarms']} planted swarms per row that were caught on days 8 to 29, average of {Z['runs']} models. The trail needs linked logins. The swarm watch counts unusual logins that come together.",
+                    columns=["Agents", "Found by the trail", "Found by the swarm watch", "Found by either"], rows=[[a, p(cellof("message_board", a)["path20"]["mean"], 0), p(cellof("message_board", a)["trail"]["mean"], 0), p(cellof("message_board", a)["either"]["mean"], 0)] for a in (1, 2, 4, 8, 12, 24)], chart=dict(value=3, label=0)))
+    LAB = {("size", "message_board"): lambda c: f"{c['agents']} agents, one login each", ("pace", "message_board"): lambda c: f"24 agents, within {c['minutes']} minutes" if c["minutes"] < 60 else f"24 agents, within {c['minutes'] // 60} hours", ("special", "fresh_machines"): lambda c: "24 agents on new machines, one shared account",
+           ("special", "one_machine"): lambda c: "24 agents on one machine", ("special", "mimic"): lambda c: "24 agents that copy normal logins"}
+    sec.append(dict(title="Agent swarms: what is easy and what is hard", note=f"Same test, other kinds of swarms. On real traffic alone the swarm watch opened {Z['quiet']['trail']['cases_per_day']:.1f} cases a day and had {Z['quiet']['trail']['alarm_hours_per_day']:.2f} alarm hours a day. The theory allows {Z['bound']:.2f} alarm hours.", columns=["Swarm", "Found by the trail", "Found by the swarm watch", "Counting first-time pairs only"],
+                    rows=[[LAB[c["part"], c["mode"]](c), p(c["path20"]["mean"], 0), p(c["trail"]["mean"], 0), p(c["first_time"]["mean"], 0)] for c in sorted((c for c in Z["cells"] if (c["part"], c["mode"]) in LAB), key=lambda c: (("size", "pace", "special").index(c["part"]), c["agents"] if c["part"] == "size" else c["minutes"] if c["part"] == "pace" else 0))] + [[f"24 agents, {NAME[m]}", p(cellof(m, 24)["path20"]["mean"], 0), p(cellof(m, 24)["trail"]["mean"], 0), p(cellof(m, 24)["first_time"]["mean"], 0)] for m in ("shared_key", "same_target")], chart=dict(value=2, label=0)))
+    g = Z["groups"]["no_path"]["prevented"]
+    sec.append(dict(title="Stopping a swarm: every minute counts", note="Share of a caught swarm's logins that a response prevents, for 12 or 24 agents with an account each. Locking helps only against accounts already seen. A second factor on unusual logins also stops agents that come later.", columns=["You act", "Lock the listed accounts", "Second factor on unusual logins", "Both"],
+                    rows=[[t, p(g[f"lock|{s}"], 0), p(g[f"check|{s}"], 0), p(g[f"lock+check|{s}"], 0)] for s, t in ((0, "at once"), (60, "after 1 minute"), (300, "after 5 minutes"), (900, "after 15 minutes"))], chart=dict(value=3, label=0)))
 for name, t in (("unsw", "NF-UNSW-NB15-v3"), ("cicids2018", "NF-CICIDS2018-v3")):
     q = S["netflow"].get(name, {}).get("known_route")
     if q:

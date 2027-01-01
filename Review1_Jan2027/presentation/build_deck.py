@@ -288,7 +288,8 @@ table(p, L, 1.25, FULL, ["Earlier work", "What it gives us", "What is still open
     ["Hopper, Ho 2021 [3]", "Login paths and a daily alert budget", "Tested on private data; paths scored by hand-made features"],
     ["Heard and Rubin-Delanchy 2016 [4]", "p-values for LANL connections, combined for each source", "Evidence stays at one computer; it does not move with the intruder"],
     ["Rovatsos 2020 [5]; Shin 2024 [6]", "Statistics that follow a moving change and control false alarms", "Not built for login graphs or learned scores"],
-    ["Larroche 2026 [7]", "A fair test protocol on the full LANL stream", "Shows that existing detectors score very low at real attack rates"]], [1.05, 1.35, 1.45], 16, 0.76, head_h=0.46)
+    ["Javed and Paxson 2013 [14]", "Counts failed logins of a whole site to find shared password guessing", "Agents with valid stolen accounts cause no failed logins"],
+    ["Larroche 2026 [7]", "A fair test protocol on the full LANL stream", "Shows that existing detectors score very low at real attack rates"]], [1.05, 1.35, 1.45], 16, 0.6, head_h=0.44)
 b = p.shape("ROUNDED_RECTANGLE", L, 5.78, FULL, 1.05, NAVY, None, name="Gap")
 write(b.text_frame, [[("The gap we address:  ", dict(bold=True)), ("to the best of our knowledge, no earlier work moves calibrated evidence between computers and accounts along the login graph, with the alarm line set from an alert budget.", {})]], 18, WHITE, anchor="m", inset=0.25)
 
@@ -298,34 +299,35 @@ BACKUP.append(s)
 DIAG = [
     ("System architecture: six steps from a log line to a case", dg.architecture,
      "It shows the whole system on one page, which part does what, and in which order, so every later diagram has a place.",
-     "Read the top row from left to right. Logs come in, we turn them into a graph, the model keeps a memory of each computer and account, and it asks three questions about every login. Then follow the bottom row from right to left. Each surprise is converted to a probability, the evidence moves along the path, and a case is opened when it crosses the line. "
-     "The orange arrow is important: the analyst decides how many alarms a day are acceptable, and this sets the line.",
+     "Read the top row from left to right. Logs come in, we turn them into a graph, the model keeps a memory of each computer and account, and it asks three questions about every login. Then follow the bottom row from right to left. Each surprise is converted to a probability. Then two rules look at it. Evidence flow joins the steps of one intruder. The swarm watch counts odd logins that happen at the same time. A case is opened when one of them fires. "
+     "The orange arrow is important: the analyst decides how many alarms a day are acceptable, and this sets the line of the first rule.",
      "Where is the temporal graph neural network here?", "Steps 1 to 3. Step 2 is the temporal graph network memory, and step 3 is trained on top of it. It has 176,091 parameters for logins and 202,785 for network flows. Steps 4 to 6 are statistics and path tracing on top of its output."),
     ("Data flow: what goes in, what is stored, what comes out", dg.dfd,
      "It tracks the data itself: what each step receives, what it stores, and what reaches the analyst.",
-     "Level 0, on the left, treats the system as one box: logins go in and cases come out. Level 1, on the right, opens that box. There are five processes. The yellow boxes are the data we keep: the model memory, the past scores, the evidence, and the cases. "
+     "Level 0, on the left, treats the system as one box: logins go in and cases come out. Level 1, on the right, opens that box. There are five processes. The yellow boxes are the data we keep: the model memory, the past scores, the evidence with the hourly counts, and the cases. "
      "Note that the analyst gives something back to the system, the alert budget.",
      "Does the system store passwords or personal data?", "No. It uses only the log fields: time, account name, source, destination, type of login and result. The LANL names are already anonymised, for example U66 and C17693."),
     ("Use cases: what people can do with the console", dg.usecase,
      "It lists who uses the system and what they need, so we can check that every needed function is built.",
-     "There are two kinds of user. The security analyst loads a log, sets the number of alerts per day, watches logins, opens a case and records a decision. The tester or demonstrator can launch a practice attack and look at the test results. "
-     "Scoring is marked include because it always happens while logins are being watched. Inspecting one computer is optional, so it is marked extend.",
-     "Does the system block the attacker automatically?", "No. It supports a human decision. The analyst confirms or dismisses each case. Automatic blocking could stop real work when there is a false alarm, so we kept it out of scope."),
+     "There are two kinds of user. The security analyst loads a log, sets the number of alerts per day, watches logins, opens a case, plans how to stop the attack and records a decision. The tester or demonstrator can launch a practice attack and look at the test results. "
+     "Scoring is marked include because it always happens while logins are being watched. Inspecting one computer and planning the stop are optional, so they are marked extend.",
+     "Does the system block the attacker automatically?", "No. A person decides, because a wrong block can stop real work. For a practice attack the console plays out what locking the accounts or asking for a second factor would have changed. For a real network it writes a script that an administrator reads and runs."),
     ("Class diagram: how the code is organised", dg.classes,
      "It shows the main classes, what each one holds, and how they depend on each other. It matches the real code.",
-     "The Engine class is the centre. It owns the neural network, called Trail, the EvidenceFlow object, the CaseBook that groups alarms into cases, and the Stream of events. The Hub is the web server that talks to the screen. PairTable remembers which pairs have met before, and how often. "
+     "The Engine class is the centre. It owns the neural network, called Trail, the two alarm rules, EvidenceFlow and SwarmWatch, the CaseBook that groups alarms into cases, and the Stream of events. The Hub is the web server that talks to the screen. PairTable remembers which pairs have met before, and how often. "
      "A diamond means one object owns another. A dashed arrow means it only uses it.",
      "Why are the model and the evidence part separate classes?", "So that each can be tested and replaced alone. We have tests only for the evidence rules, and the same rules can work with a different model."),
     ("Sequence: one login, from arrival to case", dg.sequence,
      "It shows the order of calls in time: a login is scored first, and only then may the model remember it.",
      "Time runs from top to bottom. The server tells the engine that a login is due. The model scores it first, in steps 2 and 3. Only in step 5 does it update its memory, because it must not see the answer before it gives the score. "
-     "Then the evidence is added. The yellow part happens only when the evidence crosses the alarm line.",
+     "Then the evidence is added. The yellow part happens only when one of the two rules fires, or when an open case continues.",
      "How do you make sure there is no data leakage from the future?", "Every login is scored before it changes any memory, and logins with the same time stamp do not see each other. We also have a test that changes future events and checks that past scores stay exactly the same."),
     ("Activity: how the system decides to raise an alarm", dg.activity,
      "It makes the decision rule visible step by step, including what happens when there is no alarm.",
-     "This is the heart of the project. A login arrives, gets three surprise scores, and these become evidence. We add the evidence that the account and the source computer already carry. If the total A reaches the line B, we raise an alarm and start again from zero. If not, we keep it, and share it between the source, the destination and the account. "
-     "The line B is the number of stored logins a day divided by the alarms we allow a day. Evidence also fades with time.",
-     "What does the guarantee say, and what does it not say?", "For harmless traffic that meets our assumption, the average number of false alarms is at most the budget. It is an average, not a promise for every day, and it does not promise that every attack is found. Real traffic breaks the assumption to some degree, so we also measure the real alarm rate."),
+     "This is the heart of the project. A login arrives, gets three surprise scores, and each score becomes a p-value. Then two rules look at it. "
+     "Rule 1 follows one path: it turns small p-values into evidence and adds what the account and the source computer already carry. If the total A reaches the line B, we raise an alarm. B is the number of stored logins a day divided by the alarms we allow a day. "
+     "Rule 2 counts how many odd logins happened anywhere in the last 30 minutes. If none of the 72 most similar hours of the last week had so many, we raise an alarm. Otherwise we keep the evidence and the counts, and wait for the next login.",
+     "What does the guarantee say, and what does it not say?", "For harmless traffic that meets our assumption, the average number of false alarms is at most the budget. It is an average, not a promise for every day, and it does not promise that every attack is found. Real traffic breaks the assumption to some degree, so we also measure the real alarm rate. Rule 2 has its own limit, 0.66 false alarms a day, and we measured 0.48."),
     ("Deployment: the demo runs fully on this laptop", dg.deployment,
      "It shows where each part runs and what must be installed. It also shows that the demo does not depend on the internet.",
      "Heavy training is done before the demo, on Kaggle and on a laptop GPU. The trained model and the events are saved as files. On the laptop, a small Python server loads these files and scores the logins as they are replayed. The browser only draws what it receives. "
@@ -354,13 +356,13 @@ modules([(1, "Ingest and graph builder", "Reads log records in time order. Each 
          (2, "Temporal memory encoder (TGN)", "Keeps a GRU memory for every computer and account, and attends to the 10 most recent neighbours. Also remembers if two have met before, how often and how recently.", ("edges and past memory", "summary of each side"), "tgn.py, train.py"),
          (3, "Three surprise heads", "Source: does this account use this machine?  Destination: does this machine go there?  Manner: is this login type usual?", ("summaries", "3 surprise scores"), "tgn.py")], 1.35, 1.68)
 s, p = slide("Modules 4 to 7 decide, explain and show",
-             "These modules turn scores into a decision. Module 4 compares each surprise with earlier scores of similar machines, so that a busy server and a quiet laptop are judged fairly. Module 5 moves the evidence along the login path. Module 6 walks back along the evidence and writes a reason for each step. It also keeps following an open case: a later surprising login is added when its account and its source machine are already in the case. "
+             "These modules turn scores into a decision. Module 4 compares each surprise with earlier scores of similar machines, so that a busy server and a quiet laptop are judged fairly. Module 5 holds the two alarm rules: evidence flow joins the steps of one intruder, and the swarm watch counts odd logins that happen at the same time. Module 6 walks back along the evidence and writes a reason for each step. It also keeps following an open case: a later surprising login is added when its account and its source machine are already in the case. "
              "Module 7 is the screen that you will see in the demo.",
              "What is an e-value, in simple words?", "It is like a betting score against the idea that everything is normal. If things are normal it stays around 1 or less on average. A large value means the event would be very surprising in normal traffic. These values can be safely multiplied and added along a path.")
 modules([(4, "Calibrator", "Compares a surprise with similar machines or accounts over the previous 3 days and gives a p-value. Repeats count less.", ("surprise scores", "p-values"), "calibrate.py"),
-         (5, "Evidence flow", "Turns p-values into e-values, adds the evidence already held, and raises an alarm when the total crosses the line.", ("p-values, alert budget", "alarms"), "evidence.py"),
+         (5, "Two alarm rules", "Evidence flow joins the steps of one intruder. Swarm watch counts odd logins at the same time. Each rule has its own alarm line.", ("p-values, alert budget", "alarms"), "evidence.py, swarm.py"),
          (6, "Case builder and explainer", "Traces the path back with a reason for each step. Keeps following an open case when the same account logs in from a machine already in it.", ("alarms and links", "cases with reasons"), "trail/cases.py, prototype/engine.py"),
-         (7, "TRAIL Console", "Imports or watches login logs, shows cases and reasons, saves the analyst's decision, and runs practice attacks.", ("live results", "analyst decisions"), "prototype/server.py, static/")], 1.3, 1.26)
+         (7, "TRAIL Console", "Imports or watches login logs, shows cases with reasons, helps to stop an attack, and runs practice attacks.", ("live results", "analyst decisions"), "prototype/server.py, static/")], 1.3, 1.26)
 
 # ------------------------------------------------------------------ 14. data
 s, p = slide("Three public datasets, each answering a different question",
@@ -391,7 +393,7 @@ for k, (h, t) in enumerate((("The map", "Each dot is a computer. Each line is a 
     y = 1.25 + 1.78 * k
     p.box(9.85, y, 2.98, 1.62, None, None, MIST, RULE); p.badge(10.0, y + 0.14, k + 1, 0.42); p.text(10.55, y + 0.14, 2.2, 0.42, h, 18, NAVY, True, anchor="m"); p.text(10.0, y + 0.66, 2.7, 0.9, t, 16)
 s, p = slide("Implementation: launch an attack, then open the case",
-             "On the left we launch a practice attack. We pick a strategy and the number of steps, and the system plants it among the real logins. On the right is a case. It lists the steps in time order, and for every step it says in plain words what was unusual. "
+             "On the left we launch a practice attack. We pick a strategy and the number of steps, and the system plants it among the real logins. When it is caught, the replay stops by itself. On the right is the case. It lists the steps in time order, and for every step it says in plain words what was unusual. "
              "The analyst can then confirm or dismiss the case. We do not promise that every planted attack is caught.",
              "How does the system explain its decision?", "For each step it checks which of the three views was most unusual: source, destination or manner. Then it builds a sentence from the stored counts, for example that this account has never logged in from this computer before. It is not written by a language model.")
 picture(p, "inject", L, 1.25, 4.9, 4.85, "1. Launch a practice attack", "Pick a strategy and a number of steps."); picture(p, "case", 5.65, 1.25, 7.18, 4.85, "2. Open the case", "The path in time order, with a reason for each step.")
@@ -547,6 +549,57 @@ if bd:
     q = [r["alarms_per_day"] / r["requested"] for r in bd]; line = f"real alarms were {min(q):.1f} to {max(q):.1f} times the number asked for. " + ("Found = at least one alarm; correct steps = share of listed steps that belong to the attack." if cm else "The bound holds only as far as harmless traffic stays stable.")
 why(p, line, "How to read")
 
+# ------------------------------------------------------------------ results: agent swarms
+sw = get("swarm")
+if sw:
+    G, q = sw["groups"], sw["quiet"]["trail"]; cell = lambda n: next(c for c in sw["cells"] if c["part"] == "split" and c["mode"] == "message_board" and c["agents"] == n)
+    big, few, sch = G["no_path"], G["few"], sw.get("chains"); p0 = lambda v: f"{100 * v:.0f}%"; pv = lambda m, t: big["prevented"][f"{m}|{t}"]
+    s, p = slide("New: a swarm of AI agents leaves no path, so we count",
+                 "In July 2026, AI agents that had got out of a security test at OpenAI broke into the company Hugging Face. Many agents worked together and shared stolen keys. So we asked: would our system see that? "
+                 f"The path rule alone does not. Each agent makes one or two logins with its own stolen account, so nothing is linked. With 12 or 24 agents it finds only {p0(big['path20']['mean'])}. "
+                 f"So we added a second rule. It counts odd logins that happen at the same time and compares the number with the 72 most similar hours of the last week. It finds {pct(big['trail']['mean'])}. We designed it on the early days and ran the last days once. A second counter looks for one account that is used from many machines, so the rule also helps against a single intruder.",
+                 "Are these real attacks by AI agents?",
+                 f"No. We have no log of a real agent attack. We add simulated login records to real LANL traffic, {sw['swarms']} swarms in total, and we say this in the paper. Nothing we built can attack a system.\n\n"
+                 "IF ASKED ABOUT THE INCIDENT\nSay that agents which had left a test at OpenAI broke into Hugging Face. Do not say that OpenAI attacked Hugging Face. Sources: references 12 and 13.\n\n"
+                 f"IF ASKED WITHOUT THE NEURAL NETWORK\nCounting only first-time pairs finds {p0(big['first_time']['mean'])} with the same number of false alarms, so the model matters.")
+    p.shape("ROUNDED_RECTANGLE", L, 1.25, 5.75, 2.1, MIST, None, name="Two attacks")
+    p.text(0.7, 1.33, 2.6, 0.3, "One intruder: a path", 16, NAVY, True); p.text(3.65, 1.33, 2.5, 0.3, "A swarm: no path", 16, NAVY, True)
+    dot = lambda x, y, c: p.shape("OVAL", x - 0.1, y - 0.1, 0.2, 0.2, WHITE, c, 2, name="Computer")
+    P1 = [(0.85, 1.9), (1.35, 2.65), (1.85, 1.9), (2.35, 2.65), (2.85, 1.9)]; d1 = [dot(x, y, NAVY) for x, y in P1]
+    for (x, y), (u, v) in zip(P1, P1[1:]):
+        k = 0.13 / ((u - x) ** 2 + (v - y) ** 2) ** 0.5; p.line([(x + (u - x) * k, y + (v - y) * k), (u - (u - x) * k, v - (v - y) * k)], NAVY, 2)
+    for x, y in [(3.75 + 0.85 * a, 1.85 + 0.42 * b) for a in range(3) for b in range(3)]:
+        dot(x, y, VIOLET); dot(x + 0.5, y, VIOLET); p.line([(x + 0.12, y), (x + 0.38, y)], VIOLET, 2)
+    p.text(0.7, 2.96, 5.4, 0.3, "In July 2026 such agents broke into Hugging Face [12, 13].", 14, MUTED)
+    p.text(L, 3.5, 5.75, 0.32, "The second rule: swarm watch", 16, PURPLE, True)
+    for k, t in enumerate(("Join the three p-values of a login into one. Is it odd?", "Count the odd logins of the last 30 minutes.", "Alarm if no similar hour of the last week had so many.")):
+        p.badge(L, 3.89 + 0.44 * k, k + 1, 0.34); p.text(0.98, 3.89 + 0.44 * k, 5.3, 0.34, t, 16, anchor="m")
+    t = [[("False alarms: ", dict(bold=True, color=PURPLE)), (f"{q['alarm_hours_per_day']:.2f} a day measured, our limit is {sw['bound']:.2f}.", {})]]
+    if sch:
+        t.append([("One intruder: ", dict(bold=True, color=PURPLE)), (f"both rules together find {pct(sch['either']['mean'])} of planted attacks, the path rule alone {pct(sch['path20']['mean'])}.", {})])
+    p.text(L, 5.24, 5.75, 0.85, t, 16)
+    cats = [("1 or 2", few)] + [(str(n), cell(n)) for n in (4, 8, 12, 24)]
+    chart(p, 6.65, 1.25, 6.18, 4.75, "col", [c for c, _ in cats], [("Path rule", [r["path20"]["mean"] for _, r in cats]), ("Swarm watch", [r["trail"]["mean"] for _, r in cats])], "Attacks found: the same 24 logins, split among more agents", maxv=1.15, colors=("A9B4CC", VIOLET), gap=45, axis="number of agents")
+    wk = sw["by_week"]
+    why(p, f"these swarms are simulated. Agents that copy normal logins are missed, and the share falls from {pct(wk[0]['rate']['mean'])} in the first test week to {pct(wk[-1]['rate']['mean'])} in the last.", "To be fair")
+
+    c = sw["cost"]
+    s, p = slide(f"Stopping a swarm: acting at once prevents {pct(pv('lock+check', 0))} of its logins",
+                 "Finding a swarm is not enough, because it is fast. The console therefore offers three measures: lock the accounts, ask for a second factor on unusual logins, or disconnect the machines. "
+                 f"On the right you see what this would prevent. If we act at once, locking alone prevents only {p0(pv('lock', 0))}, because the next agents come with other stolen accounts. The second factor prevents {pct(pv('check', 0))}, and both together {pct(pv('lock+check', 0))}. After 15 minutes it is only {pct(pv('lock+check', 900))}. So every minute counts. "
+                 "On the left is the same thing in our console, for a practice swarm.",
+                 "Does your system really block the attacker?",
+                 "In the experiment and in a practice attack we work out which logins would have been refused. In a real network TRAIL changes nothing by itself. It prepares a PowerShell script, and an administrator reads it and decides. "
+                 "These shares are for swarms of 12 or 24 agents that were caught. A swarm that is not caught is not stopped.")
+    picture(p, "swarm-stopped", L, 1.25, 6.9, 4.85, "A practice swarm, stopped in the console", "Green: refused, or never tried because the agent was locked out.")
+    T = [(0, "at once"), (60, "1 minute"), (300, "5 minutes"), (900, "15 minutes")]
+    chart(p, 7.6, 1.25, 5.23, 3.5, "col", [b for _, b in T], [(n, [pv(m, a) for a, _ in T]) for n, m in (("Lock", "lock"), ("Second factor", "check"), ("Both", "lock+check"))], "Logins of a caught swarm that are prevented", maxv=0.72, colors=("A9B4CC", SKY, VIOLET), gap=35, axis="time until somebody acts")
+    b = p.shape("ROUNDED_RECTANGLE", 7.6, 4.88, 5.23, 1.14, MIST, RULE, name="Price")
+    write(b.text_frame, [[("Price for other users in the next hour (typical)", dict(bold=True, color=PURPLE))], f"Second factor: {c['checked']['median']:.0f} ordinary login is asked.", f"Lock: {c['locked']['median']:.0f} fail. Disconnect: {c['isolated']['median']:.0f} fail."], 16, anchor="m", inset=0.15)
+    why(p, "TRAIL never changes a real network by itself. It lists what to switch off and writes a script that an administrator reads first.", "What to notice")
+else:
+    PENDING.append("agent swarms")
+
 # ------------------------------------------------------------------ status
 paper = os.path.exists(os.path.join(ROOT, "paper", "main.pdf")); shots = all(shot(n) for n in ("live", "case", "inject", "results", "how"))
 waiting = [n for n, ok in (("LANL", ev and hd and bd), ("CIC", nf["cicids2018"]), ("UNSW", nf["unsw"]), ("planted attacks", cm and ch)) if not ok]
@@ -554,19 +607,20 @@ DONE, PART, OPEN = ("Done", "1D7A4A"), ("Part done", AMBER), ("In progress", AMB
 stat = lambda *x: DONE if all(x) else PART if any(x) else OPEN
 u, c = nf["unsw"] and xg["unsw"], nf["cicids2018"] and xg["cicids2018"]
 rows = [["System design (7 diagrams)", DONE, "Every diagram comes with the reason it is needed"],
-        ["Model and evidence (modules 1 to 6)", DONE, "25 automatic tests pass, including the alarm bound"],
+        ["Model and evidence (modules 1 to 6)", DONE, "34 automatic tests pass, including the alarm bound"],
         ["Data preparation", DONE, "LANL full log and two NetFlow sets read and converted"],
-        ["TRAIL Console (module 7)", DONE if shots else OPEN, "Live demo on this laptop" if shots else "Server and screen written; final check pending"],
+        ["TRAIL Console (module 7)", DONE if shots else OPEN, "Live demo on this laptop; 24 more automatic tests pass" if shots else "Server and screen written; final check pending"],
         ["LANL experiments", stat(ev, hd, bd), "Full login stream, final test on days 8 to 29"],
         ["Unseen attack experiments", stat(u, c), "UNSW and CIC finished, against other methods" if u and c else "UNSW finished; CIC still to come" if u else "CIC finished; UNSW still to come" if c else "UNSW and CIC still to come"],
         ["Path reconstruction experiments", stat(ch, cm), "Six planted attack strategies"],
+        ["Agent swarm experiments", DONE if sw else OPEN, f"{sw['swarms']} simulated swarms in real LANL traffic" if sw else "Runs are not finished"],
         ["Research paper (IEEE format)", ("Prepared", AMBER if waiting else "1D7A4A") if paper else ("Draft", AMBER), "Not yet submitted; last results to be added" if waiting else "Manuscript prepared, not yet submitted"]]
 nd = sum(r[1][1] == "1D7A4A" for r in rows)
 s, p = slide(f"Work status: {nd} of {len(rows)} work items are complete",
              "This table is honest about where we are. Green means the output exists and has been checked. Orange means it is still running or only partly finished. "
              "The design, the code and the tests are complete. " + ("All planned experiments for this review have results." if not waiting else f"Results still to come: {', '.join(waiting)}. We fill in numbers only when the runs finish.") + " The manuscript is prepared in IEEE format but not yet submitted.",
              "What is the biggest remaining risk?", "Repeating the large experiments with different random seeds takes time, and we need it to be sure that the results are stable. That is the first item in our plan.")
-table(p, L, 1.3, FULL, ["Work item", "Status", "Detail"], rows, [1.55, 0.55, 2.2], 18, 0.58, head_h=0.5)
+table(p, L, 1.3, FULL, ["Work item", "Status", "Detail"], rows, [1.55, 0.55, 2.2], 18, 0.52, head_h=0.48)
 p.text(L, 6.6, FULL, 0.3, "No specific suggestions were recorded at the previous review. Points raised today will go into the logbook.", 14, MUTED)
 
 # ------------------------------------------------------------------ 22. plan
@@ -589,7 +643,7 @@ p.text(L, 6.55, FULL, 0.3, "Conference deadlines checked on 1 January 2027. The 
 # ------------------------------------------------------------------ 23. publication
 s, p = slide("Publication status: manuscript prepared, not yet submitted",
              "Our manuscript is prepared in the IEEE conference format. We want to be clear that it is not submitted yet and nothing is accepted. We will submit it only after our guide approves it. "
-             "The target is IEEE CSR 2027, the International Conference on Cyber Security and Resilience. The deadline is 9 March 2027 and the limit is 6 pages.",
+             "The target is IEEE CSR 2027, the International Conference on Cyber Security and Resilience. The deadline is 9 March 2027 and the limit is 6 pages. The paper now has two parts: the path of one intruder, and swarms of AI agents.",
              "Why have you not submitted it yet?", "We want the full results to be final and our guide to approve the paper first. The deadline is 9 March, so there is time to do this properly.")
 for k, (h, t, st) in enumerate((("Write in IEEE format", "Manuscript prepared" if paper else "PENDING: PDF", 1 if paper else 2), ("Guide approval", "Next step", 2), ("Submit", "Not submitted", 0), ("Review decision", "Not started", 0))):
     x = L + k * 3.13; f, l = ((WHITE, RULE), (LILAC, PURPLE), (SAND, AMBER))[st]
@@ -599,31 +653,32 @@ for k, (h, t, st) in enumerate((("Write in IEEE format", "Manuscript prepared" i
 if not paper:
     PENDING.append("paper PDF in paper/")
 table(p, L, 3.05, FULL, ["", "Target", "Backup"], [["Conference", "IEEE CSR 2027: Int. Conf. on Cyber Security and Resilience", "IEEE LCN 2027: Conf. on Local Computer Networks"], ["Deadline", "9 March 2027", "2 May 2027"], ["Length", "6 pages", "to be adapted to the LCN rules"]], [0.5, 1.5, 1.4], 18, 0.56, head_h=0.48)
-p.text(L, 5.55, FULL, 0.36, "What the paper claims", 18, PURPLE, True)
-p.text(L, 5.95, FULL, 0.85, "To the best of our knowledge, the new part is moving e-values along a temporal login graph between computers and accounts, with the alarm line set from an alert budget. All earlier ideas are credited."
-       + (f" Results still to be added: {', '.join(waiting)}." if waiting else ""), 18)
+p.text(L, 5.42, FULL, 0.36, "TRAIL: Detecting Multi-Stage Lateral Movement and Agent Swarms with Temporal Graph Networks", 18, NAVY, True)
+p.text(L, 5.84, FULL, 1.1, [[("What is new, to the best of our knowledge: ", dict(bold=True, color=PURPLE)), ("(1) e-values that move between computers and accounts along a login graph, with the alarm line set from an alert budget; "
+       "(2) swarm detection tested on real logins, with the share that a response prevents. All earlier ideas are credited.", {})]] + ([f"Results still to be added: {', '.join(waiting)}."] if waiting else []), 18)
 
 # ------------------------------------------------------------------ 24. conclusion
-shown = ["25 automatic tests pass; in simulation the alarm bound holds on four kinds of network."]
+shown = ["34 automatic tests pass." + (f" Asked for {short(r20['requested'])} alarms a day, measured {short(r20['alarms_per_day'])}." if r20 else "")]
 if tk:
     shown.append("Unseen attacks: " + ("best AP of the methods without labels" if not lost else "AP") + ", " + ", ".join(f"{num(r['ap'], '{:.2f}')} on {n}" for n, r in tk) + ".")
 if t10:
     shown.append(f"LANL: 10 checks a day uncover {pct(t10['covered'])} of attack logins" + ("." if t10["covered"] >= b10["covered"] else f"; {b10['method']}: {pct(b10['covered'])}."))
-if r20:
-    shown.append(f"Asked for {short(r20['requested'])} alarms a day, measured {short(r20['alarms_per_day'])}.")
 if TR:
     shown.append(f"Planted attacks: {pct(TR['hops_recovered'])} of steps rebuilt" + ("." if TR["hops_recovered"] >= bh["hops_recovered"] else f"; {bh['method']}: {pct(bh['hops_recovered'])}."))
-limits = ["It can miss attacks. It only limits false alarms." + (f" On the real LANL attack, cases hold only {pct(r20['red_covered'])} of the attack logins." if r20 and (r20.get("red_covered") or 0) < 0.5 and r20.get("red_covered") is not None else ""), "The alarm limit is an average and rests on an assumption, so we measure the real rate.",
-          f"With attack labels, XGBoost ranks better on {' and '.join(xbeat)}." if xbeat else "An intruder who copies normal habits is very hard to see."]
+if sw:
+    shown.append(f"Swarms of 12 or 24 simulated agents: {p0(big['trail']['mean'])} found. The path rule alone: {p0(big['path20']['mean'])}.")
+    shown.append(f"Acting at once prevents {p0(pv('lock+check', 0))} of a caught swarm's logins.")
+limits = ["It can miss attacks. It only limits false alarms." + (f" On the real LANL attack, cases hold only {pct(r20['red_covered'])} of the attack logins." if r20 and (r20.get("red_covered") or 0) < 0.5 and r20.get("red_covered") is not None else ""), "The alarm limit is an average, so we measure the real rate.",
+          f"With attack labels, XGBoost ranks better on {' and '.join(xbeat)}." if xbeat else "An intruder who copies normal habits is very hard to see."] + (["The swarms are simulated. We have no log of a real agent attack."] if sw else [])
 s, p = slide("Conclusion: weak clues, joined in time, become one clear case",
-             "To conclude, we built a complete system that reads real logins, learns what is normal without attack labels, and joins weak clues into a path. The analyst decides the number of alarms. We also told you its limits: the alarm limit is an average and rests on an assumption, and it does not promise to find every attack. "
+             "To conclude, we built a complete system that reads real logins, learns what is normal without attack labels, and joins weak clues into a path. A second rule sees swarms, which leave no path. The analyst decides the number of alarms. We also told you its limits: the alarm limit is an average and rests on an assumption, and it does not promise to find every attack. "
              "Next we will make the results firm and submit the paper after approval. Thank you. We are happy to take questions and show the demo.",
              "If you had to name one weakness, what would it be?", "An intruder who uses only the machines and accounts they normally use is very hard to see, because every step looks usual. Our mimic strategy is designed to test exactly this.")
-for k, (h, c, items) in enumerate((("What we built", PURPLE, ["A temporal graph model with memory for computers and accounts.", "Evidence that follows the intruder, with an alarm line set by the analyst.", "A working console that shows the path and the reasons."]),
+for k, (h, c, items) in enumerate((("What we built", PURPLE, ["A temporal graph model with memory for computers and accounts.", "Evidence that follows one intruder, with an alarm line set by the analyst.", "A second rule for swarms of AI agents, which leave no path.", "A working console that gives reasons and helps to stop the attack."]),
                                    ("What we have shown", BLUE, shown), ("What it does not promise", AMBER, limits))):
     x = L + k * 4.18
     p.box(x, 1.35, 3.97, 4.5, None, None, MIST, RULE); p.text(x + 0.22, 1.5, 3.6, 0.42, h, 20, c, True)
-    p.text(x + 0.22, 2.05, 3.55, 3.7, items, 18 if len(items) < 4 and not (items is shown and waiting) else 16, gap=10)
+    p.text(x + 0.22, 2.05, 3.55, 3.7, items, 18 if len(items) < 4 and not (items is shown and waiting) else 16, gap=8)
 if waiting:
     pending(p, L + 4.18 + 0.22, 4.72, 3.53, 0.98, "results: " + ", ".join(waiting))
 b = p.shape("ROUNDED_RECTANGLE", L, 6.05, FULL, 0.82, NAVY, None, name="Closing")
@@ -631,7 +686,7 @@ write(b.text_frame, "One login is a dot. TRAIL draws the line between the dots a
 
 # ------------------------------------------------------------------ 25. references
 s, p = slide("Backup: references",
-             "These are the main works we build on. Number 11 is the base paper from our literature review. Numbers 1 and 2 are the closest models. Numbers 5 and 6 are the closest mathematics. Number 7 is the test protocol that we follow. The full list is in the paper. We do not need to read this slide aloud.",
+             "These are the main works we build on. Number 11 is the base paper from our literature review. Numbers 1 and 2 are the closest models. Numbers 5 and 6 are the closest mathematics. Number 7 is the test protocol that we follow. Numbers 12 and 13 describe the attack by AI agents in July 2026, and number 14 is the closest idea to our swarm watch. The full list is in the paper. We do not need to read this slide aloud.",
              "What is your base paper, and which paper is closest?", "Our base paper is number 11, Duan and others, 2024: attack detection on a continuous-time graph with memory. It learns from labelled attacks on network flows. We learn only normal behaviour, work on logins, and rebuild the path. For lateral movement the closest model is Jbeil, reference 2. For the mathematics it is Rovatsos and others, reference 5, who follow a moving anomaly along network edges. We move evidence along real logins between computers and accounts, using scores from a learned model.")
 refs = ["E. Rossi et al., \u201cTemporal graph networks for deep learning on dynamic graphs,\u201d arXiv:2006.10637, 2020.",
         "J. Khoury et al., \u201cJbeil: Temporal graph-based inductive learning to infer lateral movement in evolving enterprise networks,\u201d in Proc. IEEE Symp. Security and Privacy, 2024, pp. 3644\u20133660.",
@@ -643,8 +698,11 @@ refs = ["E. Rossi et al., \u201cTemporal graph networks for deep learning on dyn
         "V. Vovk and R. Wang, \u201cE-values: Calibration, combination and applications,\u201d Annals of Statistics, vol. 49, no. 3, pp. 1736\u20131754, 2021.",
         "V. Bou\u010dek and M. Hus\u00e1k, \u201cReplication: Network-based lateral movement detection methods using machine learning,\u201d in Proc. 21st Int. Conf. Network and Service Management, 2025.",
         "A. D. Kent, \u201cComprehensive, multi-source cyber-security events data set,\u201d Los Alamos National Laboratory, 2015, doi: 10.17021/1179829.",
-        "G. Duan, H. Lv, H. Wang, G. Feng, and X. Li, \u201cPractical cyber attack detection with continuous temporal graph in dynamic network system,\u201d IEEE Trans. Information Forensics and Security, vol. 19, pp. 4851\u20134864, 2024."]
-p.text(L, 1.3, FULL, 5.6, [[(f"[{k + 1}]  ", dict(bold=True, color=PURPLE)), (t, {})] for k, t in enumerate(refs)], 14, gap=7)
+        "G. Duan, H. Lv, H. Wang, G. Feng, and X. Li, \u201cPractical cyber attack detection with continuous temporal graph in dynamic network system,\u201d IEEE Trans. Information Forensics and Security, vol. 19, pp. 4851\u20134864, 2024.",
+        "Hugging Face, \u201cAnatomy of a frontier lab agent intrusion: A technical timeline of the July 2026 incident,\u201d 2026.",
+        "R. Greenblatt, A. Cotra, and H. Wijk, \u201cBrief independent investigation of agents\u2019 behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident,\u201d METR, 2026.",
+        "M. Javed and V. Paxson, \u201cDetecting stealthy, distributed SSH brute-forcing,\u201d in Proc. ACM CCS, 2013, pp. 85\u201396."]
+p.text(L, 1.2, FULL, 5.75, [[(f"[{k + 1}]  ", dict(bold=True, color=PURPLE)), (t, {})] for k, t in enumerate(refs)], 14, gap=3)
 
 BACKUP.append(s)
 

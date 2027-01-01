@@ -62,7 +62,7 @@ export class HostGraph {
   }
   theme() {
     const css = getComputedStyle(document.documentElement), v = (k) => css.getPropertyValue(k).trim();
-    this.c = { bg: v("--panel"), ink: v("--ink"), ink2: v("--ink2"), quiet: v("--quiet"), edge: v("--edge"), accent: v("--accent"), alarm: v("--alarm"), onAlarm: v("--on-alarm") };
+    this.c = { bg: v("--panel"), ink: v("--ink"), ink2: v("--ink2"), quiet: v("--quiet"), edge: v("--edge"), accent: v("--accent"), alarm: v("--alarm"), onAlarm: v("--on-alarm"), good: v("--good") };
     this.wake();
   }
   setPlaying(on) { this.playing = on; this.wake(400); }
@@ -175,8 +175,8 @@ export class HostGraph {
       }
       if (!depth.has(st.dst)) { depth.set(st.dst, depth.get(st.src) + 1); ids.push(st.dst); }
       const k = JSON.stringify([st.src, st.dst]);
-      if (!links.has(k)) links.set(k, { a: st.src, b: st.dst, first: n, nums: [], truth: false });
-      const l = links.get(k); l.nums.push(st.i + 1); l.truth ||= st.truth === true;
+      if (!links.has(k)) links.set(k, { a: st.src, b: st.dst, first: n, nums: [], truth: false, refused: true });
+      const l = links.get(k); l.nums.push(st.i + 1); l.truth ||= st.truth === true; l.refused &&= st.refused === true;
       if (st.truth === true) { truth.add(st.src); truth.add(st.dst); }
     });
     const cols = [];
@@ -350,7 +350,7 @@ export class HostGraph {
       const a = at.get(l.a), b = at.get(l.b), k = shown(l.first), hot = l.nums.includes(this.hotStep + 1);
       if (!k) continue;
       g.globalAlpha = f.leaving ? mix : 1;
-      g.strokeStyle = g.fillStyle = main; g.lineWidth = (hot ? 5 : 3) * R;
+      g.strokeStyle = g.fillStyle = l.refused ? c.good : main; g.lineWidth = (hot ? 5 : 3) * R; if (l.refused) g.setLineDash([7, 6]);
       let m;
       if (l.a === l.b) {
         g.beginPath(); g.arc(a.x, a.y - rad - 9 * R, 10 * R, 0, 7 * k); g.stroke();
@@ -363,19 +363,20 @@ export class HostGraph {
         const q1 = { x: a.x + (q.x - a.x) * k, y: a.y + (q.y - a.y) * k }, q2 = { x: q.x + (b.x - q.x) * k, y: q.y + (b.y - q.y) * k };
         const e = { x: q1.x + (q2.x - q1.x) * k, y: q1.y + (q2.y - q1.y) * k };
         g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo(q1.x, q1.y, e.x, e.y); g.stroke();
-        if (k === 1) this.arrow(a, b, q, rad + 3 * R, 13 * R);
+        g.setLineDash([]); if (k === 1) this.arrow(a, b, q, rad + 3 * R, 13 * R);
         // In a fan, numbers sit nearer the far end, where the lines have spread out.
         const t = fan.get(l.a) > 2 ? 0.62 : 0.5, v = 1 - t;
         m = { x: v * v * a.x + 2 * v * t * q.x + t * t * b.x, y: v * v * a.y + 2 * v * t * q.y + t * t * b.y };
       }
-      marks.push({ l, m, k, hot });
+      g.setLineDash([]); marks.push({ l, m, k, hot });
     }
     g.globalAlpha = f.leaving ? mix : 1;
     const ys = [...at.values()].map((p) => p.y), mean = (Math.min(...ys) + Math.max(...ys)) / 2;
     f.ids.forEach((id, i) => {
       const { x, y } = at.get(id), first = f.links.find((l) => l.a === id || l.b === id), k = first && first.a === id ? 1 : shown(first ? first.first : 0), hot = this.hot?.id === id;
       g.beginPath(); g.arc(x, y, rad + 3 * R, 0, 7); g.fillStyle = c.bg; g.fill();
-      g.beginPath(); g.arc(x, y, rad, 0, 7); g.fillStyle = k > 0.5 ? main : c.quiet; g.fill();
+      const safe = f.links.every((l) => (l.a !== id && l.b !== id) || (l.b === id && l.refused));      // only refused logins led here
+      g.beginPath(); g.arc(x, y, rad, 0, 7); g.fillStyle = k > 0.5 && !safe ? main : c.quiet; g.fill();
       if (i === 0) { g.beginPath(); g.arc(x, y, rad * 0.45, 0, 7); g.fillStyle = c.bg; g.fill(); }
       if (hot) { g.strokeStyle = c.ink; g.lineWidth = 2.5 * R; g.beginPath(); g.arc(x, y, rad + 4 * R, 0, 7); g.stroke(); }
       if (this.truth && f.truth.has(id)) { g.strokeStyle = c.ink; g.lineWidth = 2 * R; this.diamond(x, y, rad + 11 * R); g.stroke(); }
@@ -395,7 +396,7 @@ export class HostGraph {
       g.font = `700 ${px}px system-ui, "Segoe UI", sans-serif`;
       const w = Math.max(g.measureText(str).width + 14 * R, 25 * R), hh = 25 * R;
       g.beginPath(); g.roundRect(m.x - w / 2 - 2, m.y - hh / 2 - 2, w + 4, hh + 4, hh); g.fillStyle = hot ? c.ink : c.bg; g.fill();
-      g.beginPath(); g.roundRect(m.x - w / 2, m.y - hh / 2, w, hh, hh); g.fillStyle = main; g.fill();
+      g.beginPath(); g.roundRect(m.x - w / 2, m.y - hh / 2, w, hh, hh); g.fillStyle = l.refused ? c.good : main; g.fill();
       g.fillStyle = closed ? c.bg : c.onAlarm; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(str, m.x, m.y + R);
       if (this.truth && l.truth) { g.fillStyle = c.ink; this.diamond(m.x, m.y - hh / 2 - 10 * R, 6 * R); g.fill(); }
       this.badges.push({ x: m.x, y: m.y, step: l.nums[0] - 1 });

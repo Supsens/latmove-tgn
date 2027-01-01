@@ -184,6 +184,214 @@
    }
   },
   {
+   "title": "Two alarm rules, two kinds of attack",
+   "note": "Share of planted attacks found on days the system had never seen, average of 2 models. Together they find the most.",
+   "columns": [
+    "Attack",
+    "Found by the trail",
+    "Found by the swarm watch",
+    "Found by either"
+   ],
+   "rows": [
+    [
+     "One intruder, 3 to 6 hops (72 attacks)",
+     "35%",
+     "36%",
+     "50%"
+    ],
+    [
+     "1 or 2 agents, 24 logins in half an hour (120)",
+     "100%",
+     "97%",
+     "100%"
+    ],
+    [
+     "12 or 24 agents, same 24 logins (120)",
+     "2%",
+     "71%",
+     "72%"
+    ]
+   ],
+   "chart": {
+    "value": 3,
+    "label": 0
+   }
+  },
+  {
+   "title": "Agent swarms: one attack split among many agents",
+   "note": "24 logins within 30 minutes, every agent with its own stolen account. Share of 30 planted swarms per row that were caught on days 8 to 29, average of 2 models. The trail needs linked logins. The swarm watch counts unusual logins that come together.",
+   "columns": [
+    "Agents",
+    "Found by the trail",
+    "Found by the swarm watch",
+    "Found by either"
+   ],
+   "rows": [
+    [
+     1,
+     "100%",
+     "95%",
+     "100%"
+    ],
+    [
+     2,
+     "100%",
+     "98%",
+     "100%"
+    ],
+    [
+     4,
+     "97%",
+     "97%",
+     "100%"
+    ],
+    [
+     8,
+     "17%",
+     "68%",
+     "77%"
+    ],
+    [
+     12,
+     "5%",
+     "72%",
+     "72%"
+    ],
+    [
+     24,
+     "0%",
+     "73%",
+     "73%"
+    ]
+   ],
+   "chart": {
+    "value": 3,
+    "label": 0
+   }
+  },
+  {
+   "title": "Agent swarms: what is easy and what is hard",
+   "note": "Same test, other kinds of swarms. On real traffic alone the swarm watch opened 0.4 cases a day and had 0.48 alarm hours a day. The theory allows 0.66 alarm hours.",
+   "columns": [
+    "Swarm",
+    "Found by the trail",
+    "Found by the swarm watch",
+    "Counting first-time pairs only"
+   ],
+   "rows": [
+    [
+     "6 agents, one login each",
+     "0%",
+     "45%",
+     "0%"
+    ],
+    [
+     "12 agents, one login each",
+     "2%",
+     "57%",
+     "7%"
+    ],
+    [
+     "48 agents, one login each",
+     "0%",
+     "87%",
+     "67%"
+    ],
+    [
+     "24 agents, within 5 minutes",
+     "0%",
+     "70%",
+     "13%"
+    ],
+    [
+     "24 agents, within 3 hours",
+     "3%",
+     "38%",
+     "3%"
+    ],
+    [
+     "24 agents, within 12 hours",
+     "0%",
+     "25%",
+     "0%"
+    ],
+    [
+     "24 agents on one machine",
+     "43%",
+     "0%",
+     "0%"
+    ],
+    [
+     "24 agents on new machines, one shared account",
+     "10%",
+     "55%",
+     "80%"
+    ],
+    [
+     "24 agents that copy normal logins",
+     "0%",
+     "0%",
+     "0%"
+    ],
+    [
+     "24 agents, one shared account",
+     "32%",
+     "100%",
+     "70%"
+    ],
+    [
+     "24 agents, an account each, same targets",
+     "0%",
+     "72%",
+     "13%"
+    ]
+   ],
+   "chart": {
+    "value": 2,
+    "label": 0
+   }
+  },
+  {
+   "title": "Stopping a swarm: every minute counts",
+   "note": "Share of a caught swarm's logins that a response prevents, for 12 or 24 agents with an account each. Locking helps only against accounts already seen. A second factor on unusual logins also stops agents that come later.",
+   "columns": [
+    "You act",
+    "Lock the listed accounts",
+    "Second factor on unusual logins",
+    "Both"
+   ],
+   "rows": [
+    [
+     "at once",
+     "15%",
+     "57%",
+     "58%"
+    ],
+    [
+     "after 1 minute",
+     "14%",
+     "53%",
+     "55%"
+    ],
+    [
+     "after 5 minutes",
+     "10%",
+     "42%",
+     "44%"
+    ],
+    [
+     "after 15 minutes",
+     "3%",
+     "17%",
+     "17%"
+    ]
+   ],
+   "chart": {
+    "value": 3,
+    "label": 0
+   }
+  },
+  {
    "title": "Attack families never seen in training: NF-UNSW-NB15-v3",
    "note": "No method here uses attack labels. Attack flows travel on routes that already carry normal traffic.",
    "columns": [

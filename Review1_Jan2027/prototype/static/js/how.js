@@ -27,6 +27,11 @@ export async function open() {
     idea(),
     h("h2", {}, "What happens to each login"),
     mods.length ? h("ol", { class: "pipe" }, mods.map((x, i) => h("li", {}, h("div", { class: "n" }, i + 1), h("h3", {}, x.name.replace(/^\d+\.\s*/, "")), h("p", {}, x.what), h("p", { class: "why" }, h("strong", {}, "Why it is needed"), x.why)))) : h("p", { class: "empty" }, "No modules found."),
+    h("h2", {}, "When there is no trail: the swarm watch"),
+    h("p", { class: "note" }, "A swarm of AI agents can split one attack. Each agent logs in once or twice with its own stolen account, so no trail forms. In July 2026, test agents of OpenAI got into Hugging Face and shared stolen keys on a message board of their own. The swarm watch looks at the whole network instead."),
+    h("ol", { class: "pipe" }, [["Count", "Counts unusual logins that come within 30 minutes, if all their machines and accounts are different. A second counter looks for one account that appears on many machines.", "Single logins of a swarm look almost normal. Many at the same time do not."],
+      ["Compare with the record", "Takes the 72 hours of the last week with about the same traffic. An alarm needs a new record. Drills and attacks that you confirm are left out, so one attack does not hide the next.", "Nights are compared with nights. Without an attack, chance gives at most about 0.66 false alarms a day, for any number of agents."],
+      ["Stop", "Shows which accounts to lock, asks for a second factor on unusual logins, and says what this costs normal users.", "A swarm is fast. Agents that nobody has seen yet must be stopped too."]].map(([t, x, y], i) => h("li", {}, h("div", { class: "n" }, i + 1), h("h3", {}, t), h("p", {}, x), h("p", { class: "why" }, h("strong", {}, "Why it is needed"), y)))),
     h("h2", {}, "The model in use"),
     h("dl", { class: "model" }, fact("Model", m.name), fact("Learned numbers (parameters)", typeof m.parameters === "number" ? num(m.parameters) : m.parameters), fact("Runs on", m.device), fact("Trained on", m.trained_on))));
 }

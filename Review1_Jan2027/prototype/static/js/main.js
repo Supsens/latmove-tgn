@@ -64,7 +64,7 @@ stream({
     side(); emit(changed ? "network" : "state", s);
     if (first) { first = false; if (!s.network) start(); }
   },
-  tick(t) { const s = store.s; if (!s) return; Object.assign(s, { clock: t.clock, t1: t.t1, processed: t.processed, total: t.total, events_per_second: t.events_per_second, counts: t.counts, review: t.review }); emit("tick", t); },
+  tick(t) { const s = store.s; if (!s) return; Object.assign(s, { clock: t.clock, t1: t.t1, processed: t.processed, total: t.total, events_per_second: t.events_per_second, counts: t.counts, review: t.review, swarm: t.swarm, injected: t.injected }); emit("tick", t); },
   case(c) { store.cases.set(c.id, c); emit("case", c); },
   job(j) { if (store.s) store.s.job = j; emit("job", j); },
   alert(c) { toast(`New case: ${c.title}`, true); },

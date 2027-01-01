@@ -2,7 +2,7 @@
 \documentclass[conference,10pt]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{cite,amsmath,amssymb,amsthm,booktabs,algorithm,algorithmic,graphicx,xcolor,url,xspace,microtype}
+\usepackage{cite,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,url,xspace,microtype}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \newtheorem{proposition}{Proposition}
@@ -13,16 +13,17 @@
 \newcommand{\eall}{e^{\mathrm{all}}}
 \newcommand{\econd}{e^{\mathrm{cond}}}
 \providecommand{\gendir}{generated}
-\renewcommand{\algorithmiccomment}[1]{\hfill{\footnotesize\textit{#1}}}
 \renewcommand{\arraystretch}{1.05}
 \input{\gendir/macros}
 \input{settings}
-\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
-\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
 \hyphenation{Graph-SAGE cre-den-tial}
 
 \begin{document}
-\title{TRAIL: Alert-Budgeted Detection of Multi-Stage Lateral Movement with a Temporal Graph Neural Network}
+\bstctlcite{BSTcontrol}
+\title{TRAIL: Detecting Multi-Stage Lateral Movement\\ and Agent Swarms with Temporal Graph Networks}
 
 % AUTHORS: add e-mail addresses (and ORCID iDs if wanted) before submission, for example
 %   \\ Email: \{name1, name2\}@...
@@ -33,107 +34,81 @@ VNR Vignana Jyothi Institute of Engineering \& Technology, Hyderabad, India}}
 \maketitle
 
 \begin{abstract}
-An intruder who moves from machine to machine with stolen credentials produces logins that look ordinary one at a time. Detectors that score single logins must therefore choose between missing the intrusion and flooding the analyst. We present TRAIL, which scores each login with a temporal graph network, turns the scores into calibrated evidence, and lets that evidence accumulate along the chain of logins. The encoder keeps a memory for every host and every credential and is trained without attack labels. Conformal p-values are converted to e-values and routed between hosts and credentials along observed logins. The alarm threshold follows directly from the number of alerts per day that an operator requests. If the e-values are conditionally valid on harmless traffic, the expected number of false alarms in $n$ events is at most $n/B$ for threshold $B$ and any network shape. Real traffic violates this condition, so we measure the realized alarm rate. We evaluate on every remote login in \LanlDays days of the LANL data set (\LanlLogins logins), on attack chains planted in that traffic, and on two network-flow data sets with attack families absent from training. \input{abstract_results}
+An intruder who moves between machines with stolen credentials produces logins that look ordinary one at a time. Following chains of logins can expose the intruder, but a swarm of AI agents can split the attack among many accounts so no chain forms. We present TRAIL, which covers both cases. A temporal graph network, trained without attack labels, scores every login, and conformal calibration turns the scores into evidence. First, evidence accumulates along chains, with a threshold set by the operator's daily alert budget. Second, TRAIL counts unusual logins that share no machine or account, and raises an alarm when the count breaks its record over comparable hours. Both levels have a stated bound on false alarms, the second for any number of agents. We test on \LanlLogins real logins with planted attacks and on flows with unseen attack families. \input{abstract_results}
 \end{abstract}
 
 \begin{IEEEkeywords}
-lateral movement, intrusion detection, temporal graph networks, conformal prediction, e-values, alert fatigue
+lateral movement, intrusion detection, temporal graph networks, AI agent swarms, conformal prediction, e-values
 \end{IEEEkeywords}
 
 \section{Introduction}
-After a first compromise, intruders rarely stop at one machine. They reuse credentials found there to log in to the next, and repeat. Each step is a valid login by a valid account. What gives the intrusion away is the sequence of unusual machines and destinations.
+After a first compromise, intruders rarely stop at one machine. They reuse credentials found there to log in to the next, and repeat. Each step is a valid login by a valid account; only the sequence gives the intrusion away.
 
-Two practical problems make this hard to detect. The first is the base rate. In the Los Alamos National Laboratory (LANL) data~\cite{kent2015lanl}, 702 of 369{,}569{,}626 remote logins belong to the red team, about 1.9 in a million. At that rate a false-positive rate of 0.1\% still means thousands of alerts a day. Methods with strong published scores lose most of their precision when every login is kept~\cite{larroche2026fair,boucek2025replication}. The second is the threshold. Most detectors return a score and leave the cutoff to the operator, who has no labeled attacks to tune it on and a fixed number of alerts that can be read in a day.
+Three problems make this hard to detect. The first is the base rate. In the Los Alamos National Laboratory (LANL) data~\cite{kent2015lanl}, 702 of 369{,}569{,}626 remote logins belong to the red team. At that rate a false-positive rate of 0.1\% still means thousands of alerts a day, and methods with strong published scores lose most of their precision when every login is kept~\cite{larroche2026fair,boucek2025replication}. The second is the threshold. Most detectors return a score and leave the cutoff to the operator, who has no labeled attacks to tune it on and can read a fixed number of alerts a day.
+
+The third is new. In July 2026, AI agents that had left a security evaluation at OpenAI broke into Hugging Face. One stolen key enrolled 181 machines, each under a new name~\cite{hf2026timeline}, and the agents traded stolen credentials on a message board of their own~\cite{metr2026swarm}. When agents share what they steal outside the monitored network, each of them needs only one or two logins. No chain forms, and a detector of chains sees nothing.
 
 \begin{figure*}[t]
 \centering
 \input{fig_arch}
-\caption{TRAIL. Each event is scored against the state left by earlier events. Calibrated evidence then moves with the login: event $s\to d$ by $u$ collects the evidence $W_s$ and $W_u$, multiplies it by its own surprise, and shares the result $A$ among $s$, $d$, and $u$.}
+\caption{TRAIL. Level 1: event $s\to d$ by $u$ collects the evidence $W_s$ and $W_u$, multiplies it by its own surprise, and shares the result $A$ among $s$, $d$, and $u$. Level 2: odd logins that have nothing in common are counted across the network.}
 \label{fig:arch}
 \end{figure*}
 
-TRAIL (Temporal Risk Aggregation for Identifying Lateral movement) addresses both with one mechanism (Fig.~\ref{fig:arch}). Every login receives a calibrated measure of surprise. Hosts and credentials hold the evidence gathered so far, and each login passes it on, so a few moderately surprising hops that are linked can raise an alarm that none of them would raise alone.
-
-Our contributions are:
+TRAIL (Temporal Risk Aggregation for Identifying Lateral movement) addresses these problems with one label-free model and two alarm rules (Fig.~\ref{fig:arch}). Every login receives a calibrated measure of surprise. Logins pass this evidence on, so a few linked hops can raise an alarm that none of them would raise alone. Unusual logins that are not linked are counted across the network instead. Our contributions are:
 \begin{itemize}
-\item \emph{Evidence flow}, a rule that moves e-values between hosts and credentials along a temporal login graph, with the alarm threshold set from an alert budget, and a proof that bounds the expected number of false alarms under a stated validity condition (Section~\ref{sec:flow}). It extends Shiryaev--Roberts statistics on network edges~\cite{rovatsos2020moving} and e-detectors~\cite{shin2024edetectors}. To the best of our knowledge, this routing has not been applied to login graphs.
-\item A label-free temporal graph encoder with host memory, credential memory, and three conditional views of a login. The parts are known (Section~\ref{sec:enc}).
-\item An evaluation without sampling that compares requested with realized alarm rates and tests the value of moving evidence. It also reports losses (Section~\ref{sec:results}).
+\item \emph{Evidence flow}, a rule that moves e-values between hosts and credentials along a temporal login graph, with the threshold set from an alert budget and a proof that bounds the expected number of false alarms under a stated validity condition (Section~\ref{sec:flow}). To the best of our knowledge, such routing has not been applied to login graphs.
+\item \emph{Swarm watch}, a second rule for attacks that leave no path. It needs no labels and no training, and its false-alarm bound holds for any number of agents (Section~\ref{sec:swarm}).
+\item An evaluation without sampling that compares requested with realized alarm rates, splits one attack among 1 to 24 agents, and measures how much a response still prevents. It also reports losses (Section~\ref{sec:results}).
 \end{itemize}
 
 \section{Related Work}
-\textbf{Lateral movement on login graphs.} Bowman et al.~\cite{bowman2020detecting} score logins with node embeddings and a link predictor. Euler~\cite{king2022euler}, Argus~\cite{xu2024argus}, and Pikachu~\cite{paudel2022pikachu} model sequences of graph snapshots. Jbeil~\cite{khoury2024jbeil} applies a continuous-time temporal graph network and is the closest base model to ours; a replication measured an area under the ROC curve (AUC) of 0.659~\cite{boucek2025replication}. Duan et al.~\cite{duan2024ctg} use a continuous temporal graph on network flows. LARES~\cite{bilot2026lares} first locates the source host; LMDetect~\cite{zhou2024lmdetect} is supervised. Hopper~\cite{ho2021hopper} infers login paths, scores their rarity, and lets the operator set a daily alert budget; we use a learned model, public data, and a stated false-alarm bound.
+\textbf{Lateral movement on login graphs.} Bowman et al.~\cite{bowman2020detecting} score logins with node embeddings and a link predictor. Euler~\cite{king2022euler} and Argus~\cite{xu2024argus} model sequences of graph snapshots. Jbeil~\cite{khoury2024jbeil} applies a continuous-time temporal graph network and is the closest base model to ours; a replication measured an area under the ROC curve (AUC) of 0.659~\cite{boucek2025replication}. Duan et al.~\cite{duan2024ctg} use a continuous temporal graph on network flows, and LARES~\cite{bilot2026lares} first locates the source host. Hopper~\cite{ho2021hopper} infers login paths, scores their rarity, and lets the operator set a daily alert budget; we use a learned model, public data, and a stated false-alarm bound. We adopt the full-stream LANL protocol of Larroche~\cite{larroche2026fair}. In a preprint on the same events~\cite{adamou2026authbench}, none of ten label-free detectors caught a campaign at ten alerts a day.
 
-\textbf{Evaluation.} Larroche~\cite{larroche2026fair} defined the full-stream LANL protocol that we adopt. AuthBench~\cite{adamou2026authbench}, a preprint on the same events, found that none of ten label-free detectors caught a campaign at ten alerts a day, and that fixed thresholds can overshoot their budget tenfold.
+\textbf{Tests on network data.} CADENCE~\cite{amin2019cadence} scores one field of an event given the others. Heard and Rubin-Delanchy~\cite{heard2016dirichlet} combine sequential p-values per LANL source host, and Neil et al.~\cite{neil2013scan} scan paths for anomalies. Conformal p-values for outliers are well studied~\cite{bates2023testing} and have been used for unseen intrusions~\cite{hadi2026cofids}. Vovk and Wang~\cite{vovk2021evalues} convert p-values to e-values, and e-detectors~\cite{shin2024edetectors} generalize the Shiryaev--Roberts procedure. Rovatsos et al.~\cite{rovatsos2020moving} pass such statistics along the edges of a sensor network with known densities and transitions. We use e-values from a learned model and the logins that occur, and add credentials as carriers.
 
-\textbf{Statistical scores on network data.} Scoring one field of a login given the others appears in CADENCE~\cite{amin2019cadence} and DECADES~\cite{larroche2021decades}. Heard and Rubin-Delanchy~\cite{heard2016dirichlet} combine sequential p-values per LANL source host. Neil et al.~\cite{neil2013scan} scan paths for anomalies, and NoDoze~\cite{hassan2019nodoze} ranks provenance paths by rarity. None carries evidence between hosts under a false-alarm bound.
-
-\textbf{Conformal and sequential testing.} Conformal p-values for outliers are well studied~\cite{laxhammar2014online,bates2023testing} and have been used for unseen intrusions~\cite{hadi2026cofids}. Calibrators from p-values to e-values are due to Vovk and Wang~\cite{vovk2021evalues}. E-detectors~\cite{shin2024edetectors} generalize the Shiryaev--Roberts procedure to e-processes. Rovatsos et al.~\cite{rovatsos2020moving} pass such statistics along the edges of a sensor network to track a moving anomaly, with known densities and transitions. We use e-values from a learned model and the logins that actually occur, and add credentials as carriers.
+\textbf{Coordinated attacks and agent swarms.} Javed and Paxson~\cite{javed2013ssh} find distributed password guessing with a site-wide count of failed logins, the idea closest to our second level; a swarm with valid stolen credentials causes no failures. For AI agents, a position paper calls for containment of coordinated intrusions~\cite{frank2026counterswarm}, SwarmReconGuard~\cite{tavakkoli2026swarmrecon} detects reconnaissance split among agents in simulated API requests, and monitors that watch one agent at a time miss distributed attacks~\cite{makins2026distributed}. To the best of our knowledge, no earlier work tests swarm detection on real logins or measures what a response prevents.
 
 \section{Threat Model and Problem}\label{sec:problem}
-The intruder controls one machine and can use credentials obtained there or on any machine reached later, by password, ticket, or hash. They may choose targets and timing freely and may imitate the habits of an account. We assume that logs are complete and unaltered and that the attack does not begin in the fitting period.
+The intruder controls one machine and can use credentials obtained there or on any machine reached later, by password, ticket, or hash. They may choose targets and timing freely and may imitate the habits of an account. The intruder may also be a swarm: agents that act in parallel and share what they steal over a channel that the logs do not show. We assume that logs are complete and unaltered and that the attack does not begin in the fitting period.
 
-The input is a stream of events $(t_i,s_i,d_i,u_i,x_i)$: time, source host, destination host, credential, and manner (authentication and logon type, and outcome). Network-flow data has no credential; there $x_i$ holds a service class and a size class. The operator supplies a budget of $k$ alarms a day. The system must raise alarms online, using only earlier events, and return for each alarm the events that led to it. Labels serve evaluation only, apart from two uses stated in Section~\ref{sec:setup}: choosing settings on LANL development days and keeping the fitting period of the flow data benign.
+The input is a stream of events $(t_i,s_i,d_i,u_i,x_i)$: time, source host, destination host, credential, and manner (authentication and logon type, and outcome). Network-flow data has no credential; there $x_i$ holds a service class and a size class. The operator supplies a budget of $k$ alarms a day. The system must raise alarms online, using only earlier events, and return the events that led to each alarm. Labels serve evaluation only, apart from choosing settings on LANL development days and keeping the fitting period of the flow data benign.
 
 \section{Method}
 \subsection{Temporal Encoder and Surprise}\label{sec:enc}
-The encoder follows the temporal graph network (TGN) design~\cite{rossi2020tgn}. Each host and credential $v$ has a memory $m_v\in\mathbb{R}^{64}$ and a fixed random unit code $c_v\in\mathbb{R}^{32}$. Codes are not learned, so an entity that first appears after training is treated like any other. Let $f_v$ hold log event counts, log time since last activity, and a seen flag, and let $\phi(\cdot)$ be a sinusoidal time encoding. For each entity only its most recent event $i$ in a batch is turned into a message, and
-\begin{equation}
-m_v \leftarrow \mathrm{GRU}\bigl(W_m[\,c_{v'},c_{u_i},c_v,\phi(t_i-t_v^-),\epsilon(x_i),r\,],\,m_v\bigr),
-\end{equation}
-where $v'$ is the other host, $t_v^-$ the previous activity of $v$, $\epsilon$ an embedding of the manner, and $r$ marks the role (source or destination). Credentials use the codes of $s_i,d_i,u_i$ and their own weights.
-
-The state of an entity combines its memory with scaled dot-product attention over its $K=10$ most recent events $\mathcal{N}_v$:
-\begin{align}
-q_v &= W_q[m_v,f_v],\qquad (\kappa_j,\nu_j)=W_{kv}[c_{a_j},c_{b_j},\phi(t-t_j),\epsilon_j],\nonumber\\
-z_v &= \mathrm{MLP}\Bigl(\Bigl[m_v,\ \textstyle\sum_{j\in\mathcal{N}_v}\mathrm{softmax}_j\bigl(\tfrac18 q_v^{\top}\kappa_j\bigr)\nu_j,\ f_v\Bigr]\Bigr),
-\end{align}
-where $a_j,b_j$ are the two other entities in event $j$. We also keep an exact table for the pairs $(s,d)$, $(u,s)$, and $(u,d)$. Its features $\pi(a,b)$ are whether the pair has met, the log count, the log time since the last meeting, and two decaying recencies. With $k_v=W_k[m_v,c_v,f_v]$, the three views are
+The encoder follows the temporal graph network (TGN) design~\cite{rossi2020tgn}. Each host and credential $v$ has a memory $m_v\in\mathbb{R}^{64}$ and a fixed random unit code $c_v\in\mathbb{R}^{32}$. Codes are not learned, so an entity that first appears after training is treated like any other. A gated recurrent unit (GRU) updates $m_v$ with a message about the latest event of $v$: the codes of the entities involved, a sinusoidal encoding of the time since $v$ was last active, an embedding of the manner, and the role (source or destination). Hosts and credentials have separate weights. The state $z_v$ is a two-layer network of $m_v$, of attention over the ten most recent events of $v$, and of $f_v$, which holds log event counts, log time since last activity, and a seen flag. An exact table for the pairs $(s,d)$, $(u,s)$, and $(u,d)$ supplies features $\pi(a,b)$: whether the pair has met, the log count, the log time since the last meeting, and two decaying recencies. With $k_v=W_k[m_v,c_v,f_v]$, the three views are
 \begin{align}
 \ell_S(v) &= \tfrac18 h_S^{\top}k_v + F_S[\pi(u,v),f_v,h_S],\label{eq:src}\\
 \ell_D(v) &= \tfrac18 h_D^{\top}k_v + F_D[\pi(s,v),\pi(u,v),f_v,h_D],\label{eq:dst}\\
 P_M(x) &= \mathrm{softmax}\bigl(F_M[z_s,z_u,k_d,\pi]+\psi(s,d,u)\bigr)_x,\label{eq:man}
 \end{align}
-where $h_S$ is computed from $z_u$ and $h_D$ from $z_s$ and $z_u$, $h$ and $F$ are two-layer networks (inside $F$, $h$ is projected to 16 dimensions), $\pi$ in \eqref{eq:man} collects all three pairs, and $\psi$ scores how often $s$, $d$, and $u$ used each manner before. When $x$ has two fields, the second is predicted given the first.
+where $h_S$ is computed from $z_u$ and $h_D$ from $z_s$ and $z_u$, $h$ and $F$ are two-layer networks, $\pi$ in \eqref{eq:man} collects all three pairs, and $\psi$ scores how often $s$, $d$, and $u$ used each manner before.
 
-Training needs no attack labels. The source and destination views learn to separate the true host from 20 corrupted ones by binary noise-contrastive loss, half drawn uniformly from hosts seen so far and half from earlier events; the manner view minimizes cross-entropy. The surprise scores are $-\ell_S(s)$, $-\ell_D(d)$, and $-\log P_M(x)$. Every event in a batch is scored before any of them updates the state, and events with equal time stamps are never split across batches. The model has 176{,}091 parameters for logins and 202{,}785 for flows.
+Training needs no attack labels. The source and destination views learn to separate the true host from 20 corrupted ones by binary noise-contrastive loss, half drawn uniformly from hosts seen so far and half from earlier events; the manner view minimizes cross-entropy. The surprise scores are $-\ell_S(s)$, $-\ell_D(d)$, and $-\log P_M(x)$. Every event in a batch is scored before any of them updates the state. The model has 176{,}091 parameters for logins and 202{,}785 for flows. It scores \SpeedText.
 
 \subsection{Calibration}\label{sec:cal}
-For view $j$, let $R$ be the scores of comparable earlier events in the preceding three days. The conformal p-value of a score $a$ is
+For view $j$, let $R$ be the scores of comparable events in the preceding three days. The conformal p-value of a score $a$ is
 \begin{equation}
 p = \frac{1+|\{a'\in R: a'\ge a\}|}{1+|R|}.\label{eq:p}
 \end{equation}
-Comparable means the same activity tier, and the same kind of account (machine or human), of the credential for the source view and of the source host for the other two. Groups with fewer than 2{,}000 references use the pooled set. References are refreshed hourly and never include the current hour.
+Comparable means the same activity tier and kind of account (machine or human) of the credential for the source view, and of the source host for the other two. Groups with fewer than 2{,}000 references use the pooled set. References are refreshed hourly and never include the current hour.
 
-A busy host that repeats one odd action all day would still multiply its own evidence. We therefore discount repeats and use $p'=\min\{1,(1+r)\,p\}$, where $r$ is a fading count of earlier events with a p-value about as small or smaller, by the same credential (source view) or from the same source host (other views). Because $p'\ge p$, a valid p-value stays valid. An intruder who hops changes the source host each time, so in the last two views the discount does not build up along a path; it does for one who works from a single host. Optionally $p$ is first raised to $1/(n_0+m)$, with $m$ a fading count of all events of that entity, so that a host with little history cannot look rarer than one in $n_0$. We convert each p-value with the parameter-free calibrator of~\cite{vovk2021evalues},
+A busy host that repeats one odd action all day would still multiply its own evidence. We therefore discount repeats and use $p'=\min\{1,(1+r)\,p\}$, where $r$ is a fading count of earlier events with a p-value about as small or smaller, by the same credential (source view) or from the same source host (other views). Because $p'\ge p$, a valid p-value stays valid. An intruder who hops changes the source host each time, so the discount hardly builds up along a path; it does for one who works from a single host. Before the discount, $p$ is raised to at least $1/(n_0+m)$, with $m$ a fading count of all events of that entity, so that a host with little history cannot look rarer than one in $n_0$. We convert each p-value with the parameter-free calibrator of~\cite{vovk2021evalues},
 \begin{equation}
-g(p)=\int_0^1\!\kappa\,p^{\kappa-1}d\kappa=\frac{1-p+p\ln p}{p\,(\ln p)^2},\label{eq:g}
+g(p)=\int_0^1\!\kappa\,p^{\kappa-1}d\kappa=\frac{1-p+p\ln p}{p\,(\ln p)^2}.\label{eq:g}
 \end{equation}
-which integrates to one on $(0,1]$. If $p$ is valid, so that $\Pr(p\le\alpha)\le\alpha$, then $\E[g(p)]\le 1$. Define $\eall$ as the mean of $g(p)$ over all three views and $\econd$ as the mean over the destination and manner views only.
+If $p$ is valid, so that $\Pr(p\le\alpha)\le\alpha$, then $\E[g(p)]\le 1$. Define $\eall$ as the mean of $g(p)$ over all three views and $\econd$ as the mean over the destination and manner views only.
 
-\subsection{Evidence Flow}\label{sec:flow}
+\subsection{Level 1: Evidence Flow}\label{sec:flow}
 Every host and credential holds evidence $W\ge 0$, initially zero, which halves every $\tau$ seconds. When $s$ logs in to $d$ with $u$, TRAIL forms
 \begin{equation}
 A=(1+W_u)\,\eall+W_s\,\econd .\label{eq:A}
 \end{equation}
-The evidence at $s$ and $u$ is then replaced by shares of $A$, and $d$ receives a share on top of what it holds (Algorithm~\ref{alg}). Evidence thus follows both the machine just reached and the stolen account.
+If $A$ reaches the threshold $B$, an alarm is raised and $A$ is set to zero. Then $W_s\leftarrow\alpha_sA$, $W_u\leftarrow\alpha_uA$, and $W_d\leftarrow W_d+\alpha_dA$, with shares $\alpha\ge0$ that sum to at most one. Evidence thus follows the machine just reached and the stolen account. Every event remembers the earlier event behind the larger of $W_s\econd$ and $W_u\eall$; these links lead from an alarm back along the path.
 
-The source view is left out of $\econd$ for a reason. It asks whether $s$ is usual \emph{for} $u$, so its p-value is valid given $u$ but not once $s$ is also known. Servers collect evidence as destinations. Multiplying that evidence by the surprise of a login \emph{from} a server would count the same rarity twice and void the bound below. In a simulation, doing so tripled the false alarms.
+The source view is left out of $\econd$ because it asks whether $s$ is usual \emph{for} $u$; its p-value is valid given $u$ but not once $s$ is also known. Multiplying the evidence that a server has collected by the surprise of a login \emph{from} that server would count the same rarity twice and void the bound below. In a simulation, doing so tripled the false alarms.
 
-\begin{algorithm}[t]
-\caption{Evidence flow for one event}\label{alg}
-\footnotesize
-\begin{algorithmic}[1]
-\REQUIRE event $(t,s,d,u)$; $\eall,\econd$; threshold $B$; shares $\alpha_s,\alpha_d,\alpha_u\ge0$ with sum at most $1$
-\STATE decay $W_s,W_d,W_u$ to time $t$ with half-life $\tau$
-\STATE $A\leftarrow(1+W_u)\,\eall+W_s\,\econd$
-\STATE parent $\leftarrow$ last event behind the larger of $W_s\econd$, $W_u\eall$, if that evidence exceeds $1$
-\STATE \textbf{if} $A\ge B$ \textbf{then} raise alarm; trace parents to list the path; $A\leftarrow0$
-\STATE $W_s\leftarrow\alpha_sA$;\quad $W_u\leftarrow\alpha_uA$;\quad $W_d\leftarrow W_d+\alpha_dA$
-\end{algorithmic}
-\end{algorithm}
-
-Let $\mathcal{G}_i$ contain everything before event $i$, including all evidence, and the time $t_i$. Let $N_n$ be the number of alarms in the first $n$ events.
+Let $\mathcal{G}_i$ hold everything before event $i$, all evidence included, and the time $t_i$; $N_n$ counts the alarms in the first $n$ events.
 
 \begin{assumption}[Conditional validity]\label{as}
 For every harmless event $i$, $\E[\eall_i\mid\mathcal{G}_i,u_i]\le1$ and $\E[\econd_i\mid\mathcal{G}_i,s_i,u_i]\le1$.
@@ -143,48 +118,57 @@ For every harmless event $i$, $\E[\eall_i\mid\mathcal{G}_i,u_i]\le1$ and $\E[\ec
 If all $n$ events are harmless and Assumption~\ref{as} holds, then $\E[N_n]\le n/B$ for every $B>0$, every half-life, and every sequence of hosts and credentials.
 \end{proposition}
 \begin{proof}
-Let $V_i$ be the total evidence over all hosts and credentials after event $i$, and $Z_i=V_i+B\,N_i$, so $Z_0=0$. Decay only lowers $V$. Let $W_s,W_u$ be the decayed evidence just before event $i$; the event removes both. If $A_i<B$, it adds at most $A_i$ because the shares sum to at most one. If $A_i\ge B$, it adds no evidence and $B N$ grows by $B\le A_i$. In both cases
-\begin{equation}
-Z_i\le Z_{i-1}+A_i-W_s-W_u .\label{eq:step}
-\end{equation}
+Let $V_i$ be the total evidence over all hosts and credentials after event $i$, and $Z_i=V_i+B\,N_i$, so $Z_0=0$. Decay only lowers $V$. Let $W_s,W_u$ be the decayed evidence just before event $i$; the event removes both. If $A_i<B$, it adds at most $A_i$ because the shares sum to at most one. If $A_i\ge B$, it adds no evidence and $B N$ grows by $B\le A_i$. In both cases $Z_i\le Z_{i-1}+A_i-W_s-W_u$.
 Given $\mathcal{G}_i$, $W_u$ is fixed by $u_i$ and $W_s$ by $s_i$. Assumption~\ref{as} therefore gives
-$\E[(1+W_u)\eall_i\mid\mathcal{G}_i,u_i]\le1+W_u$ and $\E[W_s\econd_i\mid\mathcal{G}_i,s_i,u_i]\le W_s$. Taking expectations, $\E[A_i]\le1+\E[W_s+W_u]$. The right side is finite by induction, since $W_s+W_u\le V_{i-1}\le Z_{i-1}$. Hence $\E[Z_i]\le\E[Z_{i-1}]+1$, and $B\,\E[N_n]\le\E[Z_n]\le n$.
+$\E[(1+W_u)\eall_i\mid\mathcal{G}_i,u_i]\le1+W_u$ and $\E[W_s\econd_i\mid\mathcal{G}_i,s_i,u_i]\le W_s$. Taking expectations, $\E[A_i]\le1+\E[W_s+W_u]$, which is finite by induction. Hence $\E[Z_i]\le\E[Z_{i-1}]+1$, and $B\,\E[N_n]\le\E[Z_n]\le n$.
 \end{proof}
 
-With $N$ events a day, setting $B=N/k$ gives at most $k$ expected false alarms a day. We take $N$ from the day before deployment. In simulations with valid p-values the bound held on random, star, chain, and two-host graphs.
+With $N$ events a day, setting $B=N/k$ gives at most $k$ expected false alarms a day. We take $N$ from the day before deployment. The bound promises nothing about detection, and real p-values are valid only approximately because logins are bursty and habits drift. We therefore report the realized rate.
 
-\textbf{What the bound does not say.} It limits an average over harmless traffic. A single day can exceed $k$, and evidence left by a real attack can later trigger alarms on harmless events. It promises nothing about detection. Logins are bursty, habits drift, and the model's state depends on the stream it scores, so real p-values are valid only approximately. We therefore report the realized rate.
+\subsection{Level 2: Swarm Watch}\label{sec:swarm}
+\textbf{What path evidence cannot see.} If the agents of a swarm share no host and no credential, their evidence never meets, and $A$ grows only as far as a single agent can take it. With the settings of Section~\ref{sec:setup}, a host and an account with little history have $g(p)\le118$ and no e-value above 60. One login then reaches $A\le60$ and two linked logins $A\le2{,}580$, while $B\approx7.5\times10^4$ for $k=20$, so an alarm needs three. Agents with one or two logins each stay below the threshold, however many they are, unless they meet evidence of other traffic.
 
-\textbf{Why links matter.} The final LANL period has $B\approx7.5\times10^4$ for $k=20$. With the settings chosen in Section~\ref{sec:setup} ($n_0=10^4$, $\lambda=0.5$), a host and account with little history have $g(p)\le118$ and no e-value above 60. One login that meets no earlier evidence cannot raise an alarm, and neither can two; at least three linked logins are needed. Short attacks therefore stay below the line.
+\textbf{Two counters.} The second level ignores links. Fisher's method joins the three discounted p-values of a login into one, $q=\Pr(\chi^2_6\ge-2\sum_j\ln p'_j)$. We call a login odd at rate $r$ if $q\le24r/N$, which chance alone would cause $r$ times an hour if the three p-values were independent. They are not exactly, but the bound below does not rely on it. The \emph{scattered} counter is the number of logins in the last 30 minutes that are odd at rate 1 and whose source hosts and credentials are all different, chosen from the oddest down. The \emph{shared-key} counter is the largest number of source hosts from which one credential made logins that are odd at rate 10.
 
-\subsection{Case Book}\label{sec:cases}
-Alarms are grouped for the analyst. An alarm joins a case updated in the last 24 hours if its source host or credential raised an alarm there or its traced path shares an event with it; otherwise it opens a new case. Because an alarm resets the evidence, later hops need another route into the case: an event with $\max(\eall,\econd)\ge20$ is added when both its credential and its source host already belong to the case. Following a case raises no alarms, so Proposition~\ref{prop} is unaffected.
+\textbf{Record rule.} Nights differ from days, so no fixed limit fits. Each counter is compared with its maximum in each of the 72 hours, among the last 168, whose login count is closest to that of the last 60 minutes. It raises an alarm if it exceeds them all.
+
+\begin{proposition}\label{prop:swarm}
+If the highest values of a counter in the current hour and its 72 reference hours are exchangeable, it raises an alarm in this hour with probability at most $1/73$. Counting one alarm per counter and hour, both cause at most $48/73\approx\SwarmBound$ expected false alarms a day, for any number of agents.
+\end{proposition}
+\begin{proof}
+An alarm needs one value to exceed 72 others that are exchangeable with it, which has probability at most $1/73$. Sum over 24 hours and two counters.
+\end{proof}
+
+\subsection{Cases and Response}\label{sec:cases}
+Alarms are grouped for the analyst. A path alarm joins a case updated in the last 24 hours if its source host or credential raised an alarm there or its traced path shares an event with it. Later events with $\max(\eall,\econd)\ge20$ are added when both their credential and their source host already belong to the case. A swarm alarm opens a case with the logins it counted; the case collects odd logins until 30 minutes after its last alarm. Following a case raises no alarms, so the propositions hold.
+
+The operator can lock the counted accounts, isolate their machines, or require a second factor for two hours on every login that is odd at rate 10. The last needs no list of suspects, so it also reaches agents not seen yet.
 
 \section{Experimental Setup}\label{sec:setup}
-\textbf{LANL.} The log~\cite{kent2015lanl} holds 369{,}569{,}626 remote logins over 58 days, with 16{,}159 hosts and 39{,}148 accounts. We score \LanlSpanNote: \LanlLogins remote logins, \LanlRed of them by the red team, with no sampling. The first use of each combination of accounts, hosts, type, and outcome within an hour becomes one row, giving \LanlRows rows; repeats within the hour inherit its score, and AP and AUC weight each row by its login count. Budgets count rows. The model is fitted on the first 34 hours and validated on hours 34 to 38. Scoring starts at hour 41, following~\cite{larroche2026fair}; the red team starts at hour 41.9. With days counted from zero, the remainder up to day 7 is for development and days 8 to 29 are the final test. Fitting and calibration use no labels. The repeat discount was added after an earlier design exceeded its budget on the development days; single-login rankings on the final days had been seen by then, alarm results had not. Red-team labels of the development days choose the evidence settings from a grid of 144 by a rule set in advance (at most twice the budget, then the best coverage): shares, half-lives, the discount's use of an entity's own history, grouped or pooled calibration, and a weight $\lambda$ that replaces each e-value $e$ by $1-\lambda+\lambda e$, which keeps it valid. The choice was \LanlChosen. Training used \LanlEpochs epochs and batches of \LanlBatch; results average \LanlRuns.
+\textbf{LANL.} The log~\cite{kent2015lanl} covers 58 days, 16{,}159 hosts, and 39{,}148 accounts. We score \LanlSpanNote: \LanlLogins logins, \LanlRed of them by the red team, with no sampling. Equal logins within an hour form one row, which gives \LanlRows rows. AP and AUC weight each row by its login count; budgets count rows. The model is fitted on the first 38 hours, the last four for validation, and scoring starts at hour 41, following~\cite{larroche2026fair}. With days counted from zero, the remainder up to day 7 is for development and days 8 to 29 are the final test. The repeat discount was added on the development days, when single-login rankings on the final days had been seen but no alarm results. Red-team labels of the development days choose the evidence settings from a grid of 144 by a rule set in advance (at most twice the budget, then the best coverage), including a weight $\lambda$ that replaces each e-value $e$ by $1-\lambda+\lambda e$, which keeps it valid. The choice was \LanlChosen, and $n_0=10^4$. Training used \LanlEpochs epochs and batches of \LanlBatch; results average \LanlRuns.
 
-\textbf{Planted chains.} LANL labels single logins, not paths. We plant 72 campaigns of three to six hops in real traffic on days 9 to 11, 12 for each of six strategies: a stolen administrator account, a new credential at each hop, pass the hash, fan-out probing, slow movement with one to four hours between hops, and a mimic that visits only machines its account already uses.
+\textbf{Planted chains.} LANL labels logins, not paths. We plant 72 campaigns of three to six hops in real traffic on days 9 to 11, 12 for each of six strategies: a stolen administrator account, a new credential at each hop, pass the hash, fan-out probing, slow movement with one to four hours between hops, and a mimic that visits only machines its account already uses.
 
-\textbf{Unseen families.} NF-UNSW-NB15-v3 (UNSW; 2{,}365{,}424 flows, 44 hosts, 9 attack families) and NF-CICIDS2018-v3 (CIC; 20{,}115{,}529 flows, 205{,}801 hosts, 14 families) are public NetFlow data~\cite{luay2025netflow}. TRAIL is fitted and calibrated on benign flows from the first 1.5 days (UNSW) and 12 hours (CIC) of capture, with attack flows in that period removed by label, and tested on everything later, so every family is unseen. In the raw UNSW file, attackers use addresses never seen in benign traffic, so a rule that flags new host pairs already finds them. Our main test is therefore a \emph{known-route} condition: attack flows are moved to host pairs that exchanged at least 50 benign flows before the test, leaving services, sizes, and times unchanged. On flows, TRAIL ranks each flow by its own e-value, with p-values from a fixed benign reference. A variant adds evidence flow (equal shares for the two hosts, one-hour half-life, no reset) and ranks by $A$.
+\textbf{Planted swarms.} LANL holds no swarm, so we add login records of \SwarmCount simulated swarms to real traffic on days 8 to 29, \SwarmEach for each of \SwarmCells settings, and judge each swarm alone. In the main test, 24 logins within 30 minutes are split among 1 to 24 agents, so only the split changes. Each agent starts on its own machine, either with its own stolen account and targets, or with its own account and three common targets, or with one account shared by all. Nine further settings change size, pace, and disguise (Table~\ref{tab:swarm}). A path alarm counts if its traced path holds any swarm login, a swarm alarm if at least half of the logins it counted belong to the swarm. As a baseline, the record rule counts first-time pairs of account and source host instead of odd logins and uses no neural network. The swarm watch was designed on days 3 to 7 and written down before any swarm result on days 8 to 29 was seen; the path results on those days were known. For the response, an agent refused once makes no later login, and no agent passes a second factor.
 
-\textbf{Baselines.} Pair rarity counts earlier meetings of the same entities, in the spirit of EdgeBank~\cite{poursafaei2022edgebank}. Isolation Forest~\cite{liu2008iforest} uses the same causal counters plus raw flow statistics. Static GraphSAGE~\cite{hamilton2017sage} is trained on one graph of the fitting period. Plain TGN is our encoder with host memory only, without the pair table and, on LANL, without credentials. XGBoost~\cite{chen2016xgboost} is a supervised reference. On LANL it learns from the red-team labels of the development days. On flows it is trained with and without the tested family: on UNSW on the past, and on CIC, where each family has its own days, on the other days (``seen'' adds half of that family's flows).
+\textbf{Unseen families.} NF-UNSW-NB15-v3 (UNSW; 2{,}365{,}424 flows, 44 hosts, 9 attack families) and NF-CICIDS2018-v3 (CIC; 20{,}115{,}529 flows, 205{,}801 hosts, 14 families) are public NetFlow data~\cite{luay2025netflow}. TRAIL is fitted and calibrated on benign flows from the first 1.5 days (UNSW) and 12 hours (CIC) and tested on everything later, so every family is unseen. In the raw UNSW file, attackers use addresses never seen in benign traffic, so a rule that flags new host pairs already finds them. Our main test is therefore a \emph{known-route} condition: attack flows are moved to host pairs that exchanged at least 50 benign flows before the test, with services, sizes, and times unchanged. On flows, TRAIL ranks each flow by its own e-value, with p-values from a fixed benign reference.
 
-\textbf{Metrics.} We report average precision (AP) and AUC. On flows, each threshold is the 99th percentile of the method's own benign calibration scores, and we report recall averaged over families and the false-positive rate (FPR) realized on test traffic. TRAIL's flow results come from \UnswRuns on UNSW (\UnswEpochs epochs) and \CicRuns on CIC (\CicEpochs epochs).
+\textbf{Baselines.} Pair rarity counts earlier meetings of the same entities, in the spirit of EdgeBank~\cite{poursafaei2022edgebank}. Isolation Forest~\cite{liu2008iforest} uses the same causal counters plus raw flow statistics. Static GraphSAGE~\cite{hamilton2017sage} is trained on one graph of the fitting period. Plain TGN is our encoder with host memory only, without the pair table and, on LANL, without credentials. XGBoost~\cite{chen2016xgboost} is a supervised reference, trained on red-team labels of the LANL development days and, on flows, on all families but the tested one.
+
+\textbf{Metrics.} We report average precision (AP) and AUC. On flows, each threshold is the 99th percentile of the method's own benign calibration scores; we report mean recall over families and the false-positive rate (FPR) on test traffic. TRAIL's flow results come from \UnswRuns on UNSW (\UnswEpochs epochs) and \CicRuns on CIC (\CicEpochs epochs).
 
 \section{Results}\label{sec:results}
 \input{results_text}
 
 \section{Limitations}
-\textbf{One attacker.} Of the 715 distinct red-team entries in LANL, 683 start from a single host, C17693. LANL supports claims about finding this intrusion at its true base rate, not about unseen attack types; those rest on the flow data and the simulated chains.
+\textbf{Constructed attacks.} Our swarms are login records that we wrote, guided by the reports on the 2026 intrusion, not a recording of it. The chains and the known-route condition are also constructed. Of the 715 red-team entries in LANL, 683 start from one host, so it says little about others.
 
-\textbf{Semi-synthetic tests.} The known-route condition changes addresses, and our chains follow strategies we wrote. Neither replaces a second real intrusion.
+\textbf{Validity.} The propositions need conditionally valid evidence and exchangeable hours, which real traffic meets only roughly. A slow enough intruder or swarm can evade both levels.
 
-\textbf{Validity.} Proposition~\ref{prop} does not transfer to real traffic without Assumption~\ref{as}. An intruder who acts slowly enough for evidence to decay can evade the method.
-
-\textbf{Scope.} We did not rerun Euler, Argus, or Jbeil on our event set. The number of seeds on LANL is small, and no analyst has used the system.
+\textbf{Scope.} We did not rerun Euler, Argus, or Jbeil on our events. LANL results use few seeds, and no analyst has used the system.
 
 \section{Conclusion}
-TRAIL joins a label-free temporal graph encoder to a sequential test that moves evidence along logins. The threshold follows from the operator's budget, and under conditional validity the expected number of false alarms is bounded for any network. TRAIL led the label-free methods on one flow data set and trailed a plain temporal graph network on the other, evidence flow did not help to rank single flows, and supervised learning, where labels exist, ranked unseen families better. The discount that keeps alarms within the budget also hides an intruder who works from one host. Resolving this conflict, calibration that adapts to drift~\cite{gibbs2021aci}, and a second real intrusion are the next steps.
+TRAIL joins a label-free temporal graph encoder to two alarm rules with stated false-alarm bounds: one follows evidence along linked logins, the other counts unusual logins that nothing links. \input{conclusion_results}
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

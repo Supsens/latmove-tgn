@@ -147,18 +147,20 @@ def architecture(p):
         "Computer = node. Login = time-stamped arrow. Account rides on it.",
         "TGN: a memory for each computer and account, updated after scoring.",
         "Usual source? Usual destination? Usual manner?")))]
-    c = [p.box(x, Y2, W, H1 - 0.02, h, t, num=i + 4, fill=f, line=l) for i, (x, h, t, f, l) in enumerate(zip(X[::-1], (
-        "Calibrator", "Evidence flow", "Case builder"), (
-        "Ranks each surprise against the past 3 days of similar machines: p-value.",
-        "Carries suspicion from login to login. Alarm when A \u2265 B.",
-        "Walks back along the evidence; gives a plain reason for each step."), (WHITE, NAVY, WHITE), (PURPLE, NAVY, PURPLE)))]
+    cal, case = [p.box(x, Y2, W, H1 - 0.02, h, t, num=n, line=PURPLE) for x, n, h, t in (
+        (X[2], 4, "Calibrator", "Ranks each surprise against the past 3 days of similar machines: p-value."),
+        (X[0], 6, "Case builder", "Walks back along the evidence; gives a plain reason for each step."))]
+    watch = p.box(X[1], Y2 - 0.12, W, 0.74, "Swarm watch", "Counts odd logins at once", PURPLE, PURPLE, num="5b")
+    flow = p.box(X[1], Y2 + 0.83, W, 0.74, "Evidence flow", "Joins steps: alarm if A \u2265 B", NAVY, NAVY, num="5a")
     ui = p.box(0, Y2, 2.2, H1 - 0.02, "TRAIL Console", ["Security analyst sees the path and decides"], ICE)
     for s, d in ((logs, b[0]), (b[0], b[1]), (b[1], b[2])):
         p.link(s, "r", d, "l") if s is not logs else p.line([(2.2, Y1 + H1 / 2), (3.2, Y1 + H1 / 2)])
-    p.link(b[2], "b", c[0], "t")
-    p.link(c[0], "l", c[1], "r"); p.link(c[1], "l", c[2], "r"); p.link(c[2], "l", ui, "r")
-    p.line([(1.1, Y2 + H1 - 0.02), (1.1, 4.6), (7.67, 4.6), (7.67, Y2 + H1 - 0.02)], AMBER)
-    p.text(2.6, 4.46, 3.6, 0.28, "analyst sets the budget: k alarms a day", 14, AMBER, True, "c", "m", bg=WHITE)
+    p.link(b[2], "b", cal, "t"); p.link(case, "l", ui, "r")
+    ym = Y2 + (H1 - 0.02) / 2
+    for y in (Y2 + 0.25, Y2 + 1.2):                                                # the p-values go to both rules, both can open a case
+        p.line([(X[2], ym), (X[2] - 0.36, ym), (X[2] - 0.36, y), (X[1] + W, y)]); p.line([(X[1], y), (X[1] - 0.36, y), (X[1] - 0.36, ym), (X[0] + W, ym)])
+    p.line([(1.1, Y2 + H1 - 0.02), (1.1, 4.62), (7.67, 4.62), (7.67, Y2 + 1.57)], AMBER)
+    p.text(2.6, 4.48, 3.6, 0.28, "analyst sets the budget: k alarms a day", 14, AMBER, True, "c", "m", bg=WHITE)
 
 
 # ---------------------------------------------------------------- 2. data flow
@@ -186,9 +188,9 @@ def dfd(p):
     X, Y1, Y2 = (3.0, 5.53, 8.06, 10.59), 1.05, 3.02
     p.text(3.0, 0.06, 4.9, 0.3, "LEVEL 1: inside TRAIL", 14, MUTED, True)
     src, p1, p2, p3 = _ext(p, X[0], Y1, "Log source"), _proc(p, X[1], Y1, 1, "Build graph"), _proc(p, X[2], Y1, 2, "Score surprise"), _proc(p, X[3], Y1, 3, "Calibrate")
-    p4, p5, an = _proc(p, X[3], Y2, 4, "Move evidence"), _proc(p, X[2], Y2, 5, "Build case"), _ext(p, X[1], Y2, "Security analyst")
+    p4, p5, an = _proc(p, X[3], Y2, 4, "Check path and swarm"), _proc(p, X[2], Y2, 5, "Build case"), _ext(p, X[1], Y2, "Security analyst")
     d1, d2 = _store(p, X[2], 0.1, "D1  Memory"), _store(p, X[3], 0.1, "D2  Past scores")
-    d3, d4 = _store(p, X[3], 4.3, "D3  Evidence"), _store(p, X[2], 4.3, "D4  Cases")
+    d3, d4 = _store(p, X[3] - 0.25, 4.3, "D3  Evidence, counts", 1.99), _store(p, X[2], 4.3, "D4  Cases")
     for a, b, t, x in ((src, p1, "logins", 0), (p1, p2, "edges", 1), (p2, p3, "surprise", 2)):
         p.link(a, "r", b, "l"); p.text(X[x] + 1.74, Y1 + 0.13, 0.79, 0.28, t, align="c")
     for a, b, t, x in ((p4, p5, "alarms", 2), (p5, an, "cases", 1)):
@@ -196,8 +198,7 @@ def dfd(p):
     p.link(p3, "b", p4, "t"); p.text(11.55, 2.13, 0.78, 0.28, "p-values")
     for d, q in ((d1, p2), (d2, p3)):
         p.link(d, "b", q, "t", AMBER, tail="triangle")
-    for d, q in ((d3, p4), (d4, p5)):
-        p.link(q, "b", d, "t", AMBER, tail="triangle")
+    p.link(p5, "b", d4, "t", AMBER, tail="triangle"); p.line([(X[3] + 0.87, Y2 + 0.86), (X[3] + 0.87, 4.3)], AMBER, tail="triangle")
     p.line([(6.4, Y2), (6.4, 2.5), (10.95, 2.5), (10.95, Y2)], AMBER)
     p.text(7.1, 2.2, 3.0, 0.28, "alert budget: k alarms a day", 14, AMBER, True, "c")
     for y, f, l, t in ((3.05, ICE, NAVY, "person or system"), (3.45, WHITE, PURPLE, "process"), (3.85, SAND, AMBER, "stored data")):
@@ -219,16 +220,16 @@ def usecase(p):
     ov = lambda x, y, t, f=WHITE, l=PURPLE: p.box(x, y, W, H, t, None, f, l, "OVAL", head_size=15, inset=0.02)
     left = [ov(L, y, t) for y, t in zip(Y, ("Load a log file", "Set alerts per day", "Watch logins live", "Open a case", "Confirm or dismiss"))]
     launch, res = ov(R, Y[0], "Launch a practice attack"), ov(R, Y[1], "View test results")
-    score, host = ov(R, Y[2], "Score and link logins", NAVY, NAVY), ov(R, Y[3], "Inspect one computer")
+    score, host, stop = ov(R, Y[2], "Score and link logins", NAVY, NAVY), ov(R, Y[3], "Inspect one computer"), ov(R, Y[4], "Plan how to stop it")
     _actor(p, 1.05, 1.45, "Security analyst"); _actor(p, 11.28, 0.55, ["Tester or", "demonstrator"])
     for y in Y:
         p.line([(1.5, 2.1), (L, y + H / 2)], MUTED, 1.25, head=None)
     for y in Y[:2]:
         p.line([(10.85, 1.2), (R + W, y + H / 2)], MUTED, 1.25, head=None)
-    p.link(left[2], "r", score, "l", dash=True); p.link(host, "l", left[3], "r", dash=True)
+    p.link(left[2], "r", score, "l", dash=True); p.link(host, "l", left[3], "r", dash=True); p.line([(R, Y[4] + H / 2), (L + W - 0.28, Y[3] + H - 0.1)], dash=True)
     p.text(5.72, Y[2] + H / 2 + 0.06, 1.05, 0.26, "\u00abinclude\u00bb", 14, MUTED, align="c")
     p.text(5.72, Y[3] + H / 2 + 0.06, 1.05, 0.26, "\u00abextend\u00bb", 14, MUTED, align="c")
-    p.text(6.55, Y[4] + 0.02, 3.2, 0.62, ["include = always happens", "extend = optional extra step"], 14, MUTED, anchor="m")
+    p.text(5.1, 0.05, 4.6, 0.3, "include = always happens, extend = optional", 14, MUTED, align="r")
 
 
 # ---------------------------------------------------------------- 4. class
@@ -251,10 +252,11 @@ def _cls(p, x, y, w, h, name, attrs, ops, fill=NAVY):
 
 def classes(p):
     _cls(p, 0, 0, 2.45, 1.3, "Hub (server)", ["eng: Engine", "clients, speed"], ["load(), send()"])
-    _cls(p, 0, 1.55, 2.45, 1.15, "CaseBook", ["cases, level"], ["alarm(), follow()"], PURPLE)
-    _cls(p, 0, 2.95, 2.45, 1.25, "Landscape", ["workstations, servers", "admins, visits", "(read by plan_attack)"], [], BLUE)
-    _cls(p, 3.2, 0, 2.85, 4.2, "Engine", ["model: Trail", "flow: EvidenceFlow", "st: Stream", "book: CaseBook", "per_day, clock"],
-         ["step(until)", "_pvalues(z, s, u)", "_cases(lo, alarm)", "reason(i)", "case(id), host(name)", "set_budget(per_day)", "inject(strategy, hops)", "reset()"])
+    _cls(p, 0, 1.42, 2.45, 1.07, "CaseBook", ["cases, level"], ["alarm(), follow()"], PURPLE)
+    _cls(p, 0, 2.61, 2.45, 1.07, "SwarmWatch", ["hourly record, cases"], ["push()"], PURPLE)
+    _cls(p, 0, 3.8, 2.45, 0.95, "Landscape (drills)", ["workstations, servers", "admins, visits"], [], BLUE)
+    _cls(p, 3.2, 0, 2.85, 4.3, "Engine", ["model: Trail", "flow: EvidenceFlow", "watch: SwarmWatch", "st: Stream", "book: CaseBook", "per_day, clock"],
+         ["step(until)", "_pvalues(z, s, u)", "_cases(lo, alarm)", "_swarm(i, j)", "reason(i)", "case(id), host(name)", "set_budget(per_day)", "inject(), inject_swarm()", "respond(case, lock, check)"])
     _cls(p, 6.8, 0, 2.8, 1.75, "Trail (neural network)", ["mem_h, mem_u: memories", "gru_h, gru_u: updaters"], ["forward(), surprise()", "observe(), restore()"], PURPLE)
     _cls(p, 6.8, 2.0, 2.8, 1.45, "EvidenceFlow", ["Wh, Wu: evidence", "threshold, share"], ["push(), host_evidence()"], PURPLE)
     _cls(p, 6.8, 3.67, 2.8, 1.08, "Stream", ["t, src, dst, cred, cats"], ["batches(lo, hi, size)"], BLUE)
@@ -262,17 +264,17 @@ def classes(p):
     _cls(p, 10.35, 1.2, 1.98, 0.7, "TimeEnc", None, ["forward()"], BLUE)
     _cls(p, 10.35, 2.15, 1.98, 0.95, "FlowTable", None, ["advance()", "features()"], BLUE)
     own = dict(head=None, tail="diamond", lw=1.5)
-    p.line([(2.45, 0.7), (3.2, 0.7)], **own); p.line([(3.2, 2.1), (2.45, 2.1)], **own)
+    p.line([(2.45, 0.7), (3.2, 0.7)], **own); p.line([(3.2, 1.96), (2.45, 1.96)], **own); p.line([(3.2, 3.15), (2.45, 3.15)], **own)
     for y in (0.9, 2.7, 3.95):
         p.line([(6.05, y), (6.8, y)], **own)
     p.line([(9.6, 0.45), (10.35, 0.45)], **own); p.text(10.0, 0.14, 0.3, 0.28, "3", color=MUTED, align="r")
     p.line([(9.6, 0.9), (10.13, 0.9), (10.13, 1.55), (10.35, 1.55)], **own)
     p.line([(9.6, 1.25), (9.97, 1.25), (9.97, 2.62), (10.35, 2.62)], **own)
     p.line([(9.6, 1.6), (9.8, 1.6), (9.8, 4.2), (9.6, 4.2)], dash=True, lw=1.5)
-    p.line([(3.2, 3.5), (2.45, 3.5)], dash=True, lw=1.5)
+    p.line([(3.2, 4.05), (2.45, 4.05)], dash=True, lw=1.5)
     p.line([(10.35, 3.65), (10.95, 3.65)], **own); p.text(11.05, 3.5, 1.28, 0.3, "owns", color=MUTED, anchor="m")
     p.line([(10.35, 4.05), (10.95, 4.05)], dash=True, lw=1.5); p.text(11.05, 3.9, 1.28, 0.3, "uses", color=MUTED, anchor="m")
-    p.text(0, 4.42, 6.1, 0.3, "Dark text: data held.  Blue text: what the class can do.", 14, MUTED)
+    p.text(2.6, 4.42, 4.1, 0.3, "Dark: data held.  Blue: what it can do.", 14, MUTED, align="c")
 
 
 # ---------------------------------------------------------------- 5. sequence
@@ -284,7 +286,7 @@ def sequence(p):
     p.shape("RECTANGLE", 0.1, 3.3, 11.1, 1.4, SAND, AMBER, 1.25, name="Alt frame")
     for x in X[:4]:
         p.line([(x, 3.3), (x, 4.7)], MUTED, 1, dash=True, head=None)
-    p.text(1.17, 3.33, 2.2, 0.52, ["only if alarm (A \u2265 B), or", "an open case continues"], 14, AMBER, True)
+    p.text(1.17, 3.33, 2.2, 0.76, ["only if A \u2265 B, or a new", "record, or an open", "case continues"], 14, AMBER, True)
     p.shape("RECTANGLE", X[2] - 0.07, 0.72, 0.14, 3.72, ICE, BLUE, 1, name="Activation")
     e = 0.07
 
@@ -304,36 +306,35 @@ def sequence(p):
     msg(2.22, X[2] + e, X[3], "5. observe(): update memory")
     msg(2.63, X[2] + e, X[4], "6. push(e_all, e_cond)", x=X[2] + e, w=2.9)
     msg(3.05, X[4], X[2] + e, "7. evidence A, alarm yes/no, parent", True, x=X[2] + e, w=2.93)
-    own(3.62, "8. _cases(): alarm() or follow()")
-    msg(4.22, X[2] - e, X[1], "9. path and reasons", True)
+    own(3.62, "8. _cases() and _swarm()")
+    msg(4.22, X[2] - e, X[1], "9. path or swarm, reasons", True)
     msg(4.52, X[1], X[0], "10. live \u201ccase\u201d event")
 
 
 # ---------------------------------------------------------------- 6. activity
 def activity(p):
-    W, H = 2.6, 1.25
-    X = (0.75, 3.77, 6.79, 9.73)
-    st = p.shape("OVAL", 0.0, 0.46, 0.32, 0.32, NAVY, NAVY, name="Start")
-    b = [p.box(x, 0, W, H, h, t) for x, h, t in zip(X, ("Login arrives", "Score it", "Calibrate", "Turn into evidence"), (
-        "account u goes from computer s to d", "3 surprises from past data", "p-value vs the past 3 days", "small p gives a large e-value"))]
-    p.line([(0.32, 0.62), (0.75, 0.62)])
+    """Two rules look at the same p-values. Row 2: one path. Row 3: many at once."""
+    st = p.shape("OVAL", 0.0, 0.32, 0.32, 0.32, NAVY, NAVY, name="Start")
+    b = [p.box(x, 0, 3.0, 0.95, h, t) for x, h, t in zip((0.75, 4.35, 7.95), ("Login arrives", "Score it", "Calibrate"), (
+        "account u goes from s to d", "3 surprises from past data", "p-value vs the past 3 days"))]
+    p.line([(0.32, 0.48), (0.75, 0.48)])
     for a, c in zip(b, b[1:]):
         p.link(a, "r", c, "l")
-    add = p.box(8.73, 1.75, 3.6, 1.25, "Add what came before", ["A = (1 + W of account) \u00d7 e_all", "+ W of source \u00d7 e_cond"], NAVY, NAVY)
-    p.line([(11.03, H), (11.03, 1.75)])
-    dia = p.shape("DIAMOND", 5.55, 1.6, 2.3, 1.55, SAND, AMBER, 2, name="Decision")
-    write(dia.text_frame, [[("A \u2265 B ?", dict(size=20, bold=True, color=NAVY))]], align="c", anchor="m", inset=0)
-    p.link(add, "l", dia, "r")
-    al = p.box(2.55, 1.75, 2.2, 1.25, "Raise alarm", "then reset: this A is thrown away", SAND, AMBER)
-    p.link(dia, "l", al, "r"); p.text(4.78, 2.05, 0.75, 0.28, "yes", 16, AMBER, True, "c")
-    tr = p.box(0, 1.75, 2.05, 1.25, "Build the case", "trace the path back, give reasons")
-    p.link(al, "l", tr, "r")
-    sp = p.box(5.0, 3.68, 3.4, 1.07, "Keep the evidence", ["split: source, destination, account", "it fades with time"])
-    p.link(dia, "b", sp, "t"); p.text(6.85, 3.22, 0.6, 0.28, "no", 16, AMBER, True)
-    p.shape("OVAL", 2.35, 4.02, 0.4, 0.4, WHITE, NAVY, 2, name="End"); p.shape("OVAL", 2.44, 4.11, 0.22, 0.22, NAVY, NAVY, name="End dot")
-    p.line([(5.0, 4.22), (2.75, 4.22)]); p.text(2.95, 3.93, 1.9, 0.28, "wait for next login", color=MUTED, align="c")
-    p.line([(1.02, 3.0), (1.02, 4.22), (2.35, 4.22)])
-    p.box(8.95, 3.55, 3.38, 1.2, "Alarm line: B = N / k", ["N = stored logins a day", "k = alarms allowed a day"], SAND, AMBER)
+    Y, H = (1.28, 3.32), 1.22
+    r1 = p.box(8.73, Y[0], 2.97, H, "Rule 1: follow one path", ["A = (1 + W of account) \u00d7 e_all", "+ W of source \u00d7 e_cond", "B = N / k (k alarms a day)"], NAVY, NAVY)
+    r2 = p.box(8.73, Y[1], 2.97, H, "Rule 2: count at once", ["odd logins of the last 30 min,", "against the 72 most similar", "hours of the last week"], PURPLE, PURPLE)
+    p.line([(10.95, 0.48), (12.1, 0.48), (12.1, Y[1] + H / 2), (11.7, Y[1] + H / 2)]); p.line([(12.1, Y[0] + H / 2), (11.7, Y[0] + H / 2)])
+    al = p.box(2.75, Y[0], 2.1, Y[1] + H - Y[0], "Raise alarm", ["Rule 1: A is used up and starts again.", "", "Rule 2: once for every new high."], SAND, AMBER)
+    for y, r, t in ((Y[0], r1, "A \u2265 B ?"), (Y[1], r2, "New record?")):
+        d = p.shape("DIAMOND", 5.7, y, 2.3, H, SAND, AMBER, 2, name="Decision")
+        write(d.text_frame, [[(t, dict(size=18, bold=True, color=NAVY))]], align="c", anchor="m", inset=0)
+        p.link(r, "l", d, "r"); p.line([(5.7, y + H / 2), (4.85, y + H / 2)]); p.text(4.95, y + H / 2 - 0.33, 0.65, 0.28, "yes", 16, AMBER, True, "c")
+    p.box(5.35, 2.72, 3.0, 0.4, None, [[("no: ", dict(size=14, bold=True, color=AMBER)), ("keep evidence and counts", dict(size=14))]], WHITE, BLUE, inset=0.04)
+    p.line([(6.85, Y[0] + H), (6.85, 2.72)]); p.line([(6.85, Y[1]), (6.85, 3.12)])
+    end = lambda x, y: (p.shape("OVAL", x, y, 0.4, 0.4, WHITE, NAVY, 2, name="End"), p.shape("OVAL", x + 0.09, y + 0.09, 0.22, 0.22, NAVY, NAVY, name="End dot"))
+    p.line([(8.35, 2.92), (8.85, 2.92)]); end(8.85, 2.72); p.text(9.35, 2.77, 2.3, 0.3, "wait for next login", color=MUTED)
+    tr = p.box(0, 2.16, 2.05, 1.5, "Build the case", "trace the path or list the swarm, with reasons")
+    p.link(al, "l", tr, "r"); p.line([(1.02, 3.66), (1.02, 4.1)]); end(0.82, 4.1); p.text(1.35, 4.15, 1.35, 0.3, "a person decides", color=MUTED)
 
 
 # ---------------------------------------------------------------- 7. deployment

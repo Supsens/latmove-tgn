@@ -48,6 +48,7 @@ const ICONS = {
   back: ["M20 12H5M10.5 6.5 5 12l5.5 5.5"],
   copy: ["M8.5 8.500h11v11h-11zM15.5 8.500v-4h-11v11h4"],
   next: ["M5.5 5v14l9-7zM17.5 5v14", 0],
+  hand: ["M8.5 3.500h7l5 5v7l-5 5h-7l-5-5v-7zM8 12h8"],
 };
 export function icon(name) {
   const [d, solid] = ICONS[name];

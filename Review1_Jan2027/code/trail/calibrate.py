@@ -8,14 +8,15 @@ except ImportError:
         return lambda f: f
 
 
-def rolling_p(score, t, group=None, window=86400.0 * 3, step=3600.0, warm=0.0, min_ref=2000):
+def rolling_p(score, t, group=None, window=86400.0 * 3, step=3600.0, warm=0.0, min_ref=2000, ref=None):
     """p = (1 + #{reference >= score}) / (1 + n), reference = same-group scores in the preceding window.
 
     Recomputed once per `step` seconds; a block never sees its own scores. Events before `warm`
     (the fitting period) get p = 1 because the model was trained on them. Groups with fewer than
-    `min_ref` references fall back to the pooled reference.
+    `min_ref` references fall back to the pooled reference. `ref` (optional mask): rows that may serve as
+    references; planted attacks are kept out of them, so that each one is tested as if it were alone.
     """
-    score, t = np.asarray(score, np.float32), np.asarray(t)
+    score, t, use = np.asarray(score, np.float32), np.asarray(t), ref
     group = np.zeros(len(t), np.int64) if group is None else np.asarray(group)
     p = np.ones(len(t))
     start = int(np.searchsorted(t, warm))
@@ -26,6 +27,8 @@ def rolling_p(score, t, group=None, window=86400.0 * 3, step=3600.0, warm=0.0, m
             continue
         lo = int(np.searchsorted(t, a - window))
         ref, rg = score[lo:i], group[lo:i]
+        if use is not None:
+            ref, rg = ref[use[lo:i]], rg[use[lo:i]]
         if len(ref) == 0:
             continue
         pooled = None

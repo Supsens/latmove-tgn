@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 import network as net
 import sources
 from engine import HERE, STRATEGIES, Engine
+from swarms import SWARMS
 
 RESULTS = os.path.join(HERE, "..", "results", "console.json")
 app = FastAPI(title="TRAIL Console", docs_url=None, redoc_url=None, openapi_url=None)
@@ -30,6 +31,7 @@ class Hub:
         self.eng, self.id, self.playing, self.rush, self.speed, self.rate = None, None, False, False, 600.0, 0.0
         self.live, self.live_id, self.seen, self.last, self.received, self.waiting, self.addr = None, None, deque(maxlen=50000), None, 0, None, {}
         self.lock, self.clients, self.loop, self.job, self.set = threading.RLock(), set(), None, None, net.Settings()
+        self.slow = None                                             # (log time, speed): back to this speed when the drill is over
 
     def send(self, kind, data):
         """Can be called from any thread."""
@@ -53,7 +55,7 @@ class Hub:
 
     def load(self, sid, fresh=False):
         """Show a network. Own networks are checked to the end at once; demo networks wait for Play."""
-        self.playing = False
+        self.playing, self.slow = False, None
         with self.lock:
             self.eng = self.live if sid == self.live_id and self.live is not None and not fresh else self.open(sid)
             self.id, self.speed = sid, float(self.eng.info.get("speed", 600))
@@ -101,7 +103,7 @@ def need():
 
 def counts():
     e = hub.eng
-    return dict(events=e.done, surprising=e.surprising, alarms=e.alarms, cases=len(e.cases)) if e else dict(events=0, surprising=0, alarms=0, cases=0)
+    return dict(events=e.done, surprising=e.surprising, alarms=e.alarms, cases=len(e.listed())) if e else dict(events=0, surprising=0, alarms=0, cases=0)
 
 
 def live():
@@ -115,12 +117,12 @@ def live():
 
 def state():
     e = hub.eng
-    base = dict(network=None, playing=False, rush=False, speed=hub.speed, clock=0, t0=0, t1=0, processed=0, total=0, events_per_second=0, per_day=20, threshold=0, cases=[], counts=counts(), injected=[], review=[], ignore=[], live=live(), job=hub.job)
+    base = dict(network=None, playing=False, rush=False, speed=hub.speed, clock=0, t0=0, t1=0, processed=0, total=0, events_per_second=0, per_day=20, threshold=0, cases=[], counts=counts(), injected=[], review=[], swarm=None, ignore=[], live=live(), job=hub.job)
     if e is None:
         return base
     i = {k: e.info.get(k) for k in ("id", "name", "dataset", "blurb", "has_truth", "can_inject", "own", "epoch0", "report", "learned")}
     return base | dict(network=i, playing=hub.playing, rush=hub.rush, clock=e.clock, t0=e.info["t0"], t1=e.info["t1"], processed=e.done, total=len(e.ev["t"]), events_per_second=round(hub.rate), per_day=e.per_day, threshold=e.threshold,
-                       cases=[e.summary(c) for c in sorted(e.cases, key=lambda c: -c["evidence"])[:300]], injected=e.attacks, review=e.review(), ignore=e.ignore)
+                       cases=[e.summary(c) for c in sorted(e.listed(), key=lambda c: (not c.get("swarm"), -c["evidence"]))[:300]], injected=e.drills(), review=e.review(), swarm=e.gauge(), ignore=e.ignore)
 
 
 def push():
@@ -140,7 +142,7 @@ def advance():
             until = float(e.ev["t"][min(e.done + 20000, len(e.ev["t"]) - 1)]); until = e.info["t1"] if e.done + 20000 >= len(e.ev["t"]) else until
         else:
             until = min(e.clock + hub.speed * TICK, e.info["t1"])
-        new = e.step(until)
+        before = sum(a["caught_case"] is not None for a in e.attacks); new = e.step(until)
         hub.rate = 0.8 * hub.rate + 0.2 * len(new) / max(time.perf_counter() - t, 1e-6)
         pick = new[np.argsort(-e.A[new], kind="stable")][:34] if len(new) else new
         if len(new) > 34:
@@ -149,15 +151,17 @@ def advance():
         if len(planted):
             pick = np.r_[planted[:20], pick][:40]
         r = tick(e, pick)
-        if e.clock >= e.info["t1"]:
+        back = hub.slow and e.clock > hub.slow[0]
+        if back: hub.speed, hub.slow = hub.slow[1], None
+        if e.clock >= e.info["t1"] or not hub.rush and sum(a["caught_case"] is not None for a in e.attacks) > before:      # a drill waits for a decision when it is caught
             hub.playing = hub.rush = False
-        return r, [e.case(c) for c in e.touched][:20], hub.playing
+        return r, [e.case(c) for c in e.touched if c not in [q["id"] for q in e.cases if e.twin(q)]][:20], hub.playing and not back
 
 
 def tick(e, pick):
     W = e.flow.host_evidence(e.clock); top = np.argsort(-W)[:40]
     return dict(clock=e.clock, t1=e.info["t1"], processed=e.done, total=len(e.ev["t"]), events_per_second=round(hub.rate), events=[e.event(i) for i in sorted(set(int(x) for x in pick))],
-                hosts={e.hosts[h]: float(W[h]) for h in top if W[h] > 1}, counts=counts(), review=e.review())
+                hosts={e.hosts[h]: float(W[h]) for h in top if W[h] > 1}, counts=counts(), review=e.review(), swarm=e.gauge(), injected=e.drills())
 
 
 async def loop():
@@ -294,13 +298,13 @@ def take(raw):
             else:
                 net.add_live(hub.live_id, new); e = hub.live
                 if e is not None:
-                    off = e.info["offset"]; e.touched = {}; old = {c["id"] for c in e.cases}
+                    off = e.info["offset"]; e.touched = {}; old = {c["id"] for c in e.listed()}
                     try:
                         e.append([(r[0] - off, r[1], r[2], r[3], net.manner(*r[4:7])) for r in new])
                     except ValueError as x:
                         hub.send("problem", dict(text=str(x))); return dict(received=len(d), used=0, error=str(x))
                     fresh = e.step(e.info["t1"]) if not (e is hub.eng and hub.playing) else np.array([], int)
-                    opened = [e.summary(c) for c in e.cases if c["id"] not in old]
+                    opened = [e.summary(c) for c in e.listed() if c["id"] not in old]
                     if e is hub.eng and len(fresh):
                         hub.send("tick", tick(e, fresh[-40:]))
                         for c in list(e.touched)[:20]: hub.send("case", e.case(c))
@@ -344,7 +348,7 @@ def notify(c, name, wait=False):
     url = hub.set["webhook"]
     if not url:
         return None
-    text = f"TRAIL: {c['title']} ({c['times']:.1f}x the alert line, {c['steps']} logins) in {name}."
+    text = f"TRAIL: {c['title']} ({c['times']:.1f}x {'the record of similar hours' if c.get('swarm') else 'the alert line'}, {c['steps']} logins) in {name}."
     def go():
         try:
             r = urllib.request.Request(url, json.dumps(dict(text=text, content=text)).encode(), {"Content-Type": "application/json", "User-Agent": "TRAIL"})
@@ -370,6 +374,10 @@ class Inject(BaseModel):
     hops: int = Field(4, ge=2, le=8)
     gap: int = Field(120, ge=5, le=14400)
     start: str | None = None
+    share: str = "message_board"
+    agents: int = Field(24, ge=4, le=60)
+    each: int = Field(2, ge=1, le=3)
+    minutes: int = Field(10, ge=2, le=720)
 
 
 @app.get("/api/state")
@@ -403,7 +411,7 @@ def budget(b: Budget):
 
 @app.get("/api/strategies")
 def strategies():
-    return [dict(id=k, name=k.replace("_", " ").capitalize(), blurb=v) for k, v in STRATEGIES.items()]
+    return dict(one=[dict(id=k, name=k.replace("_", " ").capitalize(), blurb=v) for k, v in STRATEGIES.items()], swarm=[dict(id=k, name=n, blurb=t) for k, (n, t) in SWARMS.items()])
 
 
 @app.post("/api/inject")
@@ -413,12 +421,12 @@ def inject(b: Inject):
         if not e.info["can_inject"]:
             raise HTTPException(409, "Attacks can be launched only in login networks.")
         try:
-            r = e.inject(b.strategy, b.hops, b.gap, b.start or None)
+            r = e.inject_swarm(b.share, b.agents, b.each, b.minutes) if b.strategy == "swarm" else e.inject(b.strategy, b.hops, b.gap, b.start or None)
         except (ValueError, IndexError) as x:
-            raise HTTPException(422, f"This network has no route for that attack ({x}). Try another kind or fewer machines.")
+            raise HTTPException(422, f"This network has no room for that attack ({x}). Try another kind or a smaller one.")
         hub.playing, hub.rush = True, False
-        if e.own: hub.speed = max(b.hops * b.gap / 20, 1)              # show the whole drill in about 20 seconds
-    push(); return dict(path=r["path"], credential=r["credential"], starts_at=r["starts_at"], ends_at=r["ends_at"])
+        hub.slow = (r["ends_at"], hub.slow[1] if hub.slow else hub.speed); hub.speed = max((r["ends_at"] - r["starts_at"]) / 20, 1)      # show the whole drill in about 20 seconds
+    push(); return dict(path=r["path"], credential=r["credential"], starts_at=r["starts_at"], ends_at=r["ends_at"], logins=r["hops"])
 
 
 # ---------- cases and machines ----------
@@ -450,6 +458,24 @@ def get_case(cid: str):
 def set_case(cid: str, b: Verdict):
     with hub.lock:
         one(cid); e = need(); e.set_note(cid, b.verdict, b.note, time.time()); net.keep(e); c = e.case(cid)
+    push(); return c
+
+
+class Response_(BaseModel):
+    lock: bool = True
+    isolate: bool = False
+    check: bool = True
+    delay: int = Field(0, ge=0, le=3600)
+
+
+@app.post("/api/case/{cid}/respond")
+def respond(cid: str, b: Response_):
+    """Plays out a response in a drill, and lets the replay go on. A real network is never changed."""
+    with hub.lock:
+        one(cid); e = need()
+        try: e.respond(cid, b.lock, b.isolate, b.check, b.delay)
+        except ValueError as x: raise HTTPException(409, str(x))
+        c = e.case(cid); hub.playing, hub.rush = e.clock < e.info["t1"], False
     push(); return c
 
 
@@ -512,7 +538,7 @@ def report(cid: str):
         page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Case report: {x(c['title'])}</title><style>body{{font:14px/1.5 "Segoe UI",sans-serif;color:#17202a;max-width:1000px;margin:32px auto;padding:0 24px}}h1{{font-size:24px;margin:0 0 4px}}h2{{font-size:16px;margin:28px 0 8px}}
 table{{border-collapse:collapse;width:100%}}td,th{{border-bottom:1px solid #d5dbe1;padding:7px 8px;text-align:left;vertical-align:top;overflow-wrap:break-word}}th{{font-size:12px;color:#556}}.m{{color:#556}}@media print{{body{{margin:0}}tr{{break-inside:avoid}}}}</style>
 <h1>{x(c['title'])}</h1><p class="m">{x(e.info['name'])}{' (attack drill, not real activity)' if c['drill'] else ''}. First login {x(stamp(e, c['first']))}, case opened {x(stamp(e, c['opened']))}, last login {x(stamp(e, c['updated']))}. Status: {WORD[c['verdict']]}.</p>
-<h2>Why this is suspicious</h2><ul>{''.join(f'<li>{x(w)}</li>' for w in c['why'])}</ul><h2>The trail</h2><table><tr><th>#</th><th>Time</th><th>Account</th><th>From</th><th>To</th><th>How</th><th>What was unusual</th></tr>{rows}</table>
+<h2>Why this is suspicious</h2><ul>{''.join(f'<li>{x(w)}</li>' for w in c['why'])}</ul><h2>{'The logins' if c['swarm'] else 'The trail'}</h2><table><tr><th>#</th><th>Time</th><th>Account</th><th>From</th><th>To</th><th>How</th><th>What was unusual</th></tr>{rows}</table>
 {f"<p class='m'>The first 60 of {c['steps']} logins are listed.</p>" if c['steps'] > 60 else ''}<h2>Suggested next steps</h2><ol>{''.join(f'<li>{x(w)}</li>' for w in c['todo'])}</ol><h2>Analyst notes</h2><p>{x(c['note']).replace(chr(10), '<br>') or 'None.'}</p>
 <p class="m">Made by TRAIL on {time.strftime('%Y-%m-%d %H:%M')}. TRAIL points to unusual linked logins. A person must decide whether they are an attack.</p></html>"""
     return Response(page, media_type="text/html; charset=utf-8", headers={"Content-Disposition": f'inline; filename="{cid}.html"'})
@@ -536,7 +562,7 @@ def cases_csv():
     with hub.lock:
         e = need()
         return table("cases", ["case", "status", "title", "first login", "opened", "last login", "times the alert line", "logins", "machines", "drill", "note"],
-                     [[c["id"], WORD[c["verdict"]], c["title"], stamp(e, c["first"]), stamp(e, c["opened"]), stamp(e, c["updated"]), round(c["times"], 2), c["steps"], c["hosts"], c["drill"], e.note(r).get("note", "")] for r in e.cases for c in [e.summary(r)]])
+                     [[c["id"], WORD[c["verdict"]], c["title"], stamp(e, c["first"]), stamp(e, c["opened"]), stamp(e, c["updated"]), round(c["times"], 2), c["steps"], c["hosts"], c["drill"], e.note(r).get("note", "")] for r in e.listed() for c in [e.summary(r)]])
 
 
 # ---------- settings and reference pages ----------

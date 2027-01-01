@@ -32,7 +32,8 @@ The answer is `{received, used, skipped}`. A login sent twice is counted once.
 | `GET /api/state` | | `State` |
 | `POST /api/control` | `{action: play, pause, reset, finish or speed; speed?}` | `State` (speed = log seconds per real second) |
 | `POST /api/budget` | `{per_day}` | `State` (alert line = logins per day / alerts per day) |
-| `GET /api/strategies`, `POST /api/inject` | `{strategy, hops, gap, start?}` | practice attack: `{path, credential, starts_at, ends_at}` |
+| `GET /api/strategies`, `POST /api/inject` | `{strategy, hops, gap, start?}`, or `{strategy: "swarm", share, agents, each, minutes}` | practice attack: `{path, credential, starts_at, ends_at, logins}` |
+| `POST /api/case/{id}/respond` | `{lock, check, isolate, delay}` | `Case`; plays out a response in a drill (409 for a real case: TRAIL never changes a network) |
 | `GET /api/case/{id}`, `POST /api/case/{id}` | `{verdict: open, progress, confirmed or dismissed; note}` | `Case` |
 | `GET /api/case/{id}/report`, `/csv`, `GET /api/cases.csv` | | printable page, spreadsheets |
 | `POST /api/ignore` | `{account, machine, remove?}` | `State`; expected activity adds no evidence |
@@ -41,9 +42,13 @@ The answer is `{received, used, skipped}`. A login sent twice is counted once.
 | `GET, POST /api/settings` | `{webhook?, names?, test?}` | settings |
 | `GET /api/results`, `GET /api/model` | | research results, model facts |
 
+`State.swarm` is the swarm watch: `now` and `line` for its two counters (unusual logins at once, machines used by one account), `hours` it compares with, `bound` (false alarms a day that chance allows). Logins of a drill, and logins of a case with the verdict `confirmed`, do not enter the record, so one attack does not hide the next.
+`State.injected` lists the drills: logins `made`, `refused` and `never` tried, the `agents`, when it was caught, the `response` and its `price` for ordinary users.
+`Case.swarm` is true if the swarm watch opened the case. Then `watch` holds the picture of the last week. `linked` says whether the logins hang together. `measures` lists what could stop the case, what that costs, and a script to review.
+
 ## Server-sent events: `GET /api/stream`
 `tick` (new logins and counters), `case` (a case opened or grew), `state`, `job` (import progress), `alert` (live case opened), `problem`.
 
 ## Files
-`engine.py` scoring, cases, reasons. `sources.py` log readers. `network.py` learning and storage. `collector/` Windows collector.
+`engine.py` scoring, cases, reasons. `swarms.py` swarm watch, drills, measures to stop an attack (`data/*/swarm.npz`: the hours before a demo day, made by `add_swarm_history.py`). `sources.py` log readers. `network.py` learning and storage. `collector/` Windows collector.
 Your data is in `workspace/` (networks, notes, live logins, the token). Keep this folder private. Tests: `python -m pytest prototype/tests`

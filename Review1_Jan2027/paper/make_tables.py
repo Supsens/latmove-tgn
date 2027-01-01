@@ -168,8 +168,8 @@ Method & AP & AP & AUC & at 10 & at 50\\
 top = max(pub, key=lambda r: r["ap_all"], default=None)
 if top is None or bad(days): ctx = P
 elif same: ctx = (rf"Over all scored days its AP of {sci(t.get('ap_all'))} is {than(t.get('ap_all'), top['ap_all'], 0)} the best value published for this protocol ({tex(top['method'])}, {sci(top['ap_all'])}~\cite{{larroche2026fair}}).")
-else: ctx = (rf"For context only, Larroche~\cite{{larroche2026fair}} reports APs of at most {sci(top['ap_all'])} ({tex(top['method'])}) for recent graph methods over the full 58 days. "
-             rf"Our {days} days hold the same red-team logins but fewer harmless ones, so the values are not directly comparable.")
+else: ctx = (rf"Larroche~\cite{{larroche2026fair}} reports at most {sci(top['ap_all'])} ({tex(top['method'])}) for recent graph methods over all 58 days; "
+             rf"with fewer harmless logins, our {days} days are not directly comparable.")
 write("lanl_context.tex", ctx + "%")
 macro("LanlSpanNote", P if bad(days) else "the full log" if same else f"its first {days} days, which hold all red-team logins")
 
@@ -192,26 +192,16 @@ both = [(r["red_covered"], b0[r["requested"]]["red_covered"]) for r in bd if r["
 macro("FlowBetter", str(sum(a > b for a, b in both)) if both else P); macro("FlowWorse", str(sum(a < b for a, b in both)) if both else P); macro("FlowBudgets", str(len(both)) if both else P)
 q = at.get(20, {}); macro("CasePrec", pct(q.get("case_precision"), 0)); macro("CaseMedian", num(q.get("case_steps_median"))); macro("CaseMax", num(q.get("case_steps_max")))
 macro("FirstDelay", P if not q else "no alarm touches the red team" if q.get("first_delay_s") is None else f"the first alarm on the red team comes {q['first_delay_s'] / 3600:.1f}~h after its first login of the period")
-cells = lambda r: [num(r.get("alarms_per_day")), num(r.get("cases_per_day")), num(r.get("true_cases")), pct(r.get("red_covered"), 0)]
-lines = [" & ".join([num(k)] + cells(at.get(k, {})) + [cells(b0.get(k, {}))[i] for i in (0, 3)]) + r" \\" for k in (sorted(at) or (5, 10, 20, 50, 100, 200))]
-write("tab_budget.tex", r"""\begin{tabular}{@{}ccccc@{\hspace{9pt}}cc@{}}
-\toprule
-Requested & \multicolumn{4}{c}{With evidence flow} & \multicolumn{2}{c}{Evidence never moves}\\
-\cmidrule(r{8pt}){2-5}\cmidrule{6-7}
-alarms/day & Alarms/day & Cases/day & True cases & Cov. & Alarms/day & Cov.\\
-\midrule
-""" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
+macro("NoFlowMax", num(max((r["alarms_per_day"] for r in b0.values()), default=None)))
+series = lambda v: P if not v or any(x == P for x in v) else ", ".join(v[:-1]) + ", and " + v[-1]
+few_b = [k for k in (5, 20, 50, 200) if k in at]
+macro("BudgetAsked", series([num(k) for k in few_b])); macro("BudgetAlarms", series([num(at[k]["alarms_per_day"]) for k in few_b])); macro("BudgetCases", series([num(at[k]["cases_per_day"]) for k in few_b]))
 
 ab = L.get("ablation") or []
 short = lambda v: tex(v).replace(" encoder +", " +")
-lines = [" & ".join([short(r["variant"]), num(r.get("alarms_per_day")), num(r.get("cases_per_day")), pct(r.get("case_precision"), 0), pct(r.get("red_covered"), 0)]) + r" \\" for r in ab] or \
-        [" & ".join([v] + [P] * 4) + r" \\" for v in ("TRAIL (full)", "No evidence flow", "Credential evidence only", "Host evidence only", "Other calibration", "Plain TGN + evidence flow")]
-write("tab_ablation.tex", r"""\begin{tabular}{@{}lcccc@{}}
-\toprule
-Variant & Alarms/day & Cases/day & True cases (\%) & Cov. (\%)\\
-\midrule
-""" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
 ba = max(ab, key=lambda r: r.get("red_covered") or 0, default=None)
+for n, pat in (("NoDisc", "no repeat"), ("PlainFlow", "plain tgn"), ("CredOnly", "credential evidence"), ("HostOnly", "host evidence")):
+    r = next((r for r in ab if pat in r["variant"].lower()), {}); macro(f"Abl{n}Alarms", num(r.get("alarms_per_day"))); macro(f"Abl{n}Cov", pct(r.get("red_covered"), 0))
 macro("AblBest", P if ba is None else short(ba["variant"])); macro("AblBestCov", pct(ba["red_covered"], 0) if ba else P)
 
 # direct check of the validity assumption on harmless rows of days 8-29: the mean e-value should be at most 1
@@ -242,6 +232,43 @@ macro("ChainDelay", P if bad(tm.get("median_delay_s")) else f"{tm['median_delay_
 hard = min(bsr, key=lambda r: r["hops_recovered"], default=None)
 macro("ChainHardest", NICE.get(hard["strategy"], tex(hard["strategy"])).lower() if hard else P); macro("ChainHardestHops", pct(hard["hops_recovered"], 0) if hard else P)
 
+# ---------- agent swarms ----------
+W = S.get("swarm") or {}
+cell = lambda part, mode, agents=None, minutes=None: next((c for c in W.get("cells") or [] if c["part"] == part and c["mode"] == mode and agents in (None, c["agents"]) and minutes in (None, c["minutes"])), {})
+val = lambda c, k: (c.get(k) or {}).get("mean")
+Gs = W.get("groups") or {}; cut, few, every = (Gs.get(k) or {} for k in ("no_path", "few", "all"))
+macro("SwarmCount", num(W.get("swarms"))); macro("SwarmCells", num(len(W["cells"]) if W else None)); macro("SwarmEach", num(cell("special", "mimic").get("swarms"))); macro("SwarmCutCount", num(cut.get("swarms")))
+macro("SwarmRuns", P if not W else {1: "one run", 2: "two runs", 3: "three runs"}[W["runs"]]); macro("SwarmBound", dec(W.get("bound"), 2))
+qs = (W.get("quiet") or {}).get("trail") or {}
+macro("SwarmQuietCases", dec(qs.get("cases_per_day"), 2)); macro("SwarmQuietHours", dec(qs.get("alarm_hours_per_day"), 2)); macro("SwarmQuietRed", num(qs.get("red_rows_in_cases")))
+macro("SwarmQuietRuns", P if not qs else " and ".join(f"{x:.2f}" for x in qs["runs"]))
+macro("SwarmQuietVerdict", P if not qs else "within the bound" if qs["alarm_hours_per_day"] <= W["bound"] else "above the bound")
+for n, c in (("Cut", cut), ("Few", few), ("All", every)):
+    for f, a in (("path20", "Path"), ("path50", "PathFifty"), ("trail", "Watch"), ("either", "Either"), ("first_time", "First"), ("no_discount", "NoDisc")): macro(f"Swarm{n}{a}", pct(val(c, f), 0))
+i95 = lambda c, k: P if not c.get(k) else f"{100 * c[k]['lo']:.0f} to {100 * c[k]['hi']:.0f}"
+macro("SwarmCutWatchCi", i95(cut, "trail"))
+key = cell("split", "shared_key", 24); macro("SwarmKeyPath", pct(val(key, "path20"), 0)); macro("SwarmKeyWatch", pct(val(key, "trail"), 0))
+pv = cut.get("prevented") or {}
+for t, sec in (("Now", 0), ("One", 60), ("Five", 300), ("Fifteen", 900)):
+    for a, r in (("Lock", "lock"), ("Check", "check"), ("Both", "lock+check"), ("Isolate", "isolate")): macro(f"Swarm{a}{t}", pct(pv.get(f"{r}|{sec}"), 0))
+pk = cell("pace", "message_board", 24, 5); macro("SwarmFastNow", pct((pk.get("prevented") or {}).get("lock+check|0"), 0)); macro("SwarmFastFive", pct((pk.get("prevented") or {}).get("lock+check|300"), 0)); macro("SwarmFastWatch", pct(val(pk, "trail"), 0))
+for k, a in (("checked", "Checked"), ("locked", "Locked"), ("isolated", "Isolated"), ("wrong_accounts", "Wrong"), ("accounts", "Accounts")):
+    r = (W.get("cost") or {}).get(k) or {}; macro(f"SwarmCost{a}", num(r.get("median"))); macro(f"SwarmCost{a}Mean", num(None if bad(r.get("mean")) else round(r["mean"])))
+macro("SwarmDone", num(cut.get("done_logins"))); macro("SwarmListed", pct(cut.get("listed"), 0)); macro("SwarmPurity", pct(cut.get("core_purity"), 0))
+wk = [x["rate"]["mean"] for x in W.get("by_week") or []]; macro("SwarmWeekFirst", pct(wk[0], 0) if wk else P); macro("SwarmWeekLast", pct(wk[-1], 0) if wk else P)
+bc = [b for b in W.get("bound_check") or [] if b["hours"] != 72]; macro("SwarmBoundOther", P if not bc else "also stays below its bound" if all(max(b["runs"]) <= b["bound"] for b in bc) else "exceeds its bound in some runs")
+macro("SwarmKeyLock", pct((key.get("prevented") or {}).get("lock|0"), 0)); sc = W.get("chains") or {}
+for f, n in (("path20", "Path"), ("path50", "PathFifty"), ("trail", "Watch"), ("either", "Either"), ("either50", "EitherFifty"), ("first_time", "First")): macro(f"SwarmChain{n}", pct(val(sc, f), 0))
+gain = max((sc or {}).get("by_strategy") or [{}], key=lambda r: (val(r, "either") or 0) - (val(r, "path20") or 0))      # the strategy that gains most from the second level
+macro("SwarmGainFrom", pct(val(gain, "path20"), 0)); macro("SwarmGainTo", pct(val(gain, "either"), 0)); assert gain.get("strategy") in (None, "admin_theft"), "the sentence about the stolen administrator account must change"
+ROWS = [("6 agents, one login each", cell("size", "message_board", 6)), ("12 agents, one login each", cell("size", "message_board", 12)), ("48 agents, one login each", cell("size", "message_board", 48)), ("24 agents within 5 minutes", cell("pace", "message_board", 24, 5)),
+        ("24 agents within 3 hours", cell("pace", "message_board", 24, 180)), ("24 agents within 12 hours", cell("pace", "message_board", 24, 720)), ("New machine names, one account", cell("special", "fresh_machines")), ("All from one machine", cell("special", "one_machine")), ("Copies of earlier logins", cell("special", "mimic"))]
+write("tab_swarm.tex", r"""\begin{tabular}{@{}lccc@{}}
+\toprule
+Swarm & Path evidence & Swarm watch & First-time pairs\\
+\midrule
+""" + "\n".join(" & ".join([n] + [pct(val(c, k), 0) for k in ("path20", "trail", "first_time")]) + r" \\" for n, c in ROWS) + "\n\\bottomrule\n\\end{tabular}")
+
 sp = [(S.get("speed", {}).get(f"events_per_second_{d}"), d.upper()) for d in ("gpu", "cpu")]
 macro("SpeedText", " and ".join(f"{num(round(v))} rows a second on a {d}" for v, d in sp if not bad(v)) or P)
 write("macros.tex", "\n".join(macros))
@@ -255,35 +282,33 @@ def figure(name, ready, draw, height):
         plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral"], "mathtext.fontset": "stix", "font.size": 7.5, "pdf.fonttype": 42,
                              "axes.edgecolor": "#999999", "axes.linewidth": .5, "xtick.major.width": .5, "ytick.major.width": .5, "text.color": "#191919", "axes.labelcolor": "#191919"})
         draw(plt); plt.savefig(os.path.join(args.out, f"fig_{name}.pdf")); plt.close("all")
-        write(f"fig_{name}.tex", rf"\includegraphics[width=\linewidth]{{\gendir/fig_{name}.pdf}}")
+        write(f"fig_{name}.tex", rf"\includegraphics[width=\linewidth]{{\gendir/fig_{name}.pdf}}%")
     else:
         missing.append(f"figure {name}")
         write(f"fig_{name}.tex", rf"\fcolorbox{{red}}{{white}}{{\parbox[c][{height}in][c]{{0.95\linewidth}}{{\centering \pend}}}}")
 
-SHORT = [(r"DDOS_attack-|DDoS_attacks-|DoS_attacks-", ""), (r"Brute_Force_-", "Brute force, "), (r"Bruteforce|BruteForce", "brute force"), (r"Infilteration", "Infiltration"), (r"_", " ")]
-def fam(n):
-    pre = "DDoS " if n.lower().startswith("ddos") else "DoS " if n.startswith("DoS_") else ""
-    for a, b in SHORT: n = re.sub(a, b, n)
-    return pre + n.replace("-", " ") if pre else n.replace("SSH-", "SSH ").replace("FTP-", "FTP ")
+BLUE, ORANGE, AQUA, GREY = "#257de0", "#f47230", "#00b894", "#767676"
 
-def draw_family(plt):
-    use = [(lab, xgb[k]) for k, _, lab in DATA if xgb[k]]
-    n = [len(r) for _, r in use]
-    fig, axes = plt.subplots(len(use), 1, figsize=(3.45, 0.7 + 0.108 * sum(n)), sharex=True, gridspec_kw=dict(height_ratios=n), squeeze=False)
-    for ax, (lab, rs) in zip(axes[:, 0], use):
-        rs = sorted(rs, key=lambda r: -(r.get("unseen") or 0))
-        for y, r in enumerate(rs):
-            ax.axhline(y, color="#e6e6e6", lw=.5, zorder=0)
-            for f, c, mk, z in (("seen", "#00b894", "s", 2), ("unseen", "#f47230", "^", 3), ("trail", "#257de0", "o", 4)):
-                if not bad(r.get(f)): ax.plot(r[f], y, mk, color=c, ms=4.6, mec="white", mew=.5, zorder=z, clip_on=False)
-        ax.set_yticks(range(len(rs)), [fam(r["family"]) for r in rs]); ax.set_ylim(len(rs) - .4, -.6); ax.set_xlim(0, 1)
-        ax.tick_params(length=0, pad=5); ax.set_title(lab, loc="left", x=-.42, y=1, pad=1, fontsize=7.5, fontweight="bold")
-        for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
-    axes[-1, 0].set_xlabel("Average precision, one family against all harmless flows", labelpad=2)
-    h = [plt.Line2D([], [], ls="", marker=m, color=c, ms=4.6, label=l) for m, c, l in (("o", "#257de0", "TRAIL (no labels)"), ("^", "#f47230", "XGBoost, unseen"), ("s", "#00b894", "XGBoost, seen"))]
-    fig.legend(handles=h, loc="upper center", ncol=3, frameon=False, handletextpad=.1, columnspacing=1.0, bbox_to_anchor=(.5, 1.0), borderaxespad=.1)
-    H = fig.get_figheight(); fig.subplots_adjust(left=.30, right=.97, top=1 - .34 / H, bottom=.29 / H, hspace=.16)
+def draw_swarm(plt):
+    """Three ways of sharing: share of swarms caught against the number of agents. Last panel: what a response still prevents."""
+    fig, axes = plt.subplots(2, 2, figsize=(3.45, 2.56), sharey=True); ax = axes.flat
+    def line(a, x, rs, color, mk, label):
+        y = [100 * r["mean"] for r in rs]; a.errorbar(x, y, yerr=[[v - 100 * r["lo"] for v, r in zip(y, rs)], [100 * r["hi"] - v for v, r in zip(y, rs)]], color=color, marker=mk, ms=4.4, mec="white", mew=.5, lw=1.3, elinewidth=.6, capsize=0, label=label, clip_on=False, zorder=3)
+    for a, m, t in zip(ax, ("message_board", "same_target", "shared_key"), ("(a) An account each", "(b) As (a), same targets", "(c) One shared account")):
+        cs = sorted((c for c in W["cells"] if c["part"] == "split" and c["mode"] == m), key=lambda c: c["agents"]); x = range(len(cs))
+        line(a, x, [c["path20"] for c in cs], BLUE, "o", "Path evidence"); line(a, x, [c["trail"] for c in cs], ORANGE, "s", "Swarm watch"); a.set_xticks(x, [c["agents"] for c in cs]); a.set_title(t, loc="left", fontsize=7.5, pad=5)
+    a = ax[3]; xs = range(4)
+    for r, c, mk, n, dy in (("lock+check", AQUA, "D", "lock and second factor", 7), ("lock", GREY, "v", "lock accounts only", 7)):
+        y = [100 * cut["prevented"][f"{r}|{s}"] for s in (0, 60, 300, 900)]; a.plot(xs, y, color=c, marker=mk, ms=4.2, mec="white", mew=.5, lw=1.3, clip_on=False, zorder=3); a.text(.08, y[0] + dy, n, fontsize=6.8, color="#191919")
+    a.set_xticks(xs, ["0", "1", "5", "15"]); a.set_title("(d) Logins prevented", loc="left", fontsize=7.5, pad=5)
+    for k, a in enumerate(ax):
+        a.set_ylim(0, 100); a.set_yticks((0, 50, 100), ("0", "50", "100%")); a.grid(axis="y", color="#e6e6e6", lw=.5); a.set_axisbelow(True); a.tick_params(length=0, pad=3); a.set_xlim(-.25, len(a.get_xticks()) - .75)
+        for s in ("top", "right", "left"): a.spines[s].set_visible(False)
+        a.set_xlabel("Agents sharing 24 logins" if k < 3 else "Minutes from alarm to response", labelpad=1.5, fontsize=7)
+    h = [plt.Line2D([], [], color=c, marker=m, ms=4.4, mec="white", mew=.5, lw=1.3, label=l) for c, m, l in ((BLUE, "o", "Path evidence"), (ORANGE, "s", "Swarm watch"))]
+    fig.legend(handles=h, loc="upper center", ncol=2, frameon=False, handletextpad=.5, columnspacing=1.6, bbox_to_anchor=(.5, 1.005), borderaxespad=.1)
+    fig.subplots_adjust(left=.095, right=.985, top=.85, bottom=.108, hspace=.68, wspace=.14)
 
-figure("family", any(xgb.values()), draw_family, 1.6)
+figure("swarm", bool(W), draw_swarm, 2.6)
 print("source:", os.path.abspath(args.summary), "(found)" if S else "(MISSING)")
 print(f"{len(macros)} macros, {len(missing)} missing", "" if not missing else "-> " + ", ".join(missing))

@@ -9,9 +9,11 @@ sys.path.insert(0, os.path.join(HERE, "..", "code"))
 from trail.calibrate import RepeatDiscount, discount_all         # noqa: E402
 from trail.cases import CaseBook                                 # noqa: E402
 from trail.evidence import EvidenceFlow, p_to_e, trace            # noqa: E402
-from trail.inject import STRATEGIES, Landscape, plan_attack       # noqa: E402
+from trail.inject import STRATEGIES, plan_attack                  # noqa: E402
 from trail.stream import Stream                                   # noqa: E402
+from trail.swarm import fisher                                    # noqa: E402
 from trail.tgn import Trail                                       # noqa: E402
+from swarms import Swarms, many                                   # noqa: E402
 
 VIEWS = ("source", "destination", "manner")
 DAY = 86400
@@ -23,7 +25,9 @@ def ago(s):
     return f"{s:.0f} seconds" if s < 120 else f"{s/60:.0f} minutes" if s < 7200 else f"{s/3600:.0f} hours" if s < 2 * DAY else f"{s/DAY:.0f} days"
 
 
-class Engine:
+class Engine(Swarms):
+    PER_LOGIN = ("p", "e", "ec", "A", "parent", "e0", "ec0", "joint0", "joint")
+
     def __init__(self, folder, device=None):
         self.dir, self.device = folder, device or ("cuda" if torch.cuda.is_available() else "cpu")
         b = np.load(os.path.join(folder, "events.npz"), allow_pickle=False)
@@ -63,18 +67,18 @@ class Engine:
 
     def reset(self):
         self.ev = {k: v.copy() for k, v in self.base.items()}
-        self.ev["camp"] = np.full(len(self.ev["t"]), -1)
+        n = len(self.ev["t"]); self.ev |= dict(camp=np.full(n, -1), agent=np.full(n, -1), order=np.zeros(n, int), refused=np.zeros(n, bool))      # drills only
         self.st = self._stream()
         self.model.attach(self.st, self.device).restore(self.snap)
-        n = len(self.ev["t"])
         self.done, self.clock = 0, float(self.info["t0"])
         self.p, self.e, self.ec = np.ones((n, 3), np.float32), np.ones(n), np.ones(n)
         self.A, self.parent = np.zeros(n), np.full(n, -1, np.int64)
         self.facts, self.cases, self.attacks = {}, [], []
         self.e0, self.ec0 = np.ones(n), np.ones(n)               # evidence before the ignore rules
+        self.joint0, self.joint = np.ones(n), np.ones(n)         # one p-value per login, for the swarm watch
         if not self.own:
             self.notes, self.ignore = {}, []
-        self.flow, self.book = self._new_flow(), CaseBook()
+        self.flow, self.book, self.watch = self._new_flow(), CaseBook(), self._new_watch()
         self.rep = self._new_discount()
         self.alarms = self.surprising = 0
         self.touched = {}
@@ -118,28 +122,33 @@ class Engine:
     @torch.no_grad()
     def step(self, until, batch=2048):
         """Score every event up to `until` (log time). Returns indices of the new events."""
-        e, lo = self.ev, self.done
-        hi = int(np.searchsorted(e["t"], until, side="right"))
-        for i, j, seen in self._parts(lo, hi, batch):
-            s, d, u = e["src"][i:j], e["dst"][i:j], e["cred"][i:j]
-            z = self.model.surprise(*self.model(i, j)).cpu().numpy()
-            p = raw = self._pvalues(z, s, u)
-            self._rank(i, s, z.sum(1), raw)
-            if self.rep:
-                p, _ = discount_all(p, e["t"][i:j], s, u, 0, 0, 0, states=self.rep)
-            ev = p_to_e(p)
-            self.p[i:j], self.e0[i:j], self.ec0[i:j] = p, ev.mean(1), ev[:, 1:].mean(1)
-            self._quiet(i, j)
-            self._facts(i, j, p_to_e(raw).max(1))
-            if seen:
-                self.model.observe(*seen)
-            k = slice(i, j)
-            A, alarm, parent = self.flow.push(e["t"][k], s, d, u, self.e[k], self.ec[k])
-            self.A[k], self.parent[k] = A, parent
-            self.surprising += int((self.e[k] > 20).sum())
-            self._cases(i, alarm)
-        self.done, self.clock = hi, max(self.clock, float(until))
-        return np.arange(lo, hi)
+        first = self.done
+        while self.done < (hi := int(np.searchsorted(self.ev["t"], until, side="right"))):
+            stop = self._next_planted(hi)
+            for i, j, seen in self._parts(self.done, stop, batch):
+                self._score(i, j, seen)
+            self.done = stop; self._enforce(stop - 1)
+        self.clock = max(self.clock, float(until))
+        return np.arange(first, self.done)
+
+    def _score(self, i, j, seen):
+        e = self.ev; s, d, u = e["src"][i:j], e["dst"][i:j], e["cred"][i:j]
+        z = self.model.surprise(*self.model(i, j)).cpu().numpy()
+        p = raw = self._pvalues(z, s, u)
+        self._rank(i, s, z.sum(1), raw)
+        if self.rep:
+            p, _ = discount_all(p, e["t"][i:j], s, u, 0, 0, 0, states=self.rep)
+        ev = p_to_e(p)
+        self.p[i:j], self.e0[i:j], self.ec0[i:j], self.joint0[i:j] = p, ev.mean(1), ev[:, 1:].mean(1), fisher(p)
+        self._quiet(i, j)
+        self._facts(i, j, p_to_e(raw).max(1))
+        if seen:
+            self.model.observe(*seen)
+        k = slice(i, j)
+        A, alarm, parent = self.flow.push(e["t"][k], s, d, u, self.e[k], self.ec[k])
+        self.A[k], self.parent[k] = A, parent
+        self.surprising += int((self.e[k] > 20).sum())
+        self._cases(i, alarm); self._swarm(i, j)
 
     def _parts(self, lo, hi, batch):
         """Which logins to score together, and when the memory may learn them. Own networks use fixed blocks, the same as in learning:
@@ -155,15 +164,15 @@ class Engine:
 
     def _quiet(self, i, j):
         """Activity the analyst marked as expected adds no evidence. It is still scored, stored and shown."""
-        self.e[i:j], self.ec[i:j] = self.e0[i:j], self.ec0[i:j]
+        self.e[i:j], self.ec[i:j], self.joint[i:j] = self.e0[i:j], self.ec0[i:j], self.joint0[i:j]
         for r in self.ignore:
             u, h = self.cid.get(r["account"]), self.hid.get(r["machine"])
             if u is not None and h is not None:
                 k = np.flatnonzero((self.ev["cred"][i:j] == u) & (self.ev["src"][i:j] == h)) + i
-                self.e[k], self.ec[k] = np.minimum(self.e[k], 1), np.minimum(self.ec[k], 1)
+                self.e[k], self.ec[k], self.joint[k] = np.minimum(self.e[k], 1), np.minimum(self.ec[k], 1), 1
 
     def set_ignore(self, rules):
-        self.ignore = rules; self._quiet(0, self.done); self.set_budget(self.per_day)
+        self.ignore = rules; self._quiet(0, self.done); self._again(True)
 
     def _rank(self, i, s, z, raw):
         """Keep the strangest login of every source machine: the daily review list (the ranking measured in the paper)."""
@@ -196,12 +205,12 @@ class Engine:
             self.facts[int(r)] = row
 
     # ---------- words ----------
-    def reason(self, i, p=None):
+    def reason(self, i, p=None, swarm=False):
         e, f, p = self.ev, self.facts.get(int(i)), self.p[i] if p is None else p
         u, s, d = self.creds[e["cred"][i]], self.hosts[e["src"][i]], self.hosts[e["dst"][i]]
         v = int(np.argmin(p))
         if f is None or p.min() > 0.02:
-            return f"{u} went from {s} to {d}; ordinary on its own, but it continues the trail.", VIEWS[v]
+            return f"{u} went from {s} to {d}; ordinary on its own, but {'it happened together with the others' if swarm else 'it continues the trail'}.", VIEWS[v]
         us, us_dt, sd, sd_dt, ud, _, same, total, n_s, n_u = f
         if v == 0:
             txt = (f"{u} has never logged in from {s} before." if us == 0 else
@@ -223,7 +232,7 @@ class Engine:
         y = bool(e["y"][i]) if self.info["has_truth"] or e["camp"][i] >= 0 else None
         return dict(i=int(i), t=float(e["t"][i]), src=self.hosts[e["src"][i]], dst=self.hosts[e["dst"][i]], cred=self.creds[e["cred"][i]],
                     kind=self.manner[e["cat"][i]].replace(" (failed)", ""), ok="(failed)" not in self.manner[e["cat"][i]],
-                    p=dict(zip(VIEWS, (float(x) for x in self.p[i]))), e=float(max(self.e[i], self.ec[i])), evidence=float(self.A[i]), truth=y)
+                    p=dict(zip(VIEWS, (float(x) for x in self.p[i]))), e=float(max(self.e[i], self.ec[i])), evidence=float(self.A[i]), truth=y, refused=bool(e["refused"][i]))
 
     # ---------- cases ----------
     def _cases(self, lo, alarm):
@@ -239,10 +248,13 @@ class Engine:
             c["evidence"] = max(c["evidence"], float(self.A[i])); self.alarms += bool(alarm[h]); self.touched[c["id"]] = c
             for a in self.attacks:
                 if a["caught_case"] is None and any(e["camp"][k] == a["id"] for k in c["steps"]):
-                    a.update(caught_case=c["id"], caught_at=t, caught_hops=int(np.sum(e["camp"][: i + 1] == a["id"])))
+                    a.update(caught_case=c["id"], caught_at=t, caught_hops=int(np.sum((e["camp"][: i + 1] == a["id"]) & (e["order"][: i + 1] > 0))))
+
+    def _key(self, k):
+        e = self.ev; return f"{int(e['t'][k])}|{self.creds[e['cred'][k]]}|{self.hosts[e['src'][k]]}|{self.hosts[e['dst'][k]]}"
 
     def _keys(self, c):
-        e = self.ev; return {f"{int(e['t'][k])}|{self.creds[e['cred'][k]]}|{self.hosts[e['src'][k]]}|{self.hosts[e['dst'][k]]}" for k in c["steps"]}
+        return {self._key(k) for k in c["steps"]}
 
     def note(self, c):
         if self.notes:
@@ -255,31 +267,34 @@ class Engine:
         log = old.get("log", []) + ([dict(at=at, verdict=verdict, note=note)] if (verdict, note) != (old.get("verdict", "open"), old.get("note", "")) else [])
         self.notes = {k: n for k, n in self.notes.items() if n is not old}
         self.notes[cid] = dict(verdict=verdict, note=note, log=log, steps=sorted(self._keys(c)))
+        if (verdict == "confirmed") != (old.get("verdict") == "confirmed"): self._recount()
 
     def summary(self, c):
-        e, st = self.ev, sorted(c["steps"])
+        e, st, sw = self.ev, sorted(c["steps"]), bool(c.get("swarm"))
         best = max(st, key=lambda k: max(self.e[k], self.ec[k]))
         hosts = {int(x) for k in st for x in (e["src"][k], e["dst"][k])}
         src = Counter(int(e["src"][k]) for k in st).most_common(1)[0][0]; cred = Counter(int(e["cred"][k]) for k in st).most_common(1)[0][0]
         n = self.note(c)
         creds = len({int(e["cred"][k]) for k in st})
-        title = (f"{self.hosts[src]} reached {len({int(e['dst'][k]) for k in st})} machines" + (f" with {creds} accounts" if creds > 1 else f" as {self.creds[cred]}"))
-        return dict(id=c["id"], opened=c["opened"], updated=c["updated"], evidence=c["evidence"], threshold=self.threshold, steps=len(st), hosts=len(hosts),
+        title = (f"{self.hosts[src]} reached {many(len({int(e['dst'][k]) for k in st if not e['refused'][k]}), 'machine')}" + (f" with {creds} accounts" if creds > 1 else f" as {self.creds[cred]}"))
+        if sw: title = self.swarm_title(c)
+        return dict(id=c["id"], swarm=sw, opened=c["opened"], updated=c["updated"], evidence=c["evidence"], threshold=self.threshold, steps=len(st), hosts=len(hosts),
                     lead_host=self.hosts[src], lead_cred=self.creds[cred], verdict=n.get("verdict", "open"), title=title, best=int(best), times=c["evidence"] / self.threshold, drill=bool((e["camp"][st] >= 0).any()), first=float(e["t"][st[0]]))
 
     def case(self, cid):
         c = next((c for c in self.cases if c["id"] == cid), None)
         if c is None:
             return None
-        st = sorted(c["steps"]); path = []
+        st, sw = sorted(c["steps"]), bool(c.get("swarm")); path = []
         for k in st[:60]:
-            r, v = self.reason(k); path.append({**self.event(k), "reason": r, "view": v})
+            r, v = self.reason(k, swarm=sw); path.append({**self.event(k), "reason": r, "view": v, "counted": not sw or k in c["core"], "agent": int(self.ev["agent"][k])})
         s = self.summary(c)
         first, last = self.ev["t"][st[0]], self.ev["t"][st[-1]]
         why = [f"{len(st)} linked logins in {ago(last - first)} touch {s['hosts']} machines.",
                f"Together they are {c['evidence'] / self.threshold:,.1f} times the alert line, which is set for about {self.per_day} alerts a day.",
                f"Strongest step: {self.reason(s['best'])[0]}"]
-        return {**s, "note": self.note(c).get("note", ""), "log": self.note(c).get("log", []), "path": path, "why": why, "todo": self.todo(st), "timeline_from": float(first), "timeline_to": float(last)}
+        return {**s, "note": self.note(c).get("note", ""), "log": self.note(c).get("log", []), "path": path, "why": self.swarm_why(c) if sw else why, "todo": self.swarm_todo(c) if sw else self.todo(st), "timeline_from": float(first), "timeline_to": float(last),
+                "watch": self.swarm_view(c) if sw else None, "linked": not sw or self.linked(c), "measures": self.measures(c), "attack": next((d for d, a in zip(self.drills(), self.attacks) if cid in (d["caught_case"], a["caught_case"])), None)}
 
     def todo(self, st):
         """Plain next steps for the analyst, made from the machines and accounts in the case."""
@@ -299,7 +314,8 @@ class Engine:
             last = max(last, float(np.floor(t)))                 # a late log line counts as arriving now: the past is never rewritten
             ids.append((last, *a, self.code.get(m.lower(), len(self.manner) - 1)))
         x = np.array(ids, np.int64).reshape(-1, 5); add = lambda k, v: np.r_[self.ev[k], v.astype(self.ev[k].dtype)]
-        self.ev = dict(t=add("t", x[:, 0]), src=add("src", x[:, 2]), dst=add("dst", x[:, 3]), cred=add("cred", x[:, 1]), cat=add("cat", x[:, 4]), y=add("y", np.zeros(len(x))), camp=add("camp", np.full(len(x), -1)))
+        self.ev = dict(t=add("t", x[:, 0]), src=add("src", x[:, 2]), dst=add("dst", x[:, 3]), cred=add("cred", x[:, 1]), cat=add("cat", x[:, 4]), y=add("y", np.zeros(len(x))), camp=add("camp", np.full(len(x), -1)),
+                       agent=add("agent", np.full(len(x), -1)), order=add("order", np.zeros(len(x))), refused=add("refused", np.zeros(len(x))))
         self._grow(len(x)); self.st = self._stream(); self.model.replace_tail(self.st, self.done)
         self.info["t1"] = max(self.info["t1"], last)
         return len(x)
@@ -318,57 +334,53 @@ class Engine:
     def _grow(self, m):
         grow = lambda a, v: np.concatenate([a, np.full((m, *a.shape[1:]), v, a.dtype)])
         self.p, self.e, self.ec, self.A, self.parent = grow(self.p, 1), grow(self.e, 1), grow(self.ec, 1), grow(self.A, 0), grow(self.parent, -1)
-        self.e0, self.ec0 = grow(self.e0, 1), grow(self.ec0, 1)
+        self.e0, self.ec0, self.joint0, self.joint = grow(self.e0, 1), grow(self.ec0, 1), grow(self.joint0, 1), grow(self.joint, 1)
 
     def set_budget(self, per_day):
         """Recompute alarms for everything seen so far under the new threshold. Scores do not change."""
-        self.per_day = int(per_day)
-        self.flow, self.book, self.cases, self.alarms = self._new_flow(), CaseBook(), [], 0
+        self.per_day = int(per_day); self._again()
+
+    def _again(self, swarms=False):
+        """Find all cases again. The swarm watch does not depend on the alert budget, so its cases stay unless the scores of logins changed."""
+        keep = [] if swarms else [c for c in self.cases if c.get("swarm")]
+        self.flow, self.book, self.cases, self.alarms = self._new_flow(), CaseBook(), keep, sum(len(c["alarms"]) for c in keep)
         for a in self.attacks:
-            a["caught_case"] = None
+            if a["caught_case"] not in [c["id"] for c in keep]: a["caught_case"] = None
         k = slice(0, self.done); e = self.ev
         A, alarm, self.parent[k] = self.flow.push(e["t"][k], e["src"][k], e["dst"][k], e["cred"][k], self.e[k], self.ec[k])
         self.A[k] = A
+        for c in keep: c["evidence"] = self.threshold * c["peak"]["value"] / max(c["peak"]["line"], 1)
         self._cases(0, alarm)
+        if swarms:
+            self.watch = self._new_watch(); self._swarm(0, self.done)
 
     # ---------- attack launcher ----------
     def inject(self, strategy, hops, gap, start=None, seed=None):
         if strategy not in STRATEGIES:
             raise ValueError("unknown strategy")
-        host_ok = np.array([bool(h) if self.own else h.startswith("C") for h in self.hosts]); user_ok = np.array([bool(c) and not self.machine[k] if self.own else c.startswith("U") and "@" in c for k, c in enumerate(self.creds)])
-        land = Landscape(self.prev[user_ok[self.prev[:, 0]]] if self.own else self.prev, host_ok)
-        t0 = max(self.clock, self.ev["t"][self.done - 1] if self.done else 0) + 30
-        m = {n: k for k, n in enumerate(self.manner)}
+        land, _, user_ok, t0, m = self._ground()
         if start is not None:
             if start not in self.hid:
                 raise ValueError("unknown start host")
             start = self.hid[start]
         path, side = plan_attack(np.random.default_rng(seed), strategy, int(hops), t0, land, user_ok, m["NTLM / Network"], m["Kerberos / Network"], start, gap)
-        cid = len(self.attacks); rows = np.array(path + side, np.int64)
-        e, n = self.ev, self.done
-        t = np.r_[e["t"][n:], rows[:, 0]]; o = np.argsort(t, kind="stable")
-        tail = lambda key, new: np.r_[e[key][:n], np.r_[e[key][n:], new.astype(e[key].dtype)][o]]
-        self.ev = dict(t=np.r_[e["t"][:n], t[o]], src=tail("src", rows[:, 1]), dst=tail("dst", rows[:, 2]), cred=tail("cred", rows[:, 3]),
-                       cat=tail("cat", rows[:, 4]), y=tail("y", np.ones(len(rows))), camp=tail("camp", np.full(len(rows), cid)))
-        self._grow(len(rows))
-        self.info["t1"] = max(self.info["t1"], int(rows[:, 0].max()) + 60)
-        self.st = self._stream(); self.model.replace_tail(self.st, n)
-        rec = dict(id=cid, strategy=strategy, path=[self.hosts[path[0][1]]] + [self.hosts[r[2]] for r in path], credential=self.creds[path[0][3]],
-                   starts_at=float(path[0][0]), ends_at=float(path[-1][0]), hops=len(path), caught_case=None, caught_at=None, caught_hops=None)
-        self.attacks.append(rec)
-        return rec
+        n = len(path); return self._plant(path + side, np.zeros(n + len(side), int), np.r_[np.arange(1, n + 1), np.zeros(len(side), int)],
+                                          dict(strategy=strategy, path=[self.hosts[path[0][1]]] + [self.hosts[r[2]] for r in path], credential=self.creds[path[0][3]], hops=n))
 
     def timeline(self, bins=96):
         """Logins and the highest suspicion per time slice, for the activity strip."""
         t0, t1, n = float(self.info["t0"]), float(self.info["t1"]), self.done
         b = np.clip(((self.ev["t"][:n] - t0) / max(t1 - t0, 1) * bins).astype(int), 0, bins - 1); top = np.zeros(bins)
-        np.maximum.at(top, b, self.A[:n])
-        return dict(t0=t0, t1=t1, logins=np.bincount(b, minlength=bins).tolist(), level=(top / self.threshold).round(3).tolist())
+        np.maximum.at(top, b, self.A[:n]); top /= self.threshold
+        for c in self.cases:
+            for a in c["alarms"] if c.get("swarm") else ():
+                k = b[a["row"]]; top[k] = max(top[k], a["value"] / max(a["line"], 1))
+        return dict(t0=t0, t1=t1, logins=np.bincount(b, minlength=bins).tolist(), level=top.round(3).tolist())
 
     def machines(self, q="", k=100):
         """All machines, strangest first. q filters by name."""
         q = q.strip().upper(); n = self.done; out_n = np.bincount(self.ev["src"][:n], minlength=len(self.hosts)); in_n = np.bincount(self.ev["dst"][:n], minlength=len(self.hosts))
-        ok = np.flatnonzero((out_n + in_n > 0) & (np.array([q in h.upper() for h in self.hosts]) if q else True)); o = ok[np.argsort(-self.top[ok], kind="stable")]; cases = Counter(h for c in self.cases for h in c["hosts"])
+        ok = np.flatnonzero((out_n + in_n > 0) & (np.array([q in h.upper() for h in self.hosts]) if q else True)); o = ok[np.argsort(-self.top[ok], kind="stable")]; cases = Counter(h for c in self.listed() for h in c["hosts"])
         return dict(total=len(ok), rows=[dict(host=self.hosts[h], out=int(out_n[h]), into=int(in_n[h]), cases=cases[int(h)], t=float(self.ev["t"][self.top_i[h]]) if self.top_i[h] >= 0 else None,
                     reason=self.reason(self.top_i[h], self.top_p[h])[0] if self.top_i[h] >= 0 else None) for h in o[:k]])
 
@@ -378,4 +390,4 @@ class Engine:
         top = lambda c, names: [dict(id=names[k], count=int(v)) for k, v in c.most_common(6)]
         return dict(id=name, evidence=float(self.flow.host_evidence(self.clock)[h]), logins_in=int(self.nin[h] + (e["dst"][:n] == h).sum()), logins_out=int(self.nout[h] + (e["src"][:n] == h).sum()),
                     usual_destinations=top(self.usual_d[h], self.hosts), usual_credentials=top(self.usual_c[h], self.creds), recent=[self.event(i) for i in at[-12:][::-1]],
-                    cases=[dict(id=c["id"], title=self.summary(c)["title"]) for c in self.cases if h in c["hosts"]], odd=self.reason(self.top_i[h], self.top_p[h])[0] if np.isfinite(self.top[h]) else None)
+                    cases=[dict(id=c["id"], title=self.summary(c)["title"]) for c in self.listed() if h in c["hosts"]], odd=self.reason(self.top_i[h], self.top_p[h])[0] if np.isfinite(self.top[h]) else None)

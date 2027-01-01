@@ -7,7 +7,9 @@ import glob, json, os, re, secrets, shutil, time
 import numpy as np
 import torch
 from engine import HERE, TIERS
+from trail.calibrate import discount_all
 from trail.stream import Stream
+from trail.swarm import SwarmWatch, fisher
 from trail.tgn import Trail
 
 HOME = os.environ.get("TRAIL_HOME", os.path.join(HERE, "workspace"))
@@ -100,12 +102,19 @@ def build(rows, name, report, progress=lambda share, text: None):
             r = np.sort(z[:, v] if k == "all" else z[g == k, v]); n = len(r)
             if k == "all" or n >= 1000:
                 cal[f"cal_q_{v}_{k}"] = r; cal[f"cal_c_{v}_{k}"] = np.r_[n, n - np.searchsorted(r, r[1:], side="left")]
+    pv = np.ones(z.shape)                                           # the learning part, judged with its own yardstick: what ordinary hours look like to the swarm watch
+    for v in range(z.shape[1]):
+        g = gu if v == 0 else gs
+        for k in np.unique(g):
+            r = cal.get(f"cal_q_{v}_{k}", cal[f"cal_q_{v}_all"]); w = g == k; pv[w, v] = (1 + len(r) - np.searchsorted(r, z[w, v], side="left")) / (1 + len(r))
     tri, cnt = np.unique(np.stack([u[:i0], s[:i0], d[:i0]], 1).astype(np.int64), axis=0, return_counts=True)
     span = max(t[i0 - 1] - t[0], 3600.0); per_day = max(i0 / span * 86400, 1.0)
     info = read(os.path.join(base, "info.json"), {}); addresses = report.pop("names", {})
+    pv, _ = discount_all(pv, t[warm:i0], s[warm:i0], u[warm:i0], len(hosts), len(creds), info["repeat"], info["prior"]); w = SwarmWatch(per_day, len(hosts), len(creds), least=np.inf); w.push(0, t[warm:i0], s[warm:i0], u[warm:i0], fisher(pv))
     sid = "net-" + (re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:30] or "log") + "-" + secrets.token_hex(2)
     f = os.path.join(HOME, sid); tmp = f + ".part"; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
     np.savez_compressed(os.path.join(tmp, "events.npz"), t=t[i0:].astype(np.int64), src=s[i0:], dst=d[i0:], cred=u[i0:], cat=cat[i0:], y=np.zeros(len(t) - i0, np.int8), prev=np.c_[tri, cnt], **cal)
+    np.savez_compressed(os.path.join(tmp, "swarm.npz"), h0=w.h0, logins=w.logins, peaks=w.peaks, per_day=per_day)
     save(os.path.join(tmp, "names.json"), dict(hosts=hosts, creds=creds, manner=names))
     torch.save(ck, os.path.join(tmp, "model.pt")); torch.save(m.snapshot(), os.path.join(tmp, "snapshot.pt"))
     save(os.path.join(tmp, "info.json"), dict(id=sid, name=name, own=True, dataset="Your log", blurb=f"{i0:,} logins used to learn what is normal, {len(t) - i0:,} checked.", events=int(len(t) - i0), learned=int(i0), t0=int(t[i0]) - 1, t1=int(t[-1]),

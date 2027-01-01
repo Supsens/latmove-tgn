@@ -36,11 +36,11 @@ def running_counts(st):
     return cum(st.src), cum(st.cred)
 
 
-def evidence_inputs(z, st, machine, window=3 * DAY, grouped=True):
+def evidence_inputs(z, st, machine, window=3 * DAY, grouped=True, ref=None):
     """z columns: source view, destination view, manner view. Returns p-values, e_all, e_cond."""
     so, cu = running_counts(st)
     gu, gs = groups(st, so, cu, machine) if grouped else (None, None)
-    p = np.stack([rolling_p(z[:, v], st.t, gu if v == 0 else gs, window=window, warm=FIT) for v in range(z.shape[1])], 1)
+    p = np.stack([rolling_p(z[:, v], st.t, gu if v == 0 else gs, window=window, warm=FIT, ref=ref) for v in range(z.shape[1])], 1)
     return (p, *to_evidence(p, st))
 
 
