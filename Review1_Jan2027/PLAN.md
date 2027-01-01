@@ -79,6 +79,7 @@ when every login was put back, and raised about 200,000 alerts. The cause was th
 ### E. Documents
 - [x] From-scratch explainer PDF, with viva questions and answers (54 pages; chapter 5 explains both promises of the title)
 - [x] Easy guide (one idea a page) and speaker notes for each of the four speakers
+- [x] Phone page with the first speaker's words, all slides and the easy guide (`phone/index.html`)
 - [x] IEEE-format paper (LaTeX and PDF)
 - [x] Final check of every deliverable against the circular
 

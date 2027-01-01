@@ -7,6 +7,7 @@
 | Running system on our own laptop | double-click `prototype/Start-Prototype.cmd` |
 | **Start here:** the project in simple words, 45 minutes | `guide/TRAIL_Easy_Guide.pdf` |
 | What each of the four speakers says, slide by slide (15 slides, about 14 minutes) | `presentation/speaker_notes_pdf/` |
+| Everything to read on a phone: the first speaker's words, all slides, the easy guide | `phone/index.html` |
 | To look things up: everything explained from zero, how to explain the prototype, demo script, viva questions | `guide/TRAIL_From_Scratch.pdf` |
 | IEEE-format paper, "TRAIL: Detecting Multi-Stage Lateral Movement and Agent Swarms with Temporal Graph Networks" (prepared, not submitted) | `paper/main.pdf` |
 
@@ -41,5 +42,6 @@ python presentation/build_deck.py
 python guide/build_guide.py
 python guide/build_easy.py
 python presentation/build_speaker_notes.py
+python phone/build_phone.py
 powershell -ExecutionPolicy Bypass -File paper/build.ps1
 ```
